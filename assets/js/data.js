@@ -71,10 +71,10 @@
       { id: "mobitel-2", network: "Mobitel", name: "MOBITEL ZOOM (Android Only, IP Hunt - Sri Lankan IP)", ipType: "Sri Lankan IP", lowPing: true, speed: "Up to 120 Mbps", hasSLIP: true, note: "IP Hunt required" },
 
       // SLT
-      { id: "slt-1", network: "SLT", name: "SLT NETFLIX (Fiber, 4G, ADSL)", ipType: "Singapore Direct", lowPing: true, speed: "Up to 300 Mbps (Fiber)" },
-      { id: "slt-2", network: "SLT", name: "SLT NETFLIX (Fiber, 4G, ADSL - Sri Lankan IP)", ipType: "Sri Lankan IP", lowPing: true, speed: "Up to 280 Mbps (Fiber)", hasSLIP: true },
-      { id: "slt-3", network: "SLT", name: "SLT ZOOM (Fiber, 4G, ADSL)", ipType: "Singapore Direct", lowPing: true, speed: "Up to 300 Mbps (Fiber)" },
-      { id: "slt-4", network: "SLT", name: "SLT ZOOM (Fiber, 4G, ADSL - Sri Lankan IP)", ipType: "Sri Lankan IP", lowPing: true, speed: "Up to 280 Mbps (Fiber)", hasSLIP: true },
+      { id: "slt-1", network: "SLT", name: "SLT NETFLIX (Fibre, 4G, ADSL)", ipType: "Singapore Direct", lowPing: true, speed: "Up to 300 Mbps (Fibre)" },
+      { id: "slt-2", network: "SLT", name: "SLT NETFLIX (Fibre, 4G, ADSL - Sri Lankan IP)", ipType: "Sri Lankan IP", lowPing: true, speed: "Up to 280 Mbps (Fibre)", hasSLIP: true },
+      { id: "slt-3", network: "SLT", name: "SLT ZOOM (Fibre, 4G, ADSL)", ipType: "Singapore Direct", lowPing: true, speed: "Up to 300 Mbps (Fibre)" },
+      { id: "slt-4", network: "SLT", name: "SLT ZOOM (Fibre, 4G, ADSL - Sri Lankan IP)", ipType: "Sri Lankan IP", lowPing: true, speed: "Up to 280 Mbps (Fibre)", hasSLIP: true },
       { id: "slt-5", network: "SLT", name: "SLT ZOOM PREPAID 235", ipType: "Singapore Direct", lowPing: true, speed: "Up to 100 Mbps" },
       { id: "slt-6", network: "SLT", name: "SLT ZOOM PREPAID 235 (Sri Lankan IP)", ipType: "Sri Lankan IP", lowPing: true, speed: "Up to 95 Mbps", hasSLIP: true }
     ],
