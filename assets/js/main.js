@@ -283,3 +283,32 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    const copyBtn = document.getElementById("copy-netch-command");
+    const command = document.getElementById("netch-installer-code");
+
+    if (!copyBtn || !command) return;
+
+    copyBtn.addEventListener("click", async () => {
+        if (!command.value.trim()) {
+            alert("Installation script is not available yet.");
+            return;
+        }
+
+        try {
+            await navigator.clipboard.writeText(command.value);
+            copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+            setTimeout(() => {
+                copyBtn.innerHTML =
+                    '<i class="fa-regular fa-copy"></i> Copy Command';
+            }, 2000);
+        } catch (error) {
+            command.select();
+            document.execCommand("copy");
+        }
+    });
+});
+
