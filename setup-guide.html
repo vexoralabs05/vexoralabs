@@ -187,6 +187,152 @@
                     </div>
                 </div>
 
+<!-- Windows PC (Netch) -->
+<div id="netch" class="vx-card p-8 md:p-10 border-red-500/30">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+        <div class="lg:col-span-8">
+            <div class="flex items-center gap-3 mb-3">
+                <span class="px-3 py-1 rounded-md text-xs font-bold uppercase bg-red-500/20 text-red-400 border border-red-500/40">
+                    Windows PC
+                </span>
+                <span class="text-xs text-gray-400">Windows 10 / 11 (64-bit)</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">
+                Netch for Windows
+            </h2>
+
+            <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                Netch is an advanced Windows proxy client designed for
+                gaming, application-specific proxy routing and system-wide
+                network tunneling. Connect your VEXORA VPN configuration
+                and route supported applications through your selected server.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-xs text-gray-300">
+                <div><i class="fa-solid fa-circle-check text-red-400"></i> Application-based routing</div>
+                <div><i class="fa-solid fa-circle-check text-red-400"></i> TUN mode support</div>
+                <div><i class="fa-solid fa-circle-check text-red-400"></i> Gaming proxy support</div>
+                <div><i class="fa-solid fa-circle-check text-red-400"></i> Multiple proxy protocols</div>
+            </div>
+
+            <div class="flex flex-wrap gap-4">
+                <a href="https://github.com/netchx/netch/releases"
+                   target="_blank" rel="noopener noreferrer"
+                   class="px-6 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-download"></i>
+                    Download Netch
+                </a>
+
+                <a href="https://www.youtube.com/watch?v=otH-AGClLBM"
+                   target="_blank" rel="noopener noreferrer"
+                   class="px-6 py-3 rounded-xl bg-[#1f1f2e] hover:bg-[#28283d] text-gray-200 border border-[#333348] font-bold text-sm flex items-center gap-2">
+                    <i class="fa-brands fa-youtube text-red-500"></i>
+                    Watch Video Tutorial
+                </a>
+            </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-[#101017] p-6 rounded-2xl border border-[#242436] text-center">
+            <div class="w-16 h-16 rounded-2xl bg-red-500/20 text-red-400 flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-brands fa-windows"></i>
+            </div>
+
+            <h4 class="text-white font-bold text-base mb-2">
+                Quick Installation
+            </h4>
+
+            <p class="text-xs text-gray-400 mb-4">
+                Run the VEXORA Auto Installer in PowerShell as Administrator.
+                Follow the instructions to complete installation.
+            </p>
+
+            <span class="text-[11px] font-mono text-red-400 bg-red-500/10 px-3 py-1 rounded-full border border-red-500/20">
+                Automated Installation
+            </span>
+        </div>
+    </div>
+
+    <!-- INSTALLATION INSTRUCTIONS -->
+    <div class="mt-8 pt-8 border-t border-[#242436]">
+        <h3 class="text-xl font-bold text-white mb-3">
+            <i class="fa-solid fa-terminal text-red-400 mr-2"></i>
+            VEXORA One-Click Installer
+        </h3>
+
+        <p class="text-sm text-gray-400 mb-5">
+            Follow these steps to install Netch automatically on your Windows PC.
+        </p>
+
+        <div class="space-y-4">
+
+            <div class="bg-[#0e0e14] border border-[#242433] rounded-xl p-5">
+                <span class="text-red-400 text-xs font-bold uppercase">Step 01</span>
+                <h4 class="text-white font-bold mt-1">Copy Installation Command</h4>
+                <p class="text-xs text-gray-400 mt-2">
+                    Copy the VEXORA Netch installation script provided below.
+                </p>
+            </div>
+
+            <div class="bg-[#0e0e14] border border-[#242433] rounded-xl p-5">
+                <span class="text-red-400 text-xs font-bold uppercase">Step 02</span>
+                <h4 class="text-white font-bold mt-1">Open PowerShell as Administrator</h4>
+                <p class="text-xs text-gray-400 mt-2">
+                    Search for Windows PowerShell, right-click and select
+                    Run as Administrator.
+                </p>
+            </div>
+
+            <div class="bg-[#0e0e14] border border-[#242433] rounded-xl p-5">
+                <span class="text-red-400 text-xs font-bold uppercase">Step 03</span>
+                <h4 class="text-white font-bold mt-1">Paste and Execute</h4>
+                <p class="text-xs text-gray-400 mt-2">
+                    Paste the copied command into PowerShell and press ENTER.
+                    Wait until installation finishes.
+                </p>
+            </div>
+
+            <div class="bg-[#0e0e14] border border-[#242433] rounded-xl p-5">
+                <span class="text-red-400 text-xs font-bold uppercase">Step 04</span>
+                <h4 class="text-white font-bold mt-1">Launch Netch</h4>
+                <p class="text-xs text-gray-400 mt-2">
+                    Launch Netch using the desktop shortcut and import
+                    your VEXORA configuration.
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-6 bg-[#0e0e14] rounded-xl border border-red-500/20 overflow-hidden">
+            <div class="flex justify-between items-center p-4 border-b border-[#242433]">
+                <span class="text-xs font-bold text-white">
+                    <i class="fa-solid fa-code text-red-400 mr-2"></i>
+                    PowerShell Installer
+                </span>
+                <button type="button" id="copy-netch-command"
+                    class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold">
+                    <i class="fa-regular fa-copy mr-1"></i>
+                    Copy Command
+                </button>
+            </div>
+
+            <textarea id="netch-installer-code" readonly
+                class="w-full h-52 bg-transparent text-emerald-400 p-5 text-xs font-mono resize-y outline-none"
+                aria-label="Netch installation PowerShell script"
+                placeholder="Paste the verified Netch PowerShell installer script here."></textarea>
+        </div>
+
+        <div class="mt-5 flex gap-3 items-start">
+            <i class="fa-solid fa-shield-halved text-yellow-400 mt-1"></i>
+            <p class="text-xs text-gray-400">
+                Security notice: Only run installation scripts you trust.
+                Review the script before executing it. Administrator
+                permission is required for certain network drivers.
+            </p>
+        </div>
+    </div>
+</div>
+
                 <!-- Android (NetMod Syna) -->
                 <div id="android" class="vx-card p-8 md:p-10 border-emerald-500/30">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
