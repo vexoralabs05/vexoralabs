@@ -9,6 +9,14 @@
   <link rel="stylesheet" href="assets/css/navigation.css">
   <link rel="stylesheet" href="assets/css/free-tools.css">
   <script src="assets/js/free-tools.js" defer></script>
+
+  <!-- html remover -->
+    <script>
+        if (window.location.pathname.endsWith('.html')) {
+            window.location.replace(window.location.pathname.replace(/\.html$/, ''));
+        }
+    </script>
+  
 </head>
 <body class="free-tools-body">
   <header class="site-header">
