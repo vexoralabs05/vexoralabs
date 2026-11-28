@@ -1,4 +1,3 @@
-
 /* ==========================================================================
    Vexora Labs — shared behaviour for every page.
    Depends on: assets/js/data.js (VEXORA_DATA).
@@ -363,9 +362,18 @@
         (el.getAttribute('data-suffix') || '');
     }
 
+    function stop(el) {
+      if (el._counterRaf) {
+        cancelAnimationFrame(el._counterRaf);
+        el._counterRaf = null;
+      }
+    }
+
     function run(el) {
       var end =
         parseFloat(el.getAttribute('data-counter')) || 0;
+
+      stop(el);
 
       if (reduceMotion) {
         format(el, end);
@@ -373,7 +381,10 @@
       }
 
       var start = null;
-      var duration = 1600;
+      var duration =
+        parseInt(el.getAttribute('data-duration'), 10) || 3500;
+
+      format(el, 0);
 
       function tick(ts) {
         if (start === null) start = ts;
@@ -386,11 +397,13 @@
         );
 
         if (p < 1) {
-          requestAnimationFrame(tick);
+          el._counterRaf = requestAnimationFrame(tick);
+        } else {
+          el._counterRaf = null;
         }
       }
 
-      requestAnimationFrame(tick);
+      el._counterRaf = requestAnimationFrame(tick);
     }
 
     if (!('IntersectionObserver' in window)) {
@@ -406,13 +419,22 @@
 
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
+        var el = entry.target;
+        var shouldRepeat =
+          el.getAttribute('data-counter-repeat') === 'true';
+
         if (entry.isIntersecting) {
-          run(entry.target);
-          io.unobserve(entry.target);
+          run(el);
+          if (!shouldRepeat) {
+            io.unobserve(el);
+          }
+        } else if (shouldRepeat) {
+          stop(el);
+          format(el, 0);
         }
       });
     }, {
-      threshold: 0.4
+      threshold: 0.25
     });
 
     counters.forEach(function (el) {
