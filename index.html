@@ -17,9 +17,192 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Vexora Labs">
     <meta property="og:title" content="VEXORA LABS | Technology, Digital &amp; Commerce">
-
     <meta property="og:description" content="Technology, digital products, web development, and fashion and lifestyle services from VEXORA LABS.">
     <script>document.documentElement.classList.add('js')</script>
+
+    <!-- Mobile Responsive Overrides -->
+    <style>
+      html, body {
+        overflow-x: clip;
+        max-width: 100%;
+      }
+
+      /* Prevent horizontal overflow from background orbs */
+      .glow-orb {
+        max-width: 100vw;
+        pointer-events: none;
+      }
+
+      /* Tablet & Small Laptop (under 768px) */
+      @media (max-width: 767px) {
+        .vx-hero {
+          min-height: auto !important;
+        }
+
+        .vx-hero-inner {
+          padding-top: 3rem !important;
+          padding-bottom: 3rem !important;
+        }
+
+        .vx-hero-title {
+          font-size: clamp(2rem, 8.5vw, 2.75rem) !important;
+          line-height: 1.12 !important;
+          margin-bottom: 1rem !important;
+        }
+
+        .vx-hero-desc {
+          font-size: 0.95rem !important;
+          line-height: 1.65 !important;
+          margin-bottom: 1.75rem !important;
+        }
+
+        .vx-hero-actions {
+          margin-bottom: 2.25rem !important;
+          gap: 0.75rem !important;
+        }
+
+        .vx-hero-actions a,
+        .vx-cta-actions a {
+          width: 100% !important;
+          padding: 0.9rem 1.25rem !important;
+          font-size: 0.95rem !important;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        /* Tighten section vertical spacing on mobile */
+        .vx-section {
+          padding-top: 3.25rem !important;
+          padding-bottom: 3.25rem !important;
+        }
+
+        .vx-section-header {
+          margin-bottom: 2rem !important;
+        }
+
+        .vx-section h2 {
+          font-size: clamp(1.65rem, 6.5vw, 2.15rem) !important;
+          line-height: 1.2 !important;
+        }
+
+        /* Fix Digital Products 3-col squeeze between 640px-767px */
+        .vx-digital-grid {
+          grid-template-columns: 1fr !important;
+          gap: 1rem !important;
+        }
+
+        /* Compact 2-column grid for VPN plans on mobile */
+        .vx-vpn-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          gap: 0.75rem !important;
+        }
+
+        .vx-vpn-grid .vx-card {
+          padding: 1.15rem 0.85rem !important;
+        }
+
+        .vx-vpn-data {
+          font-size: 1.4rem !important;
+          margin: 0.4rem 0 !important;
+        }
+
+        .vx-vpn-price {
+          font-size: 1.15rem !important;
+          margin-bottom: 0.9rem !important;
+        }
+
+        .vx-vpn-btn {
+          padding: 0.65rem 0.5rem !important;
+          font-size: 0.8rem !important;
+        }
+
+        /* Compact Hero feature & stat cards */
+        .vx-hero-pillars,
+        .vx-stats-grid {
+          gap: 0.75rem !important;
+        }
+
+        .vx-hero-pillars .vx-card {
+          padding: 1rem 0.75rem !important;
+        }
+
+        .vx-stats-grid {
+          margin-top: 1.25rem !important;
+        }
+
+        .vx-stats-grid .vx-card {
+          padding: 1.1rem 0.75rem !important;
+        }
+
+        .vx-stat-num {
+          font-size: 1.75rem !important;
+          margin-bottom: 0.25rem !important;
+        }
+
+        /* Cards general padding */
+        .vx-division-card,
+        .vx-info-card {
+          padding: 1.25rem !important;
+        }
+
+        /* Footer mobile polish */
+        .vx-footer {
+          padding-top: 3rem !important;
+          padding-bottom: 2rem !important;
+        }
+
+        .vx-footer-grid {
+          gap: 2rem !important;
+          margin-bottom: 2rem !important;
+        }
+
+        .vx-footer-bottom {
+          text-align: center;
+          padding-top: 1.5rem !important;
+        }
+      }
+
+      /* Small Mobile Screens (under 480px) */
+      @media (max-width: 480px) {
+        .site-header-inner {
+          padding-left: 0.85rem !important;
+          padding-right: 0.85rem !important;
+          gap: 0.5rem !important;
+        }
+
+        .site-brand-copy small {
+          display: none !important;
+        }
+
+        .site-brand-copy strong {
+          font-size: 1rem !important;
+        }
+
+        .header-whatsapp {
+          padding: 0.5rem 0.75rem !important;
+          font-size: 0.8rem !important;
+        }
+
+        .vx-badge {
+          font-size: 0.68rem !important;
+          padding: 0.4rem 0.85rem !important;
+          margin-bottom: 1.25rem !important;
+          letter-spacing: 0.04em;
+        }
+      }
+
+      /* Extra Small Phones (under 360px) */
+      @media (max-width: 360px) {
+        .header-whatsapp span {
+          display: none !important;
+        }
+
+        .vx-vpn-grid {
+          grid-template-columns: 1fr !important;
+        }
+      }
+    </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col">
     <a href="#main" class="skip-link">Skip to content</a>
@@ -54,7 +237,7 @@
           <a class="site-nav-link" href="contact.html" data-nav-page="contact.html">Contact</a>
         </nav>
         <div class="site-header-actions">
-          <a class="header-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
+          <a class="header-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
           <button class="mobile-nav-toggle" id="mobile-menu-btn" type="button" aria-label="Open navigation" aria-controls="mobile-menu" aria-expanded="false"><i class="fa-solid fa-bars" id="menu-icon"></i></button>
         </div>
       </div>
@@ -85,41 +268,41 @@
 
     <main id="main" class="flex-grow">
     <!-- HERO -->
-    <section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+    <section class="vx-hero relative min-h-[90vh] flex items-center justify-center overflow-hidden">
       <div class="hero-particles" aria-hidden="true"></div>
       <div class="glow-orb w-[600px] h-[400px] bg-brand-600/20 top-[-10%] left-[20%]" aria-hidden="true"></div>
       <div class="glow-orb w-[500px] h-[350px] bg-purple-600/10 bottom-[5%] right-[10%]" aria-hidden="true"></div>
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center py-20">
-        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs sm:text-sm font-semibold mb-8">
+      <div class="vx-hero-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center py-20 w-full">
+        <div class="vx-badge inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs sm:text-sm font-semibold mb-8">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           TECHNOLOGY • DIGITAL • COMMERCE
         </div>
-        <h1 class="text-[2.5rem] sm:text-6xl lg:text-[5rem] font-black tracking-tight leading-[1.05] mb-6">
+        <h1 class="vx-hero-title text-[2.5rem] sm:text-6xl lg:text-[5rem] font-black tracking-tight leading-[1.05] mb-6">
           <span class="text-white block">Your Digital World.</span>
           <span class="text-gradient-hero block mt-1">One Powerful Platform.</span>
         </h1>
-        <p class="max-w-3xl mx-auto text-base sm:text-lg lg:text-xl text-gray-400 mb-10 leading-relaxed">
+        <p class="vx-hero-desc max-w-3xl mx-auto text-base sm:text-lg lg:text-xl text-gray-400 mb-10 leading-relaxed">
           VEXORA LABS brings technology, digital products, and modern commerce together. From VPN connectivity and creative digital services to fashion and lifestyle products, we make everyday experiences simpler and more accessible.
         </p>
-        <div class="flex flex-col sm:flex-row flex-wrap gap-4 justify-center items-center mb-14">
+        <div class="vx-hero-actions flex flex-col sm:flex-row flex-wrap gap-4 justify-center items-center mb-14">
           <a href="#business-divisions" class="w-full sm:w-auto px-8 py-4 bg-brand-600 hover:bg-brand-500 text-white rounded-2xl font-bold text-base transition-all flex items-center justify-center gap-2.5"><i class="fa-solid fa-compass"></i> Explore Our Services</a>
           <a href="contact.html" class="w-full sm:w-auto px-8 py-4 bg-[#111118] hover:bg-[#18182a] text-white border border-[#2a2a3c] rounded-2xl font-bold text-base transition-all flex items-center justify-center gap-2.5"><i class="fa-brands fa-whatsapp text-emerald-400"></i> Contact Our Team</a>
         </div>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
+        <div class="vx-hero-pillars grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
           <div class="vx-card p-5 text-center"><div class="text-lg sm:text-xl font-black text-white mb-1">VPN</div><div class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Connectivity</div></div>
-          <div class="vx-card p-5 text-center"><div class="text-lg sm:text-xl font-black text-white mb-1">Digital</div><div class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Products & Services</div></div>
-          <div class="vx-card p-5 text-center"><div class="text-lg sm:text-xl font-black text-white mb-1">Clothing</div><div class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Fashion & Lifestyle</div></div>
+          <div class="vx-card p-5 text-center"><div class="text-lg sm:text-xl font-black text-white mb-1">Digital</div><div class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Products &amp; Services</div></div>
+          <div class="vx-card p-5 text-center"><div class="text-lg sm:text-xl font-black text-white mb-1">Clothing</div><div class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Fashion &amp; Lifestyle</div></div>
           <div class="vx-card p-5 text-center"><div class="text-lg sm:text-xl font-black text-white mb-1">Web</div><div class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Technology Solutions</div></div>
         </div>
 
         <!-- ANIMATED BUSINESS STATISTICS -->
-        <div class="grid grid-cols-2 gap-4 max-w-2xl mx-auto mt-8" aria-label="VEXORA LABS highlights">
+        <div class="vx-stats-grid grid grid-cols-2 gap-4 max-w-2xl mx-auto mt-8" aria-label="VEXORA LABS highlights">
           <div class="vx-card p-5 sm:p-6 text-center">
-            <div class="text-3xl sm:text-4xl font-black text-white mb-2"><span data-counter="112" data-suffix="+" data-counter-repeat="true" data-duration="3500">0</span></div>
+            <div class="vx-stat-num text-3xl sm:text-4xl font-black text-white mb-2"><span data-counter="112" data-suffix="+" data-counter-repeat="true" data-duration="3500">0</span></div>
             <div class="text-[10px] sm:text-xs font-semibold text-gray-500 uppercase tracking-wider">Satisfied Clients</div>
           </div>
           <div class="vx-card p-5 sm:p-6 text-center">
-            <div class="text-3xl sm:text-4xl font-black text-purple-400 mb-2"><span data-counter="24" data-suffix="/7" data-counter-repeat="true" data-duration="3000">0</span></div>
+            <div class="vx-stat-num text-3xl sm:text-4xl font-black text-purple-400 mb-2"><span data-counter="24" data-suffix="/7" data-counter-repeat="true" data-duration="3000">0</span></div>
             <div class="text-[10px] sm:text-xs font-semibold text-gray-500 uppercase tracking-wider">WhatsApp Support</div>
           </div>
         </div>
@@ -128,35 +311,35 @@
     </section>
 
     <!-- BUSINESS DIVISIONS -->
-    <section id="business-divisions" class="py-20 lg:py-28 section-glow-top">
+    <section id="business-divisions" class="vx-section py-20 lg:py-28 section-glow-top">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-14">
+        <div class="vx-section-header text-center max-w-3xl mx-auto mb-14">
           <span class="text-brand-500 text-xs font-bold uppercase tracking-[0.2em] mb-3 block">Our Business</span>
           <h2 class="text-3xl sm:text-5xl font-extrabold text-white mb-4">More Than Just Technology.</h2>
           <p class="text-gray-400 text-base leading-relaxed">We are building a connected business ecosystem that brings useful technology, digital services, and everyday products together under one brand.</p>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <article class="vx-card p-7 flex flex-col h-full">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          <article class="vx-card vx-division-card p-7 flex flex-col h-full">
             <div class="w-14 h-14 rounded-2xl bg-brand-500/10 border border-brand-500/20 text-brand-400 flex items-center justify-center text-2xl mb-5"><i class="fa-solid fa-shield-halved"></i></div>
             <h3 class="text-lg font-bold text-white mb-2">VEXORA VPN</h3>
             <p class="text-xs text-gray-400 leading-relaxed mb-5 flex-grow">Flexible VPN configuration solutions for browsing, entertainment, gaming, and everyday connectivity needs.</p>
             <a href="vpn.html" class="text-sm font-semibold text-brand-400 hover:text-brand-300">Explore VPN Plans <i class="fa-solid fa-arrow-right text-xs"></i></a>
           </article>
-          <article class="vx-card p-7 flex flex-col h-full">
+          <article class="vx-card vx-division-card p-7 flex flex-col h-full">
             <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl mb-5"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
             <h3 class="text-lg font-bold text-white mb-2">VEXORA Digital</h3>
             <p class="text-xs text-gray-400 leading-relaxed mb-5 flex-grow">Creative and productivity-focused digital products and services for students, creators, professionals, and businesses.</p>
             <a href="software.html" class="text-sm font-semibold text-emerald-400 hover:text-emerald-300">Explore Digital Services <i class="fa-solid fa-arrow-right text-xs"></i></a>
           </article>
-          <article class="vx-card p-7 flex flex-col h-full">
+          <article class="vx-card vx-division-card p-7 flex flex-col h-full">
             <div class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center text-2xl mb-5"><i class="fa-solid fa-shirt"></i></div>
             <h3 class="text-lg font-bold text-white mb-2">VEXORA Clothing</h3>
             <p class="text-xs text-gray-400 leading-relaxed mb-5 flex-grow">A growing fashion and lifestyle division focused on accessible products and a convenient online shopping experience.</p>
             <a href="https://wa.me/94727397294?text=Hi%20VEXORA%20LABS%2C%20I%27m%20interested%20in%20VEXORA%20Clothing." target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-purple-400 hover:text-purple-300">Ask About Clothing <i class="fa-solid fa-arrow-right text-xs"></i></a>
           </article>
-          <article class="vx-card p-7 flex flex-col h-full">
+          <article class="vx-card vx-division-card p-7 flex flex-col h-full">
             <div class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center text-2xl mb-5"><i class="fa-solid fa-code"></i></div>
-            <h3 class="text-lg font-bold text-white mb-2">Web & Technology</h3>
+            <h3 class="text-lg font-bold text-white mb-2">Web &amp; Technology</h3>
             <p class="text-xs text-gray-400 leading-relaxed mb-5 flex-grow">Modern websites and practical digital solutions that help individuals and businesses build their online presence.</p>
             <a href="web-development.html" class="text-sm font-semibold text-amber-400 hover:text-amber-300">Discuss Your Project <i class="fa-solid fa-arrow-right text-xs"></i></a>
           </article>
@@ -165,71 +348,79 @@
     </section>
 
     <!-- DIGITAL PRODUCTS -->
-    <section class="py-20 bg-[#0c0c10] border-y border-[#1a1a26]">
+    <section class="vx-section py-20 bg-[#0c0c10] border-y border-[#1a1a26]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-10">
+        <div class="vx-section-header flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
           <div><span class="text-brand-500 text-xs font-bold uppercase tracking-[0.2em] mb-3 block">Popular Choices</span><h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-2">Explore Our Digital Offers.</h2><p class="text-gray-400 text-sm">A selection of products currently listed in our digital catalogue.</p></div>
-          <a href="software.html" class="text-sm font-semibold text-brand-400 hover:text-brand-300">View All Digital Products <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="software.html" class="text-sm font-semibold text-brand-400 hover:text-brand-300 inline-flex items-center gap-1.5">View All Digital Products <i class="fa-solid fa-arrow-right"></i></a>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <article class="vx-card p-6 flex flex-col"><div class="flex items-center justify-between mb-4"><span class="text-xs font-bold text-brand-400 uppercase">Creative</span><i class="fa-solid fa-palette text-2xl text-brand-400"></i></div><h3 class="text-lg font-bold text-white mb-2">Canva Access</h3><p class="text-sm text-gray-400 flex-grow mb-5">Design resources and creative tools for content creators, students, and businesses. Confirm current access terms before ordering.</p><div class="text-2xl font-black text-white mb-4">Rs. 300</div><a href="software.html" class="py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-center text-sm font-bold">View Details</a></article>
-          <article class="vx-card p-6 flex flex-col"><div class="flex items-center justify-between mb-4"><span class="text-xs font-bold text-emerald-400 uppercase">AI & Productivity</span><i class="fa-solid fa-brain text-2xl text-emerald-400"></i></div><h3 class="text-lg font-bold text-white mb-2">Gemini AI</h3><p class="text-sm text-gray-400 flex-grow mb-5">AI-focused digital service options for learning, research, writing, and productivity. Availability and plan terms may vary.</p><div class="text-2xl font-black text-white mb-4">Rs. 1,200</div><a href="software.html" class="py-3 rounded-xl bg-[#171720] border border-[#30303d] hover:bg-[#20202b] text-white text-center text-sm font-bold">View Details</a></article>
-          <article class="vx-card p-6 flex flex-col"><div class="flex items-center justify-between mb-4"><span class="text-xs font-bold text-sky-400 uppercase">Operating System</span><i class="fa-brands fa-windows text-2xl text-sky-400"></i></div><h3 class="text-lg font-bold text-white mb-2">Windows 11 Pro</h3><p class="text-sm text-gray-400 flex-grow mb-5">Windows licensing options and setup assistance. Check the product page for activation type and applicable terms.</p><div class="text-2xl font-black text-white mb-4">Rs. 900</div><a href="software.html" class="py-3 rounded-xl bg-[#171720] border border-[#30303d] hover:bg-[#20202b] text-white text-center text-sm font-bold">View Details</a></article>
+        <div class="vx-digital-grid grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="vx-card vx-info-card p-6 flex flex-col"><div class="flex items-center justify-between mb-4"><span class="text-xs font-bold text-brand-400 uppercase">Creative</span><i class="fa-solid fa-palette text-2xl text-brand-400"></i></div><h3 class="text-lg font-bold text-white mb-2">Canva Access</h3><p class="text-sm text-gray-400 flex-grow mb-5">Design resources and creative tools for content creators, students, and businesses. Confirm current access terms before ordering.</p><div class="text-2xl font-black text-white mb-4">Rs. 300</div><a href="software.html" class="py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-center text-sm font-bold">View Details</a></article>
+          <article class="vx-card vx-info-card p-6 flex flex-col"><div class="flex items-center justify-between mb-4"><span class="text-xs font-bold text-emerald-400 uppercase">AI &amp; Productivity</span><i class="fa-solid fa-brain text-2xl text-emerald-400"></i></div><h3 class="text-lg font-bold text-white mb-2">Gemini AI</h3><p class="text-sm text-gray-400 flex-grow mb-5">AI-focused digital service options for learning, research, writing, and productivity. Availability and plan terms may vary.</p><div class="text-2xl font-black text-white mb-4">Rs. 1,200</div><a href="software.html" class="py-3 rounded-xl bg-[#171720] border border-[#30303d] hover:bg-[#20202b] text-white text-center text-sm font-bold">View Details</a></article>
+          <article class="vx-card vx-info-card p-6 flex flex-col"><div class="flex items-center justify-between mb-4"><span class="text-xs font-bold text-sky-400 uppercase">Operating System</span><i class="fa-brands fa-windows text-2xl text-sky-400"></i></div><h3 class="text-lg font-bold text-white mb-2">Windows 11 Pro</h3><p class="text-sm text-gray-400 flex-grow mb-5">Windows licensing options and setup assistance. Check the product page for activation type and applicable terms.</p><div class="text-2xl font-black text-white mb-4">Rs. 900</div><a href="software.html" class="py-3 rounded-xl bg-[#171720] border border-[#30303d] hover:bg-[#20202b] text-white text-center text-sm font-bold">View Details</a></article>
         </div>
         <p class="text-xs text-gray-500 mt-5">Prices and availability are subject to change. Please confirm the latest details on the product page before placing an order.</p>
       </div>
     </section>
 
     <!-- VPN PLANS -->
-    <section class="py-20 lg:py-24">
+    <section class="vx-section py-20 lg:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-12"><span class="text-brand-500 text-xs font-bold uppercase tracking-[0.2em] mb-3 block">VEXORA VPN</span><h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">Choose a Data Plan.</h2><p class="text-gray-400 text-sm">Select a package based on your usage. Supported configurations and network compatibility are listed on the VPN page.</p></div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <article class="vx-card p-6 text-center"><span class="text-xs text-gray-500 uppercase font-bold">Starter</span><div class="text-3xl font-black text-white my-3">100 GB</div><div class="text-2xl font-bold text-brand-400 mb-5">Rs. 160</div><a href="vpn.html" class="block py-3 rounded-xl border border-[#30303d] text-white text-sm font-bold">Choose Plan</a></article>
-          <article class="vx-card p-6 text-center border-brand-500/40"><span class="text-xs text-brand-400 uppercase font-bold">Best Value</span><div class="text-3xl font-black text-white my-3">250 GB</div><div class="text-2xl font-bold text-brand-400 mb-5">Rs. 300</div><a href="vpn.html" class="block py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-bold">Choose Plan</a></article>
-          <article class="vx-card p-6 text-center"><span class="text-xs text-gray-500 uppercase font-bold">Power</span><div class="text-3xl font-black text-white my-3">400 GB</div><div class="text-2xl font-bold text-brand-400 mb-5">Rs. 400</div><a href="vpn.html" class="block py-3 rounded-xl border border-[#30303d] text-white text-sm font-bold">Choose Plan</a></article>
-          <article class="vx-card p-6 text-center"><span class="text-xs text-gray-500 uppercase font-bold">Ultimate</span><div class="text-3xl font-black text-white my-3">Unlimited</div><div class="text-2xl font-bold text-brand-400 mb-5">Rs. 700</div><a href="vpn.html" class="block py-3 rounded-xl border border-[#30303d] text-white text-sm font-bold">Choose Plan</a></article>
+        <div class="vx-section-header text-center max-w-3xl mx-auto mb-12"><span class="text-brand-500 text-xs font-bold uppercase tracking-[0.2em] mb-3 block">VEXORA VPN</span><h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">Choose a Data Plan.</h2><p class="text-gray-400 text-sm">Select a package based on your usage. Supported configurations and network compatibility are listed on the VPN page.</p></div>
+        <div class="vx-vpn-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <article class="vx-card p-6 text-center"><span class="text-xs text-gray-500 uppercase font-bold">Starter</span><div class="vx-vpn-data text-3xl font-black text-white my-3">100 GB</div><div class="vx-vpn-price text-2xl font-bold text-brand-400 mb-5">Rs. 160</div><a href="vpn.html" class="vx-vpn-btn block py-3 rounded-xl border border-[#30303d] text-white text-sm font-bold">Choose Plan</a></article>
+          <article class="vx-card p-6 text-center border-brand-500/40"><span class="text-xs text-brand-400 uppercase font-bold">Best Value</span><div class="vx-vpn-data text-3xl font-black text-white my-3">250 GB</div><div class="vx-vpn-price text-2xl font-bold text-brand-400 mb-5">Rs. 300</div><a href="vpn.html" class="vx-vpn-btn block py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-bold">Choose Plan</a></article>
+          <article class="vx-card p-6 text-center"><span class="text-xs text-gray-500 uppercase font-bold">Power</span><div class="vx-vpn-data text-3xl font-black text-white my-3">400 GB</div><div class="vx-vpn-price text-2xl font-bold text-brand-400 mb-5">Rs. 400</div><a href="vpn.html" class="vx-vpn-btn block py-3 rounded-xl border border-[#30303d] text-white text-sm font-bold">Choose Plan</a></article>
+          <article class="vx-card p-6 text-center"><span class="text-xs text-gray-500 uppercase font-bold">Ultimate</span><div class="vx-vpn-data text-3xl font-black text-white my-3">Unlimited</div><div class="vx-vpn-price text-2xl font-bold text-brand-400 mb-5">Rs. 700</div><a href="vpn.html" class="vx-vpn-btn block py-3 rounded-xl border border-[#30303d] text-white text-sm font-bold">Choose Plan</a></article>
         </div>
         <div class="text-center mt-7"><a href="pricing.html" class="text-sm font-semibold text-brand-400 hover:text-brand-300">View all VPN plans and pricing <i class="fa-solid fa-arrow-right"></i></a></div>
       </div>
     </section>
 
     <!-- WHY VEXORA -->
-    <section class="py-20 bg-[#0c0c10] border-y border-[#1a1a26]">
+    <section class="vx-section py-20 bg-[#0c0c10] border-y border-[#1a1a26]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-12"><span class="text-brand-500 text-xs font-bold uppercase tracking-[0.2em] mb-3 block">Why VEXORA LABS</span><h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">Built Around Your Needs.</h2><p class="text-gray-400 text-sm">Our goal is to make technology and digital services easier to access while creating a convenient experience for every customer.</p></div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="vx-card p-6"><i class="fa-solid fa-lightbulb text-2xl text-brand-400 mb-4"></i><h3 class="font-bold text-white mb-2">Practical Solutions</h3><p class="text-sm text-gray-400">We focus on useful products and services that address real customer needs.</p></div>
-          <div class="vx-card p-6"><i class="fa-solid fa-tags text-2xl text-emerald-400 mb-4"></i><h3 class="font-bold text-white mb-2">Accessible Pricing</h3><p class="text-sm text-gray-400">We aim to provide clear and practical options across our service categories.</p></div>
-          <div class="vx-card p-6"><i class="fa-solid fa-headset text-2xl text-purple-400 mb-4"></i><h3 class="font-bold text-white mb-2">Customer Support</h3><p class="text-sm text-gray-400">Our team is available through official channels to help with enquiries and orders.</p></div>
-          <div class="vx-card p-6"><i class="fa-solid fa-chart-line text-2xl text-amber-400 mb-4"></i><h3 class="font-bold text-white mb-2">Continuous Growth</h3><p class="text-sm text-gray-400">We keep improving our ecosystem as customer needs and technology evolve.</p></div>
+        <div class="vx-section-header text-center max-w-3xl mx-auto mb-12"><span class="text-brand-500 text-xs font-bold uppercase tracking-[0.2em] mb-3 block">Why VEXORA LABS</span><h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">Built Around Your Needs.</h2><p class="text-gray-400 text-sm">Our goal is to make technology and digital services easier to access while creating a convenient experience for every customer.</p></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          <div class="vx-card vx-info-card p-6"><i class="fa-solid fa-lightbulb text-2xl text-brand-400 mb-4"></i><h3 class="font-bold text-white mb-2">Practical Solutions</h3><p class="text-sm text-gray-400">We focus on useful products and services that address real customer needs.</p></div>
+          <div class="vx-card vx-info-card p-6"><i class="fa-solid fa-tags text-2xl text-emerald-400 mb-4"></i><h3 class="font-bold text-white mb-2">Accessible Pricing</h3><p class="text-sm text-gray-400">We aim to provide clear and practical options across our service categories.</p></div>
+          <div class="vx-card vx-info-card p-6"><i class="fa-solid fa-headset text-2xl text-purple-400 mb-4"></i><h3 class="font-bold text-white mb-2">Customer Support</h3><p class="text-sm text-gray-400">Our team is available through official channels to help with enquiries and orders.</p></div>
+          <div class="vx-card vx-info-card p-6"><i class="fa-solid fa-chart-line text-2xl text-amber-400 mb-4"></i><h3 class="font-bold text-white mb-2">Continuous Growth</h3><p class="text-sm text-gray-400">We keep improving our ecosystem as customer needs and technology evolve.</p></div>
         </div>
       </div>
     </section>
 
     <!-- HOW TO START -->
-    <section class="py-20">
+    <section class="vx-section py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-12"><span class="text-brand-500 text-xs font-bold uppercase tracking-[0.2em] mb-3 block">Getting Started</span><h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">A Simple Way to Get What You Need.</h2></div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div class="vx-card p-6"><span class="text-brand-400 text-sm font-black">01</span><h3 class="font-bold text-white mt-3 mb-2">Explore</h3><p class="text-sm text-gray-400">Browse our available products and services.</p></div>
-          <div class="vx-card p-6"><span class="text-brand-400 text-sm font-black">02</span><h3 class="font-bold text-white mt-3 mb-2">Choose</h3><p class="text-sm text-gray-400">Select the option that matches your requirements.</p></div>
-          <div class="vx-card p-6"><span class="text-brand-400 text-sm font-black">03</span><h3 class="font-bold text-white mt-3 mb-2">Contact</h3><p class="text-sm text-gray-400">Reach our team through the relevant order page or WhatsApp.</p></div>
-          <div class="vx-card p-6"><span class="text-brand-400 text-sm font-black">04</span><h3 class="font-bold text-white mt-3 mb-2">Get Support</h3><p class="text-sm text-gray-400">Receive order assistance and setup guidance where applicable.</p></div>
+        <div class="vx-section-header text-center max-w-3xl mx-auto mb-12"><span class="text-brand-500 text-xs font-bold uppercase tracking-[0.2em] mb-3 block">Getting Started</span><h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">A Simple Way to Get What You Need.</h2></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div class="vx-card vx-info-card p-6"><span class="text-brand-400 text-sm font-black">01</span><h3 class="font-bold text-white mt-3 mb-2">Explore</h3><p class="text-sm text-gray-400">Browse our available products and services.</p></div>
+          <div class="vx-card vx-info-card p-6"><span class="text-brand-400 text-sm font-black">02</span><h3 class="font-bold text-white mt-3 mb-2">Choose</h3><p class="text-sm text-gray-400">Select the option that matches your requirements.</p></div>
+          <div class="vx-card vx-info-card p-6"><span class="text-brand-400 text-sm font-black">03</span><h3 class="font-bold text-white mt-3 mb-2">Contact</h3><p class="text-sm text-gray-400">Reach our team through the relevant order page or WhatsApp.</p></div>
+          <div class="vx-card vx-info-card p-6"><span class="text-brand-400 text-sm font-black">04</span><h3 class="font-bold text-white mt-3 mb-2">Get Support</h3><p class="text-sm text-gray-400">Receive order assistance and setup guidance where applicable.</p></div>
         </div>
       </div>
     </section>
 
     <!-- FINAL CTA -->
-    <section class="py-20 bg-gradient-to-r from-[#17101a] via-[#151521] to-[#101923] border-y border-[#292333]">
-      <div class="max-w-4xl mx-auto px-4 text-center"><span class="text-brand-400 text-xs font-bold uppercase tracking-[0.2em]">Let's Build What's Next</span><h2 class="text-3xl sm:text-5xl font-black text-white mt-4 mb-5">Let's Make Your Next Move Digital.</h2><p class="text-gray-400 text-base leading-relaxed mb-8">Whether you need a VPN solution, digital products, fashion items, or a website for your business, connect with VEXORA LABS.</p><div class="flex flex-col sm:flex-row justify-center gap-4"><a href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" class="px-8 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold"><i class="fa-brands fa-whatsapp mr-2"></i>Contact VEXORA LABS</a><a href="about.html" class="px-8 py-4 rounded-xl border border-[#393949] text-white font-bold hover:bg-white/5">Discover Our Story</a></div></div>
+    <section class="vx-section py-20 bg-gradient-to-r from-[#17101a] via-[#151521] to-[#101923] border-y border-[#292333]">
+      <div class="max-w-4xl mx-auto px-4 text-center">
+        <span class="text-brand-400 text-xs font-bold uppercase tracking-[0.2em]">Let's Build What's Next</span>
+        <h2 class="text-3xl sm:text-5xl font-black text-white mt-4 mb-5">Let's Make Your Next Move Digital.</h2>
+        <p class="text-gray-400 text-base leading-relaxed mb-8">Whether you need a VPN solution, digital products, fashion items, or a website for your business, connect with VEXORA LABS.</p>
+        <div class="vx-cta-actions flex flex-col sm:flex-row justify-center gap-4">
+          <a href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold flex items-center justify-center"><i class="fa-brands fa-whatsapp mr-2"></i>Contact VEXORA LABS</a>
+          <a href="about.html" class="w-full sm:w-auto px-8 py-4 rounded-xl border border-[#393949] text-white font-bold hover:bg-white/5 flex items-center justify-center">Discover Our Story</a>
+        </div>
+      </div>
     </section>
   </main>
 
     <!-- ═══════════════ FOOTER ═══════════════ -->
-    <footer class="bg-[#07070a] border-t border-[#1a1a26] pt-16 pb-12">
+    <footer class="vx-footer bg-[#07070a] border-t border-[#1a1a26] pt-16 pb-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+            <div class="vx-footer-grid grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
 
                 <!-- Brand -->
                 <div class="md:col-span-2">
@@ -239,7 +430,7 @@
                         <span class="font-extrabold text-2xl text-white">Vexora Labs</span>
                     </div>
                     <p class="text-gray-400 text-sm leading-relaxed mb-6 max-w-md">
-                        A growing business ecosystem bringing together connectivity solutions, digital products, web development, and fashion & lifestyle services.
+                        A growing business ecosystem bringing together connectivity solutions, digital products, web development, and fashion &amp; lifestyle services.
                     </p>
                     <div class="flex items-center gap-3">
                         <a href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#111118] border border-[#1e1e2a] flex items-center justify-center hover:bg-emerald-600 hover:border-transparent transition-all" title="WhatsApp" aria-label="WhatsApp">
@@ -271,7 +462,7 @@
 
                 <!-- Contact -->
                 <div>
-                    <h3 class="text-white font-bold text-xs tracking-[0.15em] uppercase mb-4">Contact & Orders</h3>
+                    <h3 class="text-white font-bold text-xs tracking-[0.15em] uppercase mb-4">Contact &amp; Orders</h3>
                     <ul class="space-y-3 text-sm">
                         <li class="flex items-center gap-2 text-gray-400">
                             <i class="fa-brands fa-whatsapp text-emerald-400"></i>
@@ -294,7 +485,7 @@
 
             </div>
 
-            <div class="border-t border-[#141420] pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+            <div class="vx-footer-bottom border-t border-[#141420] pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
                 <p>&copy; <span data-year>2026</span> Vexora Labs. All rights reserved.</p>
                 <div class="flex gap-4">
                     <a href="about.html" class="hover:text-gray-300">About</a>
