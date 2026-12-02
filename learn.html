@@ -1,224 +1,2154 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="si">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#070b16" />
-  <meta name="description" content="Vexora Labs is temporarily under maintenance. We’ll be back shortly with an improved experience." />
-  <title>Vexora Labs | Under Maintenance</title>
+  <title>Vexora Labs ඇකඩමිය — ඉංජිනේරු සහ ස්මාර්ට් ස්වයංක්‍රීයකරණ ඉගෙනුම් පද්ධතිය</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* ==========================================================================
+       VEXORA LABS ACADEMY — STEALTH DARK DESIGN SYSTEM (SINHALA EDITION)
+       ========================================================================== */
     :root {
-      color-scheme: dark;
-      --bg: #070b16;
-      --panel: rgba(16, 25, 47, .72);
-      --text: #f4f7ff;
-      --muted: #9ba9c7;
-      --blue: #54a7ff;
-      --cyan: #61f0e2;
-      --line: rgba(145, 177, 232, .16);
+      --bg-obsidian: #090b10;
+      --bg-surface: #111520;
+      --bg-surface-hover: #161c2b;
+      --bg-glass: rgba(17, 21, 32, 0.78);
+      --bg-code: #06080d;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.16);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-crimson: #e11d48;
+      --accent-crimson-soft: rgba(225, 29, 72, 0.14);
+      --accent-crimson-border: rgba(225, 29, 72, 0.35);
+      --accent-emerald: #10b981;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.14);
+      --accent-emerald-border: rgba(16, 185, 129, 0.35);
+      --accent-blue: #38bdf8;
+      --accent-amber: #f59e0b;
+      --accent-amber-soft: rgba(245, 158, 11, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 9999px;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --font-sinhala: 'Noto Sans Sinhala', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
-    * { box-sizing: border-box; }
-    html { min-height: 100%; }
-    body {
+
+    *, *::before, *::after {
+      box-sizing: border-box;
       margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-sinhala);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
       min-height: 100vh;
-      display: grid;
-      place-items: center;
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(225, 29, 72, 0.12), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 85% 10%, rgba(16, 185, 129, 0.06), transparent 60%);
+      line-height: 1.7;
       overflow-x: hidden;
-      padding: 28px 18px;
-      background:
-        radial-gradient(ellipse at 15% 15%, rgba(36, 104, 235, .20), transparent 38%),
-        radial-gradient(ellipse at 85% 80%, rgba(42, 220, 210, .10), transparent 35%),
-        var(--bg);
-      color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
     }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: .18;
-      background-image: linear-gradient(rgba(130,160,220,.08) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(130,160,220,.08) 1px, transparent 1px);
-      background-size: 46px 46px;
-      mask-image: linear-gradient(to bottom, black, transparent 85%);
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
-    .glow {
-      position: fixed;
-      width: 360px; height: 360px;
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* ==========================================================================
+       RESOURCE INDEX FLOATING BAR (HIDDEN BY DEFAULT)
+       ========================================================================== */
+    .resource-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(10, 18, 22, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--accent-emerald-border);
+      padding: 10px 20px;
+      animation: slideDown 0.2s ease-out;
+    }
+
+    body.resource-mode .resource-bar {
+      display: block;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .resource-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .resource-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: #d1fae5;
+      font-weight: 500;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      filter: blur(90px);
-      opacity: .14;
-      pointer-events: none;
-      animation: drift 10s ease-in-out infinite alternate;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 10px var(--accent-emerald);
     }
-    .glow.one { background: #287dff; top: -150px; left: -110px; }
-    .glow.two { background: #19d9cf; right: -160px; bottom: -150px; animation-delay: -4s; }
-    main {
-      position: relative;
-      width: min(100%, 760px);
-      padding: clamp(28px, 6vw, 58px);
-      text-align: center;
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      background: linear-gradient(145deg, rgba(19, 30, 55, .88), rgba(8, 14, 29, .88));
-      box-shadow: 0 30px 100px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.04);
-      backdrop-filter: blur(18px);
-      animation: rise .8s cubic-bezier(.2,.8,.2,1) both;
+
+    .resource-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    .brand {
+
+    .btn-emerald {
       display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-emerald-soft);
+      border: 1px solid var(--accent-emerald-border);
+      color: #6ee7b7;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-emerald:hover {
+      background: rgba(16, 185, 129, 0.28);
+      color: #ffffff;
+    }
+
+    .btn-blue-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-blue-pill:hover {
+      background: rgba(56, 189, 248, 0.28);
+      color: #ffffff;
+    }
+
+    .btn-ghost-sm {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost-sm:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       TOP NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 11, 16, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    body.resource-mode .navbar {
+      top: 49px;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      display: flex;
       align-items: center;
       justify-content: center;
+      border-radius: 9px;
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.22), rgba(17, 21, 32, 0.9));
+      border: 1px solid var(--accent-crimson-border);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .brand:hover .brand-logo {
+      transform: scale(1.04);
+      border-color: var(--accent-crimson);
+    }
+
+    .brand-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+
+    .badge-academy {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-crimson-soft);
+      border: 1px solid var(--accent-crimson-border);
+      color: #fda4af;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-link {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
       gap: 12px;
-      margin-bottom: 42px;
     }
-    .brand img {
-      display: block;
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-      border-radius: 12px;
-      background: rgba(255,255,255,.04);
+
+    .search-box {
+      position: relative;
+      width: 230px;
     }
-    .brand-name { text-align: left; line-height: 1.1; }
-    .brand-name strong { display: block; font-size: 17px; letter-spacing: .12em; }
-    .brand-name span { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; letter-spacing: .27em; }
-    .status {
+
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-crimson-border);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .version-badge {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 9px 13px;
-      border: 1px solid rgba(84,167,255,.28);
-      border-radius: 999px;
-      background: rgba(55,126,235,.09);
-      color: #b8d9ff;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .15em;
-      text-transform: uppercase;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      user-select: none;
     }
-    .pulse {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 0 0 rgba(97,240,226,.6);
-      animation: pulse 1.8s infinite;
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
     }
-    h1 {
-      margin: 24px 0 16px;
-      font-size: clamp(36px, 7vw, 62px);
-      line-height: 1.04;
-      letter-spacing: -.055em;
-      font-weight: 750;
+
+    body.resource-mode .status-dot {
+      background: var(--accent-emerald);
+      box-shadow: 0 0 8px var(--accent-emerald);
     }
-    h1 span {
-      color: transparent;
-      background: linear-gradient(100deg, #f6f8ff 8%, #81bbff 52%, #66eee1 100%);
-      background-clip: text;
-      -webkit-background-clip: text;
-    }
-    .intro {
-      max-width: 510px;
+
+    /* ==========================================================================
+       MAIN CONTAINER & HERO SECTION
+       ========================================================================== */
+    main {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
       margin: 0 auto;
-      color: var(--muted);
-      font-size: clamp(14px, 2.3vw, 16px);
-      line-height: 1.8;
+      padding: 36px 20px 64px;
     }
-    .progress-wrap {
-      width: min(100%, 420px);
-      margin: 34px auto 0;
+
+    .hero {
+      padding: 28px 0 32px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #fda4af;
+      background: var(--accent-crimson-soft);
+      border: 1px solid var(--accent-crimson-border);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 3.3vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      max-width: 720px;
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #e2e8f0;
+    }
+
+    .stat-pill svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent-crimson);
+    }
+
+    /* ==========================================================================
+       CATEGORY FILTER TABS
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .filter-tab:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    .filter-tab.active {
+      background: var(--accent-crimson);
+      border-color: var(--accent-crimson);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(225, 29, 72, 0.35);
+    }
+
+    .results-count {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       COURSE CARDS GRID
+       ========================================================================== */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .course-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .course-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-card);
+    }
+
+    .course-card.hidden {
+      display: none;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cat-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: #cbd5e1;
+    }
+
+    .cat-tag svg {
+      width: 13px;
+      height: 13px;
+      color: var(--accent-crimson);
+    }
+
+    .meta-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .level-badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.1);
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .card-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .syllabus-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 4px 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .syllabus-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .syllabus-list li svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent-emerald);
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lesson-count {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .btn-syllabus {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-syllabus:hover {
+      background: var(--accent-crimson);
+      border-color: var(--accent-crimson);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       QUICK DOWNLOAD STRIP (ONLY VISIBLE IN RESOURCE INDEX MODE)
+       ========================================================================== */
+    .quick-strip {
+      display: none;
+      margin-top: 6px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--accent-emerald-border);
+      flex-direction: column;
+      gap: 8px;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    body.resource-mode .quick-strip {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .quick-strip-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #6ee7b7;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .quick-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #d1fae5;
+      font-size: 0.74rem;
+      font-weight: 500;
+      transition: all 0.18s ease;
+    }
+
+    .quick-chip:hover {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: var(--accent-emerald);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .quick-chip svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       EMPTY STATE
+       ========================================================================== */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      color: var(--text-secondary);
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    /* ==========================================================================
+       COURSE SYLLABUS MODAL & FULL A-Z SETUP GUIDE DRAWER
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 6, 10, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #111520;
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-dialog.guide-wide {
+      max-width: 960px;
+    }
+
+    .modal-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      background: rgba(17, 21, 32, 0.97);
+      backdrop-filter: blur(8px);
+      z-index: 5;
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 6px;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(225, 29, 72, 0.2);
+      border-color: var(--accent-crimson-border);
+      color: #ffffff;
+    }
+
+    .modal-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .modal-section-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .reading-notes {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .resource-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .resource-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.18s ease;
+    }
+
+    .resource-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border-hover);
+    }
+
+    .resource-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .resource-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--accent-crimson-soft);
+      border: 1px solid var(--accent-crimson-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fda4af;
+      flex-shrink: 0;
+    }
+
+    .resource-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .resource-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .resource-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .resource-item:hover .resource-action {
+      background: var(--accent-crimson);
+      border-color: var(--accent-crimson);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       EMBEDDED A-Z SETUP GUIDE STYLES (INSIDE GUIDE MODAL)
+       ========================================================================== */
+    .guide-toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .guide-toc button {
+      background: #182030;
+      border: 1px solid var(--border-subtle);
+      color: #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .guide-toc button:hover {
+      border-color: var(--accent-emerald);
+      color: #ffffff;
+      background: var(--accent-emerald-soft);
+    }
+
+    .guide-callout {
+      background: var(--accent-emerald-soft);
+      border-left: 4px solid var(--accent-emerald);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.94rem;
+      line-height: 1.75;
+      color: #e2e8f0;
+    }
+
+    .guide-callout strong.title {
+      display: block;
+      color: #6ee7b7;
+      margin-bottom: 4px;
+      font-size: 0.98rem;
+    }
+
+    .guide-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 20px;
+      line-height: 1.78;
+      font-size: 0.95rem;
+    }
+
+    .guide-card h2 {
+      font-size: 1.2rem;
+      color: var(--accent-blue);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .guide-card h3 {
+      font-size: 1.04rem;
+      color: #f8fafc;
+      margin: 18px 0 8px;
+    }
+
+    .guide-card p {
+      margin-bottom: 10px;
+    }
+
+    .guide-card ul, .guide-card ol {
+      padding-left: 22px;
+      margin-bottom: 12px;
+    }
+
+    .guide-card li {
+      margin-bottom: 7px;
+    }
+
+    .guide-card li > ul {
+      margin-top: 5px;
+    }
+
+    .guide-warning {
+      margin-top: 10px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      background: var(--accent-amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-left: 4px solid var(--accent-amber);
+      color: #fde68a;
+    }
+
+    .guide-check {
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #bae6fd;
+      font-size: 0.92rem;
+    }
+
+    .guide-card pre {
+      margin: 10px 0 14px;
+      padding: 14px;
+      background: var(--bg-code);
+      border: 1px solid var(--border-hover);
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+
+    .guide-card code {
+      font-family: var(--font-mono);
+      background: rgba(148, 163, 184, 0.16);
+      color: #7dd3fc;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
+
+    .guide-card pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    .guide-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .guide-table-wrap table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      background: #141a26;
+    }
+
+    .guide-table-wrap th,
+    .guide-table-wrap td {
+      padding: 11px 13px;
       text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.92rem;
+      vertical-align: top;
     }
-    .progress-labels {
-      display: flex; justify-content: space-between; gap: 16px;
-      margin-bottom: 11px; color: #c5d1e8; font-size: 11px;
-      letter-spacing: .06em;
+
+    .guide-table-wrap th {
+      background: #1e293b;
+      color: #7dd3fc;
+      font-weight: 700;
     }
-    .progress-labels span:last-child { color: var(--cyan); }
-    .track {
-      height: 5px; overflow: hidden; border-radius: 999px;
-      background: rgba(150,175,220,.12);
+
+    .guide-table-wrap tr:nth-child(even) td {
+      background: rgba(15, 23, 42, 0.45);
     }
-    .track span {
-      display: block; width: 68%; height: 100%; border-radius: inherit;
-      background: linear-gradient(90deg, var(--blue), var(--cyan));
-      box-shadow: 0 0 18px rgba(97,240,226,.32);
-      animation: loading 2.8s ease-in-out infinite alternate;
+
+    .qa-box {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
     }
-    .note {
-      display: flex; align-items: center; justify-content: center; gap: 9px;
-      margin: 28px auto 0; color: #8292b2; font-size: 12px;
+
+    .qa-q {
+      font-weight: 700;
+      color: #fde68a;
+      margin-bottom: 5px;
     }
-    .note svg { flex: 0 0 auto; color: #8fbfff; }
-    .footer {
-      margin-top: 44px; padding-top: 22px;
-      border-top: 1px solid var(--line);
-      display: flex; flex-wrap: wrap; justify-content: space-between;
-      gap: 12px; color: #71809e; font-size: 11px;
+
+    .qa-a {
+      color: #f1f5f9;
+      margin: 0;
     }
-    .footer strong { color: #aab8d2; font-weight: 600; }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(97,240,226,.55); }
-      70% { box-shadow: 0 0 0 7px rgba(97,240,226,0); }
-      100% { box-shadow: 0 0 0 0 rgba(97,240,226,0); }
+
+    .guide-banner {
+      text-align: center;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--accent-emerald-soft);
+      border: 1px solid var(--accent-emerald-border);
+      color: #6ee7b7;
+      font-weight: 700;
+      font-size: 1.05rem;
     }
-    @keyframes loading { from { width: 58%; } to { width: 76%; } }
-    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(30px,-18px) scale(1.12); } }
-    @media (max-width: 480px) {
-      main { border-radius: 22px; }
-      .brand { margin-bottom: 34px; }
-      .footer { justify-content: center; text-align: center; }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(9, 11, 16, 0.9);
+      padding: 24px 20px;
+      margin-top: auto;
     }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .copyright {
+      user-select: none;
+      cursor: default;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+      }
+      .search-box {
+        width: 180px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .nav-container {
+        padding: 12px 16px;
+      }
+      .search-box {
+        width: 100%;
+        order: 3;
+      }
+      .nav-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .course-grid {
+        grid-template-columns: 1fr;
+      }
+      .resource-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .resource-action {
+        width: 100%;
+        justify-content: center;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="glow one" aria-hidden="true"></div>
-  <div class="glow two" aria-hidden="true"></div>
 
+  <!-- සැඟවුණු සම්පත් තීරුව (Resource Mode සක්‍රිය කළ විට පමණක් පෙනේ) -->
+  <div class="resource-bar" id="resourceBar" role="region" aria-label="ප්‍රායෝගික සම්පත් දර්ශකය">
+    <div class="resource-bar-inner">
+      <div class="resource-bar-left">
+        <span class="pulse-dot"></span>
+        <span>ප්‍රායෝගික සම්පත් සක්‍රියයි — සියලුම Drive ගොනු සහ A–Z අත්පොත සූදානම්</span>
+      </div>
+      <div class="resource-bar-actions">
+        <button type="button" class="btn-blue-pill" id="openFullGuideBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          සම්පූර්ණ Setup අත්පොත (A–Z)
+        </button>
+        <a
+          href="https://drive.google.com/drive/folders/166i0DyEfsve-5gDot65LzKb8_aggOvE7?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-emerald"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          ප්‍රධාන Drive ෆෝල්ඩරය
+        </a>
+        <button type="button" class="btn-ghost-sm" id="hideResourceBtn">සඟවන්න [Esc]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ප්‍රධාන මෙනු තීරුව -->
+  <header class="navbar">
+    <div class="nav-container">
+      <!-- ලාංඡනය (Double-click මගින් සැඟවුණු සම්පත් විවෘත වේ) -->
+      <div class="brand" id="brandLogo" title="Vexora Labs ඇකඩමිය">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 5L12 19L20 5" stroke="#e11d48" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8.5 5L12 11.2L15.5 5" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span>VEXORA LABS</span>
+          <span class="badge-academy">ඇකඩමිය</span>
+        </div>
+      </div>
+
+      <!-- මැද සබැඳි -->
+      <nav class="nav-links" aria-label="ප්‍රධාන මෙනුව">
+        <a href="#courses" class="nav-link" data-jump="all">පාඨමාලා</a>
+        <a href="#courses" class="nav-link" data-jump="backend">විෂය නිර්දේශය</a>
+        <a href="#courses" class="nav-link" data-jump="hmi">ප්‍රායෝගික අභ්‍යාස</a>
+        <a href="#courses" class="nav-link" data-jump="guides">ලේඛන</a>
+      </nav>
+
+      <!-- දකුණු පස පාලන: සෙවුම + අනුවාදය -->
+      <div class="nav-right">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="මොඩියුල හෝ මාතෘකා සොයන්න..."
+            aria-label="මොඩියුල හෝ මාතෘකා සොයන්න"
+          />
+        </div>
+        <div class="version-badge" title="විෂය නිර්දේශ අනුවාදය">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>v2026.4</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ප්‍රධාන අන්තර්ගතය -->
   <main>
-    <div class="brand" aria-label="Vexora Labs">
-      <img src="vex.jpg" alt="Vexora Labs logo" onerror="this.style.display='none'" />
-      <div class="brand-name">
-        <strong>VEXORA</strong>
-        <span>LABS</span>
+    <!-- මුල් කොටස (Hero) -->
+    <section class="hero">
+      <div class="eyebrow">VEXORA LABS • විවෘත ඉංජිනේරු විෂය නිර්දේශය</div>
+      <h1>කාර්මික IoT, HMI නිර්මාණය සහ ස්මාර්ට් කෘෂි තාක්ෂණ පද්ධති</h1>
+      <p class="hero-subtitle">
+        නවීන ස්වයංක්‍රීයකරණ (Automation) සිසුන් සඳහා සකස් කළ විධිමත් විවෘත තාක්ෂණික පාඨමාලා, ප්‍රායෝගික ක්‍රියාකාරකම් සහ ඉංජිනේරු අධ්‍යයන සටහන්.
+      </p>
+      <div class="stats-strip">
+        <div class="stat-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>ඉගෙනුම් මාර්ග 5ක්</span>
+        </div>
+        <div class="stat-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>ප්‍රායෝගික මොඩියුල 14ක්</span>
+        </div>
+        <div class="stat-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span>Linux / MQTT / HMI</span>
+        </div>
+        <div class="stat-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>විවෘත විෂය නිර්දේශය</span>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="status"><span class="pulse"></span> Scheduled maintenance</div>
-
-    <h1>We’re making<br /><span>things better.</span></h1>
-    <p class="intro">
-      Vexora Labs is temporarily offline while we upgrade our systems and polish the experience.
-      We’ll be back soon with something better. Thanks for your patience.
-    </p>
-
-    <div class="progress-wrap" aria-label="Maintenance in progress">
-      <div class="progress-labels">
-        <span>UPGRADE IN PROGRESS</span>
-        <span>WORKING ON IT</span>
+    <!-- වර්ගීකරණ පෙරහන් තීරුව -->
+    <section id="courses" aria-label="පාඨමාලා නාමාවලිය">
+      <div class="filter-bar">
+        <div class="filter-tabs" role="tablist" aria-label="පාඨමාලා වර්ග">
+          <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">සියලුම මාර්ග</button>
+          <button type="button" class="filter-tab" data-filter="backend" role="tab" aria-selected="false">IoT සහ Linux පද්ධති</button>
+          <button type="button" class="filter-tab" data-filter="hmi" role="tab" aria-selected="false">HMI සහ ටච් තිර</button>
+          <button type="button" class="filter-tab" data-filter="firmware" role="tab" aria-selected="false">Embedded Firmware</button>
+          <button type="button" class="filter-tab" data-filter="economics" role="tab" aria-selected="false">කෘෂි ආර්ථික විද්‍යාව</button>
+          <button type="button" class="filter-tab" data-filter="guides" role="tab" aria-selected="false">පද්ධති මාර්ගෝපදේශ</button>
+        </div>
+        <div class="results-count" id="resultsCount">ඉගෙනුම් මාර්ග 5ක් පෙන්වයි</div>
       </div>
-      <div class="track"><span></span></div>
-    </div>
 
-    <p class="note">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M12 8v4l2.5 1.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      No action needed. Please check back shortly.
-    </p>
+      <!-- පාඨමාලා කාඩ්පත් -->
+      <div class="course-grid" id="courseGrid"></div>
 
-    <footer class="footer">
-      <span>© <strong id="year">2026</strong> Vexora Labs</span>
-      <span>Building what’s next.</span>
-    </footer>
+      <!-- සෙවුම් ප්‍රතිඵල නොමැති විට -->
+      <div class="empty-state" id="emptyState">
+        <p style="font-size: 1rem; font-weight: 600; color: #f8fafc; margin-bottom: 6px;">ගැළපෙන මොඩියුල කිසිවක් හමු නොවීය</p>
+        <p style="font-size: 0.85rem;">සෙවුම් පදය මකා දමා හෝ "සියලුම මාර්ග" තෝරා නැවත උත්සාහ කරන්න.</p>
+      </div>
+    </section>
   </main>
+
+  <!-- විෂය නිර්දේශ Modal කවුළුව -->
+  <div class="modal-backdrop" id="syllabusModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="cat-tag" id="modalCategory">විෂය මාර්ගය</span>
+          <h2 class="modal-title" id="modalTitle">පාඨමාලා මාතෘකාව</h2>
+        </div>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="වසන්න">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <div class="modal-section-title">තාක්ෂණික කියවීම් සටහන්</div>
+          <div class="reading-notes" id="modalNotes"></div>
+        </div>
+        <div id="modalGuideLauncherWrap" style="display:none;">
+          <button type="button" class="btn-blue-pill" id="modalOpenGuideBtn" style="width:100%; justify-content:center; padding:10px 16px; font-size:0.88rem;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            සම්පූර්ණ පියවරෙන් පියවර Setup සහ විභාග අත්පොත (A–Z) විවෘත කරන්න
+          </button>
+        </div>
+        <div>
+          <div class="modal-section-title">ප්‍රායෝගික අභ්‍යාස සහ යොමු ගොනු</div>
+          <div class="resource-list" id="modalResources"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- සම්පූර්ණ A-Z Setup අත්පොත Modal කවුළුව -->
+  <div class="modal-backdrop" id="fullGuideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="modal-dialog guide-wide">
+      <div class="modal-header">
+        <div>
+          <span class="cat-tag" style="color:#6ee7b7; border-color:var(--accent-emerald-border); background:var(--accent-emerald-soft);">පද්ධති යොමු අත්පොත • A–Z</span>
+          <h2 class="modal-title" id="guideModalTitle">Hardware සැකසීම, දෝෂ නිරාකරණය සහ ප්‍රායෝගික අත්පොත</h2>
+        </div>
+        <button type="button" class="modal-close" id="guideCloseBtn" aria-label="අත්පොත වසන්න">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="guideScrollArea">
+        <div class="guide-callout">
+          <strong class="title">මෙම අත්පොත කා සඳහාද?</strong>
+          මෙය ක්‍රමලේඛනය (Coding) හෝ Linux ගැන පෙර දැනුමක් නොමැති අයෙකුට වුවද, <strong>Agroaspect CyberMax (Wiren Board 7)</strong> කන්ට්‍රෝලර් එක, <strong>7-inch Nextion (<code>NX8048P070-011R-Y</code>)</strong> ටච් ස්ක්‍රීන් එක, <strong>Web Dashboard</strong> එක, සහ <strong>Excel ආර්ථික වාර්තාව</strong> යන මොඩියුල් 4ම Router එක හරහා සම්බන්ධ කර පණගැන්වීමට සහ විනිශ්චයකරුවන් (Experts) ඉදිරියේ විශ්වාසයෙන් ඉදිරිපත් කිරීමට සකස් කළ අවසන් මාර්ගෝපදේශයයි.
+        </div>
+
+        <div class="guide-toc">
+          <button type="button" data-gjump="gsec-1">1. Hardware උපාංග</button>
+          <button type="button" data-gjump="gsec-2">2. ෆයිල් ව්‍යුහය</button>
+          <button type="button" data-gjump="gsec-3">3. Hardware Setup</button>
+          <button type="button" data-gjump="gsec-4">4. Offline Test</button>
+          <button type="button" data-gjump="gsec-5">5. දෝෂ නිරාකරණ</button>
+          <button type="button" data-gjump="gsec-6">6. ආර්ථික ඉලක්කම්</button>
+          <button type="button" data-gjump="gsec-7">7. 5-Min Demo &amp; Q&amp;A</button>
+        </div>
+
+        <section id="gsec-1" class="guide-card">
+          <h2>1. අපේ Hardware උපාංග 2 හඳුනාගනිමු</h2>
+          <ol>
+            <li>
+              <strong>Agroaspect CyberMax (Controller එක):</strong>
+              <ul>
+                <li>මෙය සාමාන්‍ය Arduino එකක් <strong>නොවේ</strong> — මෙය <strong>Wiren Board 7</strong> පදනම් කරගත් <strong>Linux (Debian)</strong> කාර්මික පරිගණකයකි.</li>
+                <li><strong>වැදගත්:</strong> Arduino IDE එකෙන් <code>.ino</code> කෝඩ් මෙයට Upload කරන්නේ <strong>නැත</strong>. අපේ Python Web Server එක (<code>app.py</code>) කෙලින්ම CyberMax එක ඇතුළේම Run වී, එහි ඇති <strong>MQTT Broker</strong> එක හරහා RS-485 රිලේ සහ සෙන්සර් පාලනය කරයි.</li>
+                <li><strong>ජාලය:</strong> Ethernet (LAN) පෝට් 2ක්, Wi-Fi, සහ nano-SIM 2ක් ඇත.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Nextion 7" ටච් ස්ක්‍රීන් එක (<code>NX8048P070-011R-Y</code>):</strong>
+              <ul>
+                <li>විභේදනය (Resolution): <strong>800 × 480</strong> (Intelligent Series, 128 MB Flash, UTF-8 රුසියානු අකුරු සහාය).</li>
+              </ul>
+              <div class="guide-warning">
+                <strong>⚠️ බල සැපයුම් අනතුරු ඇඟවීම:</strong> මෙයට <strong>DC 5V (අවම 1A හෝ 2A)</strong> පවර් සප්ලයි එකක් පමණක් දෙන්න. CyberMax එකේ 12V හෝ 24V බලය කිසිවිටෙක මෙයට සම්බන්ධ නොකරන්න!
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section id="gsec-2" class="guide-card">
+          <h2>2. අවසන් ෆයිල් ව්‍යුහය (<code>backup/</code>)</h2>
+          <pre><code>backup/
+├── dawasa 1/                           &lt;-- මොඩියුල් A + C (CyberMax Linux වෙත Copy කරන ෆෝල්ඩරය)
+│   ├── app.py                          (ප්‍රධාන Flask + MQTT + Nextion UTF-8 Server කෝඩ් එක)
+│   ├── cityfarm.service                (Power දුන් ගමන් app.py ඉබේම Start වන Linux Service එක)
+│   ├── requirements.txt                (අවශ්‍ය Python Libraries ලැයිස්තුව)
+│   ├── system_state.json               (පද්ධතියේ ආරම්භක පිරිසිදු තත්ත්වය)
+│   ├── events_log.csv                  (පද්ධති සිදුවීම් ලොග් ෆයිල් එක)
+│   └── templates/
+│       └── index.html                  (Dark Mode Web Dashboard එක)
+│
+├── dawasa 2/                           &lt;-- මොඩියුල් B (7-inch Nextion HMI)
+│   ├── Cityfarming_Module B_01.HMI     (800x480 Intelligent Series ප්‍රොජෙක්ට් ෆයිල් එක)
+│   ├── Cityfarming_Module B_01.tft     (microSD මගින් 7" ඩිස්ප්ලේ එකට Flash කරන ෆයිල් එක)
+│   └── ru.zi                           (UTF-8 රුසියානු ෆොන්ට් එක)
+│
+├── dawasa3/                            &lt;-- පරණ Arduino කෝඩ් එක (Backup පමණයි - CyberMax සඳහා භාවිත නොවේ)
+│
+├── dawasa4/                            &lt;-- මොඩියුල් D (Excel ආර්ථික ආකෘතිය)
+│   ├── Cityfarming_Module_D_Ekonomika_2026.xlsx      (රුසියානු - ප්‍රධාන)
+│   └── eng exel/Cityfarming_Module_D_Economics_2026_EN.xlsx (ඉංග්‍රීසි)
+│
+└── kiyawanna_meka.md                   &lt;-- මෙම අත්පොත</code></pre>
+        </section>
+
+        <section id="gsec-3" class="guide-card">
+          <h2>3. උපාංග ලැබුණු පසු පියවරෙන් පියවර සැකසීම (Hardware Setup)</h2>
+
+          <h3>පියවර 1: Nextion 7" ඩිස්ප්ලේ එකට <code>.tft</code> ෆයිල් එක Flash කිරීම</h3>
+          <ol>
+            <li>32 GB හෝ ඊට අඩු microSD කාඩ් එකක් <strong>FAT32</strong> ලෙස Format කරන්න.</li>
+            <li><code>dawasa 2/Cityfarming_Module B_01.tft</code> ෆයිල් එක <strong>විතරක්</strong> (වෙන කිසිම ෆයිල් එකක් නැතිව) microSD කාඩ් එකට Copy කරන්න.</li>
+            <li>විදුලිය විසන්ධි කර ඇති Nextion තිරයේ SD Slot එකට කාඩ් එක දමා <strong>DC 5V (1A–2A)</strong> බලය දෙන්න.</li>
+            <li>තිරයේ <code>100%</code> වී <strong><code>Update Successed!</code></strong> වැටුණු පසු පවර් ගලවා, SD කාඩ් එක ඉවත් කර, නැවත 5V බලය දෙන්න.</li>
+          </ol>
+          <div class="guide-check">
+            <em>පරීක්ෂාව:</em> <code>page0</code> තිරය පැහැදිලිව පෙනී, <code>Modes</code>, <code>Card</code>, <code>Relays</code> බට්න් ටච් කළ විට පිටු මාරු විය යුතුය.
+          </div>
+
+          <h3>පියවර 2: CyberMax එක Router එකට සහ Nextion එකට සම්බන්ධ කිරීම</h3>
+          <ol>
+            <li><strong>Router සම්බන්ධතාවය:</strong> CyberMax එකේ Ethernet (RJ45) පෝට් එකකින් LAN කේබලයක් Router එකට ගහලා, <code>GND</code> සහ <code>V1+</code> වෙත නියමිත DC බලය ලබා දෙන්න.</li>
+            <li><strong>IP ලිපිනය සොයාගැනීම:</strong> Router Admin පිටුවෙන් (හෝ Angry IP Scanner මගින්) CyberMax / Wiren Board එකට ලැබුණු IP එක (උදා: <code>192.168.1.50</code>) බලාගන්න. Browser එකේ <code>http://192.168.1.50</code> විවෘත කළ විට Wiren Board Web UI එක Load විය යුතුය.</li>
+            <li>
+              <strong>Nextion ↔ CyberMax සම්බන්ධතාවය:</strong>
+              <ul>
+                <li>USB-TTL Adapter එක හරහා Nextion තිරය CyberMax එකේ <strong>USB</strong> පෝට් එකට සම්බන්ධ කරන්න:
+                  <ul>
+                    <li>Nextion <code>TX</code> → Adapter <code>RX</code></li>
+                    <li>Nextion <code>RX</code> → Adapter <code>TX</code></li>
+                    <li>Nextion <code>GND</code> → Adapter <code>GND</code> (සහ 5V පවර් සප්ලයි <code>GND</code>)</li>
+                  </ul>
+                </li>
+                <li>Nextion <code>+5V</code> සඳහා වෙනම <strong>DC 5V / 2A</strong> ඇඩැප්ටරයක් සම්බන්ධ කරන්න.</li>
+              </ul>
+            </li>
+          </ol>
+
+          <h3>පියවර 3: <code>dawasa 1</code> ෆයිල් ටික CyberMax එකට දමා Auto-Start කිරීම</h3>
+          <p><em>(විකල්ප: <code>/api/economics</code> වෙබ් එකෙන්ම වැඩ කිරීමට <code>dawasa4/Cityfarming_Module_D_Ekonomika_2026.xlsx</code> ෆයිල් එකේ පිටපතක් <code>dawasa 1</code> ඇතුළටත් Copy කර තබන්න).</em></p>
+          <ol>
+            <li>
+              ලැප්ටොප් එකේ Command Prompt (CMD) එක <code>backup</code> ෆෝල්ඩරය ඇතුළෙන් Open කර පහත Command එක දෙන්න (<code>192.168.1.50</code> වෙනුවට ඔයාගේ CyberMax IP එක යොදන්න; Default password: <code>wirenboard</code>):
+              <pre><code>scp -r "dawasa 1" root@192.168.1.50:/root/cityfarm</code></pre>
+            </li>
+            <li>
+              දැන් SSH හරහා CyberMax එකට ඇතුළු වී Install කරන්න:
+              <pre><code>ssh root@192.168.1.50</code></pre>
+            </li>
+            <li>
+              CyberMax Terminal එකේ මේ Command ටික පිළිවෙලට Run කරන්න:
+              <pre><code>cd /root/cityfarm
+pip3 install -r requirements.txt
+cp cityfarm.service /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now cityfarm</code></pre>
+            </li>
+          </ol>
+          <div class="guide-check">
+            <em>පරීක්ෂාව:</em> <code>systemctl status cityfarm</code> ගැසූ විට කොළ පාටින් <strong><code>active (running)</code></strong> පෙන්විය යුතුය. Router එකට සම්බන්ධ ෆෝන් එකකින් <strong><code>http://192.168.1.50:5000</code></strong> විවෘත කළ විට Web Dashboard එක Load වී, Nextion 7" තිරයේ රතු Alarm එක මැකී සජීවී සෙන්සර් අගයන් පෙන්විය යුතුය.
+          </div>
+
+          <h3>පියවර 4: ඇත්ත RS-485 රිලේ සහ සෙන්සර් (MQTT Topics) සම්බන්ධ කිරීම</h3>
+          <ol>
+            <li>Browser එකෙන් Wiren Board ප්‍රධාන පිටුව (<code>http://192.168.1.50</code>) විවෘත කර <strong>Devices</strong> ටැබ් එකට යන්න.</li>
+            <li>එහි පෙන්වන රිලේ මොඩියුල සහ සෙන්සර් වල නම් (උදා: <code>wb-mr6c_11</code> හෝ <code>wb-msw-v4_21</code>) බලාගන්න.</li>
+            <li>CyberMax SSH එකේ <code>nano /root/cityfarm/app.py</code> විවෘත කර <code>MQTT_RELAY_TOPICS</code> සහ <code>MQTT_SENSOR_TOPICS</code> යටතේ ඇති Device IDs ඔබේ සැබෑ උපාංග නම් වලට ගළපා Save (<code>Ctrl+O</code>, Enter, <code>Ctrl+X</code>) කරන්න.</li>
+            <li>
+              පද්ධතිය Restart කරන්න:
+              <pre><code>systemctl restart cityfarm</code></pre>
+            </li>
+          </ol>
+
+          <h3>පියවර 5: අන්තර්ජාලයෙන් දුරස්ථව පෙන්වීම (Optional — Cloudflare Tunnel)</h3>
+          <p>විභාගයේදී වෙනත් ජාලයකින් (4G/5G) පෙන්වීමට අවශ්‍ය නම්, CyberMax එකේ හෝ ලැප්ටොප් එකේ Cloudflare Tunnel Run කර Public HTTPS Link එකක් ගන්න:</p>
+          <pre><code>cloudflared tunnel --url http://192.168.1.50:5000</code></pre>
+        </section>
+
+        <section id="gsec-4" class="guide-card">
+          <h2>4. උපාංග නැතිව ලැප්ටොප් එකෙන් පෙර පුහුණු වන හැටි (Offline Test)</h2>
+          <ol>
+            <li><code>backup/dawasa 1</code> ෆෝල්ඩරයේ CMD Open කරන්න.</li>
+            <li><code>python app.py</code> ගහලා Enter ඔබන්න.</li>
+            <li>Browser එකේ <strong><code>http://localhost:5000</code></strong> Open කරන්න → Web Dashboard එක, Simulation බට්න්, Auto-Mix චක්‍රය, සහ CSV/XLSX Journal Export පරීක්ෂා කරන්න.</li>
+            <li><strong><code>http://localhost:5000/api/economics</code></strong> වෙත ගොස් Module D Excel ෆයිල් එක Download වෙනවද බලන්න.</li>
+          </ol>
+        </section>
+
+        <section id="gsec-5" class="guide-card">
+          <h2>5. ප්‍රධාන දෝෂ නිරාකරණ (Troubleshooting)</h2>
+          <div class="guide-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ගැටළුව / Error එක</th>
+                  <th>හේතුව</th>
+                  <th>විසඳුම</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Nextion එකේ <code>Model does not match</code></strong></td>
+                  <td>වැරදි මාදිලියක <code>.tft</code> එකක් දාලා.</td>
+                  <td><code>dawasa 2</code> හි ඇති අලුත් 7-inch (<code>NX8048P070_011</code>) <code>.tft</code> එක පමණක් FAT32 SD කාඩ් එකට දමන්න.</td>
+                </tr>
+                <tr>
+                  <td><strong>Nextion තිරය ගැහෙනවා / Restart වෙනවා</strong></td>
+                  <td>Power මදි (5V 1A ට අඩුයි).</td>
+                  <td>වෙනම <strong>DC 5V / 2A</strong> ඇඩැප්ටරයකින් Nextion එකට Power දෙන්න.</td>
+                </tr>
+                <tr>
+                  <td><strong>Nextion එකේ <code>ПОТЕРЯ СВЯЗИ...</code> වැටිලා තියෙනවා</strong></td>
+                  <td><code>TX</code>/<code>RX</code> මාරු වෙලා හෝ USB පෝට් එක වෙනස්.</td>
+                  <td><code>TX ↔ RX</code> මාරු කර බලන්න. SSH එකේ <code>ls /dev/ttyUSB*</code> ගසා <code>/dev/ttyUSB0</code> ද <code>ttyUSB1</code> ද බලා <code>app.py</code> හි යොදන්න.</td>
+                </tr>
+                <tr>
+                  <td><strong>Web UI එක ෆෝන් එකෙන් Load වෙන්නේ නෑ</strong></td>
+                  <td>ෆෝන් එක වෙන Wi-Fi එකක හෝ <code>cityfarm</code> නැවතිලා.</td>
+                  <td>ෆෝන් එක CyberMax ගහපු Router එකේම Wi-Fi එකට Connect කරන්න. SSH එකේ <code>systemctl restart cityfarm</code> ගසන්න.</td>
+                </tr>
+                <tr>
+                  <td><strong>Web UI එකේ රිලේ එබුවට ඇත්ත රිලේ ON වෙන්නෑ</strong></td>
+                  <td><code>MQTT_RELAY_TOPICS</code> වල Device ID වැරදියි.</td>
+                  <td><code>http://&lt;CyberMax-IP&gt;</code> හි Devices ටැබ් එකෙන් නිවැරදි Topic නම බලා <code>app.py</code> යාවත්කාලීන කරන්න.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="gsec-6" class="guide-card">
+          <h2>6. මොඩියුල් D — කටපාඩම් තියාගත යුතු ප්‍රධාන ආර්ථික ඉලක්කම්</h2>
+          <div class="guide-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>කරුණ</th>
+                  <th>අගය</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>මුළු ගොවිපළ ඉඩ</td>
+                  <td>200 m² (ප්‍රයෝජනවත් ඉඩ 45% = 90 m²)</td>
+                </tr>
+                <tr>
+                  <td>රාක්ක ගණන (තට්ටු 3 බැගින්)</td>
+                  <td><strong>රාක්ක 75</strong> (2 m × 0.6 m)</td>
+                </tr>
+                <tr>
+                  <td>LED ලයිට් ගණන</td>
+                  <td><strong>ලයිට් 900</strong> (35 W බැගින්, දිනකට පැය 16)</td>
+                </tr>
+                <tr>
+                  <td>මුළු පැළ ධාරිතාව</td>
+                  <td><strong>පැළ 13,050</strong></td>
+                </tr>
+                <tr>
+                  <td>මාසික අලෙවි කළ හැකි අස්වැන්න</td>
+                  <td><strong>පැළ 10,626 / මාසයට</strong> (දින 35 චක්‍රය, 5% අපතේ යාම අඩු කර)</td>
+                </tr>
+                <tr>
+                  <td><strong>මූලික ආයෝජනය (CAPEX)</strong></td>
+                  <td><strong>5,450,000 RUB</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>මාසික වියදම (OPEX)</strong></td>
+                  <td><strong>877,031 RUB / මාසයට</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>පැළ 1ක නිෂ්පාදන වියදම</strong></td>
+                  <td><strong>82.54 RUB</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>පැළ 1ක විකුණුම් මිල (10% VAT සමඟ)</strong></td>
+                  <td><strong>129.83 RUB</strong> (VAT නැතුව 118.03 RUB)</td>
+                </tr>
+                <tr>
+                  <td><strong>මාසික ශුද්ධ ලාභය (25% බදු පසු)</strong></td>
+                  <td><strong>282,845 RUB / මාසයට</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>ආයෝජනය ආපසු ලැබෙන කාලය (Payback)</strong></td>
+                  <td><strong>මාස 19.27</strong> (<strong>20වෙනි මාසයේ සිට ශුද්ධ ලාභයට</strong>)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="gsec-7" class="guide-card">
+          <h2>7. විනිශ්චයකරුවන් ඉදිරියේ පෙන්වන පිළිවෙල (5-Minute Demo) &amp; Q&amp;A</h2>
+          <ol>
+            <li><strong>මිනිත්තු 1 (Hardware &amp; CyberMax):</strong> Agroaspect CyberMax (Wiren Board 7 Linux) කන්ට්‍රෝලර් එක Router එකට සම්බන්ධ කර, MQTT මගින් RS-485 රිලේ/සෙන්සර් සහ <code>systemd</code> Auto-start මගින් අඛණ්ඩව ක්‍රියාත්මක වන බව පැහැදිලි කරන්න.</li>
+            <li><strong>මිනිත්තු 2 (Web UI):</strong> ෆෝන් එකෙන් <code>http://&lt;IP&gt;:5000</code> පෙන්වා, ද්විත්ව පොම්ප ආරක්ෂාව (Low Level / Sensor Fault), Auto-Mix තත්පර 30 විරාමය, සහ CSV/XLSX ලොග් Export පෙන්වන්න.</li>
+            <li><strong>මිනිත්තු 3 (Nextion 7" HMI):</strong> <code>page0</code> (සෙන්සර් + QR කේතය), <code>page1</code> (Modes), <code>page2</code> (සති 4 Tech Card W1–W4), <code>page3</code> (රිලේ 10) ඔබා Web UI සමඟ සජීවීව Update වන හැටි සහ <code>tm_watchdog</code> ආරක්ෂාව පෙන්වන්න.</li>
+            <li><strong>මිනිත්තු 4–5 (Module D Excel):</strong> ශීට් 3 සහ 4 පෙන්වා <strong>CAPEX 5.45M RUB, මාසික ලාභය 282,845 RUB, සහ මාස 19.27 Payback</strong> ප්‍රතිඵලය පැහැදිලි කරන්න.</li>
+          </ol>
+
+          <h3>විභාග ප්‍රශ්න-පිළිතුරු (රුසියානු / සිංහල)</h3>
+
+          <div class="qa-box">
+            <div class="qa-q">Q1: <em>Зачем пауза 30 секунд между удобрениями A и B?</em></div>
+            <p class="qa-a"><strong>A:</strong> «Чтобы концентрированные растворы A и B не вступили в реакцию и не выпали в осадок. За 30 секунд раствор A полностью перемешивается.» <em>(සාන්ද්‍ර A සහ B පොහොර ගැටී අවක්ෂේප හැදෙන එක වැළැක්වීමට.)</em></p>
+          </div>
+
+          <div class="qa-box">
+            <div class="qa-q">Q2: <em>Как работает защита насоса от сухого хода?</em></div>
+            <p class="qa-a"><strong>A:</strong> «Двойная защита: при низком уровне воды или отказе датчика уровня контроллер мгновенно отключает насос и выводит аварию на Web и Nextion.» <em>(වතුර අඩු වුණත් සෙන්සරය කැඩුණත් පොම්පය එවෙලෙම නවතී.)</em></p>
+          </div>
+
+          <div class="qa-box">
+            <div class="qa-q">Q3: <em>Какой срок окупаемости проекта?</em></div>
+            <p class="qa-a"><strong>A:</strong> «19,27 месяца при инвестициях 5,45 млн руб. и чистой прибыли 282 845 руб./мес. С 20-го месяца ферма выходит в плюс.» <em>(මාස 19.27කින් ආයෝජනය ආපසු ලැබී 20වෙනි මාසයේ සිට ශුද්ධ ලාභ ලබයි.)</em></p>
+          </div>
+        </section>
+
+        <div class="guide-banner">🏆 තරගයට සුබ පැතුම්!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- පහළ තීරුව (Footer) -->
+  <footer>
+    <div class="footer-inner">
+      <div class="copyright" id="copyrightTrigger">
+        &copy; 2026 Vexora Labs &bull; vexoralabs.com.lk &bull; ඉංජිනේරු අධ්‍යාපන අංශය
+      </div>
+      <div class="footer-links">
+        <a href="#courses" data-jump="all">විෂය නිර්දේශය</a>
+        <a href="#courses" data-jump="backend">විවෘත අභ්‍යාස</a>
+        <a href="#courses" data-jump="guides">ලේඛන</a>
+        <a href="mailto:academy@vexoralabs.com.lk">සම්බන්ධ වන්න</a>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+    /* ==========================================================================
+       පාඨමාලා දත්ත සහ DRIVE සබැඳි (සියලුම මුල් ලින්ක් එලෙසම පවතී)
+       ========================================================================== */
+    const COURSES = [
+      {
+        id: "backend",
+        category: "backend",
+        categoryLabel: "IoT සහ Linux පද්ධති",
+        level: "අතරමැදි",
+        lessons: "මොඩියුල 4 • ප්‍රායෝගික 6",
+        title: "කාර්මික Linux සහ MQTT සේවාදායක ව්‍යුහය",
+        description:
+          "ARM Linux කන්ට්‍රෝලර් මත ස්ථාවර Python Flask සේවා, systemd ස්වයංක්‍රීය ආරම්භක පද්ධති සහ සජීවී MQTT සන්නිවේදන ජාල ගොඩනැගීම.",
+        syllabus: [
+          "Flask REST API නිර්මාණය සහ ආරක්ෂිත දත්ත ගබඩා කිරීම",
+          "Wiren Board / Debian MQTT broker රිලේ සහ සෙන්සර් පාලනය",
+          "ද්විත්ව පොම්ප ආරක්ෂාව (Dry-run protection) සහ ස්වයංක්‍රීය මිශ්‍රණ චක්‍ර",
+          "Systemd සේවා සැකසීම සහ CSV/XLSX දත්ත ලොග් ගබඩා කිරීම"
+        ],
+        notes: [
+          "මෙම පාඨමාලා මාර්ගය මගින් ARM-පාදක Debian Linux කාර්මික කන්ට්‍රෝලර් සඳහා Backend පාලන ව්‍යුහය ආවරණය කෙරේ. පසුබිම් නිරීක්ෂණ ක්‍රියාවලියක් සමඟ Flask වෙබ් සේවාදායකයක් ගොඩනගන ආකාරය මෙහිදී ඉගෙන ගනී.",
+          "JSON දත්ත සුරැකීම, බාහිර HMI තිර සමඟ UTF-8 UART සන්නිවේදනය, සහ Linux systemd හරහා පද්ධතිය ස්වයංක්‍රීයව නැවත පණගැන්වීම ප්‍රධාන ඉංජිනේරු රටා ලෙස ඇතුළත් වේ."
+        ],
+        files: [
+          {
+            label: "ප්‍රධාන සේවාදායක කේතය (.py)",
+            short: "app.py",
+            type: "Python ගොනුව",
+            url: "https://drive.google.com/uc?export=download&id=1Wvz-DHOaU2KTYRcn_Ca3Lo8lSScvq-St"
+          },
+          {
+            label: "Systemd ස්වයංක්‍රීය ආරම්භක සේවාව (.service)",
+            short: "cityfarm.service",
+            type: "Linux සේවාව",
+            url: "https://drive.google.com/uc?export=download&id=1asFuzRRDj5DZgizDj2X4YWbMX6UeC6Bp"
+          },
+          {
+            label: "Python පුස්තකාල ලැයිස්තුව (.txt)",
+            short: "requirements.txt",
+            type: "පැකේජ ලැයිස්තුව",
+            url: "https://drive.google.com/uc?export=download&id=1e7Hgy8CJ9O2ib3uDjG2gWzWheXGIrQQ-"
+          },
+          {
+            label: "ආරම්භක පද්ධති තත්ත්ව ගොනුව (.json)",
+            short: "system_state.json",
+            type: "JSON ව්‍යුහය",
+            url: "https://drive.google.com/uc?export=download&id=1YmT-R94hAQ0jCxG0tN3kcbSmlBNApn4q"
+          },
+          {
+            label: "නියැදි දත්ත ලොග් ගොනුව (.csv)",
+            short: "events_log.csv",
+            type: "CSV දත්ත ගොනුව",
+            url: "https://drive.google.com/uc?export=download&id=1MU6_rPhTuQI2nyyXonFl78Q4okqOAin0"
+          },
+          {
+            label: "වෙබ් පාලන පුවරු අච්චු (ෆෝල්ඩරය)",
+            short: "templates/",
+            type: "ෆෝල්ඩරය",
+            url: "https://drive.google.com/drive/folders/1MBOqX8TkmF62IFI5zwsM1CffvJ1pzHxA"
+          },
+          {
+            label: "සම්පූර්ණ මාර්ග 01 ෆෝල්ඩරය",
+            short: "මාර්ග 01 සියල්ල",
+            type: "ෆෝල්ඩරය",
+            url: "https://drive.google.com/drive/folders/1TBqD_CUXJ1Lc-z6tSWe9mk80CNYQe4S9"
+          }
+        ]
+      },
+      {
+        id: "hmi",
+        category: "hmi",
+        categoryLabel: "HMI සහ ටච් තිර",
+        level: "අතරමැදි",
+        lessons: "මොඩියුල 3 • ප්‍රායෝගික 4",
+        title: "Embedded ටච් HMI සහ UTF-8 තිර නිර්මාණය",
+        description:
+          "800x480 Intelligent Series ටච් ස්ක්‍රීන් අතුරුමුහුණත්, බහු-පිටු සැරිසැරීම, Watchdog ආරක්ෂක කාලගණක සහ UTF-8 අකුරු පැකේජ නිර්මාණය.",
+        syllabus: [
+          "800x480 ටච් තිර සැලසුම සහ බහු-පිටු මාරු කිරීම",
+          "සම්බන්ධතා බිඳවැටීම් හඳුනාගන්නා Watchdog ආරක්ෂක කාලගණක",
+          "ද්වි-මාර්ග UART විධාන හුවමාරුව සහ QR කේත ප්‍රදර්ශනය",
+          "UTF-8 සිරිලික් අකුරු සැකසීම සහ microSD මගින් Flash කිරීම"
+        ],
+        notes: [
+          "නවීන කාර්මික HMI පැනල් සඳහා නිවැරදි ටච් ප්‍රතිචාර සහ පැහැදිලි දෝෂ දැනුම්දීම් අත්‍යවශ්‍ය වේ. පිටු 4කින් යුත් 800x480 Intelligent Series අතුරුමුහුණතක් සැකසීම මෙහිදී විස්තර කෙරේ.",
+          "Linux ප්‍රධාන කන්ට්‍රෝලරය සමඟ සම්බන්ධතාවය බිඳී ගියහොත් තත්පර 3ක් ඇතුළත අනතුරු ඇඟවීමක් පෙන්වන Watchdog කාලගණකයක් සැකසීමද මෙයට ඇතුළත් වේ."
+        ],
+        files: [
+          {
+            label: "සැකසූ තිර Firmware ගොනුව (.tft)",
+            short: "තිර .tft ගොනුව",
+            type: "Compiled ගොනුව",
+            url: "https://drive.google.com/uc?export=download&id=1bFetIEyoxkP3HiNDXGOb3mH2O2qQWwLK"
+          },
+          {
+            label: "සංස්කරණය කළ හැකි HMI ප්‍රොජෙක්ට් ගොනුව (.HMI)",
+            short: "මූල .HMI ගොනුව",
+            type: "HMI ව්‍යාපෘතිය",
+            url: "https://drive.google.com/uc?export=download&id=1HAnmhi8soM-aMaJJWR5cDimyq_hIcmsR"
+          },
+          {
+            label: "සිරිලික් UTF-8 අකුරු පැකේජය (.zi)",
+            short: "ru.zi අකුරු",
+            type: "අකුරු ගොනුව",
+            url: "https://drive.google.com/uc?export=download&id=16fnKHkRXXn1UZVjedBATuoZp_OF8t6Qv"
+          },
+          {
+            label: "සම්පූර්ණ මාර්ග 02 ෆෝල්ඩරය",
+            short: "මාර්ග 02 සියල්ල",
+            type: "ෆෝල්ඩරය",
+            url: "https://drive.google.com/drive/folders/15YDzqv9tvltV_eb73_OOYyDnlqniw8ik"
+          }
+        ]
+      },
+      {
+        id: "firmware",
+        category: "firmware",
+        categoryLabel: "Embedded Firmware",
+        level: "මූලික",
+        lessons: "මොඩියුල 2 • ප්‍රායෝගික 2",
+        title: "මයික්‍රොකන්ට්‍රෝලර් සහ රිලේ Firmware",
+        description:
+          "ස්වාධීන Embedded පුවරු සඳහා යොමු C++ කන්ට්‍රෝලර් කේත, Serial සන්නිවේදන ක්‍රමවේද සහ ආරක්ෂිත රිලේ පාලන පද්ධති.",
+        syllabus: [
+          "අවහිර නොවන millis() කාලගණන සහ ස්ථාවර පාලන චක්‍ර",
+          "බාහිර HMI ටච් තිර සඳහා Serial විධාන කියවීම",
+          "ඩිජිටල් රිලේ අගුළු සහ දෘඩාංග ආරක්ෂක කපාහැරීම්"
+        ],
+        notes: [
+          "Linux පාදක කාර්මික පද්ධති වෙත මාරු වීමට පෙර සාමාන්‍ය මයික්‍රොකන්ට්‍රෝලර් පාලන ක්‍රමවේද අවබෝධ කර ගැනීම වැදගත් වේ. සම්පූර්ණ C++ යොමු කේතයක් මෙහි සපයා ඇත.",
+          "ස්වාධීන මයික්‍රොකන්ට්‍රෝලර් රිලේ තර්කනය සහ MQTT පාදක කාර්මික ස්වයංක්‍රීයකරණය සංසන්දනය කිරීමට මෙම මොඩියුලය භාවිතා කරන්න."
+        ],
+        files: [
+          {
+            label: "කන්ට්‍රෝලර් Firmware යොමු ගොනු (ෆෝල්ඩරය)",
+            short: "Firmware යොමු",
+            type: "ෆෝල්ඩරය",
+            url: "https://drive.google.com/drive/folders/1RaLIXAnKy9f1T4HUDE-9aSBb9_dRzo7x"
+          },
+          {
+            label: "සම්පූර්ණ මාර්ග 03 ෆෝල්ඩරය",
+            short: "මාර්ග 03 සියල්ල",
+            type: "ෆෝල්ඩරය",
+            url: "https://drive.google.com/drive/folders/1rNGdFGc0vVkESe8Is4YZYQxEr5qHh0F1"
+          }
+        ]
+      },
+      {
+        id: "economics",
+        category: "economics",
+        categoryLabel: "කෘෂි ආර්ථික විද්‍යාව",
+        level: "ප්‍රායෝගික",
+        lessons: "මොඩියුල 3 • ප්‍රායෝගික 2",
+        title: "පාලිත පරිසර කෘෂි මූල්‍ය ආකෘතිකරණය",
+        description:
+          "CAPEX/OPEX ගණනය කිරීම්, වර්ග මීටර් 200 සිරස් ජලරෝපිත (Hydroponic) අස්වැන්න, විදුලි හා පොහොර අයවැය සහ මාස 24ක ලාභදායීතා (ROI) විශ්ලේෂණය.",
+        syllabus: [
+          "සිරස් රාක්ක භාවිතය (රාක්ක 75, LED ලයිට් 900)",
+          "මාසික OPEX වියදම්: විදුලිය, ශ්‍රමය, පොහොර සහ කුලී",
+          "ඒකක පිරිවැය, VAT මිලකරණය සහ මාස 24 මුදල් ප්‍රවාහ ROI"
+        ],
+        notes: [
+          "ඉංජිනේරු සැලසුමක් සැමවිටම මූල්‍යමය වශයෙන් ලාභදායී විය යුතුය. පැළ 13,050ක ධාරිතාවක් සහ දින 35ක අස්වැන්න චක්‍රයක් සහිත 200m² ගොවිපළක් මෙහිදී විශ්ලේෂණය කෙරේ.",
+          "මූලික ආයෝජනය (5.45M RUB), මාසික ශුද්ධ ලාභය සහ මාස 19.27ක ආයෝජන ප්‍රතිලාභ කාලය (Payback) පරීක්ෂා කිරීමට අදාළ Excel ගොනු භාවිතා කරන්න."
+        ],
+        files: [
+          {
+            label: "මූල්‍ය ආකෘතිය සහ ROI ගොනුව - රුසියානු (.xlsx)",
+            short: "ආර්ථික RU.xlsx",
+            type: "Excel වැඩපොත",
+            url: "https://drive.google.com/uc?export=download&id=1H4wL7k61F-Np0uZwiOy7S4ROoHZV9ETu"
+          },
+          {
+            label: "ඉංග්‍රීසි මූල්‍ය වැඩපොත (ෆෝල්ඩරය)",
+            short: "ආර්ථික EN",
+            type: "ෆෝල්ඩරය",
+            url: "https://drive.google.com/drive/folders/1qbULeEYIe-oEcLzqakwm48IqKVz1_JS1"
+          },
+          {
+            label: "සම්පූර්ණ මාර්ග 04 ෆෝල්ඩරය",
+            short: "මාර්ග 04 සියල්ල",
+            type: "ෆෝල්ඩරය",
+            url: "https://drive.google.com/drive/folders/19Kl2_VkFzjO5hjsfe0dNMB0nqzoZCqCH"
+          }
+        ]
+      },
+      {
+        id: "guides",
+        category: "guides",
+        categoryLabel: "පද්ධති මාර්ගෝපදේශ",
+        level: "යොමු අත්පොත",
+        lessons: "මොඩියුල 2 • සම්පූර්ණ විස්තර",
+        title: "පද්ධති ස්ථාපන අත්පොත සහ ඒකාබද්ධ කිරීමේ යොමුව",
+        description:
+          "දෘඩාංග වයරින් ආරක්ෂාව (5V HMI සහ 12/24V කන්ට්‍රෝලර්), SSH සැකසීම, systemd ස්වයංක්‍රීයකරණය සහ දෝෂ නිරාකරණ වගුව.",
+        syllabus: [
+          "බල සැපයුම් වෙන් කිරීම: 5V/2A HMI සහ 12/24V කන්ට්‍රෝලර්",
+          "USB-TTL UART සම්බන්ධතා, LAN රවුටර් සැකසුම සහ SSH ස්ථාපනය",
+          "ප්‍රායෝගික දෝෂ නිරාකරණ පිරික්සුම් ලැයිස්තුව සහ Q&A"
+        ],
+        notes: [
+          "මෙම පුළුල් අත්පොත මගින් සියලුම දෘඩාංග සම්බන්ධතා නීති, Linux ස්ථාපන විධාන සහ පරීක්ෂණ පියවර එකම ස්ථානයකට ගෙන එයි.",
+          "ටච් තිරයට බලය ලබා දීමට පෙර සැමවිටම වෝල්ටීයතාවය පරීක්ෂා කරන්න. ස්ථාපනයෙන් පසු systemd සේවාව සක්‍රියව පවතින බව තහවුරු කර ගන්න."
+        ],
+        files: [
+          {
+            label: "සම්පූර්ණ තාක්ෂණික අත්පොත (.md)",
+            short: "අත්පොත .md",
+            type: "ලේඛනය",
+            url: "https://drive.google.com/uc?export=download&id=1IU96FGowW4TUk-bQsmlfiM87cnRsE-jx"
+          },
+          {
+            label: "සියලුම විෂය ගොනු (ප්‍රධාන ෆෝල්ඩරය)",
+            short: "ප්‍රධාන ෆෝල්ඩරය",
+            type: "ෆෝල්ඩරය",
+            url: "https://drive.google.com/drive/folders/166i0DyEfsve-5gDot65LzKb8_aggOvE7?usp=sharing"
+          }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       DOM REFERENCES & STATE
+       ========================================================================== */
+    const courseGrid = document.getElementById("courseGrid");
+    const emptyState = document.getElementById("emptyState");
+    const resultsCount = document.getElementById("resultsCount");
+    const searchInput = document.getElementById("searchInput");
+    const filterTabs = document.querySelectorAll(".filter-tab");
+
+    const syllabusModal = document.getElementById("syllabusModal");
+    const modalCategory = document.getElementById("modalCategory");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalNotes = document.getElementById("modalNotes");
+    const modalResources = document.getElementById("modalResources");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+    const modalGuideLauncherWrap = document.getElementById("modalGuideLauncherWrap");
+    const modalOpenGuideBtn = document.getElementById("modalOpenGuideBtn");
+
+    const fullGuideModal = document.getElementById("fullGuideModal");
+    const openFullGuideBtn = document.getElementById("openFullGuideBtn");
+    const guideCloseBtn = document.getElementById("guideCloseBtn");
+
+    const brandLogo = document.getElementById("brandLogo");
+    const hideResourceBtn = document.getElementById("hideResourceBtn");
+    const copyrightTrigger = document.getElementById("copyrightTrigger");
+
+    let activeFilter = "all";
+    let searchQuery = "";
+    let copyrightClicks = 0;
+    let copyrightTimer = null;
+
+    /* ==========================================================================
+       පාඨමාලා කාඩ්පත් නිර්මාණය
+       ========================================================================== */
+    function renderCourses() {
+      courseGrid.innerHTML = "";
+      let visibleCount = 0;
+
+      COURSES.forEach((course) => {
+        const matchesCategory = activeFilter === "all" || course.category === activeFilter;
+        const haystack = (
+          course.title + " " +
+          course.categoryLabel + " " +
+          course.description + " " +
+          course.syllabus.join(" ")
+        ).toLowerCase();
+        const matchesSearch = !searchQuery || haystack.includes(searchQuery);
+
+        const card = document.createElement("article");
+        card.className = "course-card" + (matchesCategory && matchesSearch ? "" : " hidden");
+        card.dataset.category = course.category;
+
+        if (matchesCategory && matchesSearch) {
+          visibleCount++;
+        }
+
+        const syllabusItems = course.syllabus
+          .map(
+            (item) => `
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>${item}</span>
+            </li>`
+          )
+          .join("");
+
+        const quickChips = course.files
+          .map(
+            (file) => `
+            <a href="${file.url}" target="_blank" rel="noopener noreferrer" class="quick-chip" title="${file.label}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>${file.short}</span>
+            </a>`
+          )
+          .join("");
+
+        const extraGuideChip = course.id === "guides"
+          ? `<button type="button" class="quick-chip" style="border-color:rgba(56,189,248,0.45); background:rgba(56,189,248,0.14); color:#7dd3fc;" onclick="openFullGuideModal()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span>A–Z අත්පොත</span>
+            </button>`
+          : "";
+
+        card.innerHTML = `
+          <div class="card-header">
+            <span class="cat-tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+              ${course.categoryLabel}
+            </span>
+            <div class="meta-badges">
+              <span class="level-badge">${course.level}</span>
+            </div>
+          </div>
+          <h3 class="card-title">${course.title}</h3>
+          <p class="card-desc">${course.description}</p>
+          <ul class="syllabus-list">${syllabusItems}</ul>
+          <div class="quick-strip">
+            <div class="quick-strip-label">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
+              සෘජු Drive ගොනු
+            </div>
+            <div class="quick-links">${extraGuideChip}${quickChips}</div>
+          </div>
+          <div class="card-footer">
+            <span class="lesson-count">${course.lessons}</span>
+            <button type="button" class="btn-syllabus" data-course-id="${course.id}">
+              <span>විෂය නිර්දේශය බලන්න</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        `;
+
+        courseGrid.appendChild(card);
+      });
+
+      resultsCount.textContent = `ඉගෙනුම් මාර්ග ${visibleCount}ක් පෙන්වයි`;
+      emptyState.classList.toggle("visible", visibleCount === 0);
+    }
+
+    /* ==========================================================================
+       MODAL LOGIC (SYLLABUS MODAL & FULL A-Z SETUP GUIDE MODAL)
+       ========================================================================== */
+    function openSyllabusModal(courseId) {
+      const course = COURSES.find((c) => c.id === courseId);
+      if (!course) return;
+
+      modalCategory.textContent = course.categoryLabel;
+      modalTitle.textContent = course.title;
+      modalNotes.innerHTML = course.notes.map((p) => `<p>${p}</p>`).join("");
+
+      if (course.id === "guides" && document.body.classList.contains("resource-mode")) {
+        modalGuideLauncherWrap.style.display = "block";
+      } else {
+        modalGuideLauncherWrap.style.display = "none";
+      }
+
+      modalResources.innerHTML = course.files
+        .map((file, idx) => {
+          const isFolder = file.type === "ෆෝල්ඩරය";
+          const iconSvg = isFolder
+            ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`
+            : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`;
+
+          return `
+            <a href="${file.url}" target="_blank" rel="noopener noreferrer" class="resource-item">
+              <div class="resource-info">
+                <div class="resource-icon">${iconSvg}</div>
+                <div style="min-width: 0;">
+                  <div class="resource-name">අභ්‍යාස ${idx + 1}: ${file.label}</div>
+                  <div class="resource-sub">${file.type}</div>
+                </div>
+              </div>
+              <span class="resource-action">
+                ${isFolder ? "ෆෝල්ඩරය විවෘත කරන්න" : "බාගත කරන්න"}
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </span>
+            </a>
+          `;
+        })
+        .join("");
+
+      syllabusModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeSyllabusModal() {
+      syllabusModal.classList.remove("open");
+      if (!fullGuideModal.classList.contains("open")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    function openFullGuideModal() {
+      closeSyllabusModal();
+      fullGuideModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeFullGuideModal() {
+      fullGuideModal.classList.remove("open");
+      if (!syllabusModal.classList.contains("open")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    /* ==========================================================================
+       RESOURCE INDEX MODE TOGGLE
+       ========================================================================== */
+    function toggleResourceMode(forceState) {
+      if (typeof forceState === "boolean") {
+        document.body.classList.toggle("resource-mode", forceState);
+      } else {
+        document.body.classList.toggle("resource-mode");
+      }
+    }
+
+    /* ==========================================================================
+       EVENT LISTENERS
+       ========================================================================== */
+    filterTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        filterTabs.forEach((t) => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        activeFilter = tab.dataset.filter;
+        renderCourses();
+      });
+    });
+
+    document.querySelectorAll("[data-jump]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const targetCat = link.dataset.jump;
+        const targetTab = document.querySelector(`.filter-tab[data-filter="${targetCat}"]`);
+        if (targetTab) targetTab.click();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderCourses();
+    });
+
+    courseGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".btn-syllabus");
+      if (btn) {
+        openSyllabusModal(btn.dataset.courseId);
+      }
+    });
+
+    modalCloseBtn.addEventListener("click", closeSyllabusModal);
+    syllabusModal.addEventListener("click", (e) => {
+      if (e.target === syllabusModal) closeSyllabusModal();
+    });
+
+    openFullGuideBtn.addEventListener("click", openFullGuideModal);
+    modalOpenGuideBtn.addEventListener("click", openFullGuideModal);
+    guideCloseBtn.addEventListener("click", closeFullGuideModal);
+    fullGuideModal.addEventListener("click", (e) => {
+      if (e.target === fullGuideModal) closeFullGuideModal();
+    });
+
+    document.querySelectorAll("[data-gjump]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.gjump);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    // Double-click Vexora Labs logo
+    brandLogo.addEventListener("dblclick", () => toggleResourceMode());
+
+    // Hide button
+    hideResourceBtn.addEventListener("click", () => {
+      closeFullGuideModal();
+      toggleResourceMode(false);
+    });
+
+    // Triple-click footer copyright
+    copyrightTrigger.addEventListener("click", () => {
+      copyrightClicks++;
+      clearTimeout(copyrightTimer);
+      if (copyrightClicks >= 3) {
+        copyrightClicks = 0;
+        toggleResourceMode();
+      } else {
+        copyrightTimer = setTimeout(() => {
+          copyrightClicks = 0;
+        }, 550);
+      }
+    });
+
+    // Keyboard shortcuts (Shift+V to toggle, Escape to hide/close immediately)
+    document.addEventListener("keydown", (e) => {
+      const isTyping =
+        document.activeElement &&
+        (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA");
+
+      if (e.key === "Escape") {
+        if (fullGuideModal.classList.contains("open")) {
+          closeFullGuideModal();
+        } else if (syllabusModal.classList.contains("open")) {
+          closeSyllabusModal();
+        } else if (document.body.classList.contains("resource-mode")) {
+          toggleResourceMode(false);
+        }
+        return;
+      }
+
+      if (!isTyping && e.shiftKey && (e.key === "V" || e.key === "v")) {
+        e.preventDefault();
+        toggleResourceMode();
+      }
+    });
+
+    renderCourses();
   </script>
 </body>
 </html>
