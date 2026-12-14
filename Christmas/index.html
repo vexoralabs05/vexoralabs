@@ -2,26 +2,97 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#06120f">
-<meta name="description" content="Create a VEXORA Christmas tree, hang wishes and share a little festive magic.">
-<title>VEXORA Christmas Tree 3D</title>
+<meta name="theme-color" content="#07140f">
+<meta name="description" content="Create your VEXORA Christmas tree, share it with friends and collect little wishes as ornaments.">
+<title>VEXORA Christmas | A tree full of wishes</title>
 <style>
-:root{color-scheme:dark;--bg:#06120f;--panel:rgba(12,32,27,.76);--line:rgba(255,255,255,.12);--gold:#e9c878;--mint:#b9e3ca;--muted:#9cb3a8;--red:#b93b45}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 30%,#183c2e 0,#081a14 42%,#030907 100%);color:#f5f4eb;font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;position:relative;overflow:hidden}.scene{position:fixed;inset:0;z-index:0}.scene canvas{width:100%;height:100%;display:block}.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(2,8,6,.38),transparent 24%,transparent 66%,rgba(2,8,6,.72))}.top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(18px,4vw,54px)}.brand{color:#fff;text-decoration:none;font-weight:900;letter-spacing:.16em;font-size:13px}.brand span{color:var(--gold)}.top-actions{display:flex;gap:9px}.chip,.icon{border:1px solid var(--line);background:rgba(4,17,13,.62);color:#f7f3e6;border-radius:999px;padding:9px 14px;backdrop-filter:blur(14px)}.icon{width:40px;height:40px;padding:0;font-size:17px}.content{position:relative;z-index:2;width:min(1120px,100%);margin:auto;padding:4vh 22px 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,390px);gap:28px;align-items:center;min-height:75vh}.intro{max-width:610px;padding:20px 0}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.23em;text-transform:uppercase}.intro h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(42px,6vw,76px);line-height:1.03;letter-spacing:-.04em;margin:16px 0}.intro p{max-width:490px;color:#c2d2c7;font-size:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 25px 90px rgba(0,0,0,.28);backdrop-filter:blur(22px)}.card h2{font-family:Georgia,serif;font-size:27px;font-weight:500;margin:0 0 6px}.muted{color:var(--muted);font-size:13px;margin:0 0 18px}.field{display:grid;gap:7px;margin:13px 0;color:#d9e4dc;font-size:12px;font-weight:700}.field input,.field select,.field textarea{width:100%;background:rgba(0,0,0,.24);border:1px solid var(--line);border-radius:12px;padding:12px 13px;color:#fff;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.field select option{background:#0b1d16}.primary,.secondary,.danger{border:0;border-radius:13px;padding:12px 16px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px}.primary{background:linear-gradient(135deg,#e8ce8b,#bd9850);color:#152018;width:100%;margin-top:8px}.secondary{background:rgba(255,255,255,.09);border:1px solid var(--line);color:#fff}.danger{background:rgba(185,59,69,.18);border:1px solid rgba(185,59,69,.5);color:#ffd9d9;padding:8px 10px;font-size:12px}.status{display:flex;align-items:center;gap:10px;color:#dce9df;font-size:11px;letter-spacing:.12em;font-weight:800;margin:16px 0}.dot{width:8px;height:8px;border-radius:50%;background:#6fe0a3;box-shadow:0 0 15px #6fe0a3}.dock{display:flex;gap:10px;flex-wrap:wrap}.dock .primary{width:auto;flex:1}.dock .secondary{flex:1}.footer{position:relative;z-index:2;text-align:center;color:#82988b;font-size:11px;padding:16px}.footer a{color:var(--gold);text-decoration:none}.hidden{display:none!important}.error{color:#ffb8b8;font-size:12px;margin:12px 0 0}.modal-wrap{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.68);display:grid;place-items:center;padding:18px}.modal{width:min(480px,100%);max-height:90vh;overflow:auto;position:relative}.close{position:absolute;right:14px;top:12px;border:1px solid var(--line);background:transparent;color:#fff;border-radius:50%;width:34px;height:34px}.wish{white-space:pre-wrap;color:#fff;font-family:Georgia,serif;font-size:23px;line-height:1.45;margin:18px 0}.countdown{font-size:22px;color:var(--gold);font-variant-numeric:tabular-nums;margin:16px 0}.small{font-size:11px;color:var(--muted)}.ornament-list{display:grid;gap:8px;margin-top:15px}.ornament-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}.toast{position:fixed;z-index:8;bottom:20px;left:50%;transform:translateX(-50%);background:#182b22;border:1px solid var(--line);padding:11px 16px;border-radius:12px;max-width:90vw}.count{color:var(--gold)}button:disabled{opacity:.55;cursor:wait}.field textarea{resize:vertical;min-height:96px}.field input::placeholder,.field textarea::placeholder{color:#82988b}.card{box-shadow:0 25px 90px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.035)}.primary:focus-visible,.secondary:focus-visible,.chip:focus-visible,.icon:focus-visible{outline:2px solid var(--gold);outline-offset:3px}@media(max-width:780px){.content{grid-template-columns:1fr;align-items:start;padding-top:3vh;gap:10px}.intro{padding:8px 0 0;max-width:500px}.intro h1{font-size:clamp(38px,11vw,58px);max-width:500px}.intro p{max-width:350px;font-size:14px}.card{padding:20px}.content .card{margin-bottom:24px}.scene{opacity:.88}.top{padding:16px}.footer{padding-bottom:22px}}@media(max-width:420px){.brand{font-size:11px}.chip{padding:8px 10px;font-size:12px}.top-actions{gap:6px}.content{padding-inline:15px}.card{border-radius:19px}}
+:root{color-scheme:dark;--bg:#07140f;--panel:rgba(10,28,21,.84);--panel2:rgba(18,43,32,.76);--line:rgba(234,218,177,.18);--gold:#e9c77d;--cream:#fff8e9;--muted:#aabbb0;--green:#a9d9b8;--red:#bd4750;--shadow:0 28px 90px rgba(0,0,0,.34)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 28%,#1d4834 0,#0b2419 45%,#030907 100%);color:var(--cream);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+body[data-bg="snowy-village"]{background:radial-gradient(ellipse at 50% 20%,#35566a,#12283a 54%,#07121e)}
+body[data-bg="fireplace"]{background:radial-gradient(ellipse at 50% 20%,#61331e,#28160f 56%,#100907)}
+body[data-bg="candyland"]{background:radial-gradient(ellipse at 50% 20%,#653044,#28152b 56%,#0b0812)}
+body[data-bg="midnight"]{background:radial-gradient(ellipse at 50% 20%,#272e67,#11162f 56%,#050711)}
+body[data-bg="forest"]{background:radial-gradient(ellipse at 50% 20%,#264f3a,#0b241a 56%,#030907)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}.scene{position:fixed;inset:0;z-index:0;pointer-events:auto}.scene canvas{width:100%;height:100%;display:block}.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(2,8,6,.32),transparent 28%,rgba(2,8,6,.12) 62%,rgba(2,8,6,.72))}
+.top{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,4vw,56px);border-bottom:1px solid rgba(255,255,255,.07);background:rgba(3,12,8,.34);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:950;letter-spacing:.15em;font-size:13px}.brand-mark{display:grid;place-items:center;width:32px;height:32px;border:1px solid rgba(233,199,125,.55);border-radius:11px;color:var(--gold);font-size:17px}.brand small{display:block;font-size:9px;letter-spacing:.25em;color:var(--muted);font-weight:700}
+.nav{display:flex;align-items:center;gap:22px}.nav a{font-size:12px;color:#d3ded4;text-decoration:none}.nav a:hover{color:var(--gold)}.top-actions{display:flex;gap:8px;align-items:center}.pill,.icon-btn{border:1px solid var(--line);background:rgba(5,17,12,.66);color:var(--cream);border-radius:999px;padding:9px 13px;font-size:12px;backdrop-filter:blur(12px)}.icon-btn{width:40px;height:40px;padding:0;font-size:17px}
+.wrap{position:relative;z-index:2;width:min(1180px,100% - 36px);margin:auto}.hero{min-height:690px;display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,450px);gap:44px;align-items:center;padding:62px 0 48px}.hero-copy{max-width:640px}.eyebrow{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);font-weight:900}.hero h1{font:500 clamp(48px,6.8vw,86px)/.98 Georgia,serif;letter-spacing:-.055em;margin:18px 0 22px;max-width:690px}.hero h1 em{color:var(--gold);font-weight:400}.hero-copy>p{max-width:520px;color:#d0ddd3;font-size:16px}.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.primary,.secondary,.danger{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:13px;padding:12px 17px;font-weight:850;border:1px solid transparent}.primary{background:linear-gradient(135deg,#f2d99d,#c69d52);color:#172016;box-shadow:0 9px 26px rgba(198,157,82,.18)}.secondary{background:rgba(255,255,255,.075);border-color:var(--line);color:var(--cream)}.danger{background:rgba(189,71,80,.14);border-color:rgba(189,71,80,.5);color:#ffd7d9;font-size:12px;padding:8px 11px}.primary:hover{filter:brightness(1.06);transform:translateY(-1px)}.secondary:hover,.pill:hover{border-color:rgba(233,199,125,.5)}.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;color:#a9bcb0;font-size:11px}.trust span{display:flex;align-items:center;gap:7px}.trust b{color:var(--gold);font-size:14px}
+.panel{background:linear-gradient(145deg,rgba(16,40,29,.88),rgba(6,20,14,.88));border:1px solid var(--line);border-radius:25px;padding:25px;box-shadow:var(--shadow);backdrop-filter:blur(22px)}.panel h2{font:500 29px/1.1 Georgia,serif;margin:0 0 7px}.sub{font-size:12px;color:var(--muted);margin:0 0 18px}.field{display:grid;gap:7px;margin:12px 0;color:#dce8de;font-size:11px;font-weight:800;letter-spacing:.02em}.field input,.field select,.field textarea{width:100%;background:rgba(0,0,0,.24);border:1px solid var(--line);border-radius:12px;padding:12px 13px;color:#fff;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,199,125,.08)}.field select option{background:#10251a}.field textarea{resize:vertical;min-height:100px}.field input::placeholder,.field textarea::placeholder{color:#718b7c}
+.selector-label{font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:17px 0 9px}.choice-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.choice{min-height:66px;border:1px solid var(--line);background:rgba(255,255,255,.045);border-radius:12px;color:#e8eee8;padding:8px 5px;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.choice .emoji{font-size:21px;line-height:1}.choice.active{border-color:var(--gold);background:rgba(233,199,125,.13);box-shadow:inset 0 0 0 1px rgba(233,199,125,.2)}.choice:hover{border-color:rgba(233,199,125,.55)}.choice-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.choice-row .choice{min-height:56px}.form-foot{display:flex;align-items:center;gap:10px;margin-top:16px}.form-foot .primary{flex:1}.tiny{font-size:10px;color:var(--muted)}.error{color:#ffb8b8;font-size:12px;margin:10px 0 0}.section{padding:62px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 28px}.section-head h2{font:500 clamp(32px,4vw,48px)/1.05 Georgia,serif;margin:12px 0}.section-head p{color:#b7c9bd;font-size:14px}.steps,.feature-grid,.share-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.step,.feature,.share-card{background:rgba(8,27,19,.7);border:1px solid var(--line);border-radius:19px;padding:22px;backdrop-filter:blur(12px)}.step .number{font:italic 30px Georgia;color:var(--gold)}.step h3,.feature h3,.share-card h3{font:500 21px Georgia;margin:10px 0 7px}.step p,.feature p,.share-card p{font-size:12px;color:#adbf b0;color:#adbf b0}.feature-icon{font-size:26px}.feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ornament-showcase{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}.ornament-sample{display:grid;place-items:center;gap:5px;padding:12px 4px;border:1px solid var(--line);border-radius:13px;background:rgba(7,24,17,.72);font-size:24px}.ornament-sample small{font-size:9px;color:var(--muted);text-align:center}.tree-view{padding:35px 0 24px;min-height:calc(100vh - 80px)}.tree-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:20px}.tree-head h1{font:500 clamp(34px,5vw,58px)/1 Georgia,serif;margin:10px 0}.tree-head p{color:#b8cbbf;font-size:13px}.tree-actions{display:flex;gap:8px;flex-wrap:wrap}.tree-card{max-width:760px;margin:18px auto 0}.tree-status{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:#d5e3d9;font-size:11px;letter-spacing:.1em;font-weight:800;margin:14px 0}.dot{width:8px;height:8px;border-radius:50%;background:#73e0a4;box-shadow:0 0 15px #73e0a4}.status-chip{border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--gold)}.pagination{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px 0}.pagination button{border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;border-radius:10px;padding:8px 12px}.pagination button:disabled{opacity:.35;cursor:not-allowed}.page-label{font-size:11px;color:var(--muted)}.share-note{font-size:11px;color:var(--muted)}.footer{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.07);padding:28px 18px 34px;text-align:center;color:#879b8e;font-size:11px}.footer a{color:var(--gold);text-decoration:none}.footer-brand{font-weight:900;letter-spacing:.14em;color:#fff;margin-bottom:8px}.hidden{display:none!important}.modal-wrap{position:fixed;inset:0;z-index:12;background:rgba(0,0,0,.74);display:grid;place-items:center;padding:16px;backdrop-filter:blur(9px)}.modal{width:min(540px,100%);max-height:92vh;overflow:auto;position:relative}.modal-close{position:absolute;right:14px;top:13px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:#fff;border-radius:50%;width:34px;height:34px}.modal .panel{padding:26px}.modal h2{font:500 29px Georgia;margin:8px 42px 8px 0}.wish-text{white-space:pre-wrap;color:#fff;font:23px/1.45 Georgia,serif;margin:17px 0}.countdown{font:500 24px Georgia;color:var(--gold);margin:15px 0}.ornament-picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:10px 0 16px}.ornament-option{border:1px solid var(--line);background:rgba(255,255,255,.045);border-radius:12px;padding:9px 4px;color:#fff;display:grid;place-items:center;gap:3px;min-height:65px}.ornament-option span{font-size:24px}.ornament-option small{font-size:9px;color:var(--muted)}.ornament-option.active{border-color:var(--gold);background:rgba(233,199,125,.13)}.checkline{display:flex;align-items:flex-start;gap:9px;font-size:11px;color:#d3dfd6;margin:12px 0}.checkline input{accent-color:#d4ad66;margin-top:2px}.modal-actions{display:flex;gap:8px;margin-top:16px}.modal-actions>*{flex:1}.wish-row{display:flex;align-items:center;justify-content:space-between;gap:9px;border-bottom:1px solid var(--line);padding:10px 0;font-size:12px}.leader-row{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;padding:12px;border-bottom:1px solid var(--line)}.rank{color:var(--gold);font:italic 20px Georgia}.leader-row small{display:block;color:var(--muted);font-size:10px}.leader-count{color:var(--gold);font-weight:900;font-size:12px}.faq{max-width:760px;margin:auto}.faq details{border-bottom:1px solid var(--line);padding:15px 2px}.faq summary{cursor:pointer;font:500 18px Georgia}.faq details p{color:#b4c6ba;font-size:12px}.toast{position:fixed;z-index:20;bottom:20px;left:50%;transform:translateX(-50%);background:#183326;border:1px solid var(--line);padding:12px 17px;border-radius:13px;max-width:90vw;box-shadow:var(--shadow);font-size:12px}.loading{opacity:.55;pointer-events:none}button:disabled{opacity:.5;cursor:wait}button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:900px){.hero{grid-template-columns:1fr minmax(300px,410px);gap:20px}.nav{gap:12px}.nav a{font-size:11px}.ornament-showcase{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:720px){.nav{display:none}.wrap{width:calc(100% - 28px)}.hero{grid-template-columns:1fr;gap:22px;padding:42px 0 25px;min-height:auto}.hero-copy{max-width:560px}.hero h1{font-size:clamp(47px,12vw,68px)}.hero-copy>p{font-size:14px}.panel{padding:20px}.steps,.feature-grid,.share-grid{grid-template-columns:1fr}.section{padding:42px 0}.tree-head{display:block}.tree-actions{margin-top:15px}.tree-card{padding:19px}.tree-view{padding-top:25px}.ornament-picker{grid-template-columns:repeat(4,minmax(0,1fr))}.ornament-showcase{grid-template-columns:repeat(5,minmax(0,1fr))}.scene{opacity:.7}.veil{background:linear-gradient(180deg,rgba(2,8,6,.45),rgba(2,8,6,.25) 55%,rgba(2,8,6,.85))}}
+@media(max-width:420px){.top{padding:13px}.brand{font-size:11px}.brand-mark{width:29px;height:29px}.pill{padding:8px 10px}.choice-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.choice{font-size:9px;min-height:62px}.hero-ctas>*{flex:1}.panel h2{font-size:26px}.ornament-picker{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
-<body>
-<div class="app">
-<div class="scene" id="scene"></div><div class="vignette"></div>
-<header class="top"><a class="brand" href="https://vexoralabs.com.lk"><span>✦</span> VEXORA / CHRISTMAS</a><div class="top-actions"><button class="chip" id="langBtn">EN · සිං</button><button class="icon" id="ownerBtn" title="Owner moderation">⌑</button></div></header>
-<main class="content">
-<section class="intro"><div class="eyebrow">✧ A LITTLE MAGIC, MADE TO SHARE</div><h1 id="headline">Make Christmas a little more magical.</h1><p id="subhead">Build your own 3D Christmas tree and invite everyone to leave a wish. Every ornament holds a little memory.</p><div class="status hidden" id="treeStatus"><span class="dot"></span><span id="statusText">0 ORNAMENTS · WISHES WRAPPED</span></div></section>
-<section class="card" id="createCard"><h2 id="createTitle">Create your tree</h2><p class="muted" id="createDesc">Your own corner of Christmas, ready for wishes.</p><form id="createForm"><label class="field">Your name<input id="ownerName" maxlength="40" required placeholder="e.g. Shenol"></label><label class="field">Tree theme<select id="treeTheme"><option value="classic">Classic Emerald & Gold</option><option value="frost">Frozen Frost</option><option value="neon">Midnight Neon</option></select></label><label class="field">4-digit owner PIN<input id="ownerPinCreate" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="••••"></label><button class="primary" id="createSubmit">Create my tree ✧</button></form><p class="error" id="createError"></p></section>
-<section class="card hidden" id="treeCard"><h2 id="treeTitle">Your Christmas tree</h2><p class="muted" id="treeDesc">Hang a wish. Leave a little sparkle.</p><div class="status"><span class="dot"></span><span><b class="count" id="ornamentCount">0</b> ORNAMENTS · <span id="lockState">WISHES WRAPPED</span></span></div><div class="dock"><button class="primary" id="addBtn">＋ Hang an ornament</button><button class="secondary" id="shareBtn">↗ Share tree</button></div><p class="small" id="shareHint">Share this link with friends and family.</p></section>
-</main>
-<footer class="footer">Crafted with ❄ by <a href="https://vexoralabs.com.lk">Vexora Labs</a></footer>
-<div class="modal-wrap hidden" id="modalWrap"><section class="card modal" id="modalCard"><button class="close" id="closeModal">×</button><div id="modalContent"></div></section></div>
-<div class="toast hidden" id="toast"></div>
+<body data-bg="aurora">
+<div class="scene" id="scene"></div><div class="veil"></div>
+<header class="top">
+<a class="brand" href="/Christmas/"><span class="brand-mark">✦</span><span>VEXORA<small>CHRISTMAS WISH TREE</small></span></a>
+<nav class="nav"><a href="#how">How it works</a><a href="#features">Features</a><a href="#ornaments">Ornaments</a><a href="#faq">FAQ</a></nav>
+<div class="top-actions"><button class="pill" id="langBtn">EN · සිං</button><button class="icon-btn" id="leaderBtn" title="Leaderboard">🏆</button><button class="icon-btn hidden" id="ownerBtn" title="Tree settings">⚙</button></div>
+</header>
+
+<main id="homePage">
+<div class="wrap">
+<section class="hero">
+<div class="hero-copy">
+<div class="eyebrow">✧ A LITTLE MAGIC, MADE TO SHARE</div>
+<h1>Your tree.<br><em>Their little wishes.</em></h1>
+<p>Create a Christmas tree of your own, share one special link and let your favourite people fill its branches with kind words, memories and little surprises.</p>
+<div class="hero-ctas"><a class="primary" href="#createPanel">Create my tree <span>↗</span></a><a class="secondary" href="#how">See how it works</a></div>
+<div class="trust"><span><b>✦</b> Free to create</span><span><b>❄</b> No app needed</span><span><b>♡</b> Wishes open Dec 25</span></div>
 </div>
+<section class="panel" id="createPanel">
+<div class="eyebrow">✧ YOUR CHRISTMAS STARTS HERE</div><h2>Make it yours.</h2><p class="sub">Choose a name, a look and a little sparkle. You can change the design later.</p>
+<form id="createForm">
+<label class="field">NAME ON YOUR TREE<input id="ownerName" maxlength="40" required placeholder="Your name"></label>
+<div class="selector-label">01 · Choose your tree style</div><div class="choice-grid" id="styleChoices"></div>
+<div class="selector-label">02 · Pick a tree topper</div><div class="choice-row" id="topperChoices"></div>
+<div class="selector-label">03 · Choose a background</div><div class="choice-row" id="backgroundChoices"></div>
+<label class="field">PRIVATE 4-DIGIT OWNER PIN<input id="ownerPinCreate" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="Keep this PIN safe"></label>
+<div class="form-foot"><button class="primary" id="createSubmit" type="submit">Plant my tree ✧</button></div><p class="tiny">Your PIN protects tree settings and private wishes. Keep it somewhere safe.</p><p class="error" id="createError"></p>
+</form>
+</section>
+</section>
+
+<section class="section" id="how"><div class="section-head"><div class="eyebrow">THREE LITTLE STEPS</div><h2>One link. A whole lot of love.</h2><p>Turn a simple link into a tree filled with notes from the people who make your year special.</p></div>
+<div class="steps"><article class="step"><div class="number">01</div><h3>Make your tree</h3><p>Enter your name, choose one of eight tree styles, a topper and a winter background. Your tree is ready in seconds.</p></article><article class="step"><div class="number">02</div><h3>Share the magic</h3><p>Copy your personal link or send it through WhatsApp, Telegram, Messenger and any app you love.</p></article><article class="step"><div class="number">03</div><h3>Collect little wishes</h3><p>Friends pick an ornament, write a message and hang it on your tree. The wishes open on Christmas Day.</p></article></div>
+</section>
+<section class="section" id="features"><div class="section-head"><div class="eyebrow">MADE FOR THE MOMENTS THAT MATTER</div><h2>Little details. Big Christmas energy.</h2><p>Everything you need to collect the messages that make the season feel personal.</p></div>
+<div class="feature-grid">
+<article class="feature"><div class="feature-icon">🎄</div><h3>Your tree, your style</h3><p>Choose from eight tree looks, six toppers and six atmospheric backgrounds. Redecorate whenever you like.</p></article>
+<article class="feature"><div class="feature-icon">🔒</div><h3>A sealed surprise</h3><p>Wishes stay wrapped until December 25. See ornaments arrive without spoiling the messages.</p></article>
+<article class="feature"><div class="feature-icon">🎁</div><h3>20 hand-picked ornaments</h3><p>From a classic bauble to cocoa, reindeer and gingerbread houses, every wish gets its own little symbol.</p></article>
+<article class="feature"><div class="feature-icon">📚</div><h3>Room for everyone</h3><p>Your tree grows in pages of twelve ornaments, so the branches never run out of room for friends.</p></article>
+<article class="feature"><div class="feature-icon">🕊️</div><h3>Private by choice</h3><p>Send a wish anonymously or let everyone read it after opening day. You decide how public it should be.</p></article>
+<article class="feature"><div class="feature-icon">📱</div><h3>Share anywhere</h3><p>No app to install. Friends open your link in a browser on a phone, tablet or computer.</p></article>
+</div></section>
+<section class="section" id="ornaments"><div class="section-head"><div class="eyebrow">PICK YOUR LITTLE SYMBOL</div><h2>Twenty ways to say Merry Christmas.</h2><p>Every ornament carries a message. Pick the one that feels right.</p></div><div class="ornament-showcase" id="ornamentShowcase"></div></section>
+<section class="section" id="faq"><div class="section-head"><div class="eyebrow">A FEW THINGS YOU MIGHT WONDER</div><h2>Questions, answered.</h2></div><div class="faq">
+<details><summary>Is creating a VEXORA tree free?</summary><p>Yes. Creating a tree, sharing it and sending standard text wishes are free.</p></details>
+<details><summary>When can I read the wishes?</summary><p>Wishes stay sealed until December 25. The tree owner can unlock private messages with their owner PIN after opening day. Senders can always use their private wish receipt link.</p></details>
+<details><summary>Can I send a wish anonymously?</summary><p>Yes. Choose Hide my name before sending. Your name will appear as Anonymous.</p></details>
+<details><summary>Can other visitors read a wish?</summary><p>Only after Christmas Day, and only when the sender enabled Let others read it. Otherwise it remains private to the sender and tree owner.</p></details>
+<details><summary>How many wishes can my tree receive?</summary><p>There is no small fixed cap. Ornaments are arranged in pages of twelve as your tree fills up.</p></details>
+<details><summary>Can I change my tree after creating it?</summary><p>Yes. Use Tree settings and your private owner PIN to change the name, tree style, topper, background or pause new wishes.</p></details>
+<details><summary>Do friends need an account or app?</summary><p>No. Friends can open your tree and send a wish directly from their browser.</p></details>
+</div></section>
+</div>
+</main>
+
+<main id="treePage" class="hidden">
+<div class="wrap tree-view">
+<div class="tree-head"><div><div class="eyebrow">✧ A TREE FULL OF LITTLE SURPRISES</div><h1 id="treeTitle">Your Christmas tree</h1><p id="treeDesc">Leave a little sparkle. Hang a wish.</p><div class="tree-status"><span class="dot"></span><span id="treeCount">0 ORNAMENTS</span><span class="status-chip" id="treeLock">WISHES WRAPPED</span><span class="status-chip" id="treeAccepting">ACCEPTING WISHES</span></div></div><div class="tree-actions"><button class="primary" id="addBtn">＋ Leave a wish</button><button class="secondary" id="shareBtn">↗ Share my tree</button></div></div>
+<section class="panel tree-card"><div class="eyebrow">✧ THE ORNAMENTS</div><h2>Every little wish belongs here.</h2><p class="sub" id="treeHint">Tap an ornament to see what is waiting inside.</p><div class="pagination"><button id="prevPage">← Previous</button><span class="page-label" id="pageLabel">Page 1 of 1</span><button id="nextPage">Next →</button></div><p class="share-note">Share your tree link with friends and family. Each person can leave a little message.</p></section>
+</div>
+</main>
+
+<section class="section hidden" id="leaderSection"><div class="wrap"><div class="section-head"><div class="eyebrow">THE TREES ARE GLOWING</div><h2>Christmas leaderboard.</h2><p>Celebrating trees with the most wishes collected.</p></div><div class="panel" id="leaderList"><p class="sub">Loading the leaderboard…</p></div></div></section>
+<footer class="footer"><div class="footer-brand">✦ VEXORA LABS</div>Made with a little Christmas magic. <a href="https://vexoralabs.com.lk">VEXORA LABS</a></footer>
+
+<div class="modal-wrap hidden" id="modalWrap"><section class="modal panel"><button class="modal-close" id="closeModal">×</button><div id="modalContent"></div></section></div>
+<div class="toast hidden" id="toast"></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
@@ -34,59 +105,220 @@ const db=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const slug=params.get('tree');
-let tree=null,ornaments=[],lang='en',scene,camera,renderer,controls,treeGroup,ornamentMeshes=[],raycaster,mouse,animId,channel;
-const palette=['#e84d63','#f2cb72','#45b88a','#69a7d7','#c9a5ec','#f7f1df'];
-const themeColors={classic:{leaf:0x0b6847,accent:0xe6bd62},frost:{leaf:0x6ca9aa,accent:0xdaf4f3},neon:{leaf:0x164d4f,accent:0x9e7bff}};
-const text={en:{create:'Create your tree',createDesc:'Your own corner of Christmas, ready for wishes.',name:'Your name',theme:'Tree theme',pinLabel:'4-digit owner PIN',createAction:'Create my tree ✧',headline:'Make Christmas a little more magical.',subhead:'Build your own 3D Christmas tree and invite everyone to leave a wish. Every ornament holds a little memory.',treeDesc:'Hang a wish. Leave a little sparkle.',hang:'Hang an ornament',share:'↗ Share tree',shareHint:'Share this link with friends and family.',sender:'Sender name',wish:'Your Christmas wish',pin:'4-digit owner PIN',owner:'Owner moderation',delete:'Delete ornament',locked:'This wish is wrapped until Christmas Day.',unlocks:'Unlocks on December 25th!',bad:'Please complete all fields. The PIN must contain 4 digits.',limit:'You can add up to 2 ornaments from this browser.',offline:'Could not connect to Supabase. Please refresh and try again.'},si:{create:'ඔබේ නත්තල් ගස සාදන්න',createDesc:'පැතුම් එක් කිරීමට සූදානම් ඔබේම නත්තල් අවකාශය.',name:'ඔබේ නම',theme:'ගසේ තේමාව',pinLabel:'අංක 4ක හිමිකරු PIN',createAction:'මගේ ගස සාදන්න ✧',headline:'නත්තල තවත් මායාකාරී කරමු.',subhead:'ඔබේම 3D නත්තල් ගස සාදා මිතුරන්ට පැතුම් එක් කිරීමට ආරාධනා කරන්න. සෑම සැරසිල්ලකම පුංචි මතකයක් ඇත.',treeDesc:'පැතුමක් එල්ලන්න. පුංචි ආලෝකයක් එක් කරන්න.',hang:'සැරසිල්ලක් එල්ලන්න',share:'↗ ගස බෙදාගන්න',shareHint:'මෙම සබැඳිය මිතුරන් සහ පවුලේ අය සමඟ බෙදාගන්න.',sender:'යවන්නාගේ නම',wish:'ඔබේ නත්තල් පැතුම',pin:'අංක 4ක හිමිකරු PIN',owner:'හිමිකරුගේ පාලනය',delete:'සැරසිල්ල මකන්න',locked:'මෙම පැතුම නත්තල් දිනය තෙක් වසා ඇත.',unlocks:'දෙසැම්බර් 25 වනදා විවෘත වේ!',bad:'සියලු තොරතුරු පුරවන්න. PIN අංක 4ක් විය යුතුයි.',limit:'මෙම browser එකෙන් සැරසිලි 2ක් පමණක් එක් කළ හැක.',offline:'Supabase සම්බන්ධතාවයේ ගැටලුවක්. නැවත උත්සාහ කරන්න.'}};
-const slugify=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,42)||'christmas-friend';
-function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3200)}
-function readLocal(key){try{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?value:[]}catch{return[]}}
-function writeLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}}
-function syncLocalOrnaments(){if(!slug)return;const key='vexora-ornaments-'+slug,valid=new Set(ornaments.map(o=>o.id));writeLocal(key,readLocal(key).filter(id=>valid.has(id)))}
+const styles=[
+ {id:'classic',name:'Classic',emoji:'🎄',leaf:0x0d6945,accent:0xeac56e},
+ {id:'frost',name:'Frost',emoji:'❄️',leaf:0x78b9c4,accent:0xe8f8ff},
+ {id:'neon',name:'Neon',emoji:'💜',leaf:0x164e59,accent:0x9e7bff},
+ {id:'alpine',name:'Alpine',emoji:'🌲',leaf:0x285e3e,accent:0xd6e5bc},
+ {id:'candy',name:'Candy',emoji:'🍬',leaf:0x9c3048,accent:0xffd6dc},
+ {id:'rose',name:'Rose',emoji:'🌹',leaf:0x80506c,accent:0xf5bfd7},
+ {id:'aurora',name:'Aurora',emoji:'🌌',leaf:0x14685e,accent:0x78f0cf},
+ {id:'golden',name:'Golden',emoji:'✨',leaf:0x78602e,accent:0xffdf8d}
+];
+const toppers=[
+ {id:'star',name:'Star',emoji:'⭐'},{id:'angel',name:'Angel',emoji:'👼'},{id:'bow',name:'Bow',emoji:'🎀'},
+ {id:'snowflake',name:'Snowflake',emoji:'❄️'},{id:'santa',name:'Santa',emoji:'🎅'},{id:'bell',name:'Bell',emoji:'🔔'}
+];
+const backgrounds=[
+ {id:'aurora',name:'Aurora',emoji:'🌌'},{id:'snowy-village',name:'Snow village',emoji:'🏘️'},
+ {id:'fireplace',name:'Fireplace',emoji:'🔥'},{id:'candyland',name:'Candyland',emoji:'🍭'},
+ {id:'midnight',name:'Midnight',emoji:'🌙'},{id:'forest',name:'Winter forest',emoji:'🌲'}
+];
+const catalog=[
+ ['bauble','Red bauble','🔴'],['blue_bauble','Blue bauble','🔵'],['bell','Bell','🔔'],['candy_cane','Candy cane','🍭'],
+ ['snowflake','Snowflake','❄️'],['gingerbread','Gingerbread','🍪'],['snowman','Snowman','⛄'],['santa','Santa','🎅'],
+ ['reindeer','Reindeer','🦌'],['penguin','Penguin','🐧'],['stocking','Stocking','🧦'],['gift','Gift','🎁'],
+ ['envelope','Envelope','💌'],['mittens','Mittens','🧤'],['bow','Bow','🎀'],['holly','Holly','🌿'],
+ ['pinecone','Pinecone','🌰'],['gingerbread_house','Gingerbread house','🏠'],['cocoa','Cocoa','☕'],['rocking_horse','Rocking horse','🧸']
+];
+const colors=['#e84d63','#f2cb72','#45b88a','#69a7d7','#c9a5ec','#f7f1df'];
+let selectedStyle='classic',selectedTopper='star',selectedBackground='aurora';
+let tree=null,ornaments=[],page=1,pages=1,total=0,ownerPin=null,ownerMode=false,channel=null;
+let scene,camera,renderer,controls,treeGroup,ornamentSprites=[],raycaster,mouse,animationFrame;
+const paramsOwnerToken='vexora-wish-token-';
+function toast(message){$('toast').textContent=message;$('toast').classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.add('hidden'),3300)}
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function slugify(value){return value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,42)||'christmas-friend'}
+function selectedButtons(list,selected){return list.map(item=>'<button type="button" class="choice '+(item.id===selected?'active':'')+'" data-choice="'+item.id+'"><span class="emoji">'+item.emoji+'</span>'+item.name+'</button>').join('')}
+function mountChoices(){
+ $('styleChoices').innerHTML=selectedButtons(styles,selectedStyle);
+ $('topperChoices').innerHTML=selectedButtons(toppers,selectedTopper);
+ $('backgroundChoices').innerHTML=selectedButtons(backgrounds,selectedBackground);
+ document.querySelectorAll('[data-choice]').forEach(btn=>btn.addEventListener('click',()=>{
+  const id=btn.dataset.choice;
+  if(styles.some(x=>x.id===id))selectedStyle=id;
+  if(toppers.some(x=>x.id===id))selectedTopper=id;
+  if(backgrounds.some(x=>x.id===id))selectedBackground=id;
+  mountChoices();renderTree();
+ }));
+ $('ornamentShowcase').innerHTML=catalog.map(x=>'<div class="ornament-sample"><span>'+x[2]+'</span><small>'+x[1]+'</small></div>').join('');
+}
+function setBackground(id){document.body.dataset.bg=id||'aurora'}
+function spriteTexture(emoji,color){
+ const c=document.createElement('canvas');c.width=128;c.height=128;const ctx=c.getContext('2d');
+ const g=ctx.createRadialGradient(45,35,5,64,64,65);g.addColorStop(0,'#fff8e7');g.addColorStop(.25,color||'#d6ae63');g.addColorStop(1,'#402b1d');
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(64,64,53,0,Math.PI*2);ctx.fill();ctx.font='66px "Apple Color Emoji","Segoe UI Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(emoji,64,67);
+ const texture=new THREE.CanvasTexture(c);texture.colorSpace=THREE.SRGBColorSpace;return texture;
+}
+function makeSprite(emoji,color,x,y,z,size){
+ const material=new THREE.SpriteMaterial({map:spriteTexture(emoji,color),transparent:true,depthWrite:false});
+ const sprite=new THREE.Sprite(material);sprite.position.set(x,y,z);sprite.scale.set(size,size,1);sprite.userData.ornament=null;treeGroup.add(sprite);return sprite;
+}
 function init3D(){
- const host=$('scene');scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x06120f,.055);
- camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100);camera.position.set(0,2.9,9.5);
- renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;host.appendChild(renderer.domElement);
- controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.enablePan=false;controls.minDistance=6;controls.maxDistance=14;controls.maxPolarAngle=Math.PI*.78;controls.autoRotate=true;controls.autoRotateSpeed=.45;
- scene.add(new THREE.AmbientLight(0xc8e9d8,1.4));const key=new THREE.PointLight(0xffd58b,70,30);key.position.set(3,6,5);scene.add(key);const fill=new THREE.PointLight(0x75d6bd,45,25);fill.position.set(-5,3,-3);scene.add(fill);
- treeGroup=new THREE.Group();scene.add(treeGroup);const ground=new THREE.Mesh(new THREE.CircleGeometry(4,64),new THREE.MeshStandardMaterial({color:0x0a2018,roughness:1,transparent:true,opacity:.75}));ground.rotation.x=-Math.PI/2;ground.position.y=-.05;scene.add(ground);
- const snowGeo=new THREE.BufferGeometry(),n=850,positions=new Float32Array(n*3);for(let i=0;i<n;i++){positions[i*3]=(Math.random()-.5)*18;positions[i*3+1]=Math.random()*10;positions[i*3+2]=(Math.random()-.5)*12}snowGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xe5f4ed,size:.035,transparent:true,opacity:.75}));scene.add(snow);scene.userData.snow=snow;
- raycaster=new THREE.Raycaster();mouse=new THREE.Vector2();renderer.domElement.addEventListener('pointerdown',onSceneClick);addEventListener('resize',resize3D);renderTree();
- const animate=()=>{animId=requestAnimationFrame(animate);controls.update();scene.userData.snow.rotation.y+=.00035;renderer.render(scene,camera)};animate();
+ const host=$('scene');scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x07140f,.05);
+ camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100);camera.position.set(0,2.7,9.3);
+ renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;host.appendChild(renderer.domElement);
+ controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.enablePan=false;controls.minDistance=6;controls.maxDistance=14;controls.maxPolarAngle=Math.PI*.78;controls.autoRotate=true;controls.autoRotateSpeed=.32;
+ scene.add(new THREE.AmbientLight(0xd8f4df,1.45));
+ const key=new THREE.PointLight(0xffd58b,75,30);key.position.set(3,6,5);scene.add(key);
+ const fill=new THREE.PointLight(0x75d6bd,48,25);fill.position.set(-5,3,-3);scene.add(fill);
+ treeGroup=new THREE.Group();scene.add(treeGroup);
+ const ground=new THREE.Mesh(new THREE.CircleGeometry(4,64),new THREE.MeshStandardMaterial({color:0x0a2018,roughness:1,transparent:true,opacity:.52}));ground.rotation.x=-Math.PI/2;ground.position.y=-.08;scene.add(ground);
+ const snowGeo=new THREE.BufferGeometry(),n=760,positions=new Float32Array(n*3);
+ for(let i=0;i<n;i++){positions[i*3]=(Math.random()-.5)*18;positions[i*3+1]=Math.random()*10;positions[i*3+2]=(Math.random()-.5)*12}
+ snowGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));
+ const snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xe8f5ef,size:.035,transparent:true,opacity:.68}));scene.add(snow);scene.userData.snow=snow;
+ raycaster=new THREE.Raycaster();mouse=new THREE.Vector2();renderer.domElement.addEventListener('pointerdown',onSceneClick);
+ addEventListener('resize',resize3D);renderTree();
+ const animate=()=>{animationFrame=requestAnimationFrame(animate);controls.update();scene.userData.snow.rotation.y+=.0003;renderer.render(scene,camera)};animate();
 }
 function resize3D(){if(!renderer)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2))}
 function renderTree(){
  if(!treeGroup)return;
- while(treeGroup.children.length) {const o=treeGroup.children.pop();o.geometry?.dispose();if(o.material?.dispose)o.material.dispose()}
- const colors=themeColors[tree?.tree_theme||$('treeTheme').value]||themeColors.classic;
- const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22,.3,.8,12),new THREE.MeshStandardMaterial({color:0x704528,roughness:.9}));trunk.position.y=.35;treeGroup.add(trunk);
- [[1.05,1.65,.95],[.8,1.35,1.65],[.53,1.05,2.3]].forEach(([r,h,y],i)=>{const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,32,1),new THREE.MeshStandardMaterial({color:colors.leaf,roughness:.78,metalness:.05}));m.position.y=y;treeGroup.add(m)});
- const star=new THREE.Mesh(new THREE.IcosahedronGeometry(.24,1),new THREE.MeshStandardMaterial({color:colors.accent,metalness:.65,roughness:.22,emissive:colors.accent,emissiveIntensity:.35}));star.position.y=3.48;treeGroup.add(star);
- for(let i=0;i<65;i++){const a=i*2.399,r=.25+(i%17)*.047,y=.55+(i%17)*.17;const light=new THREE.Mesh(new THREE.SphereGeometry(.035,8,8),new THREE.MeshBasicMaterial({color:i%3===0?0xffd778:0xd7f5e5}));light.position.set(Math.cos(a)*r,y,Math.sin(a)*r);treeGroup.add(light)}
- ornamentMeshes=[];
- ornaments.forEach(o=>{const y=.55+Number(o.pos_height)*3.05,a=Number(o.pos_angle),r=.28+(1-Number(o.pos_height))*.72;const geo=o.ornament_type==='star'?new THREE.OctahedronGeometry(.14):o.ornament_type==='gift'?new THREE.BoxGeometry(.2,.2,.2):new THREE.SphereGeometry(.13,18,14);const mat=new THREE.MeshStandardMaterial({color:o.color_hex||'#f2cb72',metalness:.55,roughness:.24,emissive:o.color_hex||'#f2cb72',emissiveIntensity:.12});const mesh=new THREE.Mesh(geo,mat);mesh.position.set(Math.cos(a)*r,y,Math.sin(a)*r);mesh.userData.ornament=o;treeGroup.add(mesh);ornamentMeshes.push(mesh)});
+ while(treeGroup.children.length){const obj=treeGroup.children[0];treeGroup.remove(obj);if(obj.geometry)obj.geometry.dispose();if(obj.material){if(Array.isArray(obj.material))obj.material.forEach(m=>m.dispose());else obj.material.dispose()}}
+ const themeId=tree?.tree_theme||selectedStyle;const theme=styles.find(x=>x.id===themeId)||styles[0];
+ const topperId=tree?.tree_topper||selectedTopper;const topper=toppers.find(x=>x.id===topperId)||toppers[0];
+ const leafMat=new THREE.MeshStandardMaterial({color:theme.leaf,roughness:.78,metalness:.06});
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.2,.29,.82,14),new THREE.MeshStandardMaterial({color:0x71492d,roughness:.95}));trunk.position.y=.35;treeGroup.add(trunk);
+ [[1.08,1.65,.98],[.88,1.5,1.72],[.65,1.3,2.4],[.42,.95,3.02]].forEach(v=>{const cone=new THREE.Mesh(new THREE.ConeGeometry(v[0],v[1],32,1),leafMat.clone());cone.position.y=v[2];treeGroup.add(cone)});
+ const topSprite=makeSprite(topper.emoji,'#eac56e',0,3.73,0,.62);topSprite.material.depthTest=false;
+ const starMat=new THREE.MeshStandardMaterial({color:theme.accent,emissive:theme.accent,emissiveIntensity:.25,metalness:.7,roughness:.2});
+ for(let i=0;i<78;i++){const a=i*2.399,r=.23+(i%19)*.043,y=.55+(i%19)*.165;const bulb=new THREE.Mesh(new THREE.SphereGeometry(.035,8,8),new THREE.MeshBasicMaterial({color:i%3===0?theme.accent:0xe4f5e8}));bulb.position.set(Math.cos(a)*r,y,Math.sin(a)*r);treeGroup.add(bulb)}
+ ornamentSprites=[];
+ if(!slug||!ornaments.length){for(let i=0;i<17;i++){const a=i*2.4,r=.35+(i%6)*.12,y=.75+(i%7)*.36;makeSprite(['🔴','🔔','🎁','❄️','🎀'][i%5],colors[i%colors.length],Math.cos(a)*r,y,Math.sin(a)*r,.3)}}
+ ornaments.forEach(o=>{
+  const entry=catalog.find(x=>x[0]===o.ornament_type)||catalog[0];
+  const y=.58+Number(o.pos_height)*3.02,a=Number(o.pos_angle),r=.27+(1-Number(o.pos_height))*.75;
+  const sp=makeSprite(entry[2],o.color_hex,Math.cos(a)*r,y,Math.sin(a)*r,.38);sp.userData.ornament=o;ornamentSprites.push(sp);
+ });
 }
-function onSceneClick(e){const r=renderer.domElement.getBoundingClientRect();mouse.x=((e.clientX-r.left)/r.width)*2-1;mouse.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(mouse,camera);const hits=raycaster.intersectObjects(ornamentMeshes);if(hits.length)showWish(hits[0].object.userData.ornament)}
-function updateUI(){
- $('createCard').classList.toggle('hidden',!!slug);$('treeCard').classList.toggle('hidden',!slug);$('treeStatus').classList.toggle('hidden',!slug);
- if(tree){$('headline').textContent=lang==='si'?tree.owner_name+'ගේ නත්තල් ගස':tree.owner_name+'’s Christmas Tree';$('subhead').textContent=text[lang].treeDesc;$('treeTitle').textContent=lang==='si'?tree.owner_name+'ගේ නත්තල් ගස':tree.owner_name+'’s Christmas tree';$('ornamentCount').textContent=ornaments.length;const unlocked=Boolean(tree.unlocked),state=lang==='si'?(unlocked?'පැතුම් විවෘතයි':'පැතුම් වසා ඇත'):(unlocked?'WISHES UNLOCKED':'WISHES WRAPPED');$('lockState').textContent=state.toUpperCase();$('statusText').textContent=ornaments.length+(lang==='si'?' සැරසිලි · ':' ORNAMENTS · ')+state.toUpperCase();renderTree()}
+function onSceneClick(e){
+ const rect=renderer.domElement.getBoundingClientRect();mouse.x=((e.clientX-rect.left)/rect.width)*2-1;mouse.y=-((e.clientY-rect.top)/rect.height)*2+1;
+ raycaster.setFromCamera(mouse,camera);const hits=raycaster.intersectObjects(ornamentSprites);
+ if(hits.length&&hits[0].object.userData.ornament)showWish(hits[0].object.userData.ornament);
 }
-async function loadTree(){if(!slug)return;try{const {data,error}=await db.rpc('get_tree_with_ornaments',{p_slug:slug,p_preview:false});if(error)throw error;if(!data?.tree){toast('Tree not found.');$('treeTitle').textContent='Tree not found';$('treeDesc').textContent='Check the shared link and try again.';return}tree=data.tree;tree.unlocked=Boolean(data.unlocked);ornaments=data.ornaments||[];syncLocalOrnaments();$('addBtn').disabled=false;$('shareBtn').disabled=false;$('ownerBtn').disabled=false;updateUI();channel=db.channel('tree:'+tree.id+':ornaments').on('broadcast',{event:'ornament_changed'},async()=>{try{const {data:d,error:e}=await db.rpc('get_tree_with_ornaments',{p_slug:slug,p_preview:false});if(!e&&d?.tree){tree.unlocked=Boolean(d.unlocked);ornaments=d.ornaments||[];syncLocalOrnaments();updateUI()}}catch(err){console.warn('Realtime refresh failed',err)}}).subscribe()}catch(error){console.error(error);toast(text[lang].offline)}}
-$('createForm').addEventListener('submit',async e=>{e.preventDefault();$('createError').textContent='';const name=$('ownerName').value.trim(),pin=$('ownerPinCreate').value,theme=$('treeTheme').value;if(!name||!/^[0-9]{4}$/.test(pin)){$('createError').textContent=text[lang].bad;return}const btn=$('createSubmit');btn.disabled=true;btn.textContent='Creating…';const newSlug=slugify(name)+'-'+Math.floor(1000+Math.random()*9000);const {error}=await db.rpc('create_tree_with_pin',{p_slug:newSlug,p_owner_name:name.slice(0,40),p_tree_theme:theme,p_pin:pin});btn.disabled=false;btn.textContent='Create my tree ✧';if(error){$('createError').textContent=error.message;return}location.href='/Christmas/?tree='+encodeURIComponent(newSlug)});
 function openModal(content){$('modalContent').innerHTML=content;$('modalWrap').classList.remove('hidden')}
-let countdownTimer=null;function closeModal(){if(countdownTimer)clearInterval(countdownTimer);countdownTimer=null;$('modalWrap').classList.add('hidden')}
+function closeModal(){$('modalWrap').classList.add('hidden')}
 $('closeModal').onclick=closeModal;$('modalWrap').addEventListener('click',e=>{if(e.target===$('modalWrap'))closeModal()});
-function showWish(o){const unlocked=Boolean(tree?.unlocked)&&o.message!=='LOCKED';openModal('<div class="eyebrow">✧ A LITTLE CHRISTMAS WISH</div><h2 style="font:500 30px Georgia;margin:14px 0 4px">'+escapeHtml(o.sender_name)+'</h2>'+(unlocked?'<p class="wish">'+escapeHtml(o.message)+'</p>':'<p class="muted">'+text[lang].locked+'</p><div class="countdown" id="countdown">…</div><p class="small">'+text[lang].unlocks+'</p>'));if(!unlocked){const tick=()=>{const d=Math.max(0,new Date('2026-12-25T00:00:00Z').getTime()-Date.now());const days=Math.floor(d/86400000),hours=Math.floor(d%86400000/3600000),mins=Math.floor(d%3600000/60000),secs=Math.floor(d%60000/1000);const el=$('countdown');if(el)el.textContent=days+'d '+hours+'h '+mins+'m '+secs+'s'};tick();countdownTimer=setInterval(tick,1000)}}
-function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('addBtn').onclick=()=>{const key='vexora-ornaments-'+slug,used=readLocal(key);if(used.length>=2){toast(text[lang].limit);return}openModal('<div class="eyebrow">✧ MAKE IT YOURS</div><h2 style="font:500 28px Georgia">Hang an ornament</h2><form id="wishForm"><label class="field">'+text[lang].sender+'<input name="sender" maxlength="40" required placeholder="Your name"></label><label class="field">Ornament<select name="type"><option value="bauble">Glossy bauble</option><option value="star">Golden star</option><option value="gift">Gift box</option><option value="candy">Candy cane</option><option value="bell">Golden bell</option><option value="snowflake">Crystal snowflake</option></select></label><label class="field">Colour<select name="color">'+palette.map(c=>'<option value="'+c+'">'+c+'</option>').join('')+'</select></label><label class="field">'+text[lang].wish+'<textarea name="message" maxlength="300" rows="4" required></textarea></label><button class="primary">Hang this ornament ✧</button></form>');$('wishForm').onsubmit=sendWish};
-async function sendWish(e){e.preventDefault();const f=new FormData(e.target),key='vexora-ornaments-'+slug,used=readLocal(key);if(used.length>=2){toast(text[lang].limit);return}const type=f.get('type'),color=f.get('color'),sender=f.get('sender').trim(),message=f.get('message').trim();if(!sender||!message)return;const pos={angle:Math.random()*Math.PI*2,height:.12+Math.random()*.78};const {data,error}=await db.from('ornaments').insert({tree_id:tree.id,ornament_type:type,color_hex:color,pos_angle:pos.angle,pos_height:pos.height,sender_name:sender,message:message.slice(0,300),music_track:'silent'}).select('id,tree_id,ornament_type,color_hex,pos_angle,pos_height,sender_name,music_track,created_at').single();if(error){toast(error.message);return}writeLocal(key,[...used,data.id]);closeModal();toast('Your ornament is on the tree ✧');const {data:d}=await db.rpc('get_tree_with_ornaments',{p_slug:slug,p_preview:false});if(d?.tree){tree.unlocked=Boolean(d.unlocked);ornaments=d.ornaments||[];syncLocalOrnaments();updateUI()}}
-$('shareBtn').onclick=async()=>{const url=location.origin+'/Christmas/?tree='+encodeURIComponent(slug);try{if(navigator.share){await navigator.share({title:tree?.owner_name+'’s Christmas tree',text:'Leave a Christmas wish on this tree.',url});return}await navigator.clipboard.writeText(url);toast('Tree link copied. Share the magic!')}catch(error){if(error?.name==='AbortError')return;try{await navigator.clipboard.writeText(url);toast('Tree link copied. Share the magic!')}catch{prompt('Copy your tree link:',url)}}};
-$('ownerBtn').onclick=()=>{if(!slug){toast('Create a tree first.');return}openModal('<div class="eyebrow">✧ TREE OWNER</div><h2 style="font:500 28px Georgia">'+text[lang].owner+'</h2><label class="field">'+text[lang].pin+'<input id="moderatorPin" type="password" inputmode="numeric" maxlength="4"></label><div class="ornament-list">'+ornaments.map(o=>'<div class="ornament-row"><span>'+escapeHtml(o.sender_name)+' · '+escapeHtml(o.ornament_type)+'</span><button class="danger" data-delete="'+o.id+'">'+text[lang].delete+'</button></div>').join('')+'</div><p class="small">Wish text remains private until Christmas Day.</p>');$('modalContent').querySelectorAll('[data-delete]').forEach(btn=>btn.onclick=()=>deleteWish(btn.dataset.delete))};
-async function deleteWish(id){const pin=$('moderatorPin')?.value||'';if(!/^[0-9]{4}$/.test(pin)){toast('Enter your 4-digit PIN.');return}const {data,error}=await db.rpc('delete_ornament_with_pin',{p_ornament_id:id,p_slug:slug,p_pin:pin});if(error||!data){toast(error?.message||'Incorrect PIN or deletion blocked.');return}const key='vexora-ornaments-'+slug;writeLocal(key,readLocal(key).filter(item=>item!==id));const {data:d}=await db.rpc('get_tree_with_ornaments',{p_slug:slug,p_preview:false});if(d?.tree){tree.unlocked=Boolean(d.unlocked);ornaments=d.ornaments||[];syncLocalOrnaments();updateUI()}$('ownerBtn').click();toast('Ornament deleted.')}
-function applyLanguage(){const t=text[lang],fields=$('createForm').querySelectorAll('.field');$('langBtn').textContent=lang==='en'?'EN · සිං':'සිං · EN';$('headline').textContent=t.headline;$('subhead').textContent=t.subhead;$('createTitle').textContent=t.create;$('createDesc').textContent=t.createDesc;fields[0].firstChild.textContent=t.name;fields[1].firstChild.textContent=t.theme;fields[2].firstChild.textContent=t.pinLabel;$('createSubmit').textContent=t.createAction;$('treeDesc').textContent=t.treeDesc;$('addBtn').textContent='＋ '+t.hang;$('shareBtn').textContent=t.share;$('shareHint').textContent=t.shareHint;if(tree)updateUI()}
-$('langBtn').onclick=()=>{lang=lang==='en'?'si':'en';applyLanguage()};
-addEventListener('beforeunload',()=>{if(channel)db.removeChannel(channel);if(animId)cancelAnimationFrame(animId)});
-$('treeTheme').addEventListener('change',()=>renderTree());
-try{init3D()}catch(error){console.error('3D scene could not start',error);toast('3D view is unavailable in this browser, but tree features may still work.')}if(slug){$('createCard').classList.add('hidden');$('treeCard').classList.remove('hidden');$('treeStatus').classList.remove('hidden');$('treeTitle').textContent='Loading your tree…';$('treeDesc').textContent='Connecting to the Christmas tree…';$('addBtn').disabled=true;$('shareBtn').disabled=true;$('ownerBtn').disabled=true;loadTree()}
+function showWish(o){
+ const localToken=localStorage.getItem(paramsOwnerToken+o.id);
+ const isLocked=o.message==='LOCKED';
+ const content='<div class="eyebrow">✧ A LITTLE CHRISTMAS WISH</div><h2>'+escapeHtml(o.sender_name||'A friend')+'</h2>'+
+  (isLocked?'<p class="sub">This little message is wrapped until Christmas Day.</p><div class="countdown" id="wishCountdown">…</div><p class="tiny">The surprise opens on December 25.</p>':
+   '<p class="wish-text">'+escapeHtml(o.message)+'</p>')+
+  '<div class="modal-actions"><button class="secondary" id="reportWish">Report</button><button class="primary" id="wishClose">Lovely ✧</button></div>';
+ openModal(content);$('wishClose').onclick=closeModal;$('reportWish').onclick=()=>reportWish(o.id);
+ if(isLocked){
+  const tick=()=>{const d=Math.max(0,new Date('2026-12-25T00:00:00Z').getTime()-Date.now());const el=$('wishCountdown');if(el)el.textContent=Math.floor(d/86400000)+'d '+Math.floor(d%86400000/3600000)+'h '+Math.floor(d%3600000/60000)+'m '+Math.floor(d%60000/1000)+'s'};
+  tick();clearInterval(showWish.timer);showWish.timer=setInterval(tick,1000);
+ }
+ if(localToken){db.rpc('get_sender_wish',{p_ornament_id:o.id,p_sender_token:localToken}).then(({data})=>{if(data?.message){openModal('<div class="eyebrow">✧ YOUR PRIVATE WISH RECEIPT</div><h2>Your message is safe.</h2><p class="wish-text">'+escapeHtml(data.message)+'</p><p class="tiny">Only this private receipt link can open your wish before Christmas.</p><button class="primary" id="receiptClose">Close</button>');$('receiptClose').onclick=closeModal}})}
+}
+async function loadTree(nextPage=1,pin=ownerPin){
+ if(!slug)return;
+ try{
+  const {data,error}=await db.rpc('get_tree_page',{p_slug:slug,p_page:nextPage,p_owner_pin:pin});
+  if(error)throw error;
+  if(!data?.tree){toast('This tree could not be found.');return}
+  tree=data.tree;ornaments=data.ornaments||[];page=data.page||1;pages=data.pages||1;total=data.total||0;ownerMode=Boolean(data.is_owner);ownerPin=ownerMode?pin:null;
+  $('homePage').classList.add('hidden');$('treePage').classList.remove('hidden');$('ownerBtn').classList.remove('hidden');$('leaderSection').classList.add('hidden');
+  $('treeTitle').textContent=tree.owner_name+'’s Christmas tree';$('treeDesc').textContent='Leave a little sparkle. Hang a wish for '+tree.owner_name+'.';
+  $('treeCount').textContent=total+' ORNAMENTS';$('treeLock').textContent=data.unlocked?'WISHES OPEN':'WISHES WRAPPED';
+  $('treeAccepting').textContent=tree.accepting_wishes?'ACCEPTING WISHES':'WISHES PAUSED';
+  $('addBtn').disabled=!tree.accepting_wishes;$('pageLabel').textContent='Page '+page+' of '+pages;
+  $('prevPage').disabled=page<=1;$('nextPage').disabled=page>=pages;
+  $('treeHint').textContent=ownerMode?'Owner view unlocked. Tap an ornament to read its message.':'Tap an ornament to see what is waiting inside.';
+  setBackground(tree.tree_background);renderTree();
+  if(!channel){channel=db.channel('tree:'+tree.id+':ornaments').on('broadcast',{event:'ornament_changed'},()=>loadTree(page,ownerPin)).subscribe()}
+ }catch(error){console.error(error);toast('Could not load this tree. Refresh and try again.')}
+}
+async function createTree(e){
+ e.preventDefault();$('createError').textContent='';
+ const name=$('ownerName').value.trim(),pin=$('ownerPinCreate').value;
+ if(!name||!/^[0-9]{4}$/.test(pin)){ $('createError').textContent='Enter your name and a 4-digit PIN.';return}
+ const btn=$('createSubmit');btn.disabled=true;btn.textContent='Planting your tree…';
+ try{
+  const newSlug=slugify(name)+'-'+Math.floor(1000+Math.random()*9000);
+  const {error}=await db.rpc('create_tree_with_pin',{p_slug:newSlug,p_owner_name:name,p_tree_theme:selectedStyle,p_pin:pin});
+  if(error)throw error;
+  const {data:updated,error:updateError}=await db.rpc('update_tree_settings_with_pin',{p_slug:newSlug,p_pin:pin,p_owner_name:name,p_tree_theme:selectedStyle,p_tree_topper:selectedTopper,p_tree_background:selectedBackground,p_accepting_wishes:true});
+  if(updateError||updated!==true)throw updateError||new Error('Could not save tree design.');
+  location.href='/Christmas/?tree='+encodeURIComponent(newSlug);
+ }catch(error){$('createError').textContent=error.message||'Could not create the tree.';btn.disabled=false;btn.textContent='Plant my tree ✧'}
+}
+$('createForm').addEventListener('submit',createTree);
+function openWishForm(){
+ if(!tree?.accepting_wishes){toast('This tree is not accepting new wishes right now.');return}
+ const options=catalog.map((x,i)=>'<button type="button" class="ornament-option '+(i===0?'active':'')+'" data-ornament="'+x[0]+'"><span>'+x[2]+'</span><small>'+x[1]+'</small></button>').join('');
+ openModal('<div class="eyebrow">✧ LEAVE A LITTLE MAGIC</div><h2>Hang a wish.</h2><p class="sub">Pick an ornament, write a message and send a little joy.</p><form id="wishForm"><div class="selector-label">01 · Choose your ornament</div><div class="ornament-picker">'+options+'</div><input type="hidden" name="ornament" id="chosenOrnament" value="bauble"><label class="field">YOUR NAME<input name="sender" id="wishSender" maxlength="40" placeholder="Your name"></label><label class="field">YOUR CHRISTMAS WISH<textarea name="message" maxlength="300" required placeholder="Write something kind…"></textarea></label><label class="field">ORNAMENT COLOUR<select name="color">'+colors.map(c=>'<option value="'+c+'">'+c+'</option>').join('')+'</select></label><label class="checkline"><input type="checkbox" name="anonymous" id="wishAnonymous"> Hide my name. Show me as Anonymous.</label><label class="checkline"><input type="checkbox" name="public" id="wishPublic"> Let other visitors read this wish after Christmas Day.</label><p class="tiny">Your wish stays sealed until December 25. You will receive a private receipt link to read your message.</p><button class="primary" type="submit" id="sendWishBtn">Hang my ornament ✧</button></form>');
+ document.querySelectorAll('[data-ornament]').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('[data-ornament]').forEach(x=>x.classList.remove('active'));btn.classList.add('active');$('chosenOrnament').value=btn.dataset.ornament});
+ $('wishAnonymous').onchange=()=>{$('wishSender').disabled=$('wishAnonymous').checked;$('wishSender').placeholder=$('wishAnonymous').checked?'Your name will be hidden':'Your name'};
+ $('wishForm').onsubmit=sendWish;
+}
+$('addBtn').onclick=openWishForm;
+async function sendWish(e){
+ e.preventDefault();const f=new FormData(e.target);const anonymous=f.get('anonymous')==='on';const sender=String(f.get('sender')||'').trim();const message=String(f.get('message')||'').trim();
+ if(!anonymous&&!sender){toast('Add your name or choose anonymous.');return}
+ if(!message){toast('Write a little wish first.');return}
+ const btn=$('sendWishBtn');btn.disabled=true;btn.textContent='Hanging your wish…';
+ try{
+  const angle=Math.random()*Math.PI*2,height=.12+Math.random()*.78;
+  const {data,error}=await db.rpc('create_ornament_with_token',{p_slug:slug,p_ornament_type:f.get('ornament'),p_color_hex:f.get('color'),p_pos_angle:angle,p_pos_height:height,p_sender_name:anonymous?'Anonymous':sender,p_message:message,p_is_anonymous:anonymous,p_allow_public_read:f.get('public')==='on'});
+  if(error)throw error;
+  localStorage.setItem(paramsOwnerToken+data.id,data.sender_token);
+  closeModal();toast('Your ornament is on the tree. Your wish is safely wrapped. ✧');
+  await loadTree(data.page_number||page,ownerPin);
+  const {data:own}=await db.rpc('get_sender_wish',{p_ornament_id:data.id,p_sender_token:data.sender_token});
+  if(own?.message){openModal('<div class="eyebrow">✧ YOUR PRIVATE WISH RECEIPT</div><h2>Your message is safe.</h2><p class="wish-text">'+escapeHtml(own.message)+'</p><p class="tiny">Save this browser to keep your private wish receipt.</p><button class="primary" id="receiptDone">Lovely ✧</button>');$('receiptDone').onclick=closeModal}
+ }catch(error){toast(error.message||'Could not send your wish.');btn.disabled=false;btn.textContent='Hang my ornament ✧'}
+}
+async function reportWish(id){
+ openModal('<div class="eyebrow">✧ KEEP THE TREE KIND</div><h2>Report this wish.</h2><form id="reportForm"><label class="field">REASON<select name="reason"><option value="spam">Spam</option><option value="harassment">Harassment or bullying</option><option value="hate">Hateful content</option><option value="personal_information">Personal information</option><option value="other">Other</option></select></label><label class="field">DETAILS (OPTIONAL)<textarea name="details" maxlength="500"></textarea></label><button class="primary">Send report</button></form>');
+ $('reportForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const {data,error}=await db.rpc('report_ornament',{p_ornament_id:id,p_reason:f.get('reason'),p_details:f.get('details')||''});if(error||data!==true){toast(error?.message||'Could not submit report.');return}closeModal();toast('Thanks. Your report has been sent privately.')};
+}
+function openOwnerLogin(){
+ openModal('<div class="eyebrow">✧ TREE OWNER</div><h2>Welcome back.</h2><p class="sub">Enter your private PIN to manage your tree and read your private wishes.</p><form id="ownerLogin"><label class="field">4-DIGIT OWNER PIN<input name="pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required></label><button class="primary">Unlock my tree</button></form>');
+ $('ownerLogin').onsubmit=async e=>{e.preventDefault();const pin=new FormData(e.target).get('pin');const {data,error}=await db.rpc('get_tree_page',{p_slug:slug,p_page:page,p_owner_pin:pin});if(error||!data?.is_owner){toast('Incorrect PIN or temporarily locked.');return}ownerPin=pin;ownerMode=true;await loadTree(page,pin);openOwnerSettings()};
+}
+$('ownerBtn').onclick=openOwnerLogin;
+function openOwnerSettings(){
+ const styleOptions=styles.map(x=>'<option value="'+x.id+'" '+(tree.tree_theme===x.id?'selected':'')+'>'+x.name+'</option>').join('');
+ const topperOptions=toppers.map(x=>'<option value="'+x.id+'" '+(tree.tree_topper===x.id?'selected':'')+'>'+x.name+'</option>').join('');
+ const bgOptions=backgrounds.map(x=>'<option value="'+x.id+'" '+(tree.tree_background===x.id?'selected':'')+'>'+x.name+'</option>').join('');
+ const rows=ornaments.map(o=>'<div class="wish-row"><span>'+escapeHtml(o.sender_name)+' · '+escapeHtml((catalog.find(x=>x[0]===o.ornament_type)||catalog[0])[1])+'</span><button class="danger" data-delete="'+o.id+'">Delete</button></div>').join('');
+ openModal('<div class="eyebrow">✧ YOUR TREE, YOUR RULES</div><h2>Tree settings.</h2><form id="settingsForm"><label class="field">TREE NAME<input name="name" maxlength="40" value="'+escapeHtml(tree.owner_name)+'" required></label><label class="field">TREE STYLE<select name="style">'+styleOptions+'</select></label><label class="field">TOPPER<select name="topper">'+topperOptions+'</select></label><label class="field">BACKGROUND<select name="background">'+bgOptions+'</select></label><label class="checkline"><input type="checkbox" name="accepting" '+(tree.accepting_wishes?'checked':'')+'> Accept new wishes</label><button class="primary">Save my tree</button></form><div class="selector-label">ORNAMENT MODERATION</div><div>'+rows+'</div><p class="tiny">Your private PIN is never stored in this browser. Wishes are private until their opening date.</p>');
+ $('settingsForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const {data,error}=await db.rpc('update_tree_settings_with_pin',{p_slug:slug,p_pin:ownerPin,p_owner_name:f.get('name'),p_tree_theme:f.get('style'),p_tree_topper:f.get('topper'),p_tree_background:f.get('background'),p_accepting_wishes:f.get('accepting')==='on'});if(error||data!==true){toast(error?.message||'Could not save settings.');return}closeModal();toast('Your tree has been updated. ✧');await loadTree(page,ownerPin)};
+ document.querySelectorAll('[data-delete]').forEach(btn=>btn.onclick=async()=>{const {data,error}=await db.rpc('delete_ornament_with_pin',{p_ornament_id:btn.dataset.delete,p_slug:slug,p_pin:ownerPin});if(error||data!==true){toast(error?.message||'Could not delete ornament.');return}toast('Ornament removed.');await loadTree(page,ownerPin);openOwnerSettings()});
+}
+$('shareBtn').onclick=async()=>{
+ const url=location.origin+'/Christmas/?tree='+encodeURIComponent(slug);
+ try{if(navigator.share){await navigator.share({title:tree.owner_name+'’s VEXORA Christmas tree',text:'Leave a little Christmas wish on my tree.',url});return}
+ await navigator.clipboard.writeText(url);toast('Tree link copied. Share the magic!')}
+ catch(error){if(error.name==='AbortError')return;try{await navigator.clipboard.writeText(url);toast('Tree link copied.')}catch{prompt('Copy your tree link:',url)}}
+};
+$('prevPage').onclick=()=>loadTree(page-1,ownerPin);$('nextPage').onclick=()=>loadTree(page+1,ownerPin);
+async function showLeaderboard(){
+ $('leaderSection').classList.remove('hidden');$('leaderSection').scrollIntoView({behavior:'smooth'});
+ $('leaderList').innerHTML='<p class="sub">Loading the leaderboard…</p>';
+ const {data,error}=await db.rpc('get_christmas_leaderboard');
+ if(error){$('leaderList').innerHTML='<p class="sub">Leaderboard is temporarily unavailable.</p>';return}
+ $('leaderList').innerHTML=(data||[]).map((x,i)=>'<div class="leader-row"><span class="rank">#'+(i+1)+'</span><span>'+escapeHtml(x.owner_name)+'<small>VEXORA Christmas tree</small></span><span class="leader-count">'+x.wish_count+' wishes</span></div>').join('')||'<p class="sub">No wishes yet. Be the first to plant a tree.</p>';
+}
+$('leaderBtn').onclick=showLeaderboard;
+$('langBtn').onclick=()=>toast('Sinhala interface translation is being expanded. Core tree features are available.');
+mountChoices();
+try{init3D()}catch(error){console.error('3D rendering unavailable',error);toast('3D view unavailable in this browser. Tree features may still work.')}
+if(slug){$('homePage').classList.add('hidden');$('treePage').classList.remove('hidden');$('ownerBtn').classList.remove('hidden');loadTree(1,null)}
+addEventListener('beforeunload',()=>{if(channel)db.removeChannel(channel);if(animationFrame)cancelAnimationFrame(animationFrame);clearInterval(showWish.timer)});
 </script>
 </body></html>
