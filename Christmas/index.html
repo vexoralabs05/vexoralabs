@@ -30,7 +30,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}
 <header class="top">
 <a class="brand" href="/Christmas/"><span class="brand-mark">✦</span><span>VEXORA<small>CHRISTMAS WISH TREE</small></span></a>
 <nav class="nav"><a href="#how">How it works</a><a href="#features">Features</a><a href="#ornaments">Ornaments</a><a href="#faq">FAQ</a></nav>
-<div class="top-actions"><button class="pill" id="langBtn">EN · සිං</button><button class="icon-btn" id="leaderBtn" title="Leaderboard">🏆</button><button class="icon-btn hidden" id="ownerBtn" title="Tree settings">⚙</button></div>
+<div class="top-actions"><button class="icon-btn" id="leaderBtn" title="Leaderboard">🏆</button><button class="icon-btn hidden" id="ownerBtn" title="Tree settings">⚙</button></div>
 </header>
 
 <main id="homePage">
@@ -315,7 +315,6 @@ async function showLeaderboard(){
  $('leaderList').innerHTML=(data||[]).map((x,i)=>'<div class="leader-row"><span class="rank">#'+(i+1)+'</span><span>'+escapeHtml(x.owner_name)+'<small>VEXORA Christmas tree</small></span><span class="leader-count">'+x.wish_count+' wishes</span></div>').join('')||'<p class="sub">No wishes yet. Be the first to plant a tree.</p>';
 }
 $('leaderBtn').onclick=showLeaderboard;
-$('langBtn').onclick=()=>toast('Sinhala interface translation is being expanded. Core tree features are available.');
 mountChoices();
 try{init3D()}catch(error){console.error('3D rendering unavailable',error);toast('3D view unavailable in this browser. Tree features may still work.')}
 if(slug){$('homePage').classList.add('hidden');$('treePage').classList.remove('hidden');$('ownerBtn').classList.remove('hidden');loadTree(1,null)}
