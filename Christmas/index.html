@@ -208,8 +208,8 @@ function onSceneClick(e){
  raycaster.setFromCamera(mouse,camera);const hits=raycaster.intersectObjects(ornamentSprites);
  if(hits.length&&hits[0].object.userData.ornament)showWish(hits[0].object.userData.ornament);
 }
-function openModal(content){$('modalContent').innerHTML=content;$('modalWrap').classList.remove('hidden')}
-function closeModal(){$('modalWrap').classList.add('hidden')}
+function openModal(content){clearInterval(showWish.timer);$('modalContent').innerHTML=content;$('modalWrap').classList.remove('hidden')}
+function closeModal(){clearInterval(showWish.timer);$('modalWrap').classList.add('hidden')}
 $('closeModal').onclick=closeModal;$('modalWrap').addEventListener('click',e=>{if(e.target===$('modalWrap'))closeModal()});
 function showWish(o){
  let localToken=null;try{localToken=localStorage.getItem(paramsOwnerToken+o.id)}catch{}
