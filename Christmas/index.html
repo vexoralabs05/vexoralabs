@@ -186,21 +186,107 @@ function init3D(){
 function resize3D(){if(!renderer)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2))}
 function renderTree(){
  if(!treeGroup)return;
- while(treeGroup.children.length){const obj=treeGroup.children[0];treeGroup.remove(obj);if(obj.geometry)obj.geometry.dispose();if(obj.material){if(Array.isArray(obj.material))obj.material.forEach(m=>m.dispose());else obj.material.dispose()}}
- const themeId=tree?.tree_theme||selectedStyle;const theme=styles.find(x=>x.id===themeId)||styles[0];
- const topperId=tree?.tree_topper||selectedTopper;const topper=toppers.find(x=>x.id===topperId)||toppers[0];
- const leafMat=new THREE.MeshStandardMaterial({color:theme.leaf,roughness:.78,metalness:.06});
- const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.2,.29,.82,14),new THREE.MeshStandardMaterial({color:0x71492d,roughness:.95}));trunk.position.y=.35;treeGroup.add(trunk);
- [[1.08,1.65,.98],[.88,1.5,1.72],[.65,1.3,2.4],[.42,.95,3.02]].forEach(v=>{const cone=new THREE.Mesh(new THREE.ConeGeometry(v[0],v[1],32,1),leafMat.clone());cone.position.y=v[2];treeGroup.add(cone)});
- const topSprite=makeSprite(topper.emoji,'#eac56e',0,3.73,0,.62);topSprite.material.depthTest=false;
- const starMat=new THREE.MeshStandardMaterial({color:theme.accent,emissive:theme.accent,emissiveIntensity:.25,metalness:.7,roughness:.2});
- for(let i=0;i<78;i++){const a=i*2.399,r=.23+(i%19)*.043,y=.55+(i%19)*.165;const bulb=new THREE.Mesh(new THREE.SphereGeometry(.035,8,8),new THREE.MeshBasicMaterial({color:i%3===0?theme.accent:0xe4f5e8}));bulb.position.set(Math.cos(a)*r,y,Math.sin(a)*r);treeGroup.add(bulb)}
+ while(treeGroup.children.length){
+  const obj=treeGroup.children[0];treeGroup.remove(obj);
+  if(obj.geometry)obj.geometry.dispose();
+  if(obj.material){if(Array.isArray(obj.material))obj.material.forEach(m=>m.dispose());else obj.material.dispose()}
+ }
+ const themeId=tree?.tree_theme||selectedStyle;
+ const theme=styles.find(x=>x.id===themeId)||styles[0];
+ const topperId=tree?.tree_topper||selectedTopper;
+ const topper=toppers.find(x=>x.id===topperId)||toppers[0];
+ const V=THREE.Vector3, dummy=new THREE.Object3D();
+ const trunkMat=new THREE.MeshStandardMaterial({color:0x68432b,roughness:.96});
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.17,.29,1.05,16),trunkMat);
+ trunk.position.y=.48;treeGroup.add(trunk);
+ const rootMat=new THREE.MeshStandardMaterial({color:0x4c3525,roughness:1});
+ for(let i=0;i<5;i++){
+  const a=i*Math.PI*2/5;
+  const root=new THREE.Mesh(new THREE.CylinderGeometry(.035,.09,.72,7),rootMat);
+  root.position.set(Math.cos(a)*.25,.08,Math.sin(a)*.25);
+  root.rotation.z=Math.cos(a)*.48;root.rotation.x=-Math.sin(a)*.48;treeGroup.add(root);
+ }
+ const foliage=new THREE.MeshStandardMaterial({color:theme.leaf,roughness:.86,metalness:.02});
+ const needleMat=new THREE.MeshStandardMaterial({color:theme.leaf,roughness:.8,metalness:.025});
+ const branchGeo=new THREE.ConeGeometry(.115,1,7);
+ const branchCount=9*10,branches=new THREE.InstancedMesh(branchGeo,foliage,branchCount);
+ let bi=0;
+ for(let tier=0;tier<9;tier++){
+  const y=.78+tier*.39,outer=1.62-tier*.158;
+  for(let j=0;j<10;j++){
+   const a=(j/10)*Math.PI*2+tier*.29;
+   const start=new V(Math.cos(a)*.045,y,Math.sin(a)*.045);
+   const end=new V(Math.cos(a)*outer,y-.25-tier*.012,Math.sin(a)*outer);
+   const dir=end.clone().sub(start),len=dir.length();
+   dummy.position.copy(start).add(end).multiplyScalar(.5);
+   dummy.quaternion.setFromUnitVectors(new V(0,1,0),dir.normalize());
+   dummy.scale.set(1,len,1);dummy.updateMatrix();branches.setMatrixAt(bi++,dummy.matrix);
+  }
+ }
+ branches.count=bi;branches.instanceMatrix.needsUpdate=true;treeGroup.add(branches);
+ const needleGeo=new THREE.ConeGeometry(.034,.34,5);
+ const needleCount=9*10*9,needles=new THREE.InstancedMesh(needleGeo,needleMat,needleCount);
+ let ni=0;
+ for(let tier=0;tier<9;tier++){
+  const y=.82+tier*.39,outer=1.62-tier*.158;
+  for(let j=0;j<10;j++){
+   const a=(j/10)*Math.PI*2+tier*.29;
+   for(let k=0;k<9;k++){
+    const t=.18+k*.095,r=outer*t;
+    const p=new V(Math.cos(a)*r,y-t*.24,Math.sin(a)*r);
+    const spread=((k%3)-1)*.16;
+    const dir=new V(Math.cos(a)+Math.cos(a+Math.PI/2)*spread,-.58,Math.sin(a)+Math.sin(a+Math.PI/2)*spread).normalize();
+    dummy.position.copy(p);dummy.quaternion.setFromUnitVectors(new V(0,1,0),dir);
+    const scale=.72+((tier*13+j*7+k*3)%9)/20;
+    dummy.scale.set(scale,scale,scale);dummy.updateMatrix();needles.setMatrixAt(ni++,dummy.matrix);
+   }
+  }
+ }
+ needles.count=ni;needles.instanceMatrix.needsUpdate=true;treeGroup.add(needles);
+ const tipMat=new THREE.MeshStandardMaterial({color:theme.leaf,roughness:.72});
+ const tip=new THREE.Mesh(new THREE.ConeGeometry(.17,.62,9),tipMat);tip.position.y=4.02;treeGroup.add(tip);
+ const topperSprite=makeSprite(topper.emoji,'#f2d28b',0,4.38,0,.62);
+ topperSprite.material.depthTest=false;
+ const wirePoints=[];
+ for(let i=0;i<=240;i++){
+  const t=i/240,y=.88+t*2.85,r=1.48*(1-t)+.12,a=t*Math.PI*2*7.2;
+  wirePoints.push(new V(Math.cos(a)*r,y,Math.sin(a)*r));
+ }
+ const wire=new THREE.CatmullRomCurve3(wirePoints);
+ treeGroup.add(new THREE.Mesh(new THREE.TubeGeometry(wire,500,.012,5,false),new THREE.MeshBasicMaterial({color:0xd9b56c,transparent:true,opacity:.8})));
+ const lightGeo=new THREE.SphereGeometry(.045,8,8);
+ const lightMat=new THREE.MeshBasicMaterial({color:0xffe6a3});
+ const lights=new THREE.InstancedMesh(lightGeo,lightMat,190);
+ for(let i=0;i<190;i++){
+  const t=i/190,y=.88+t*2.85,r=1.48*(1-t)+.12,a=t*Math.PI*2*7.2;
+  dummy.position.set(Math.cos(a)*r,y,Math.sin(a)*r);dummy.scale.setScalar(i%5===0?1.3:1);dummy.updateMatrix();lights.setMatrixAt(i,dummy.matrix);
+ }
+ lights.instanceMatrix.needsUpdate=true;treeGroup.add(lights);
+ const addBauble=(emoji,color,x,y,z,size,ornament=null)=>{
+  const c=new THREE.Color(color||'#e9c77d');
+  const mat=new THREE.MeshPhysicalMaterial({color:c,metalness:.62,roughness:.2,clearcoat:1,clearcoatRoughness:.12});
+  const ball=new THREE.Mesh(new THREE.SphereGeometry(size*.37,16,12),mat);
+  ball.position.set(x,y,z);ball.userData.ornament=ornament;treeGroup.add(ball);
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(size*.075,size*.09,size*.13,8),new THREE.MeshStandardMaterial({color:0xe5c77f,metalness:.8,roughness:.25}));
+  cap.position.set(x,y+size*.36,z);treeGroup.add(cap);
+  const hook=new THREE.Mesh(new THREE.TorusGeometry(size*.11,size*.018,5,10,Math.PI*1.5),new THREE.MeshStandardMaterial({color:0xe5c77f,metalness:.8}));
+  hook.position.set(x,y+size*.44,z);treeGroup.add(hook);
+  return makeSprite(emoji,color,x,y,z,size);
+ };
  ornamentSprites=[];
- if(!slug||!ornaments.length){for(let i=0;i<17;i++){const a=i*2.4,r=.35+(i%6)*.12,y=.75+(i%7)*.36;makeSprite(['🔴','🔔','🎁','❄️','🎀'][i%5],colors[i%colors.length],Math.cos(a)*r,y,Math.sin(a)*r,.3)}}
+ if(!slug||!ornaments.length){
+  for(let i=0;i<22;i++){
+   const a=i*2.399,r=.42+(i%7)*.145,y=.92+(i%8)*.35;
+   const palette=['#d94d55','#e9c77d','#4c9d78','#6fa8d8','#eee7d6'];
+   const emoji=['🔴','🔔','🎁','❄️','🎀'][i%5];
+   addBauble(emoji,palette[i%palette.length],Math.cos(a)*r,y,Math.sin(a)*r,.46);
+  }
+ }
  ornaments.forEach(o=>{
   const entry=catalog.find(x=>x[0]===o.ornament_type)||catalog[0];
-  const y=.58+Number(o.pos_height)*3.02,a=Number(o.pos_angle),r=.27+(1-Number(o.pos_height))*.75;
-  const sp=makeSprite(entry[2],o.color_hex,Math.cos(a)*r,y,Math.sin(a)*r,.38);sp.userData.ornament=o;ornamentSprites.push(sp);
+  const y=.68+Number(o.pos_height)*3.15,a=Number(o.pos_angle),r=.34+(1-Number(o.pos_height))*1.08;
+  const sprite=addBauble(entry[2],o.color_hex,Math.cos(a)*r,y,Math.sin(a)*r,.56,o);
+  sprite.userData.ornament=o;ornamentSprites.push(sprite);
  });
 }
 function onSceneClick(e){
