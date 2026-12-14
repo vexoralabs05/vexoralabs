@@ -21,7 +21,7 @@ The migration `vexora_christmas_tree_3d` has been applied, followed by `disable_
 The frontend contains only the Supabase **publishable** key. It is designed to be public; RLS, column grants, and RPC checks protect the database. Never replace it with a `service_role` key.
 
 ## Hosting
-The repository already has a root `CNAME` for `vexoralabs.com.lk`. This app is served as a static folder at `/Christmas/` from the repository's existing GitHub Pages branch deployment. No Netlify deployment was added or changed.
+The repository has a root `CNAME` for `vexoralabs.com.lk`. This commit adds the static page at `Christmas/index.html` on `main`. If the domain is published from the repository root (for example, GitHub Pages using `main` / root), it is available at `/Christmas/`. The active Pages publishing source could not be verified from this connection, so confirm that the published source includes this folder. No Netlify deployment or Netlify configuration was changed.
 
 ## Notes
 - The browser's two-ornament limit is a convenience limit stored in localStorage, not a strong identity-based anti-spam system.
