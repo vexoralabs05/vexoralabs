@@ -23,6 +23,83 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}
 @media(max-width:900px){.hero{grid-template-columns:1fr minmax(300px,410px);gap:20px}.nav{gap:12px}.nav a{font-size:11px}.ornament-showcase{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:720px){.nav{display:none}.wrap{width:calc(100% - 28px)}.hero{grid-template-columns:1fr;gap:22px;padding:42px 0 25px;min-height:auto}.hero-copy{max-width:560px}.hero h1{font-size:clamp(47px,12vw,68px)}.hero-copy>p{font-size:14px}.panel{padding:20px}.steps,.feature-grid,.share-grid{grid-template-columns:1fr}.section{padding:42px 0}.tree-head{display:block}.tree-actions{margin-top:15px}.tree-card{padding:19px;max-width:none}.tree-head{max-width:none}.tree-view{padding-top:25px}.ornament-picker{grid-template-columns:repeat(4,minmax(0,1fr))}.ornament-showcase{grid-template-columns:repeat(5,minmax(0,1fr))}.scene{opacity:.7}.veil{background:linear-gradient(180deg,rgba(2,8,6,.45),rgba(2,8,6,.25) 55%,rgba(2,8,6,.85))}}
 @media(max-width:420px){.top{padding:13px}.brand{font-size:11px}.brand-mark{width:29px;height:29px}.pill{padding:8px 10px}.choice-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.choice{font-size:9px;min-height:62px}.hero-ctas>*{flex:1}.panel h2{font-size:26px}.ornament-picker{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* VEXORA seasonal homepage refresh */
+:root{--bg:#0b2522;--panel:rgba(12,39,34,.88);--panel2:rgba(18,55,46,.76);--line:rgba(224,207,160,.2);--gold:#dfc48a;--cream:#f7f4e8;--muted:#b9cec1;--green:#b8d7c4;--shadow:0 28px 90px rgba(0,0,0,.38)}
+html{scroll-padding-top:90px}
+body{background:radial-gradient(ellipse at 50% 18%,#214d3d 0,#102f29 42%,#081c1a 78%,#061311 100%);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.2;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff 98%,transparent),radial-gradient(2px 2px at 140px 90px,#fff 98%,transparent),radial-gradient(1px 1px at 80px 170px,#fff 98%,transparent),radial-gradient(2px 2px at 230px 210px,#fff 98%,transparent);background-size:280px 260px;animation:softSnow 24s linear infinite}
+@keyframes softSnow{to{background-position:0 260px}}
+.scene{position:fixed;inset:72px 0 auto;height:min(78vh,760px);z-index:0;opacity:.92}
+.scene canvas{width:100%!important;height:100%!important}
+.veil{position:fixed;inset:72px 0 0;z-index:1;background:linear-gradient(180deg,rgba(5,18,16,.08),rgba(5,18,16,.04) 45%,rgba(5,18,16,.8) 100%)}
+.top{position:sticky;top:0;z-index:10;padding:13px clamp(16px,4vw,56px);background:rgba(7,29,26,.78);border-bottom:1px solid rgba(232,216,177,.12);backdrop-filter:blur(22px)}
+.brand{letter-spacing:.12em}.brand-mark{border-radius:50%;background:rgba(223,196,138,.1);box-shadow:0 0 24px rgba(223,196,138,.12)}
+.nav{gap:clamp(12px,2.2vw,28px)}.nav a{font-size:12px;color:#d7e4db;transition:color .2s}
+.top-actions .icon-btn{border-radius:50%;background:rgba(255,255,255,.07);width:42px;height:42px}
+.wrap{width:min(1120px,100% - 36px)}
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;min-height:1020px;padding:50px 0 52px}
+.hero-copy{position:relative;z-index:3;max-width:780px;text-align:center;margin:0 auto}
+.eyebrow{color:#e4cb94;letter-spacing:.22em}
+.hero h1{font:600 clamp(48px,7vw,88px)/.98 Georgia,serif;letter-spacing:-.055em;margin:18px auto 18px;max-width:780px;text-shadow:0 5px 35px rgba(0,0,0,.35)}
+.hero h1 em{color:#e5cb91}
+.hero-copy>p{margin:0 auto;max-width:620px;color:#e0e8df;font-size:clamp(14px,1.5vw,17px);text-shadow:0 2px 18px #071a16}
+.hero-ctas{justify-content:center}
+.trust{justify-content:center;color:#c5d5c9}
+#homePage .hero>.panel{position:relative;z-index:3;width:min(560px,100%);margin:370px auto 0;padding:27px;background:linear-gradient(145deg,rgba(12,39,34,.94),rgba(7,25,23,.94));border:1px solid rgba(223,196,138,.28);box-shadow:0 25px 90px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.06)}
+.panel{border-radius:24px;backdrop-filter:blur(24px)}
+.panel h2{font-size:31px}
+.field{font-size:11px;letter-spacing:.07em}
+.field input,.field select,.field textarea{background:rgba(2,14,12,.46);border-color:rgba(220,208,173,.2);border-radius:13px;padding:13px 14px}
+.primary{background:linear-gradient(135deg,#f0dcae,#d5b574 55%,#bd9859);color:#17251e;box-shadow:0 9px 28px rgba(213,181,116,.2);transition:transform .2s,filter .2s}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.secondary,.pill{background:rgba(255,255,255,.07);border-color:rgba(223,196,138,.22)}
+.choice,.ornament-option{background:rgba(255,255,255,.055);border-color:rgba(223,196,138,.17);transition:all .18s}
+.choice.active,.ornament-option.active{background:rgba(223,196,138,.15);border-color:#dfc48a}
+.section{position:relative;z-index:2;padding:76px 0}
+.section-head{max-width:720px;margin-bottom:34px}
+.section-head h2{font:500 clamp(34px,4.4vw,52px)/1.04 Georgia,serif;letter-spacing:-.035em}
+.section-head p{color:#c2d2c7;font-size:14px;line-height:1.8}
+.steps,.feature-grid{gap:16px}
+.step,.feature,.share-card{background:linear-gradient(145deg,rgba(17,49,41,.82),rgba(8,28,25,.86));border:1px solid rgba(223,196,138,.16);border-radius:22px;box-shadow:0 14px 45px rgba(0,0,0,.12);transition:transform .22s,border-color .22s}
+.step:hover,.feature:hover,.share-card:hover{transform:translateY(-4px);border-color:rgba(223,196,138,.42)}
+.step p,.feature p,.share-card p{font-size:13px;line-height:1.75;color:#bdcec3}
+.step h3,.feature h3,.share-card h3{font-size:22px}
+.number{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:rgba(223,196,138,.1);border:1px solid rgba(223,196,138,.25)}
+.ornament-showcase{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.ornament-sample{min-height:100px;background:rgba(13,41,35,.76);border-color:rgba(223,196,138,.16);border-radius:18px;font-size:30px;transition:transform .2s,border-color .2s}
+.ornament-sample:hover{transform:translateY(-3px);border-color:rgba(223,196,138,.45)}
+.ornament-sample small{font-size:10px;color:#c5d4c9}
+.faq details{border-color:rgba(223,196,138,.17);padding:18px 4px}
+.faq summary{font-size:19px}.faq details p{font-size:13px;line-height:1.8;color:#c2d2c7}
+.footer{position:relative;z-index:2;background:rgba(4,17,15,.55);border-top:1px solid rgba(223,196,138,.15);padding:36px 18px 42px}
+.footer-brand{color:#e5cb91;letter-spacing:.2em}
+.tree-view{position:relative;z-index:2;min-height:calc(100vh - 80px)}
+.tree-card{background:linear-gradient(145deg,rgba(13,42,35,.9),rgba(5,23,20,.92))}
+.modal-wrap{z-index:30}.toast{z-index:40}
+.intro-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 auto 8px;max-width:900px}
+.intro-stat{display:flex;align-items:center;gap:12px;padding:17px;border-radius:17px;background:rgba(12,42,35,.72);border:1px solid rgba(223,196,138,.16)}
+.intro-stat strong{display:block;font:500 22px Georgia;color:#f0d9a4}.intro-stat span{font-size:11px;color:#c1d2c6}
+.editorial-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+.privacy-art{min-height:300px;display:grid;place-items:center;position:relative;border:1px solid rgba(223,196,138,.16);border-radius:24px;background:radial-gradient(circle at 50% 45%,rgba(223,196,138,.14),transparent 58%),rgba(12,39,34,.65);overflow:hidden}
+.letter-card{width:min(310px,78%);padding:26px 24px;background:#f5ead0;color:#304237;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.3);transform:rotate(-4deg);font:17px/1.7 Georgia,serif}
+.letter-card small{display:block;margin-top:18px;color:#64776a;font:11px system-ui}
+.audience-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.audience-card{padding:20px;border-radius:19px;background:rgba(13,41,35,.72);border:1px solid rgba(223,196,138,.16)}
+.audience-card b{display:block;font:22px Georgia;margin:9px 0}.audience-card p{font-size:12px;line-height:1.7;color:#bdcec3;margin:0}
+.cta-band{position:relative;z-index:2;margin:22px auto 70px;padding:48px 24px;text-align:center;border-radius:28px;border:1px solid rgba(223,196,138,.22);background:radial-gradient(ellipse at 50% 0,rgba(54,104,78,.5),transparent 65%),linear-gradient(145deg,rgba(16,54,43,.92),rgba(5,24,21,.94));box-shadow:var(--shadow)}
+.cta-band h2{font:500 clamp(34px,5vw,54px) Georgia;margin:0 0 12px}.cta-band p{color:#c4d4c9;margin:0 auto 22px;max-width:520px}
+@media(max-width:900px){.hero{min-height:970px}.intro-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.audience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+ .top{align-items:center}.nav{display:flex;max-width:48vw;overflow-x:auto;gap:15px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{white-space:nowrap;font-size:10px}
+ .hero{min-height:950px;padding:42px 0 35px}.hero-copy{padding:0 8px}.hero h1{font-size:clamp(46px,12vw,66px)}
+ #homePage .hero>.panel{margin-top:340px;padding:20px;width:100%}
+ .section{padding:52px 0}.steps,.feature-grid{grid-template-columns:1fr}.ornament-showcase{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ .ornament-sample{min-height:88px}.editorial-grid{grid-template-columns:1fr}.audience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .scene{height:620px;opacity:.72}.veil{inset:72px 0 0}
+}
+@media(max-width:420px){.brand{font-size:10px}.brand small{font-size:8px}.top-actions{gap:5px}.top-actions .icon-btn{width:36px;height:36px}.nav{max-width:42vw;gap:10px}.nav a{font-size:9px}.hero{min-height:930px}.hero h1{font-size:48px}#homePage .hero>.panel{margin-top:330px}.intro-stats{gap:8px}.intro-stat{padding:12px}.intro-stat strong{font-size:19px}.ornament-showcase{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 </style>
 </head>
 <body data-bg="aurora">
@@ -56,6 +133,17 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}
 </section>
 </section>
 
+
+<section class="section" aria-label="VEXORA Christmas overview">
+ <div class="section-head"><div class="eyebrow">✧ THE SEASON STARTS WITH YOU</div><h2>A little tree. A lot of meaning.</h2><p>Make a place for the people you care about. Every ornament brings a note, a memory or a small reminder that someone is thinking of you.</p></div>
+ <div class="intro-stats">
+  <div class="intro-stat"><strong>8</strong><span>Christmas tree styles</span></div>
+  <div class="intro-stat"><strong>6</strong><span>Festive toppers</span></div>
+  <div class="intro-stat"><strong>20</strong><span>Ornaments to choose</span></div>
+  <div class="intro-stat"><strong>100%</strong><span>Browser based and free</span></div>
+ </div>
+</section>
+
 <section class="section" id="how"><div class="section-head"><div class="eyebrow">THREE LITTLE STEPS</div><h2>One link. A whole lot of love.</h2><p>Turn a simple link into a tree filled with notes from the people who make your year special.</p></div>
 <div class="steps"><article class="step"><div class="number">01</div><h3>Make your tree</h3><p>Enter your name, choose one of eight tree styles, a topper and a winter background. Your tree is ready in seconds.</p></article><article class="step"><div class="number">02</div><h3>Share the magic</h3><p>Copy your personal link or send it through WhatsApp, Telegram, Messenger and any app you love.</p></article><article class="step"><div class="number">03</div><h3>Collect little wishes</h3><p>Friends pick an ornament, write a message and hang it on your tree. The wishes open on Christmas Day.</p></article></div>
 </section>
@@ -69,6 +157,23 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}
 <article class="feature"><div class="feature-icon">📱</div><h3>Share anywhere</h3><p>No app to install. Friends open your link in a browser on a phone, tablet or computer.</p></article>
 </div></section>
 <section class="section" id="ornaments"><div class="section-head"><div class="eyebrow">PICK YOUR LITTLE SYMBOL</div><h2>Twenty ways to say Merry Christmas.</h2><p>Every ornament carries a message. Pick the one that feels right.</p></div><div class="ornament-showcase" id="ornamentShowcase"></div></section>
+
+<section class="section" id="privacy">
+ <div class="editorial-grid">
+  <div class="privacy-art"><div class="letter-card">Dear friend,<br><br>Thank you for being part of my year. I hope your Christmas is full of warmth, laughter and all the little things that make you happy.<small>With love, from someone who cares ✧</small></div></div>
+  <div><div class="eyebrow">✧ YOUR WORDS, YOUR CHOICE</div><h2 style="font:500 clamp(34px,4.5vw,52px)/1.05 Georgia,serif;margin:13px 0">A surprise that stays yours.</h2><p style="color:#c2d2c7;line-height:1.85">Wishes are private by default and stay sealed until Christmas Day. Senders can keep a private receipt link, owners can unlock their tree with a PIN, and each sender chooses whether a wish can be shared publicly after opening day.</p><div class="trust"><span><b>🔒</b> Private by default</span><span><b>♡</b> Anonymous option</span><span><b>✧</b> Report unwanted wishes</span></div></div>
+ </div>
+</section>
+<section class="section" id="share-with">
+ <div class="section-head"><div class="eyebrow">MADE TO BRING PEOPLE CLOSER</div><h2>Share it with your favourite people.</h2><p>One tree link is all it takes. Bring everyone into the same little Christmas moment.</p></div>
+ <div class="audience-grid">
+  <article class="audience-card"><span style="font-size:27px">🫶</span><b>Friends</b><p>Drop your link in the group chat and collect the jokes, memories and kind words.</p></article>
+  <article class="audience-card"><span style="font-size:27px">🏡</span><b>Family</b><p>Bring relatives near and far together, wherever they are spending the holidays.</p></article>
+  <article class="audience-card"><span style="font-size:27px">🎓</span><b>Classmates</b><p>Give your class, club or team a fun way to wrap up the year together.</p></article>
+  <article class="audience-card"><span style="font-size:27px">💛</span><b>Someone special</b><p>Collect heartfelt notes from the people who make your days brighter.</p></article>
+ </div>
+</section>
+
 <section class="section" id="faq"><div class="section-head"><div class="eyebrow">A FEW THINGS YOU MIGHT WONDER</div><h2>Questions, answered.</h2></div><div class="faq">
 <details><summary>Is creating a VEXORA tree free?</summary><p>Yes. Creating a tree, sharing it and sending standard text wishes are free.</p></details>
 <details><summary>When can I read the wishes?</summary><p>Wishes stay sealed until December 25. The tree owner can unlock private messages with their owner PIN after opening day. Senders can always use their private wish receipt link.</p></details>
@@ -89,6 +194,9 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}
 </main>
 
 <section class="section hidden" id="leaderSection"><div class="wrap"><div class="section-head"><div class="eyebrow">THE TREES ARE GLOWING</div><h2>Christmas leaderboard.</h2><p>Celebrating trees with the most wishes collected.</p></div><div class="panel" id="leaderList"><p class="sub">Loading the leaderboard…</p></div></div></section>
+
+<div class="wrap"><section class="cta-band"><div class="eyebrow">✧ MAKE THIS CHRISTMAS YOURS</div><h2>Ready to grow your wish tree?</h2><p>Create your tree, share one link and let the people in your life leave a little magic.</p><a class="primary" href="#createPanel">Create my tree <span>↗</span></a></section></div>
+
 <footer class="footer"><div class="footer-brand">✦ VEXORA LABS</div>Made with a little Christmas magic. <a href="https://vexoralabs.com.lk">VEXORA LABS</a></footer>
 
 <div class="modal-wrap hidden" id="modalWrap"><section class="modal panel"><button class="modal-close" id="closeModal">×</button><div id="modalContent"></div></section></div>
