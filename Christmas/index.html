@@ -233,7 +233,7 @@ async function loadTree(nextPage=1,pin=ownerPin){
   if(error)throw error;
   if(!data?.tree){toast('This tree could not be found.');return}
   tree=data.tree;ornaments=data.ornaments||[];page=data.page||1;pages=data.pages||1;total=data.total||0;ownerMode=Boolean(data.is_owner);ownerPin=ownerMode?pin:null;
-  $('homePage').classList.add('hidden');$('treePage').classList.remove('hidden');$('ownerBtn').classList.remove('hidden');$('leaderSection').classList.add('hidden');
+  $('homePage').classList.add('hidden');$('treePage').classList.remove('hidden');$('ownerBtn').classList.remove('hidden');$('leaderSection').classList.add('hidden');document.querySelector('.nav').classList.add('hidden');
   $('treeTitle').textContent=tree.owner_name+'’s Christmas tree';$('treeDesc').textContent='Leave a little sparkle. Hang a wish for '+tree.owner_name+'.';
   $('treeCount').textContent=total+' ORNAMENTS';$('treeLock').textContent=data.unlocked?'WISHES OPEN':'WISHES WRAPPED';
   $('treeAccepting').textContent=tree.accepting_wishes?'ACCEPTING WISHES':'WISHES PAUSED';
@@ -327,7 +327,7 @@ async function showLeaderboard(){
 $('leaderBtn').onclick=showLeaderboard;
 mountChoices();
 try{init3D()}catch(error){console.error('3D rendering unavailable',error);toast('3D view unavailable in this browser. Tree features may still work.')}
-if(slug){$('homePage').classList.add('hidden');$('treePage').classList.remove('hidden');$('ownerBtn').classList.remove('hidden');loadTree(1,null).then(loadWishReceipt)}
+if(slug){$('homePage').classList.add('hidden');$('treePage').classList.remove('hidden');$('ownerBtn').classList.remove('hidden');document.querySelector('.nav').classList.add('hidden');loadTree(1,null).then(loadWishReceipt)}
 addEventListener('beforeunload',()=>{if(channel)db.removeChannel(channel);if(animationFrame)cancelAnimationFrame(animationFrame);clearInterval(showWish.timer)});
 </script>
 </body></html>
