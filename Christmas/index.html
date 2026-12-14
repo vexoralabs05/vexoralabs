@@ -212,7 +212,7 @@ function openModal(content){$('modalContent').innerHTML=content;$('modalWrap').c
 function closeModal(){$('modalWrap').classList.add('hidden')}
 $('closeModal').onclick=closeModal;$('modalWrap').addEventListener('click',e=>{if(e.target===$('modalWrap'))closeModal()});
 function showWish(o){
- const localToken=localStorage.getItem(paramsOwnerToken+o.id);
+ let localToken=null;try{localToken=localStorage.getItem(paramsOwnerToken+o.id)}catch{}
  const isLocked=o.message==='LOCKED';
  const hasOpened=Date.now()>=new Date((tree?.wish_open_at||'2026-12-25')+'T00:00:00Z').getTime();
  const content='<div class="eyebrow">✧ A LITTLE CHRISTMAS WISH</div><h2>'+escapeHtml(o.sender_name||'A friend')+'</h2>'+
@@ -277,7 +277,7 @@ async function sendWish(e){
   const angle=Math.random()*Math.PI*2,height=.12+Math.random()*.78;
   const {data,error}=await db.rpc('create_ornament_with_token',{p_slug:slug,p_ornament_type:f.get('ornament'),p_color_hex:f.get('color'),p_pos_angle:angle,p_pos_height:height,p_sender_name:anonymous?'Anonymous':sender,p_message:message,p_is_anonymous:anonymous,p_allow_public_read:f.get('public')==='on'});
   if(error)throw error;
-  localStorage.setItem(paramsOwnerToken+data.id,data.sender_token);
+  try{localStorage.setItem(paramsOwnerToken+data.id,data.sender_token)}catch{}
   closeModal();toast('Your ornament is on the tree. Your wish is safely wrapped. ✧');
   await loadTree(data.page_number||page,ownerPin);
   await showSenderReceipt(data.id,data.sender_token)
