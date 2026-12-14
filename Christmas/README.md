@@ -37,6 +37,7 @@ Feature migrations:
 - `revoke_legacy_public_wish_reader`
 - `limit_christmas_rpc_to_guest_role`
 - `stabilize_christmas_ornament_pagination`
+- `revoke_direct_guest_table_access`
 
 Tables:
 - `trees`
@@ -70,7 +71,7 @@ Keep the folder name's capital `C`. No Netlify deployment was triggered and no N
 
 ## Security notes
 
-- Public access is through constrained RPCs; the browser does not receive the database service key.
+- Public access is through constrained RPCs; direct guest table reads/inserts are revoked, and the browser does not receive the database service key.
 - Private wish text is returned only to the sender's receipt token or the tree owner after the opening date.
 - Public visitors can read a wish after opening day only when its sender enabled public reading.
 - Anonymous senders are stored/displayed as `Anonymous`.
