@@ -100,14 +100,31 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opac
 }
 @media(max-width:420px){.brand{font-size:10px}.brand small{font-size:8px}.top-actions{gap:5px}.top-actions .icon-btn{width:36px;height:36px}.nav{max-width:42vw;gap:10px}.nav a{font-size:9px}.hero{min-height:930px}.hero h1{font-size:48px}#homePage .hero>.panel{margin-top:330px}.intro-stats{gap:8px}.intro-stat{padding:12px}.intro-stat strong{font-size:19px}.ornament-showcase{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
+
+/* Christmas extras */
+.nav a{white-space:nowrap}
+.extras-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.story-card{overflow:hidden;border:1px solid rgba(223,196,138,.2);border-radius:22px;background:linear-gradient(145deg,rgba(17,49,41,.9),rgba(7,25,22,.94));box-shadow:0 18px 48px rgba(0,0,0,.18)}
+.story-art{height:150px;display:grid;place-items:center;background:radial-gradient(circle at 50% 70%,rgba(223,196,138,.22),transparent 60%),linear-gradient(135deg,#163d31,#0a211e);font-size:60px}
+.story-copy{padding:19px}.story-copy small{color:var(--gold);font-size:10px;letter-spacing:.15em;text-transform:uppercase;font-weight:900}.story-copy h3{font:500 23px/1.15 Georgia,serif;margin:9px 0}.story-copy p{color:#bfd0c4;font-size:12px;line-height:1.8;margin:0}
+.ornament-art{width:58px;height:58px;display:block;filter:drop-shadow(0 8px 12px rgba(0,0,0,.3))}
+.ornament-sample{min-height:112px}
+.music-dock{position:fixed;right:18px;bottom:18px;z-index:15;display:flex;align-items:center;gap:10px;padding:9px 13px 9px 9px;border-radius:999px;background:rgba(7,29,25,.9);border:1px solid rgba(223,196,138,.32);box-shadow:0 12px 35px rgba(0,0,0,.35);backdrop-filter:blur(18px)}
+.music-toggle{width:40px;height:40px;border:0;border-radius:50%;background:linear-gradient(135deg,#f0dcae,#c9a563);color:#17251e;font-size:17px}
+.music-label{font-size:10px;color:#e9e3d3;line-height:1.35}.music-label b{display:block;color:var(--gold);font-size:11px}
+.auth-status{font-size:10px;color:#c8d7cc;max-width:125px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.auth-form-note{font-size:11px;color:#c5d5c9;line-height:1.7;margin-top:12px}
+@media(max-width:900px){.extras-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.extras-grid{grid-template-columns:1fr}.music-dock{right:10px;bottom:10px}.auth-status{max-width:90px}}
+
 </style>
 </head>
 <body data-bg="aurora">
 <div class="scene" id="scene"></div><div class="veil"></div>
 <header class="top">
 <a class="brand" href="/Christmas/"><span class="brand-mark">✦</span><span>VEXORA<small>CHRISTMAS WISH TREE</small></span></a>
-<nav class="nav"><a href="#how">How it works</a><a href="#features">Features</a><a href="#ornaments">Ornaments</a><a href="#faq">FAQ</a></nav>
-<div class="top-actions"><button class="icon-btn" id="leaderBtn" title="Leaderboard">🏆</button><button class="icon-btn hidden" id="ownerBtn" title="Tree settings">⚙</button></div>
+<nav class="nav"><a href="#how">How it works</a><a href="#features">Features</a><a href="#ornaments">Ornaments</a><a href="#journal">Journal</a><a href="#faq">FAQ</a></nav>
+<div class="top-actions"><button class="pill" id="authBtn" type="button">Sign in</button><button class="icon-btn" id="leaderBtn" title="Leaderboard">🏆</button><button class="icon-btn hidden" id="ownerBtn" title="Tree settings">⚙</button></div>
 </header>
 
 <main id="homePage">
@@ -174,6 +191,16 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opac
  </div>
 </section>
 
+
+<section class="section" id="journal">
+ <div class="section-head"><div class="eyebrow">THE LITTLE CHRISTMAS JOURNAL</div><h2>Small traditions. Big feelings.</h2><p>Ideas for making the season warmer, kinder and a little more memorable.</p></div>
+ <div class="extras-grid">
+  <article class="story-card"><div class="story-art" aria-hidden="true">🕯️</div><div class="story-copy"><small>01 · A quieter kind of magic</small><h3>Make room for one kind message.</h3><p>Send a note to someone who made your year easier. It does not need to be poetic. A sincere sentence can outshine an expensive gift.</p></div></article>
+  <article class="story-card"><div class="story-art" aria-hidden="true">🎄</div><div class="story-copy"><small>02 · Start a tiny tradition</small><h3>Let the tree grow with your people.</h3><p>Share one tree link with your friends, family or classmates. Let every ornament hold a memory, a joke or a wish for the year ahead.</p></div></article>
+  <article class="story-card"><div class="story-art" aria-hidden="true">🎁</div><div class="story-copy"><small>03 · Give without a receipt</small><h3>Celebrate the people behind the year.</h3><p>Think of someone who showed up when it mattered. Tell them what that meant. The best part of a gift is often knowing somebody noticed.</p></div></article>
+ </div>
+</section>
+
 <section class="section" id="faq"><div class="section-head"><div class="eyebrow">A FEW THINGS YOU MIGHT WONDER</div><h2>Questions, answered.</h2></div><div class="faq">
 <details><summary>Is creating a VEXORA tree free?</summary><p>Yes. Creating a tree, sharing it and sending standard text wishes are free.</p></details>
 <details><summary>When can I read the wishes?</summary><p>Wishes stay sealed until December 25. The tree owner can unlock private messages with their owner PIN after opening day. Senders can always use their private wish receipt link.</p></details>
@@ -197,7 +224,8 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opac
 
 <div class="wrap"><section class="cta-band"><div class="eyebrow">✧ MAKE THIS CHRISTMAS YOURS</div><h2>Ready to grow your wish tree?</h2><p>Create your tree, share one link and let the people in your life leave a little magic.</p><a class="primary" href="#createPanel">Create my tree <span>↗</span></a></section></div>
 
-<footer class="footer"><div class="footer-brand">✦ VEXORA LABS</div>Made with a little Christmas magic. <a href="https://vexoralabs.com.lk">VEXORA LABS</a></footer>
+<footer class="footer"><div class="footer-brand">✦ VEXORA LABS</div>Made with a little Christmas magic. <a href="https://vexoralabs.com.lk">VEXORA LABS</a><div class="tiny" style="margin-top:8px">A small reminder: the best gifts are often words people remember.</div></footer>
+<div class="music-dock"><button class="music-toggle" id="musicToggle" aria-label="Play festive ambience">♫</button><div class="music-label"><b id="musicState">Christmas ambience</b><span>Original gentle chimes</span></div></div>
 
 <div class="modal-wrap hidden" id="modalWrap"><section class="modal panel"><button class="modal-close" id="closeModal">×</button><div id="modalContent"></div></section></div>
 <div class="toast hidden" id="toast"></div>
@@ -249,6 +277,17 @@ function toast(message){$('toast').textContent=message;$('toast').classList.remo
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function slugify(value){return value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,42)||'christmas-friend'}
 function selectedButtons(list,selected){return list.map(item=>'<button type="button" class="choice '+(item.id===selected?'active':'')+'" data-choice="'+item.id+'"><span class="emoji">'+item.emoji+'</span>'+item.name+'</button>').join('')}
+
+function ornamentIllustration(index){
+ const palettes=[['#d94d55','#f5c5a8'],['#4b8fc2','#d8efff'],['#e7bd69','#fff0bf'],['#d74d55','#fff0e0'],['#dceefa','#7fb5d7'],['#b87948','#f3d2a4'],['#e8f3f2','#9cc6d0'],['#c7474e','#f2d4a0'],['#a66a45','#e6c18c'],['#79b8b2','#dff5e9'],['#bd3340','#f2d8bd'],['#d9a84e','#fff0c5'],['#e9d9b5','#fff8e9'],['#d56c78','#f8dce0'],['#bd4750','#f6d4a4'],['#4c936d','#c7e1bc'],['#b77c45','#e6c79a'],['#c47c4c','#f1d6a9'],['#a66a45','#f3d8a5'],['#9b6c4c','#e7c6a0']];
+ const p=palettes[index%palettes.length];
+ const shapes=[
+  '<circle cx="50" cy="57" r="28"/>','<circle cx="50" cy="57" r="28"/>','<path d="M34 40h32v34H34z"/><path d="M39 40v-9h22v9"/>','<path d="M50 25c-8 13-17 18-17 34a17 17 0 0 0 34 0C67 43 58 38 50 25z"/>','<path d="M50 20 57 42 80 42 62 56 69 78 50 65 31 78 38 56 20 42 43 42z"/>','<path d="M28 42q22-25 44 0l-5 32H33z"/>','<circle cx="50" cy="40" r="19"/><circle cx="50" cy="69" r="25"/>','<path d="M50 25c-20 0-28 21-19 42l19 14 19-14c9-21 1-42-19-42z"/>','<path d="M23 68 32 37 47 48 57 28 77 65 66 77 40 77z"/>','<circle cx="50" cy="56" r="27"/>','<path d="M28 30h44v45H28z M28 43h44 M50 30v45"/>','<path d="M24 44h52v35H24z M24 44l26 18 26-18"/>','<path d="M50 26 72 47 50 78 28 47z"/>','<path d="M28 50q-8-18 8-19 14 0 14 19 0-19 14-19 16 1 8 19L50 76z"/>','<path d="M50 24q-25 0-25 23 0 20 25 31 25-11 25-31 0-23-25-23z"/>','<path d="M50 25q-18 15-18 34h36q0-19-18-34z"/>','<path d="M50 24 76 51 50 78 24 51z"/>','<path d="M25 47 50 25 75 47 67 77H33z"/>','<path d="M30 35h40v42H30z M50 35v42 M30 55h40"/>','<path d="M22 67h56l-7-14H30z M35 53V35h30v18"/>'
+ ];
+ const shape=shapes[index%shapes.length];
+ return '<svg class="ornament-art" viewBox="0 0 100 100" role="img" aria-label="'+catalog[index][1]+' illustration"><defs><linearGradient id="orn'+index+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p[1]+'"/><stop offset="1" stop-color="'+p[0]+'"/></linearGradient><filter id="glow'+index+'"><feGaussianBlur stdDeviation="2.5"/></filter></defs><path d="M45 18v-8h10v8" fill="none" stroke="#e9d39d" stroke-width="3"/><path d="M42 13q8-8 16 0" fill="none" stroke="#e9d39d" stroke-width="2"/><g fill="url(#orn'+index+')" stroke="#f5e6c6" stroke-width="2" stroke-linejoin="round">'+shape+'</g><ellipse cx="39" cy="38" rx="7" ry="4" fill="#fff" opacity=".45" transform="rotate(-35 39 38)"/></svg>';
+}
+
 function mountChoices(){
  $('styleChoices').innerHTML=selectedButtons(styles,selectedStyle);
  $('topperChoices').innerHTML=selectedButtons(toppers,selectedTopper);
@@ -260,8 +299,35 @@ function mountChoices(){
   if(backgrounds.some(x=>x.id===id))selectedBackground=id;
   mountChoices();setBackground(selectedBackground);renderTree();
  }));
- $('ornamentShowcase').innerHTML=catalog.map(x=>'<div class="ornament-sample"><span>'+x[2]+'</span><small>'+x[1]+'</small></div>').join('');
+ $('ornamentShowcase').innerHTML=catalog.map((x,i)=>'<div class="ornament-sample">'+ornamentIllustration(i)+'<small>'+x[1]+'</small></div>').join('');
 }
+
+function renderAuthState(session){
+ const user=session?.user;
+ $('authBtn').textContent=user?(user.email?.split('@')[0]||'Account'):'Sign in';
+ $('authBtn').title=user?.email||'Sign in with email';
+}
+renderAuthState(null);
+db.auth.getSession().then(({data})=>renderAuthState(data.session));
+db.auth.onAuthStateChange((_event,session)=>renderAuthState(session));
+$('authBtn').onclick=()=>{
+ db.auth.getSession().then(({data})=>{
+  const user=data.session?.user;
+  if(user){
+   openModal('<div class="eyebrow">✧ YOUR VEXORA ACCOUNT</div><h2>You are signed in.</h2><p class="sub">'+escapeHtml(user.email||'')+'</p><p class="auth-form-note">Your account sign-in is separate from tree ownership. Keep using your tree PIN to manage your tree.</p><button class="primary" id="signOutBtn">Sign out</button>');
+   $('signOutBtn').onclick=async()=>{const {error}=await db.auth.signOut();if(error){toast(error.message);return}closeModal();renderAuthState(null);toast('Signed out.')};
+  }else{
+   openModal('<div class="eyebrow">✧ VEXORA ACCOUNT</div><h2>Welcome back.</h2><p class="sub">Sign in with a secure email link. No password to remember.</p><form id="magicLogin"><label class="field">EMAIL ADDRESS<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label><button class="primary" id="magicSend">Email me a sign-in link</button></form><p class="auth-form-note">New here? The same link creates your account. Check your inbox and spam folder. Your tree PIN still controls tree ownership.</p>');
+   $('magicLogin').onsubmit=async e=>{
+    e.preventDefault();const email=new FormData(e.target).get('email').trim();const btn=$('magicSend');btn.disabled=true;btn.textContent='Sending secure link…';
+    const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/Christmas/'}});
+    if(error){toast(error.message);btn.disabled=false;btn.textContent='Email me a sign-in link';return}
+    $('modalContent').innerHTML='<div class="eyebrow">✧ CHECK YOUR INBOX</div><h2>Your sign-in link is on its way.</h2><p class="sub">Open the email on this device to finish signing in. If it does not arrive, check spam or try again.</p><button class="primary" onclick="document.getElementById(\'modalWrap\').classList.add(\'hidden\')">Done</button>';
+   };
+  }
+ });
+};
+
 function setBackground(id){document.body.dataset.bg=id||'aurora'}
 function spriteTexture(emoji,color){
  const c=document.createElement('canvas');c.width=128;c.height=128;const ctx=c.getContext('2d');
@@ -520,6 +586,23 @@ async function showLeaderboard(){
 }
 $('leaderBtn').onclick=showLeaderboard;
 mountChoices();
+
+let musicContext=null,musicTimer=null,musicPlaying=false,musicStep=0;
+function playChime(){
+ if(!musicContext||musicContext.state!=='running')return;
+ const notes=[659.25,783.99,987.77,783.99,587.33,659.25,880,659.25];
+ const freq=notes[musicStep++%notes.length],osc=musicContext.createOscillator(),gain=musicContext.createGain();
+ osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,musicContext.currentTime);gain.gain.exponentialRampToValueAtTime(.035,musicContext.currentTime+.04);gain.gain.exponentialRampToValueAtTime(.0001,musicContext.currentTime+1.25);
+ osc.connect(gain);gain.connect(musicContext.destination);osc.start();osc.stop(musicContext.currentTime+1.3);
+}
+$('musicToggle').onclick=async()=>{
+ try{
+  if(!musicContext)musicContext=new (window.AudioContext||window.webkitAudioContext)();
+  if(musicPlaying){clearInterval(musicTimer);musicPlaying=false;$('musicToggle').textContent='♫';$('musicState').textContent='Christmas ambience';return}
+  await musicContext.resume();musicPlaying=true;playChime();musicTimer=setInterval(playChime,850);$('musicToggle').textContent='Ⅱ';$('musicState').textContent='Playing softly';
+ }catch(e){toast('Audio is unavailable in this browser.')}
+};
+
 try{init3D()}catch(error){console.error('3D rendering unavailable',error);toast('3D view unavailable in this browser. Tree features may still work.')}
 if(slug){$('homePage').classList.add('hidden');$('treePage').classList.remove('hidden');$('ownerBtn').classList.remove('hidden');document.querySelector('.nav').classList.add('hidden');loadTree(1,null).then(loadWishReceipt)}
 addEventListener('beforeunload',()=>{if(channel)db.removeChannel(channel);if(animationFrame)cancelAnimationFrame(animationFrame);clearInterval(showWish.timer)});
