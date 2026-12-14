@@ -105,6 +105,7 @@ const db=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const slug=params.get('tree');
+const hashParams=new URLSearchParams(location.hash.slice(1));
 const styles=[
  {id:'classic',name:'Classic',emoji:'🎄',leaf:0x0d6945,accent:0xeac56e},
  {id:'frost',name:'Frost',emoji:'❄️',leaf:0x78b9c4,accent:0xe8f8ff},
@@ -219,11 +220,11 @@ function showWish(o){
    '<p class="wish-text">'+escapeHtml(o.message)+'</p>')+
   '<div class="modal-actions"><button class="secondary" id="reportWish">Report</button><button class="primary" id="wishClose">Lovely ✧</button></div>';
  openModal(content);$('wishClose').onclick=closeModal;$('reportWish').onclick=()=>reportWish(o.id);
- if(isLocked){
+ if(isLocked&&!hasOpened){
   const tick=()=>{const d=Math.max(0,new Date('2026-12-25T00:00:00Z').getTime()-Date.now());const el=$('wishCountdown');if(el)el.textContent=Math.floor(d/86400000)+'d '+Math.floor(d%86400000/3600000)+'h '+Math.floor(d%3600000/60000)+'m '+Math.floor(d%60000/1000)+'s'};
   tick();clearInterval(showWish.timer);showWish.timer=setInterval(tick,1000);
  }
- if(localToken){db.rpc('get_sender_wish',{p_ornament_id:o.id,p_sender_token:localToken}).then(({data})=>{if(data?.message){openModal('<div class="eyebrow">✧ YOUR PRIVATE WISH RECEIPT</div><h2>Your message is safe.</h2><p class="wish-text">'+escapeHtml(data.message)+'</p><p class="tiny">Only this private receipt link can open your wish before Christmas.</p><button class="primary" id="receiptClose">Close</button>');$('receiptClose').onclick=closeModal}})}
+ if(localToken)showSenderReceipt(o.id,localToken)}
 }
 async function loadTree(nextPage=1,pin=ownerPin){
  if(!slug)return;
@@ -279,10 +280,18 @@ async function sendWish(e){
   localStorage.setItem(paramsOwnerToken+data.id,data.sender_token);
   closeModal();toast('Your ornament is on the tree. Your wish is safely wrapped. ✧');
   await loadTree(data.page_number||page,ownerPin);
-  const {data:own}=await db.rpc('get_sender_wish',{p_ornament_id:data.id,p_sender_token:data.sender_token});
-  if(own?.message){openModal('<div class="eyebrow">✧ YOUR PRIVATE WISH RECEIPT</div><h2>Your message is safe.</h2><p class="wish-text">'+escapeHtml(own.message)+'</p><p class="tiny">Save this browser to keep your private wish receipt.</p><button class="primary" id="receiptDone">Lovely ✧</button>');$('receiptDone').onclick=closeModal}
+  await showSenderReceipt(data.id,data.sender_token)
  }catch(error){toast(error.message||'Could not send your wish.');btn.disabled=false;btn.textContent='Hang my ornament ✧'}
 }
+async function showSenderReceipt(id,token){
+ const {data,error}=await db.rpc('get_sender_wish',{p_ornament_id:id,p_sender_token:token});
+ if(error||!data?.message){toast('Private wish receipt could not be opened.');return}
+ const receiptUrl=location.origin+'/Christmas/?tree='+encodeURIComponent(slug)+'#wish='+encodeURIComponent(id)+'&token='+encodeURIComponent(token);
+ openModal('<div class="eyebrow">✧ YOUR PRIVATE WISH RECEIPT</div><h2>Your message is safe.</h2><p class="wish-text">'+escapeHtml(data.message)+'</p><p class="tiny">Keep this private receipt link. Anyone with it can read this wish.</p><div class="modal-actions"><button class="secondary" id="copyReceipt">Copy private link</button><button class="primary" id="receiptClose">Done</button></div>');
+ $('copyReceipt').onclick=async()=>{try{await navigator.clipboard.writeText(receiptUrl);toast('Private receipt link copied. Keep it safe.')}catch{prompt('Copy your private wish receipt link:',receiptUrl)}};
+ $('receiptClose').onclick=closeModal;
+}
+async function loadWishReceipt(){const id=hashParams.get('wish'),token=hashParams.get('token');if(id&&token)await showSenderReceipt(id,token)}
 async function reportWish(id){
  openModal('<div class="eyebrow">✧ KEEP THE TREE KIND</div><h2>Report this wish.</h2><form id="reportForm"><label class="field">REASON<select name="reason"><option value="spam">Spam</option><option value="harassment">Harassment or bullying</option><option value="hate">Hateful content</option><option value="personal_information">Personal information</option><option value="other">Other</option></select></label><label class="field">DETAILS (OPTIONAL)<textarea name="details" maxlength="500"></textarea></label><button class="primary">Send report</button></form>');
  $('reportForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const {data,error}=await db.rpc('report_ornament',{p_ornament_id:id,p_reason:f.get('reason'),p_details:f.get('details')||''});if(error||data!==true){toast(error?.message||'Could not submit report.');return}closeModal();toast('Thanks. Your report has been sent privately.')};
@@ -318,7 +327,7 @@ async function showLeaderboard(){
 $('leaderBtn').onclick=showLeaderboard;
 mountChoices();
 try{init3D()}catch(error){console.error('3D rendering unavailable',error);toast('3D view unavailable in this browser. Tree features may still work.')}
-if(slug){$('homePage').classList.add('hidden');$('treePage').classList.remove('hidden');$('ownerBtn').classList.remove('hidden');loadTree(1,null)}
+if(slug){$('homePage').classList.add('hidden');$('treePage').classList.remove('hidden');$('ownerBtn').classList.remove('hidden');loadTree(1,null).then(loadWishReceipt)}
 addEventListener('beforeunload',()=>{if(channel)db.removeChannel(channel);if(animationFrame)cancelAnimationFrame(animationFrame);clearInterval(showWish.timer)});
 </script>
 </body></html>
