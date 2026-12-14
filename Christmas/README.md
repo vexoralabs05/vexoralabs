@@ -34,6 +34,9 @@ Feature migrations:
 - `decomytree_feature_expansion`
 - `christmas_leaderboard`
 - `fix_christmas_leaderboard_ranking`
+- `revoke_legacy_public_wish_reader`
+- `limit_christmas_rpc_to_guest_role`
+- `stabilize_christmas_ornament_pagination`
 
 Tables:
 - `trees`
@@ -55,7 +58,7 @@ The frontend contains only the Supabase **publishable** key. Never put a `servic
 
 ## Account and moderation model
 
-This VEXORA version uses a private owner PIN and sender receipt token, so guests can create trees and send wishes without registering an account. Reports are stored privately in Supabase for review. A separate admin moderation dashboard and account sign-in are not part of this static front-end release.
+This VEXORA version uses a private owner PIN and sender receipt token, so guests can create trees and send wishes without registering an account. Reports are stored privately in Supabase for review. A separate admin moderation dashboard and account sign-in are not part of this static front-end release. Reports are stored in the private `ornament_reports` table for later review.
 
 ## Hosting
 
