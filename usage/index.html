@@ -670,6 +670,42 @@ footer {
     font-size: 17px;
   }
 }
+
+/* VEXORA 2026 GLASS REFRESH */
+:root{--glass:rgba(19,22,32,.72);--glass-border:rgba(255,255,255,.10);--glow:rgba(239,68,68,.22)}
+body{background:radial-gradient(ellipse at 12% 8%,rgba(220,38,38,.18),transparent 34%),radial-gradient(ellipse at 88% 32%,rgba(59,130,246,.10),transparent 35%),#080a10;background-attachment:fixed}
+header{background:rgba(8,10,16,.78);border-bottom-color:rgba(255,255,255,.08)}
+.search-card,.panel,.welcome-card{background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 18px 55px rgba(0,0,0,.28)}
+.search-card{border-radius:22px;box-shadow:0 22px 70px rgba(0,0,0,.35),0 0 38px var(--glow)}
+input{background:rgba(4,7,13,.72);border-color:rgba(255,255,255,.13);transition:border-color .25s,box-shadow .25s}
+input:focus{border-color:#fb6868;box-shadow:0 0 0 4px rgba(239,68,68,.12)}
+.primary-btn{background:linear-gradient(115deg,#991b1b,#ef4444 55%,#fb7185);box-shadow:0 8px 24px rgba(220,38,38,.24);transition:transform .25s,filter .25s,box-shadow .25s}
+.primary-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(220,38,38,.32)}
+.dashboard{animation:dashReveal .65s cubic-bezier(.2,.8,.2,1) both}
+.welcome-card{position:relative;overflow:hidden;border-color:rgba(248,113,113,.25)}
+.welcome-card:after{content:"";position:absolute;width:230px;height:230px;right:-90px;top:-145px;border-radius:50%;background:rgba(239,68,68,.13);filter:blur(8px);pointer-events:none}
+.welcome-icon{box-shadow:inset 0 0 22px rgba(239,68,68,.16);animation:iconFloat 4s ease-in-out infinite}
+.grid .panel{transition:transform .28s,border-color .28s,box-shadow .28s}
+.grid .panel:hover{transform:translateY(-5px);border-color:rgba(248,113,113,.32);box-shadow:0 20px 48px rgba(0,0,0,.32)}
+.metric-number{font-variant-numeric:tabular-nums;letter-spacing:-1.2px}
+.donut{--usage-angle:0deg;background:conic-gradient(#fb4b58 var(--usage-angle),rgba(255,255,255,.09) 0)}
+.donut:before{background:rgba(15,17,25,.96);box-shadow:inset 0 0 22px rgba(0,0,0,.25)}
+.donut-content strong{font-variant-numeric:tabular-nums;background:linear-gradient(120deg,#fff,#fca5a5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar{background:rgba(255,255,255,.09);height:10px}
+.bar-fill{width:0;transition:width 1.25s cubic-bezier(.2,.75,.25,1)}
+.upload-fill{background:linear-gradient(90deg,#2563eb,#60a5fa);box-shadow:0 0 14px rgba(59,130,246,.28)}
+.download-fill{background:linear-gradient(90deg,#b91c1c,#fb7185);box-shadow:0 0 14px rgba(239,68,68,.25)}
+.info-panel{border-radius:19px}
+.status{box-shadow:0 0 16px rgba(34,197,94,.10)}
+.refresh-btn{transition:transform .2s,background .2s,box-shadow .2s}
+.refresh-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(220,38,38,.12)}
+.loading-pulse{animation:loadingPulse 1.2s ease-in-out infinite}
+@keyframes dashReveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes loadingPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(max-width:700px){.hero{padding-top:42px}.search-card{padding:18px}.welcome-card{padding:19px}.panel{border-radius:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 
@@ -1058,6 +1094,48 @@ function dateFormat(value) {
   }).format(date);
 }
 
+
+/* SMOOTH USAGE ANIMATIONS */
+function animateValue(id, target, suffix = " GB", decimals = 2, duration = 1050) {
+  const el = document.getElementById(id);
+  const start = performance.now();
+  const from = 0;
+  const to = Math.max(0, Number(target) || 0);
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function frame(now) {
+    const t = reduced ? 1 : Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = (from + (to - from) * eased).toFixed(decimals) + suffix;
+    if (t < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+function animatePercent(id, target, duration = 1200) {
+  const el = document.getElementById(id);
+  const start = performance.now();
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function frame(now) {
+    const t = reduced ? 1 : Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = (target * eased).toFixed(1) + "%";
+    if (t < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+function animateRing(percent, unlimited) {
+  const donut = document.getElementById("donut");
+  const target = unlimited ? 360 : Math.max(0, Math.min(360, percent * 3.6));
+  const start = performance.now();
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function frame(now) {
+    const t = reduced ? 1 : Math.min(1, (now - start) / 1350);
+    const eased = 1 - Math.pow(1 - t, 3);
+    donut.style.setProperty("--usage-angle", (target * eased) + "deg");
+    if (t < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
 /* UPDATE TEXT */
 
 function setText(id, value) {
@@ -1108,21 +1186,17 @@ function displayUsage(data) {
 
   /* TOTAL DATA */
 
-  setText(
-    "totalGB",
-    unlimited ? "Unlimited" : gb(total)
-  );
+  if (unlimited) setText("totalGB", "Unlimited");
+  else animateValue("totalGB", total);
 
   /* USED DATA */
 
-  setText("usedGB", gb(used));
+  animateValue("usedGB", used);
 
   /* REMAINING DATA */
 
-  setText(
-    "remainingGB",
-    unlimited ? "Unlimited" : gb(remaining)
-  );
+  if (unlimited) setText("remainingGB", "Unlimited");
+  else animateValue("remainingGB", remaining);
 
   /* UPLOAD / DOWNLOAD */
 
@@ -1136,31 +1210,33 @@ function displayUsage(data) {
     unlimited ? "∞" : percent.toFixed(1) + "%"
   );
 
-  setText(
-    "trafficPercent",
-    unlimited ? "Unlimited" : percent.toFixed(1) + "%"
-  );
+  if (unlimited) setText("trafficPercent", "Unlimited");
+  else animatePercent("trafficPercent", percent);
 
   /* DONUT CHART */
 
   const donut = document.getElementById("donut");
 
-  donut.style.background = unlimited
-    ? "conic-gradient(#22c55e 0deg, #22c55e 360deg)"
-    : `conic-gradient(#ef4444 ${percent}%, #414151 ${percent}% 100%)`;
+  if (unlimited) {
+    donut.style.setProperty("--usage-angle", "360deg");
+    donut.style.background = "conic-gradient(#22c55e 360deg, rgba(255,255,255,.09) 0)";
+  } else {
+    donut.style.background = "";
+    animateRing(percent, false);
+  }
 
   /* TRAFFIC BARS */
 
   const maxTraffic = Math.max(upload, download, 0.01);
 
-  document.getElementById("uploadBar").style.width =
-    (upload / maxTraffic * 100) + "%";
-
-  document.getElementById("downloadBar").style.width =
-    (download / maxTraffic * 100) + "%";
-
-  document.getElementById("trafficBar").style.width =
-    percent + "%";
+  document.getElementById("uploadBar").style.width = "0%";
+  document.getElementById("downloadBar").style.width = "0%";
+  document.getElementById("trafficBar").style.width = "0%";
+  requestAnimationFrame(() => {
+    document.getElementById("uploadBar").style.width = (upload / maxTraffic * 100) + "%";
+    document.getElementById("downloadBar").style.width = (download / maxTraffic * 100) + "%";
+    document.getElementById("trafficBar").style.width = (unlimited ? 100 : percent) + "%";
+  });
 
   /* PACKAGE NAME */
 
