@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Public XML sitemap
+Sitemap: https://vexoralabs.com.lk/sitemap.xml
