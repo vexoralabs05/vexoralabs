@@ -224,7 +224,7 @@ function showWish(o){
   const tick=()=>{const d=Math.max(0,new Date('2026-12-25T00:00:00Z').getTime()-Date.now());const el=$('wishCountdown');if(el)el.textContent=Math.floor(d/86400000)+'d '+Math.floor(d%86400000/3600000)+'h '+Math.floor(d%3600000/60000)+'m '+Math.floor(d%60000/1000)+'s'};
   tick();clearInterval(showWish.timer);showWish.timer=setInterval(tick,1000);
  }
- if(localToken)showSenderReceipt(o.id,localToken)}
+ if(localToken)showSenderReceipt(o.id,localToken);
 }
 async function loadTree(nextPage=1,pin=ownerPin){
  if(!slug)return;
