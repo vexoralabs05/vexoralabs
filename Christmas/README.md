@@ -11,7 +11,10 @@ This is a standalone static app in `Christmas/index.html`. It uses Three.js for 
 - Live updates through Supabase Broadcast.
 - Owner PIN-protected ornament deletion with server-side attempt lockout.
 - Wish text stays hidden until the Supabase server date reaches 2026-12-25.
-- Responsive layout and English/Sinhala language toggle.
+- Responsive layout and complete English/Sinhala page labels and headings.
+- Theme preview updates immediately when selecting a tree style.
+- Native device sharing where supported, with clipboard fallback.
+- Graceful fallback if WebGL is unavailable; Supabase-backed tree actions remain available.
 
 ## Supabase
 Project: `Christmas` (`ttsjvefpektbpjhnpsfk`, region `eu-west-2`).
@@ -21,7 +24,7 @@ The migration `vexora_christmas_tree_3d` has been applied, followed by `disable_
 The frontend contains only the Supabase **publishable** key. It is designed to be public; RLS, column grants, and RPC checks protect the database. Never replace it with a `service_role` key.
 
 ## Hosting
-The repository has a root `CNAME` for `vexoralabs.com.lk`. This commit adds the static page at `Christmas/index.html` on `main`. If the domain is published from the repository root (for example, GitHub Pages using `main` / root), it is available at `/Christmas/`. The active Pages publishing source could not be verified from this connection, so confirm that the published source includes this folder. No Netlify deployment or Netlify configuration was changed.
+The repository has a root `CNAME` for `vexoralabs.com.lk`. The page lives at `Christmas/index.html` on `main`, so the intended public route is `https://vexoralabs.com.lk/Christmas/` when the root site publisher serves the repository root. Keep the folder name's capital `C` when using the path. No Netlify deployment was triggered and no Netlify configuration was changed.
 
 ## Notes
 - The browser's two-ornament limit is a convenience limit stored in localStorage, not a strong identity-based anti-spam system.
