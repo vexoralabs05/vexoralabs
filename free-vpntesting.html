@@ -49,6 +49,17 @@ tailwind.config = {
     background: linear-gradient(155deg, rgba(24,24,27,0.88), rgba(16,16,19,0.95));
     border: 1px solid var(--line);
   }
+  .isp-card {
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .isp-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(239,68,68,0.45);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45), 0 0 24px rgba(239,68,68,0.12);
+  }
+  .isp-card:active {
+    transform: scale(0.985);
+  }
   .btn-crimson {
     background: linear-gradient(110deg, #ef4444, #b80f24);
     border: 1px solid rgba(255,255,255,0.14);
@@ -111,6 +122,11 @@ tailwind.config = {
     0%, 100% { opacity: 1; transform: scale(1); }
     50% { opacity: .5; transform: scale(0.85); }
   }
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in { animation: fadeSlideIn .22s ease-out both; }
   .pulse-dot { animation: pulseDot 1.8s ease-in-out infinite; }
   #snow-canvas {
     position: fixed;
@@ -126,7 +142,7 @@ tailwind.config = {
   .qr-box canvas, .qr-box img { margin: 0 auto; border-radius: 10px; max-width: 100%; height: auto !important; }
   details summary::-webkit-details-marker { display: none; }
   @media (prefers-reduced-motion: reduce) {
-    .orbit-wrap::before, .pulse-dot { animation: none !important; }
+    .orbit-wrap::before, .pulse-dot, .animate-fade-in { animation: none !important; }
     #snow-canvas { display: none !important; }
   }
 </style>
@@ -160,7 +176,7 @@ tailwind.config = {
 
     <!-- Desktop Links -->
     <div class="hidden md:flex items-center gap-6 text-xs font-semibold text-zinc-300">
-      <a href="#packages" class="hover:text-white transition">V2Ray Files</a>
+      <a href="#packages" onclick="goToIspSelection()" class="hover:text-white transition">V2Ray Files</a>
       <a href="#how" class="hover:text-white transition">How to Use</a>
       <a href="#faq" class="hover:text-white transition">FAQ</a>
       <a id="nav-main-site" href="https://vexoralabs.com.lk/" target="_blank" rel="noopener" class="hover:text-white transition">Main Site ↗</a>
@@ -180,7 +196,7 @@ tailwind.config = {
 
   <!-- Mobile Dropdown Menu -->
   <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#09090b]/95 px-4 py-3 space-y-1">
-    <a href="#packages" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-zinc-900">V2Ray Files</a>
+    <a href="#packages" onclick="closeMobileMenu(); goToIspSelection();" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-zinc-900">V2Ray Files</a>
     <a href="#how" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-zinc-900">How to Use</a>
     <a href="#faq" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-zinc-900">FAQ</a>
     <a id="mobile-main-site" href="https://vexoralabs.com.lk/" target="_blank" rel="noopener" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-zinc-400 hover:bg-zinc-900">Main Website ↗</a>
@@ -219,7 +235,7 @@ tailwind.config = {
 
         <!-- Primary Buttons -->
         <div class="mt-6 flex flex-col sm:flex-row justify-center lg:justify-start gap-2.5">
-          <a href="#packages" class="btn-crimson px-6 py-3.5 rounded-xl font-extrabold text-sm text-white text-center">
+          <a href="#packages" onclick="goToIspSelection()" class="btn-crimson px-6 py-3.5 rounded-xl font-extrabold text-sm text-white text-center">
             Get Free V2Ray Files
           </a>
           <a id="hero-wa-btn" href="https://wa.me/94727397294?text=Hi%20VEXORA%20LABS%2C%20I%20need%20help%20with%20the%20Christmas%20Free%20VPN%20V2Ray%20config." target="_blank" rel="noopener" class="px-6 py-3.5 rounded-xl font-bold text-sm text-zinc-200 bg-zinc-900 border border-white/10 hover:border-white/25 text-center transition">
@@ -271,24 +287,48 @@ tailwind.config = {
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6">
 
-    <!-- V2RAY PACKAGES SECTION (MAIN FOCUS) -->
-    <section id="packages" class="py-12 sm:py-16">
-      <div class="mb-5">
-        <div class="text-[11px] font-black tracking-[0.18em] text-red-400 uppercase">Select Your Network</div>
+    <!-- V2RAY PACKAGES SECTION (2-STEP ISP -> PACKAGES FLOW) -->
+    <section id="packages" class="py-12 sm:py-16 scroll-mt-16">
+      <div class="mb-6">
+        <div id="packages-step-eyebrow" class="text-[11px] font-black tracking-[0.18em] text-red-400 uppercase">Step 1 • Select Your ISP</div>
         <h2 class="mt-1 text-2xl sm:text-3xl font-black text-white">Free V2Ray Files</h2>
+        <p id="packages-step-desc" class="mt-1.5 text-xs sm:text-sm text-zinc-400">
+          Choose your Sri Lankan network provider below to view compatible V2Ray config files.
+        </p>
       </div>
 
-      <!-- Mobile-friendly Horizontal Filter Tabs + Search -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6">
-        <div id="filter-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap"></div>
-        <div class="relative w-full md:w-64 shrink-0">
-          <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
-          <input id="pkg-search" type="text" placeholder="Search network..." oninput="renderPackages()" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-900/90 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-red-500/60">
+      <!-- STEP 1: 6 ISP SELECTION CARDS -->
+      <div id="isp-selector-view" class="animate-fade-in">
+        <div id="isp-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- STEP 2: SELECTED ISP PACKAGES VIEW -->
+      <div id="isp-packages-view" class="hidden animate-fade-in">
+        <!-- Back Bar + Selected ISP Header + Search -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <button type="button" onclick="clearSelectedIsp()" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-900 border border-white/10 hover:border-red-500/50 text-xs font-bold text-white transition">
+              <span>←</span>
+              <span>Change ISP</span>
+            </button>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="selected-isp-badge" class="px-2.5 py-0.5 rounded-lg border text-[10px] font-black uppercase tracking-wider">ISP</span>
+                <span id="selected-isp-count" class="text-xs font-semibold text-zinc-400">0 files</span>
+              </div>
+              <p id="selected-isp-subtitle" class="mt-0.5 text-xs text-zinc-400 truncate"></p>
+            </div>
+          </div>
+
+          <div class="relative w-full md:w-64 shrink-0">
+            <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+            <input id="pkg-search" type="text" placeholder="Search packages..." oninput="renderPackages()" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-950/90 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-red-500/60">
+          </div>
         </div>
-      </div>
 
-      <!-- Cards Grid -->
-      <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <!-- Filtered Packages Grid -->
+        <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
 
       <!-- Compact Notice -->
       <div id="promo-notice-banner" class="mt-6 p-4 rounded-2xl border border-red-500/25 border-l-4 border-l-red-500 bg-red-500/[0.06] text-xs sm:text-sm text-zinc-300 leading-relaxed">
@@ -306,7 +346,7 @@ tailwind.config = {
         </div>
         <div class="glass-card rounded-2xl p-4 sm:p-5">
           <div class="text-[11px] font-black text-red-400">02 • COPY OR DOWNLOAD</div>
-          <p class="mt-1.5 text-xs sm:text-sm text-zinc-300">Choose your network above and tap <strong>Copy</strong>, <strong>Download</strong>, or scan the <strong>QR</strong>.</p>
+          <p class="mt-1.5 text-xs sm:text-sm text-zinc-300">Select your ISP above, pick your package, and tap <strong>Copy</strong>, <strong>Download</strong>, or scan the <strong>QR</strong>.</p>
         </div>
         <div class="glass-card rounded-2xl p-4 sm:p-5">
           <div class="text-[11px] font-black text-red-400">03 • IMPORT &amp; CONNECT</div>
@@ -578,7 +618,7 @@ tailwind.config = {
       <input type="hidden" id="edit-id">
       <div class="grid sm:grid-cols-2 gap-3">
         <div>
-          <label class="block text-xs font-semibold text-zinc-300 mb-1">Network</label>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1">Network (ISP)</label>
           <input id="edit-network" list="network-options" required class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white">
           <datalist id="network-options">
             <option value="Airtel"></option>
@@ -692,6 +732,51 @@ const DEFAULT_SETTINGS = {
   passcode: 'vexora2026'
 };
 
+const ISP_CATALOG = [
+  {
+    name: 'Airtel',
+    subtitle: 'YouTube, TikTok & Zoom (215) packs',
+    badgeClass: 'bg-red-500/15 text-red-300 border-red-500/30',
+    iconBg: 'bg-red-500/15 border-red-500/30 text-red-400',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>`
+  },
+  {
+    name: 'Dialog Router',
+    subtitle: '4G Home Broadband • Work & Learn / Zoom',
+    badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+    iconBg: 'bg-amber-500/15 border-amber-500/30 text-amber-400',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13h14a2 2 0 012 2v3a2 2 0 01-2 2H5a2 2 0 01-2-2v-3a2 2 0 012-2zm3 3.5h.01M11 16.5h.01M17 13V8m0 0l-2-2m2 2l2-2M7 13V9"/></svg>`
+  },
+  {
+    name: 'Dialog Mobile',
+    subtitle: 'SIM Video Conferencing, TikTok & Social packs',
+    badgeClass: 'bg-orange-500/15 text-orange-300 border-orange-500/30',
+    iconBg: 'bg-orange-500/15 border-orange-500/30 text-orange-400',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>`
+  },
+  {
+    name: 'Hutch',
+    subtitle: 'Zoom (224 / 494 / 794) & Study packages',
+    badgeClass: 'bg-yellow-500/15 text-yellow-200 border-yellow-500/30',
+    iconBg: 'bg-yellow-500/15 border-yellow-500/30 text-yellow-300',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`
+  },
+  {
+    name: 'SLT',
+    subtitle: 'Fibre, 4G & ADSL • Zoom & Netflix add-ons',
+    badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+    iconBg: 'bg-sky-500/15 border-sky-500/30 text-sky-400',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>`
+  },
+  {
+    name: 'Mobitel',
+    subtitle: 'Zoom Study Packages (Android / IP Hunt)',
+    badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+    iconBg: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400',
+    icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>`
+  }
+];
+
 const DEFAULT_PACKAGES = [
   {
     id: 'airtel-yt',
@@ -783,7 +868,7 @@ let state = {
   packages: [],
   settings: { ...DEFAULT_SETTINGS },
   logs: [],
-  activeFilter: 'All',
+  selectedIsp: null,
   isAdminAuthed: false
 };
 
@@ -1003,39 +1088,157 @@ function updateCountdown() {
   }
 }
 
-// ---------------- Packages UI ----------------
-function renderFilterTabs() {
-  const tabs = ['All', ...new Set(state.packages.map(p => p.network))];
-  const wrap = document.getElementById('filter-tabs');
-  wrap.innerHTML = tabs.map(t => {
-    const active = state.activeFilter === t;
-    return `<button type="button" onclick="setFilter('${escapeHtml(t)}')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition ${active ? 'bg-red-500 text-white' : 'bg-zinc-900 border border-white/10 text-zinc-300 hover:text-white'}">${escapeHtml(t)}</button>`;
+// ---------------- 2-Step ISP -> Packages UI ----------------
+function getIspList() {
+  const baseNames = new Set(ISP_CATALOG.map(i => i.name.toLowerCase()));
+  const extraIsps = [];
+  for (const p of state.packages) {
+    const net = (p.network || '').trim();
+    if (net && !baseNames.has(net.toLowerCase())) {
+      baseNames.add(net.toLowerCase());
+      extraIsps.push({
+        name: net,
+        subtitle: 'Custom V2Ray network packages',
+        badgeClass: 'bg-red-500/15 text-red-300 border-red-500/30',
+        iconBg: 'bg-red-500/15 border-red-500/30 text-red-400',
+        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0-9v.01"/></svg>`
+      });
+    }
+  }
+  return [...ISP_CATALOG, ...extraIsps];
+}
+
+function getPackagesByIsp(ispName) {
+  const target = (ispName || '').trim().toLowerCase();
+  return state.packages.filter(p => (p.network || '').trim().toLowerCase() === target);
+}
+
+function goToIspSelection() {
+  state.selectedIsp = null;
+  const searchEl = document.getElementById('pkg-search');
+  if (searchEl) searchEl.value = '';
+  renderPackagesSection();
+}
+
+function selectIsp(ispName) {
+  state.selectedIsp = ispName;
+  const searchEl = document.getElementById('pkg-search');
+  if (searchEl) searchEl.value = '';
+  renderPackagesSection();
+  const sec = document.getElementById('packages');
+  if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function clearSelectedIsp() {
+  state.selectedIsp = null;
+  const searchEl = document.getElementById('pkg-search');
+  if (searchEl) searchEl.value = '';
+  renderPackagesSection();
+}
+
+function renderPackagesSection() {
+  const ispView = document.getElementById('isp-selector-view');
+  const pkgView = document.getElementById('isp-packages-view');
+  const eyebrow = document.getElementById('packages-step-eyebrow');
+  const desc = document.getElementById('packages-step-desc');
+
+  renderIspCards();
+
+  if (!state.selectedIsp) {
+    ispView.classList.remove('hidden');
+    pkgView.classList.add('hidden');
+    eyebrow.textContent = 'Step 1 • Select Your ISP';
+    desc.textContent = 'Choose your Sri Lankan network provider below to view compatible V2Ray config files.';
+  } else {
+    ispView.classList.add('hidden');
+    pkgView.classList.remove('hidden');
+    eyebrow.textContent = `Step 2 • ${state.selectedIsp} Packages`;
+    desc.textContent = `Select your active ${state.selectedIsp} package below to copy, download, or scan the V2Ray file.`;
+    renderPackages();
+  }
+}
+
+function renderIspCards() {
+  const grid = document.getElementById('isp-cards-grid');
+  if (!grid) return;
+
+  const isps = getIspList();
+  grid.innerHTML = isps.map(isp => {
+    const pkgs = getPackagesByIsp(isp.name);
+    const activeCount = pkgs.filter(p => p.status === 'Active').length;
+    const totalCount = pkgs.length;
+    const statusText = activeCount > 0
+      ? `${activeCount} Active ${activeCount === 1 ? 'File' : 'Files'}`
+      : totalCount > 0
+      ? `${totalCount} Updating`
+      : 'No Files Yet';
+    const dotColor = activeCount > 0 ? 'bg-emerald-400' : totalCount > 0 ? 'bg-amber-400' : 'bg-zinc-500';
+
+    return `
+      <button type="button" onclick="selectIsp('${escapeHtml(isp.name)}')" class="glass-card isp-card group rounded-2xl p-5 text-left flex flex-col gap-4 w-full cursor-pointer">
+        <div class="flex items-start justify-between gap-3 w-full">
+          <div class="w-12 h-12 rounded-2xl border flex items-center justify-center shrink-0 ${isp.iconBg}">
+            ${isp.icon}
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-950/80 border border-white/10 text-[11px] font-semibold text-zinc-300">
+            <span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>
+            ${escapeHtml(statusText)}
+          </span>
+        </div>
+
+        <div class="w-full">
+          <h3 class="text-lg font-extrabold text-white group-hover:text-red-400 transition">${escapeHtml(isp.name)}</h3>
+          <p class="mt-1 text-xs text-zinc-400 leading-relaxed">${escapeHtml(isp.subtitle)}</p>
+        </div>
+
+        <div class="mt-auto pt-3 border-t border-white/[0.07] w-full flex items-center justify-between text-xs font-bold text-red-400">
+          <span>View V2Ray Files</span>
+          <span class="transform group-hover:translate-x-1 transition-transform">→</span>
+        </div>
+      </button>
+    `;
   }).join('');
 }
 
-function setFilter(network) {
-  state.activeFilter = network;
-  renderFilterTabs();
-  renderPackages();
-}
-
 function renderPackages() {
+  if (!state.selectedIsp) return;
+
+  const ispInfo = getIspList().find(i => i.name.toLowerCase() === state.selectedIsp.toLowerCase());
+  const allForIsp = getPackagesByIsp(state.selectedIsp);
   const q = (document.getElementById('pkg-search')?.value || '').trim().toLowerCase();
-  const list = state.packages.filter(p => {
-    const matchNet = state.activeFilter === 'All' || p.network === state.activeFilter;
-    const matchQ = !q || `${p.network} ${p.title} ${p.subtitle} ${p.region}`.toLowerCase().includes(q);
-    return matchNet && matchQ;
+  const list = allForIsp.filter(p => {
+    return !q || `${p.network} ${p.title} ${p.subtitle} ${p.region} ${p.filename}`.toLowerCase().includes(q);
   });
+
+  // Update Step 2 header info
+  const badgeEl = document.getElementById('selected-isp-badge');
+  const countEl = document.getElementById('selected-isp-count');
+  const subEl = document.getElementById('selected-isp-subtitle');
+  const badgeStyle = NETWORK_BADGE[state.selectedIsp] || 'bg-red-500/15 text-red-300 border-red-500/30';
+
+  badgeEl.className = `px-2.5 py-0.5 rounded-lg border text-[10px] font-black uppercase tracking-wider ${badgeStyle}`;
+  badgeEl.textContent = state.selectedIsp;
+  countEl.textContent = `${list.length} ${list.length === 1 ? 'V2Ray File' : 'V2Ray Files'}`;
+  subEl.textContent = ispInfo ? ispInfo.subtitle : '';
 
   const grid = document.getElementById('packages-grid');
   if (!list.length) {
-    grid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-sm text-zinc-400">No packages found.</div>`;
+    const waAsk = `https://wa.me/${encodeURIComponent(state.settings.whatsapp)}?text=${encodeURIComponent(`Hi VEXORA LABS, I am looking for ${state.selectedIsp} V2Ray files.`)}`;
+    grid.innerHTML = `
+      <div class="col-span-full glass-card rounded-2xl p-8 text-center space-y-3">
+        <div class="text-sm font-bold text-white">No V2Ray files found for ${escapeHtml(state.selectedIsp)}</div>
+        <p class="text-xs text-zinc-400">Try clearing the search box, choose another ISP, or contact us on WhatsApp.</p>
+        <div class="flex flex-wrap justify-center gap-2 pt-1">
+          <button type="button" onclick="clearSelectedIsp()" class="px-4 py-2 rounded-xl bg-zinc-900 border border-white/10 text-xs font-bold text-white">← Choose Another ISP</button>
+          <a href="${escapeHtml(waAsk)}" target="_blank" rel="noopener" class="btn-crimson px-4 py-2 rounded-xl text-xs font-extrabold text-white">Ask on WhatsApp ↗</a>
+        </div>
+      </div>`;
     return;
   }
 
   grid.innerHTML = list.map(p => {
     const isActive = p.status === 'Active';
-    const badgeStyle = NETWORK_BADGE[p.network] || 'bg-red-500/15 text-red-300 border-red-500/30';
+    const pkgBadgeStyle = NETWORK_BADGE[p.network] || 'bg-red-500/15 text-red-300 border-red-500/30';
     const statusDot = p.status === 'Active' ? 'bg-emerald-400' : p.status === 'Updating' ? 'bg-amber-400' : 'bg-zinc-500';
     const waHelp = `https://wa.me/${encodeURIComponent(state.settings.whatsapp)}?text=${encodeURIComponent(`Hi VEXORA LABS, I need help with ${p.title}.`)}`;
 
@@ -1044,7 +1247,7 @@ function renderPackages() {
         ${p.image ? `<div class="h-32 bg-zinc-950 overflow-hidden border-b border-white/10"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover"></div>` : ''}
         <div class="p-4 sm:p-5 flex-1 flex flex-col gap-3">
           <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-1 rounded-lg border text-[10px] font-black uppercase tracking-wider ${badgeStyle}">${escapeHtml(p.network)}</span>
+            <span class="px-2.5 py-1 rounded-lg border text-[10px] font-black uppercase tracking-wider ${pkgBadgeStyle}">${escapeHtml(p.network)}</span>
             <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-zinc-300">
               <span class="w-1.5 h-1.5 rounded-full ${statusDot}"></span>
               ${escapeHtml(p.status)}
@@ -1239,7 +1442,7 @@ function changePkgStatus(id, status) {
   p.updatedAt = new Date().toISOString();
   saveLocalState();
   addLog(`"${p.title}" → ${status}`);
-  renderPackages();
+  renderPackagesSection();
   refreshAdminDashboard();
   showToast(`Status: ${status}`, 'success');
 }
@@ -1255,8 +1458,7 @@ function duplicatePkg(id) {
   });
   saveLocalState();
   addLog(`Duplicated "${p.title}".`);
-  renderFilterTabs();
-  renderPackages();
+  renderPackagesSection();
   refreshAdminDashboard();
   showToast('Duplicated', 'success');
 }
@@ -1268,8 +1470,7 @@ function confirmDeletePkg(id) {
     state.packages = state.packages.filter(x => x.id !== id);
     saveLocalState();
     addLog(`Deleted "${p.title}".`);
-    renderFilterTabs();
-    renderPackages();
+    renderPackagesSection();
     refreshAdminDashboard();
     showToast('Deleted');
   });
@@ -1279,7 +1480,7 @@ function confirmDeletePkg(id) {
 function openPkgEditor(id) {
   const isNew = !id;
   const p = isNew ? {
-    id: '', network: 'Airtel', title: '', subtitle: '', protocol: 'VLESS • WS • TLS',
+    id: '', network: state.selectedIsp || 'Airtel', title: '', subtitle: '', protocol: 'VLESS • WS • TLS',
     region: 'Singapore', status: 'Active', filename: 'vexora-xmas-config.txt',
     note: '', image: '', config: ''
   } : getPkg(id);
@@ -1355,8 +1556,7 @@ function savePackageForm(e) {
 
   saveLocalState();
   closePkgEditor();
-  renderFilterTabs();
-  renderPackages();
+  renderPackagesSection();
   refreshAdminDashboard();
   showToast('Saved!', 'success');
 }
@@ -1426,7 +1626,7 @@ function saveSiteSettings(e) {
 
   saveLocalState();
   applySettingsToUI();
-  renderPackages();
+  renderPackagesSection();
   addLog('Updated settings.');
   showToast('Settings saved!', 'success');
 }
@@ -1449,8 +1649,7 @@ function importJsonBackup(event) {
       if (parsed.settings) state.settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
       saveLocalState();
       applySettingsToUI();
-      renderFilterTabs();
-      renderPackages();
+      renderPackagesSection();
       refreshAdminDashboard();
       addLog(`Imported ${file.name}.`);
       showToast('Backup restored!', 'success');
@@ -1474,10 +1673,10 @@ function resetToDefaults() {
   openConfirmModal('Reset All Data?', 'Restores the 6 default packages and settings.', () => {
     state.packages = structuredClone(DEFAULT_PACKAGES);
     state.settings = { ...DEFAULT_SETTINGS };
+    state.selectedIsp = null;
     saveLocalState();
     applySettingsToUI();
-    renderFilterTabs();
-    renderPackages();
+    renderPackagesSection();
     refreshAdminDashboard();
     addLog('Reset to defaults.');
     showToast('Reset complete.');
@@ -1571,8 +1770,7 @@ window.addEventListener('resize', resizeSnow);
 window.onload = () => {
   loadLocalState();
   applySettingsToUI();
-  renderFilterTabs();
-  renderPackages();
+  renderPackagesSection();
   updateCountdown();
   setInterval(updateCountdown, 1000);
   resizeSnow();
