@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Gift 2026 — Coming Soon</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Sinhala -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Sinhala"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#07090e',
+            crimson: '#e11d48',
+            festiveGold: '#f59e0b',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Stealth Dark Theme */
+    :root {
+      --bg-obsidian: #07090e;
+      --accent-red: #e11d48;
+      --accent-gold: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-obsidian);
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Radial Glows */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .glow-red {
+      position: absolute;
+      top: -12%;
+      left: -8%;
+      width: 55vw;
+      height: 55vw;
+      max-width: 680px;
+      max-height: 680px;
+      background: radial-gradient(circle, rgba(225, 29, 72, 0.22) 0%, rgba(225, 29, 72, 0.04) 45%, transparent 70%);
+      filter: blur(50px);
+      animation: ambientDrift 14s ease-in-out infinite alternate;
+    }
+
+    .glow-gold {
+      position: absolute;
+      bottom: -15%;
+      right: -10%;
+      width: 55vw;
+      height: 55vw;
+      max-width: 700px;
+      max-height: 700px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.18) 0%, rgba(245, 158, 11, 0.03) 45%, transparent 70%);
+      filter: blur(55px);
+      animation: ambientDrift 16s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes ambientDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(3%, 4%) scale(1.08); }
+    }
+
+    /* Snowfall Canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* macOS-Inspired Glassmorphism */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(15, 23, 42, 0.45) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow:
+        0 25px 60px -15px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .glass-pill {
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .glass-tile {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-note {
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.12) 0%, rgba(245, 158, 11, 0.09) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      box-shadow: 0 10px 30px -10px rgba(225, 29, 72, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    /* Preloader */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: var(--bg-obsidian);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    #preloader.hidden-loader {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Gift Box Floating & Shake Animations */
+    @keyframes floatGift {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(1.2deg); }
+    }
+
+    .gift-float {
+      animation: floatGift 3.8s ease-in-out infinite;
+    }
+
+    @keyframes giftShake {
+      0% { transform: rotate(0deg) scale(1); }
+      15% { transform: rotate(-10deg) scale(1.06); }
+      30% { transform: rotate(10deg) scale(1.08); }
+      45% { transform: rotate(-8deg) scale(1.06); }
+      60% { transform: rotate(8deg) scale(1.04); }
+      75% { transform: rotate(-4deg) scale(1.02); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .gift-shaking {
+      animation: giftShake 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97) both !important;
+    }
+
+    /* Sparkle Particle Burst */
+    .sparkle-particle {
+      position: absolute;
+      pointer-events: none;
+      border-radius: 50%;
+      z-index: 30;
+      animation: sparkleFly 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes sparkleFly {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0.15);
+      }
+    }
+
+    /* Progress Bar Shimmer */
+    @keyframes progressShimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(200%); }
+    }
+
+    .progress-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      animation: progressShimmer 2.4s infinite;
+    }
+
+    /* Toast Notification Transition */
+    #toast-container {
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    }
+
+    .toast-hidden {
+      opacity: 0;
+      transform: translate(-50%, 24px) scale(0.95);
+      pointer-events: none;
+    }
+
+    .toast-visible {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Modal Transition */
+    #status-modal {
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    #status-modal.modal-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #status-modal.modal-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    #status-modal .modal-panel {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #status-modal.modal-hidden .modal-panel {
+      transform: scale(0.92) translateY(12px);
+    }
+
+    #status-modal.modal-visible .modal-panel {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Spinner */
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .spinner {
+      animation: spin 0.8s linear infinite;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between selection:bg-rose-500/30 selection:text-amber-200">
+
+  <!-- Festive Preloader -->
+  <div id="preloader" aria-hidden="true">
+    <div class="relative flex flex-col items-center gap-4">
+      <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-600/20 to-amber-500/20 border border-white/10 flex items-center justify-center shadow-lg shadow-rose-900/20">
+        <span class="text-2xl animate-pulse">🎁</span>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-medium tracking-widest uppercase text-slate-400">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
+        <span>Preparing Christmas Magic...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ambient Background Glows -->
+  <div class="ambient-glow">
+    <div class="glow-red"></div>
+    <div class="glow-gold"></div>
+  </div>
+
+  <!-- Full-Screen Snowfall & Stars Canvas -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Minimalist Floating Top Bar -->
+  <header class="relative z-20 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-2">
+    <div class="flex items-center justify-between gap-3">
+      <!-- Live Local Digital Clock -->
+      <div class="glass-pill rounded-full px-3.5 py-2 flex items-center gap-2.5 text-xs sm:text-sm font-medium text-slate-200">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
+        <span id="live-clock" class="tabular-nums tracking-wide">--:--:--</span>
+      </div>
+
+      <!-- Language Toggle Pill (EN | සිංහල) -->
+      <div class="glass-pill rounded-full p-1 flex items-center gap-1" role="group" aria-label="Language Switcher">
+        <button
+          id="btn-lang-en"
+          type="button"
+          class="px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 bg-gradient-to-r from-rose-600 to-amber-500 text-white shadow-md shadow-rose-600/25"
+        >
+          EN
+        </button>
+        <button
+          id="btn-lang-si"
+          type="button"
+          class="px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 text-slate-300 hover:text-white"
+        >
+          සිංහල
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-6 py-6 sm:py-10">
+    <section class="glass-card w-full max-w-xl rounded-[28px] p-6 sm:p-9 text-center relative overflow-hidden">
+      <!-- Subtle top highlight line -->
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px bg-gradient-to-r from-transparent via-amber-400/50 to-transparent"></div>
+
+      <!-- 1. Animated Status Badge -->
+      <div class="flex justify-center mb-6">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/30 shadow-[0_0_20px_rgba(225,29,72,0.18)]">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gradient-to-tr from-rose-500 to-amber-400"></span>
+          </span>
+          <span id="status-badge-text" class="text-[11px] sm:text-xs font-bold tracking-widest uppercase text-amber-200">
+            STATUS: GIFT PENDING
+          </span>
+        </div>
+      </div>
+
+      <!-- 2. Interactive Animated Gift Box -->
+      <div class="relative flex flex-col items-center justify-center mb-5">
+        <button
+          id="gift-box-btn"
+          type="button"
+          aria-label="Tap the Christmas gift box"
+          class="group relative p-3 rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60 cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
+        >
+          <!-- Soft glow behind gift -->
+          <div class="absolute inset-2 rounded-full bg-gradient-to-tr from-rose-600/25 via-amber-500/20 to-transparent blur-2xl group-hover:opacity-100 opacity-75 transition-opacity"></div>
+
+          <!-- Stylized SVG Christmas Gift Box -->
+          <div id="gift-svg-wrapper" class="gift-float relative z-10 w-28 h-28 sm:w-32 sm:h-32">
+            <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-[0_14px_22px_rgba(0,0,0,0.55)]">
+              <defs>
+                <linearGradient id="boxBody" x1="25" y1="55" x2="115" y2="125" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#1e293b" />
+                  <stop offset="1" stop-color="#0f172a" />
+                </linearGradient>
+                <linearGradient id="boxLid" x1="20" y1="42" x2="120" y2="62" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#334155" />
+                  <stop offset="1" stop-color="#1e293b" />
+                </linearGradient>
+                <linearGradient id="redRibbon" x1="60" y1="42" x2="80" y2="125" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#fb7185" />
+                  <stop offset="0.5" stop-color="#e11d48" />
+                  <stop offset="1" stop-color="#9f1239" />
+                </linearGradient>
+                <linearGradient id="goldBow" x1="38" y1="16" x2="102" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#fde68a" />
+                  <stop offset="0.5" stop-color="#f59e0b" />
+                  <stop offset="1" stop-color="#b45309" />
+                </linearGradient>
+              </defs>
+
+              <!-- Gold Bow Left Loop -->
+              <path d="M68 44C55 44 37 36 39 24C41 14 57 18 68 38Z" fill="url(#goldBow)" stroke="#fef3c7" stroke-width="1.2" stroke-linejoin="round" />
+              <!-- Gold Bow Right Loop -->
+              <path d="M72 44C85 44 103 36 101 24C99 14 83 18 72 38Z" fill="url(#goldBow)" stroke="#fef3c7" stroke-width="1.2" stroke-linejoin="round" />
+              <!-- Gold Bow Center Knot -->
+              <rect x="63" y="33" width="14" height="12" rx="4" fill="#fbbf24" stroke="#fef3c7" stroke-width="1.2" />
+
+              <!-- Box Body -->
+              <rect x="26" y="60" width="88" height="64" rx="10" fill="url(#boxBody)" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
+              <!-- Vertical Red Ribbon on Body -->
+              <rect x="60" y="60" width="20" height="64" fill="url(#redRibbon)" />
+              <!-- Horizontal Red Ribbon on Body -->
+              <rect x="26" y="84" width="88" height="14" fill="url(#redRibbon)" fill-opacity="0.88" />
+
+              <!-- Box Lid -->
+              <rect x="20" y="44" width="100" height="20" rx="6" fill="url(#boxLid)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+              <!-- Vertical Red Ribbon on Lid -->
+              <rect x="60" y="44" width="20" height="20" fill="url(#redRibbon)" />
+
+              <!-- Subtle Sparkle Accents -->
+              <circle cx="24" cy="30" r="2.2" fill="#fde68a" opacity="0.85" />
+              <circle cx="118" cy="34" r="1.8" fill="#fb7185" opacity="0.85" />
+              <circle cx="116" cy="110" r="2" fill="#fbbf24" opacity="0.7" />
+            </svg>
+          </div>
+        </button>
+        <span id="gift-tap-hint" class="text-[11px] text-slate-400 tracking-wide mt-1">
+          Tap the gift box to peek
+        </span>
+      </div>
+
+      <!-- 3. Hero Headline -->
+      <h1 id="hero-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-white via-amber-100 to-rose-200 bg-clip-text text-transparent leading-tight mb-4">
+        Get Ready for Your Christmas Gift
+      </h1>
+
+      <!-- 4. Prominent Pending Note Card -->
+      <div class="glass-note rounded-2xl p-4 sm:p-5 text-left mb-6 flex items-start gap-3.5">
+        <div class="shrink-0 w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300 mt-0.5">
+          <!-- Note Icon SVG -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+        </div>
+        <div>
+          <h2 id="note-title" class="text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-300 mb-1">
+            Special Note — Gift Pending
+          </h2>
+          <p id="note-body" class="text-xs sm:text-sm text-slate-200/90 leading-relaxed">
+            Your Christmas surprise is still pending and carefully being prepared behind the scenes. Get ready, keep the excitement alive, and check back soon for the big reveal!
+          </p>
+        </div>
+      </div>
+
+      <!-- 5. Live Countdown Timer -->
+      <div class="mb-6">
+        <p id="countdown-label" class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold mb-3">
+          Countdown to Christmas 2026
+        </p>
+        <div class="grid grid-cols-4 gap-2.5 sm:gap-3.5">
+          <div class="glass-tile rounded-2xl py-3 px-2 flex flex-col items-center justify-center">
+            <span id="cd-days" class="text-xl sm:text-3xl font-extrabold tabular-nums text-white">00</span>
+            <span id="lbl-days" class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400 mt-1">Days</span>
+          </div>
+          <div class="glass-tile rounded-2xl py-3 px-2 flex flex-col items-center justify-center">
+            <span id="cd-hours" class="text-xl sm:text-3xl font-extrabold tabular-nums text-white">00</span>
+            <span id="lbl-hours" class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400 mt-1">Hours</span>
+          </div>
+          <div class="glass-tile rounded-2xl py-3 px-2 flex flex-col items-center justify-center">
+            <span id="cd-minutes" class="text-xl sm:text-3xl font-extrabold tabular-nums text-white">00</span>
+            <span id="lbl-minutes" class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400 mt-1">Minutes</span>
+          </div>
+          <div class="glass-tile rounded-2xl py-3 px-2 flex flex-col items-center justify-center">
+            <span id="cd-seconds" class="text-xl sm:text-3xl font-extrabold tabular-nums text-amber-300">00</span>
+            <span id="lbl-seconds" class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400 mt-1">Seconds</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Preparation Progress Bar -->
+      <div class="mb-7 text-left">
+        <div class="flex items-center justify-between text-xs mb-2">
+          <span id="progress-label" class="font-semibold text-slate-200">Gift Preparation</span>
+          <span class="font-bold text-amber-300 tabular-nums">85%</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-800/80 border border-white/5 overflow-hidden p-0.5">
+          <div
+            class="progress-shimmer relative h-full rounded-full bg-gradient-to-r from-rose-600 via-rose-500 to-amber-400 shadow-[0_0_14px_rgba(245,158,11,0.5)] transition-all duration-1000"
+            style="width: 85%;"
+          ></div>
+        </div>
+        <p id="progress-subtext" class="text-[11px] sm:text-xs text-slate-400 mt-2 flex items-center gap-1.5">
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+          <span>Wrapping in progress... Almost ready</span>
+        </p>
+      </div>
+
+      <!-- 7. Interactive Action Button -->
+      <div>
+        <button
+          id="check-status-btn"
+          type="button"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl font-semibold text-sm text-white bg-gradient-to-r from-rose-600 to-amber-500 hover:from-rose-500 hover:to-amber-400 shadow-lg shadow-rose-600/25 hover:shadow-amber-500/30 transition-all duration-200 active:scale-[0.98] cursor-pointer"
+        >
+          <span id="btn-spinner" class="hidden w-4 h-4 border-2 border-white/30 border-t-white rounded-full spinner"></span>
+          <svg id="btn-icon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+            <path d="M21 3v5h-5"></path>
+          </svg>
+          <span id="check-btn-text">Check Gift Status</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Clean Footer -->
+  <footer class="relative z-10 w-full py-5 text-center">
+    <p class="text-xs sm:text-sm text-slate-500 font-medium tracking-wide">
+      🎄 Christmas Special 2026
+    </p>
+  </footer>
+
+  <!-- Sleek Glass Toast Notification -->
+  <div
+    id="toast-container"
+    role="status"
+    aria-live="polite"
+    class="toast-hidden fixed bottom-6 left-1/2 z-50 w-[92%] max-w-md glass-pill rounded-2xl px-4 py-3.5 flex items-center gap-3 border border-amber-400/25 shadow-2xl"
+  >
+    <span class="text-xl shrink-0">🎁</span>
+    <p id="toast-message" class="text-xs sm:text-sm text-slate-100 font-medium leading-snug">
+      Still wrapped! Your gift is pending — check back soon.
+    </p>
+  </div>
+
+  <!-- Glassmorphism Status Modal -->
+  <div
+    id="status-modal"
+    class="modal-hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="modal-panel glass-card w-full max-w-sm rounded-3xl p-6 text-center relative">
+      <div class="w-12 h-12 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-rose-500/20 to-amber-500/20 border border-amber-400/30 flex items-center justify-center text-2xl">
+        🔒
+      </div>
+      <h3 id="modal-title" class="text-lg font-bold text-white mb-2">
+        Gift Status: Still Pending
+      </h3>
+      <p id="modal-body" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
+        Your Christmas gift is safely locked and still pending until the official reveal time. Stay tuned — something special is on its way!
+      </p>
+      <button
+        id="close-modal-btn"
+        type="button"
+        class="w-full py-2.5 px-5 rounded-xl text-sm font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/15 transition-colors cursor-pointer"
+      >
+        Got It
+      </button>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    /**
+     * ============================================================
+     * CONFIGURATION
+     * Easily edit TARGET_DATE below (Year, MonthIndex 0-11, Day, Hour, Min, Sec)
+     * December 25, 2026 at 00:00:00 Local Time
+     * ============================================================
+     */
+    const TARGET_DATE = new Date(2026, 11, 25, 0, 0, 0);
+
+    /**
+     * ============================================================
+     * LOCALIZATION DICTIONARY (English & Sinhala)
+     * ============================================================
+     */
+    const TRANSLATIONS = {
+      en: {
+        statusBadge: 'STATUS: GIFT PENDING',
+        giftTapHint: 'Tap the gift box to peek',
+        heroTitle: 'Get Ready for Your Christmas Gift',
+        noteTitle: 'Special Note — Gift Pending',
+        noteBody:
+          'Your Christmas surprise is still pending and carefully being prepared behind the scenes. Get ready, keep the excitement alive, and check back soon for the big reveal!',
+        countdownLabel: 'Countdown to Christmas 2026',
+        days: 'Days',
+        hours: 'Hours',
+        minutes: 'Minutes',
+        seconds: 'Seconds',
+        progressLabel: 'Gift Preparation',
+        progressSubtext: 'Wrapping in progress... Almost ready',
+        checkBtn: 'Check Gift Status',
+        checkingBtn: 'Checking status...',
+        toastGift: 'Still wrapped! Your gift is pending — check back soon.',
+        modalTitle: 'Gift Status: Still Pending',
+        modalBody:
+          'Your Christmas gift is safely locked and still pending until the official reveal time. Stay tuned — something special is on its way!',
+        modalClose: 'Got It',
+      },
+      si: {
+        statusBadge: 'තත්ත්වය: තෑග්ග තවම Pending',
+        giftTapHint: 'තෑගි පෙට්ටිය මත ටැප් කර බලන්න',
+        heroTitle: 'නත්තල් තෑග්ගට සූදානම් වන්න',
+        noteTitle: 'විශේෂ සටහන — තෑග්ග තවම Pending',
+        noteBody:
+          'ඔබේ නත්තල් තෑග්ග තවමත් Pending තත්ත්වයේ පවතින අතර ඉතා සැලකිල්ලෙන් සූදානම් වෙමින් පවතී. සූදානම්ව සිටින්න, ළඟදීම නැවත පැමිණ බලන්න!',
+        countdownLabel: '2026 නත්තලට ඉතිරි කාලය',
+        days: 'දින',
+        hours: 'පැය',
+        minutes: 'මිනිත්තු',
+        seconds: 'තත්පර',
+        progressLabel: 'තෑග්ග සූදානම් කිරීම',
+        progressSubtext: 'තෑග්ග ඔතමින් පවතී... බොහෝ දුරට සූදානම්',
+        checkBtn: 'තෑග්ගේ තත්ත්වය පරීක්ෂා කරන්න',
+        checkingBtn: 'පරීක්ෂා කරමින් පවතී...',
+        toastGift: 'තවම ඔතලා තියෙන්නේ! ඔබේ තෑග්ග තවම Pending — ළඟදීම නැවත බලන්න.',
+        modalTitle: 'තත්ත්වය: තෑග්ග තවම Pending',
+        modalBody:
+          'ඔබේ නත්තල් තෑග්ග නියමිත වේලාව එළඹෙන තෙක් ආරක්ෂිතව අගුළු දමා ඇත. තව ටික දිනකින් විශේෂ තෑග්ග විවෘත වනු ඇත!',
+        modalClose: 'හරි',
+      },
+    };
+
+    let currentLang = 'en';
+    let toastTimeout = null;
+
+    // DOM Elements
+    const elStatusBadge = document.getElementById('status-badge-text');
+    const elGiftTapHint = document.getElementById('gift-tap-hint');
+    const elHeroTitle = document.getElementById('hero-title');
+    const elNoteTitle = document.getElementById('note-title');
+    const elNoteBody = document.getElementById('note-body');
+    const elCountdownLabel = document.getElementById('countdown-label');
+    const elLblDays = document.getElementById('lbl-days');
+    const elLblHours = document.getElementById('lbl-hours');
+    const elLblMinutes = document.getElementById('lbl-minutes');
+    const elLblSeconds = document.getElementById('lbl-seconds');
+    const elProgressLabel = document.getElementById('progress-label');
+    const elProgressSubtext = document.getElementById('progress-subtext').querySelector('span:last-child');
+    const elCheckBtnText = document.getElementById('check-btn-text');
+    const elModalTitle = document.getElementById('modal-title');
+    const elModalBody = document.getElementById('modal-body');
+    const elCloseModalBtn = document.getElementById('close-modal-btn');
+
+    const btnLangEn = document.getElementById('btn-lang-en');
+    const btnLangSi = document.getElementById('btn-lang-si');
+
+    /**
+     * Apply selected language across all UI elements
+     */
+    function setLanguage(lang) {
+      currentLang = lang;
+      const t = TRANSLATIONS[lang];
+
+      elStatusBadge.textContent = t.statusBadge;
+      elGiftTapHint.textContent = t.giftTapHint;
+      elHeroTitle.textContent = t.heroTitle;
+      elNoteTitle.textContent = t.noteTitle;
+      elNoteBody.textContent = t.noteBody;
+      elCountdownLabel.textContent = t.countdownLabel;
+      elLblDays.textContent = t.days;
+      elLblHours.textContent = t.hours;
+      elLblMinutes.textContent = t.minutes;
+      elLblSeconds.textContent = t.seconds;
+      elProgressLabel.textContent = t.progressLabel;
+      elProgressSubtext.textContent = t.progressSubtext;
+      elCheckBtnText.textContent = t.checkBtn;
+      elModalTitle.textContent = t.modalTitle;
+      elModalBody.textContent = t.modalBody;
+      elCloseModalBtn.textContent = t.modalClose;
+
+      // Update toggle pill active styles
+      const activeClasses = ['bg-gradient-to-r', 'from-rose-600', 'to-amber-500', 'text-white', 'shadow-md', 'shadow-rose-600/25'];
+      const inactiveClasses = ['text-slate-300', 'hover:text-white'];
+
+      if (lang === 'en') {
+        btnLangEn.classList.add(...activeClasses);
+        btnLangEn.classList.remove(...inactiveClasses);
+        btnLangSi.classList.remove(...activeClasses);
+        btnLangSi.classList.add(...inactiveClasses);
+      } else {
+        btnLangSi.classList.add(...activeClasses);
+        btnLangSi.classList.remove(...inactiveClasses);
+        btnLangEn.classList.remove(...activeClasses);
+        btnLangEn.classList.add(...inactiveClasses);
+      }
+    }
+
+    btnLangEn.addEventListener('click', () => setLanguage('en'));
+    btnLangSi.addEventListener('click', () => setLanguage('si'));
+
+    /**
+     * ============================================================
+     * LIVE LOCAL DIGITAL CLOCK
+     * ============================================================
+     */
+    const elLiveClock = document.getElementById('live-clock');
+
+    function updateClock() {
+      const now = new Date();
+      elLiveClock.textContent = now.toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      });
+    }
+
+    /**
+     * ============================================================
+     * LIVE COUNTDOWN TIMER
+     * ============================================================
+     */
+    const elCdDays = document.getElementById('cd-days');
+    const elCdHours = document.getElementById('cd-hours');
+    const elCdMinutes = document.getElementById('cd-minutes');
+    const elCdSeconds = document.getElementById('cd-seconds');
+
+    function padZero(num) {
+      return String(num).padStart(2, '0');
+    }
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = TARGET_DATE.getTime() - now;
+
+      if (distance <= 0) {
+        elCdDays.textContent = '00';
+        elCdHours.textContent = '00';
+        elCdMinutes.textContent = '00';
+        elCdSeconds.textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      elCdDays.textContent = padZero(days);
+      elCdHours.textContent = padZero(hours);
+      elCdMinutes.textContent = padZero(minutes);
+      elCdSeconds.textContent = padZero(seconds);
+    }
+
+    /**
+     * ============================================================
+     * TOAST NOTIFICATION HELPER
+     * ============================================================
+     */
+    const elToast = document.getElementById('toast-container');
+    const elToastMsg = document.getElementById('toast-message');
+
+    function showToast(message) {
+      elToastMsg.textContent = message;
+      elToast.classList.remove('toast-hidden');
+      elToast.classList.add('toast-visible');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        elToast.classList.remove('toast-visible');
+        elToast.classList.add('toast-hidden');
+      }, 3400);
+    }
+
+    /**
+     * ============================================================
+     * INTERACTIVE GIFT BOX (Shake + Sparkle Burst + Toast)
+     * ============================================================
+     */
+    const giftBtn = document.getElementById('gift-box-btn');
+    const giftWrapper = document.getElementById('gift-svg-wrapper');
+
+    function spawnSparkles(container) {
+      const colors = ['#fde68a', '#f59e0b', '#fb7185', '#e11d48', '#ffffff'];
+      const count = 18;
+
+      for (let i = 0; i < count; i++) {
+        const particle = document.createElement('span');
+        particle.className = 'sparkle-particle';
+
+        const size = Math.random() * 6 + 4;
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const velocity = Math.random() * 65 + 45;
+        const tx = `${Math.cos(angle) * velocity}px`;
+        const ty = `${Math.sin(angle) * velocity}px`;
+
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = '50%';
+        particle.style.top = '50%';
+        particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        particle.style.boxShadow = `0 0 8px ${particle.style.backgroundColor}`;
+        particle.style.setProperty('--tx', tx);
+        particle.style.setProperty('--ty', ty);
+
+        container.appendChild(particle);
+        setTimeout(() => particle.remove(), 920);
+      }
+    }
+
+    giftBtn.addEventListener('click', () => {
+      // Trigger shake animation
+      giftWrapper.classList.remove('gift-shaking');
+      void giftWrapper.offsetWidth; // Force reflow
+      giftWrapper.classList.add('gift-shaking');
+
+      // Release festive sparkles
+      spawnSparkles(giftBtn);
+
+      // Show localized toast
+      showToast(TRANSLATIONS[currentLang].toastGift);
+
+      setTimeout(() => {
+        giftWrapper.classList.remove('gift-shaking');
+      }, 660);
+    });
+
+    /**
+     * ============================================================
+     * CHECK GIFT STATUS BUTTON & MODAL
+     * ============================================================
+     */
+    const checkStatusBtn = document.getElementById('check-status-btn');
+    const btnSpinner = document.getElementById('btn-spinner');
+    const btnIcon = document.getElementById('btn-icon');
+    const statusModal = document.getElementById('status-modal');
+
+    function openModal() {
+      statusModal.classList.remove('modal-hidden');
+      statusModal.classList.add('modal-visible');
+    }
+
+    function closeModal() {
+      statusModal.classList.remove('modal-visible');
+      statusModal.classList.add('modal-hidden');
+    }
+
+    checkStatusBtn.addEventListener('click', () => {
+      if (checkStatusBtn.disabled) return;
+
+      // Brief animated checking state
+      checkStatusBtn.disabled = true;
+      btnIcon.classList.add('hidden');
+      btnSpinner.classList.remove('hidden');
+      elCheckBtnText.textContent = TRANSLATIONS[currentLang].checkingBtn;
+
+      setTimeout(() => {
+        checkStatusBtn.disabled = false;
+        btnSpinner.classList.add('hidden');
+        btnIcon.classList.remove('hidden');
+        elCheckBtnText.textContent = TRANSLATIONS[currentLang].checkBtn;
+        openModal();
+      }, 750);
+    });
+
+    elCloseModalBtn.addEventListener('click', closeModal);
+    statusModal.addEventListener('click', (e) => {
+      if (e.target === statusModal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    /**
+     * ============================================================
+     * FULL-SCREEN HTML5 CANVAS SNOWFALL & TWINKLING STARS
+     * ============================================================
+     */
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let snowflakes = [];
+    let stars = [];
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      initParticles();
+    }
+
+    function initParticles() {
+      const snowCount = Math.min(Math.floor(width / 14), 95);
+      const starCount = Math.min(Math.floor(width / 22), 55);
+
+      snowflakes = Array.from({ length: snowCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.2 + 0.8,
+        speedY: Math.random() * 0.85 + 0.35,
+        speedX: (Math.random() - 0.5) * 0.45,
+        opacity: Math.random() * 0.55 + 0.2,
+        wobble: Math.random() * Math.PI * 2,
+      }));
+
+      stars = Array.from({ length: starCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height * 0.75,
+        r: Math.random() * 1.3 + 0.4,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.025 + 0.01,
+      }));
+    }
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Draw subtle twinkling stars
+      for (const s of stars) {
+        s.phase += s.speed;
+        const alpha = 0.15 + Math.abs(Math.sin(s.phase)) * 0.5;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(253, 230, 138, ${alpha.toFixed(2)})`;
+        ctx.fill();
+      }
+
+      // Draw soft drifting snow particles
+      for (const f of snowflakes) {
+        f.wobble += 0.012;
+        f.y += f.speedY;
+        f.x += f.speedX + Math.sin(f.wobble) * 0.25;
+
+        if (f.y > height + 5) {
+          f.y = -5;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width + 5) f.x = -5;
+        if (f.x < -5) f.x = width + 5;
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(248, 250, 252, ${f.opacity.toFixed(2)})`;
+        ctx.fill();
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+
+    /**
+     * ============================================================
+     * INITIALIZATION ON WINDOW LOAD
+     * ============================================================
+     */
+    window.addEventListener('resize', resizeCanvas);
+
+    window.onload = function () {
+      resizeCanvas();
+      animateCanvas();
+      updateClock();
+      updateCountdown();
+
+      setInterval(() => {
+        updateClock();
+        updateCountdown();
+      }, 1000);
+
+      // Smooth festive preloader fade-out
+      const preloader = document.getElementById('preloader');
+      setTimeout(() => {
+        preloader.classList.add('hidden-loader');
+      }, 550);
+    };
+  </script>
+</body>
+</html>
