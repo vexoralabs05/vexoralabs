@@ -60,6 +60,10 @@ tailwind.config = {
   .isp-card:active {
     transform: scale(0.985);
   }
+  .isp-logo-plate {
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+  }
   .btn-crimson {
     background: linear-gradient(110deg, #ef4444, #b80f24);
     border: 1px solid rgba(255,255,255,0.14);
@@ -175,10 +179,12 @@ tailwind.config = {
     </a>
 
     <!-- Desktop Links -->
-    <div class="hidden md:flex items-center gap-6 text-xs font-semibold text-zinc-300">
+    <div class="hidden md:flex items-center gap-5 text-xs font-semibold text-zinc-300">
       <a href="#packages" onclick="goToIspSelection()" class="hover:text-white transition">V2Ray Files</a>
       <a href="#how" class="hover:text-white transition">How to Use</a>
       <a href="#faq" class="hover:text-white transition">FAQ</a>
+      <a id="nav-wa-group" href="https://chat.whatsapp.com/LLowzAbAcLKLQcbSaccTUO" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 transition">Updates Group ↗</a>
+      <a id="nav-fb-link" href="https://www.facebook.com/vexoralabs.com.lk" target="_blank" rel="noopener" class="hover:text-white transition">Facebook ↗</a>
       <a id="nav-main-site" href="https://vexoralabs.com.lk/" target="_blank" rel="noopener" class="hover:text-white transition">Main Site ↗</a>
     </div>
 
@@ -199,6 +205,8 @@ tailwind.config = {
     <a href="#packages" onclick="closeMobileMenu(); goToIspSelection();" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-zinc-900">V2Ray Files</a>
     <a href="#how" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-zinc-900">How to Use</a>
     <a href="#faq" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-zinc-900">FAQ</a>
+    <a id="mobile-wa-group" href="https://chat.whatsapp.com/LLowzAbAcLKLQcbSaccTUO" target="_blank" rel="noopener" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-emerald-400 hover:bg-zinc-900">WhatsApp Announcement Group ↗</a>
+    <a id="mobile-fb-link" href="https://www.facebook.com/vexoralabs.com.lk" target="_blank" rel="noopener" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-sky-400 hover:bg-zinc-900">Facebook Page ↗</a>
     <a id="mobile-main-site" href="https://vexoralabs.com.lk/" target="_blank" rel="noopener" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-zinc-400 hover:bg-zinc-900">Main Website ↗</a>
   </div>
 </nav>
@@ -234,11 +242,14 @@ tailwind.config = {
         </div>
 
         <!-- Primary Buttons -->
-        <div class="mt-6 flex flex-col sm:flex-row justify-center lg:justify-start gap-2.5">
+        <div class="mt-6 flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start gap-2.5">
           <a href="#packages" onclick="goToIspSelection()" class="btn-crimson px-6 py-3.5 rounded-xl font-extrabold text-sm text-white text-center">
             Get Free V2Ray Files
           </a>
-          <a id="hero-wa-btn" href="https://wa.me/94727397294?text=Hi%20VEXORA%20LABS%2C%20I%20need%20help%20with%20the%20Christmas%20Free%20VPN%20V2Ray%20config." target="_blank" rel="noopener" class="px-6 py-3.5 rounded-xl font-bold text-sm text-zinc-200 bg-zinc-900 border border-white/10 hover:border-white/25 text-center transition">
+          <a id="hero-wa-group-btn" href="https://chat.whatsapp.com/LLowzAbAcLKLQcbSaccTUO" target="_blank" rel="noopener" class="px-5 py-3.5 rounded-xl font-bold text-sm text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 text-center transition">
+            Join Updates Group ↗
+          </a>
+          <a id="hero-wa-btn" href="https://wa.me/94727397294?text=Hi%20VEXORA%20LABS%2C%20I%20need%20help%20with%20the%20Christmas%20Free%20VPN%20V2Ray%20config." target="_blank" rel="noopener" class="px-5 py-3.5 rounded-xl font-bold text-sm text-zinc-200 bg-zinc-900 border border-white/10 hover:border-white/25 text-center transition">
             WhatsApp Support ↗
           </a>
         </div>
@@ -311,6 +322,9 @@ tailwind.config = {
               <span>←</span>
               <span>Change ISP</span>
             </button>
+
+            <div id="selected-isp-logo-wrap" class="shrink-0"></div>
+
             <div class="min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
                 <span id="selected-isp-badge" class="px-2.5 py-0.5 rounded-lg border text-[10px] font-black uppercase tracking-wider">ISP</span>
@@ -333,6 +347,30 @@ tailwind.config = {
       <!-- Compact Notice -->
       <div id="promo-notice-banner" class="mt-6 p-4 rounded-2xl border border-red-500/25 border-l-4 border-l-red-500 bg-red-500/[0.06] text-xs sm:text-sm text-zinc-300 leading-relaxed">
         <strong class="text-white">Note:</strong> A compatible package must already be active on your SIM card or router. Need help? <a href="https://wa.me/94727397294" target="_blank" rel="noopener" class="text-red-400 font-semibold underline">WhatsApp Support</a>.
+      </div>
+    </section>
+
+    <!-- COMMUNITY & SOCIAL LINKS STRIP -->
+    <section id="community" class="py-6 border-t border-white/[0.08]">
+      <div class="glass-card rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-[11px] font-black tracking-[0.16em] text-red-400 uppercase">Stay Updated • VEXORA LABS</div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-white">Join Our Announcement Group &amp; Socials</h3>
+          <p class="text-xs sm:text-sm text-zinc-400">Get instant alerts when free V2Ray files update, new servers go live, or special offers drop.</p>
+        </div>
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <a id="community-wa-group" href="https://chat.whatsapp.com/LLowzAbAcLKLQcbSaccTUO" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 hover:bg-emerald-500/25 text-xs font-extrabold text-emerald-300 transition">
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.094 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.078c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.313-4.984-4.375-5.141-4.578-.141-.203-1.219-1.625-1.219-3.109 0-1.484.781-2.203 1.047-2.5.281-.297.609-.375.813-.375h.578c.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.328.031.531-.094.203-.141.328-.281.5-.156.172-.313.391-.453.516-.141.156-.297.313-.125.609.172.297.766 1.266 1.656 2.047 1.141 1.016 2.094 1.328 2.391 1.484.297.141.469.125.641-.078.188-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.281.094 1.75.828 2.047.984.297.141.5.219.578.344.078.125.078.719-.172 1.422z"/></svg>
+            <span>WhatsApp Announcement Group</span>
+          </a>
+          <a id="community-fb-btn" href="https://www.facebook.com/vexoralabs.com.lk" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500/15 border border-sky-500/35 hover:bg-sky-500/25 text-xs font-extrabold text-sky-300 transition">
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+            <span>Follow on Facebook</span>
+          </a>
+          <a id="community-wa-support" href="https://wa.me/94727397294" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 border border-white/10 hover:border-white/25 text-xs font-bold text-zinc-200 transition">
+            <span>Direct WhatsApp (+94 72 739 7294)</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -378,7 +416,7 @@ tailwind.config = {
             Config not connecting?
             <span class="text-red-400 text-lg leading-none group-open:rotate-45 transition-transform">+</span>
           </summary>
-          <p class="mt-2.5 text-xs sm:text-sm text-zinc-400">Toggle Airplane Mode for 5 seconds (IP hunt on Mobitel/Hutch) and confirm your SIM package is active.</p>
+          <p class="mt-2.5 text-xs sm:text-sm text-zinc-400">Toggle Airplane Mode for 5 seconds (IP hunt on Mobitel/Hutch) and confirm your SIM package is active. Check our WhatsApp Announcement Group for live server updates.</p>
         </details>
       </div>
     </section>
@@ -392,6 +430,8 @@ tailwind.config = {
       <div class="flex flex-wrap justify-center items-center gap-4">
         <a id="footer-main-site" href="https://vexoralabs.com.lk/" target="_blank" rel="noopener" class="hover:text-white transition">vexoralabs.com.lk</a>
         <a id="footer-wa-link" href="https://wa.me/94727397294" target="_blank" rel="noopener" class="hover:text-white transition">+94 72 739 7294</a>
+        <a id="footer-wa-group" href="https://chat.whatsapp.com/LLowzAbAcLKLQcbSaccTUO" target="_blank" rel="noopener" class="text-emerald-400/90 hover:text-emerald-300 transition">WhatsApp Group</a>
+        <a id="footer-fb-link" href="https://www.facebook.com/vexoralabs.com.lk" target="_blank" rel="noopener" class="text-sky-400/90 hover:text-sky-300 transition">Facebook</a>
       </div>
       <!-- Secret 5-Tap Admin Trigger -->
       <div id="secret-admin-trigger" onclick="handleSecretAdminTap()" class="select-none cursor-default touch-manipulation py-1">© 2026 VEXORA LABS. All rights reserved.</div>
@@ -405,9 +445,12 @@ tailwind.config = {
 <div id="qr-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm">
   <div class="glass-card w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border-white/15 max-h-[90vh] flex flex-col">
     <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-3 bg-zinc-950/70">
-      <div class="min-w-0">
-        <div id="qr-modal-network" class="text-[10px] font-black tracking-[0.16em] text-red-400 uppercase">Network</div>
-        <h3 id="qr-modal-title" class="text-base font-bold text-white truncate">Package Title</h3>
+      <div class="flex items-center gap-3 min-w-0">
+        <div id="qr-modal-logo" class="shrink-0"></div>
+        <div class="min-w-0">
+          <div id="qr-modal-network" class="text-[10px] font-black tracking-[0.16em] text-red-400 uppercase">Network</div>
+          <h3 id="qr-modal-title" class="text-base font-bold text-white truncate">Package Title</h3>
+        </div>
       </div>
       <button type="button" onclick="closeQrModal()" class="p-2 rounded-xl bg-zinc-900 border border-white/10 text-zinc-400 hover:text-white shrink-0">✕</button>
     </div>
@@ -430,7 +473,10 @@ tailwind.config = {
         <button type="button" id="qr-copy-btn" class="btn-crimson py-3 rounded-xl text-xs font-extrabold text-white">Copy Config</button>
         <button type="button" id="qr-download-btn" class="py-3 rounded-xl bg-zinc-800 border border-white/10 text-xs font-bold text-white">Download File</button>
       </div>
-      <a id="qr-wa-btn" href="#" target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-xs font-bold text-emerald-400">Need help? Ask on WhatsApp ↗</a>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <a id="qr-wa-btn" href="#" target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-xs font-bold text-zinc-200 hover:border-white/25 transition">WhatsApp Support ↗</a>
+        <a id="qr-wa-group-btn" href="https://chat.whatsapp.com/LLowzAbAcLKLQcbSaccTUO" target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20 transition">Updates Group ↗</a>
+      </div>
     </div>
   </div>
 </div>
@@ -538,6 +584,14 @@ tailwind.config = {
           <div>
             <label class="block text-xs font-semibold text-zinc-300 mb-1">WhatsApp Number</label>
             <input id="set-wa" type="text" placeholder="94727397294" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">WhatsApp Announcement Group URL</label>
+            <input id="set-wa-group" type="text" placeholder="https://chat.whatsapp.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Facebook Page URL</label>
+            <input id="set-fb" type="text" placeholder="https://www.facebook.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white">
           </div>
           <div>
             <label class="block text-xs font-semibold text-zinc-300 mb-1">Hero Title Line 1</label>
@@ -727,14 +781,21 @@ const DEFAULT_SETTINGS = {
   subtitle: 'Free V2Ray VPN configs for Sri Lankan network packages on December 24, 25 & 26, 2026.',
   notice: 'A compatible package must already be active on your SIM card or router to use the VPN service.',
   whatsapp: '94727397294',
+  whatsappGroup: 'https://chat.whatsapp.com/LLowzAbAcLKLQcbSaccTUO',
+  facebook: 'https://www.facebook.com/vexoralabs.com.lk',
   website: 'https://vexoralabs.com.lk/',
   snowEnabled: true,
   passcode: 'vexora2026'
 };
 
+// ISP logo files (checks assets/images/<file> first, then automatically falls back to ./<file>)
+const ISP_LOGO_BASE = 'assets/images/';
+
 const ISP_CATALOG = [
   {
     name: 'Airtel',
+    tag: 'Mobile SIM',
+    logoFile: 'airtel-logo.png',
     subtitle: 'YouTube, TikTok & Zoom (215) packs',
     badgeClass: 'bg-red-500/15 text-red-300 border-red-500/30',
     iconBg: 'bg-red-500/15 border-red-500/30 text-red-400',
@@ -742,6 +803,8 @@ const ISP_CATALOG = [
   },
   {
     name: 'Dialog Router',
+    tag: 'Home Broadband',
+    logoFile: 'dialog-logo.png',
     subtitle: '4G Home Broadband • Work & Learn / Zoom',
     badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
     iconBg: 'bg-amber-500/15 border-amber-500/30 text-amber-400',
@@ -749,6 +812,8 @@ const ISP_CATALOG = [
   },
   {
     name: 'Dialog Mobile',
+    tag: 'Mobile SIM',
+    logoFile: 'dialog-logo.png',
     subtitle: 'SIM Video Conferencing, TikTok & Social packs',
     badgeClass: 'bg-orange-500/15 text-orange-300 border-orange-500/30',
     iconBg: 'bg-orange-500/15 border-orange-500/30 text-orange-400',
@@ -756,6 +821,8 @@ const ISP_CATALOG = [
   },
   {
     name: 'Hutch',
+    tag: 'Mobile SIM',
+    logoFile: 'hutch-logo.png',
     subtitle: 'Zoom (224 / 494 / 794) & Study packages',
     badgeClass: 'bg-yellow-500/15 text-yellow-200 border-yellow-500/30',
     iconBg: 'bg-yellow-500/15 border-yellow-500/30 text-yellow-300',
@@ -763,6 +830,8 @@ const ISP_CATALOG = [
   },
   {
     name: 'SLT',
+    tag: 'Fibre / 4G / ADSL',
+    logoFile: 'slt-new-logo.webp',
     subtitle: 'Fibre, 4G & ADSL • Zoom & Netflix add-ons',
     badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
     iconBg: 'bg-sky-500/15 border-sky-500/30 text-sky-400',
@@ -770,6 +839,8 @@ const ISP_CATALOG = [
   },
   {
     name: 'Mobitel',
+    tag: 'Mobile SIM',
+    logoFile: 'mobitel-logo.png',
     subtitle: 'Zoom Study Packages (Android / IP Hunt)',
     badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
     iconBg: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400',
@@ -880,6 +951,77 @@ const NETWORK_BADGE = {
   'SLT': 'bg-sky-500/15 text-sky-300 border-sky-500/30',
   'Mobitel': 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
 };
+
+// ---------------- ISP Logo Helper ----------------
+function getIspMeta(networkName) {
+  const target = (networkName || '').trim().toLowerCase();
+  const found = ISP_CATALOG.find(i => i.name.toLowerCase() === target);
+  if (found) return found;
+
+  // Smart match if a custom network name contains an ISP keyword
+  if (target.includes('airtel')) return { ...ISP_CATALOG[0], name: networkName };
+  if (target.includes('dialog') && target.includes('router')) return { ...ISP_CATALOG[1], name: networkName };
+  if (target.includes('dialog')) return { ...ISP_CATALOG[2], name: networkName };
+  if (target.includes('hutch')) return { ...ISP_CATALOG[3], name: networkName };
+  if (target.includes('slt')) return { ...ISP_CATALOG[4], name: networkName };
+  if (target.includes('mobitel')) return { ...ISP_CATALOG[5], name: networkName };
+
+  return {
+    name: networkName || 'Network',
+    tag: 'Custom',
+    logoFile: '',
+    subtitle: 'Custom V2Ray network packages',
+    badgeClass: 'bg-red-500/15 text-red-300 border-red-500/30',
+    iconBg: 'bg-red-500/15 border-red-500/30 text-red-400',
+    icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0-9v.01"/></svg>`
+  };
+}
+
+function handleIspLogoError(imgEl, filename) {
+  if (!imgEl.dataset.triedRoot && filename) {
+    imgEl.dataset.triedRoot = '1';
+    imgEl.src = filename;
+    return;
+  }
+  imgEl.classList.add('hidden');
+  const plate = imgEl.closest('.isp-logo-plate');
+  if (plate) plate.classList.remove('isp-logo-plate');
+  const fallback = imgEl.nextElementSibling;
+  if (fallback) fallback.classList.remove('hidden');
+}
+
+function renderIspLogoHtml(networkName, size = 'lg') {
+  const meta = getIspMeta(networkName);
+  const sizeClasses = {
+    lg: 'w-20 h-12 rounded-xl px-2.5 py-1.5',
+    md: 'w-14 h-9 rounded-xl px-2 py-1',
+    sm: 'w-11 h-7 rounded-lg px-1.5 py-0.5'
+  }[size] || 'w-14 h-9 rounded-xl px-2 py-1';
+
+  if (meta.logoFile) {
+    const primarySrc = ISP_LOGO_BASE + meta.logoFile;
+    return `
+      <div class="isp-logo-plate ${sizeClasses} border border-white/15 flex items-center justify-center overflow-hidden shrink-0">
+        <img
+          src="${escapeHtml(primarySrc)}"
+          alt="${escapeHtml(meta.name)} logo"
+          class="w-full h-full object-contain"
+          loading="lazy"
+          onerror="handleIspLogoError(this, '${escapeHtml(meta.logoFile)}')"
+        >
+        <span class="hidden flex items-center justify-center w-full h-full ${meta.iconBg} rounded-lg">
+          ${meta.icon}
+        </span>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="${sizeClasses} border flex items-center justify-center shrink-0 ${meta.iconBg}">
+      ${meta.icon}
+    </div>
+  `;
+}
 
 // ---------------- Mobile Menu ----------------
 function toggleMobileMenu() {
@@ -1032,16 +1174,34 @@ function applySettingsToUI() {
   document.getElementById('hero-subtitle').textContent = s.subtitle;
 
   const waUrl = `https://wa.me/${encodeURIComponent(s.whatsapp)}?text=${encodeURIComponent('Hi VEXORA LABS, I want to claim the Christmas Free VPN 2026 offer.')}`;
+  const waDirect = `https://wa.me/${encodeURIComponent(s.whatsapp)}`;
+  const waGroupUrl = s.whatsappGroup || DEFAULT_SETTINGS.whatsappGroup;
+  const fbUrl = s.facebook || DEFAULT_SETTINGS.facebook;
+
   document.getElementById('nav-wa-cta').href = waUrl;
   document.getElementById('hero-wa-btn').href = waUrl;
-  document.getElementById('footer-wa-link').href = `https://wa.me/${encodeURIComponent(s.whatsapp)}`;
+  document.getElementById('hero-wa-group-btn').href = waGroupUrl;
+  document.getElementById('nav-wa-group').href = waGroupUrl;
+  document.getElementById('mobile-wa-group').href = waGroupUrl;
+  document.getElementById('community-wa-group').href = waGroupUrl;
+  document.getElementById('footer-wa-group').href = waGroupUrl;
+  document.getElementById('qr-wa-group-btn').href = waGroupUrl;
+
+  document.getElementById('nav-fb-link').href = fbUrl;
+  document.getElementById('mobile-fb-link').href = fbUrl;
+  document.getElementById('community-fb-btn').href = fbUrl;
+  document.getElementById('footer-fb-link').href = fbUrl;
+
+  document.getElementById('community-wa-support').href = waDirect;
+  document.getElementById('community-wa-support').textContent = `Direct WhatsApp (+${s.whatsapp})`;
+  document.getElementById('footer-wa-link').href = waDirect;
   document.getElementById('footer-wa-link').textContent = `+${s.whatsapp}`;
   document.getElementById('nav-main-site').href = s.website;
   document.getElementById('mobile-main-site').href = s.website;
   document.getElementById('footer-main-site').href = s.website;
 
   document.getElementById('promo-notice-banner').innerHTML =
-    `<strong class="text-white">Note:</strong> ${escapeHtml(s.notice)} <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener" class="text-red-400 font-semibold underline">WhatsApp Support</a>.`;
+    `<strong class="text-white">Note:</strong> ${escapeHtml(s.notice)} Need help? <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener" class="text-red-400 font-semibold underline">WhatsApp Support</a> or join our <a href="${escapeHtml(waGroupUrl)}" target="_blank" rel="noopener" class="text-emerald-400 font-semibold underline">Announcement Group</a>.`;
 
   const heroImg = document.getElementById('hero-logo-img');
   const heroSvg = document.getElementById('hero-logo-svg');
@@ -1096,13 +1256,7 @@ function getIspList() {
     const net = (p.network || '').trim();
     if (net && !baseNames.has(net.toLowerCase())) {
       baseNames.add(net.toLowerCase());
-      extraIsps.push({
-        name: net,
-        subtitle: 'Custom V2Ray network packages',
-        badgeClass: 'bg-red-500/15 text-red-300 border-red-500/30',
-        iconBg: 'bg-red-500/15 border-red-500/30 text-red-400',
-        icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0-9v.01"/></svg>`
-      });
+      extraIsps.push(getIspMeta(net));
     }
   }
   return [...ISP_CATALOG, ...extraIsps];
@@ -1177,17 +1331,18 @@ function renderIspCards() {
     return `
       <button type="button" onclick="selectIsp('${escapeHtml(isp.name)}')" class="glass-card isp-card group rounded-2xl p-5 text-left flex flex-col gap-4 w-full cursor-pointer">
         <div class="flex items-start justify-between gap-3 w-full">
-          <div class="w-12 h-12 rounded-2xl border flex items-center justify-center shrink-0 ${isp.iconBg}">
-            ${isp.icon}
-          </div>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-950/80 border border-white/10 text-[11px] font-semibold text-zinc-300">
+          ${renderIspLogoHtml(isp.name, 'lg')}
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-950/80 border border-white/10 text-[11px] font-semibold text-zinc-300 shrink-0">
             <span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>
             ${escapeHtml(statusText)}
           </span>
         </div>
 
         <div class="w-full">
-          <h3 class="text-lg font-extrabold text-white group-hover:text-red-400 transition">${escapeHtml(isp.name)}</h3>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 class="text-lg font-extrabold text-white group-hover:text-red-400 transition">${escapeHtml(isp.name)}</h3>
+            ${isp.tag ? `<span class="px-2 py-0.5 rounded-md border text-[10px] font-bold ${isp.badgeClass}">${escapeHtml(isp.tag)}</span>` : ''}
+          </div>
           <p class="mt-1 text-xs text-zinc-400 leading-relaxed">${escapeHtml(isp.subtitle)}</p>
         </div>
 
@@ -1203,14 +1358,15 @@ function renderIspCards() {
 function renderPackages() {
   if (!state.selectedIsp) return;
 
-  const ispInfo = getIspList().find(i => i.name.toLowerCase() === state.selectedIsp.toLowerCase());
+  const ispInfo = getIspMeta(state.selectedIsp);
   const allForIsp = getPackagesByIsp(state.selectedIsp);
   const q = (document.getElementById('pkg-search')?.value || '').trim().toLowerCase();
   const list = allForIsp.filter(p => {
     return !q || `${p.network} ${p.title} ${p.subtitle} ${p.region} ${p.filename}`.toLowerCase().includes(q);
   });
 
-  // Update Step 2 header info
+  // Update Step 2 header info + ISP Logo
+  document.getElementById('selected-isp-logo-wrap').innerHTML = renderIspLogoHtml(state.selectedIsp, 'md');
   const badgeEl = document.getElementById('selected-isp-badge');
   const countEl = document.getElementById('selected-isp-count');
   const subEl = document.getElementById('selected-isp-subtitle');
@@ -1247,8 +1403,11 @@ function renderPackages() {
         ${p.image ? `<div class="h-32 bg-zinc-950 overflow-hidden border-b border-white/10"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover"></div>` : ''}
         <div class="p-4 sm:p-5 flex-1 flex flex-col gap-3">
           <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-1 rounded-lg border text-[10px] font-black uppercase tracking-wider ${pkgBadgeStyle}">${escapeHtml(p.network)}</span>
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-zinc-300">
+            <div class="flex items-center gap-2 min-w-0">
+              ${renderIspLogoHtml(p.network, 'sm')}
+              <span class="px-2.5 py-1 rounded-lg border text-[10px] font-black uppercase tracking-wider truncate ${pkgBadgeStyle}">${escapeHtml(p.network)}</span>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-zinc-300 shrink-0">
               <span class="w-1.5 h-1.5 rounded-full ${statusDot}"></span>
               ${escapeHtml(p.status)}
             </span>
@@ -1303,6 +1462,7 @@ function downloadPkgFile(id) {
 function openQrModal(id) {
   const p = getPkg(id);
   if (!p) return;
+  document.getElementById('qr-modal-logo').innerHTML = renderIspLogoHtml(p.network, 'md');
   document.getElementById('qr-modal-network').textContent = p.network;
   document.getElementById('qr-modal-title').textContent = p.title;
   document.getElementById('qr-modal-proto').textContent = p.protocol || 'VLESS';
@@ -1315,6 +1475,7 @@ function openQrModal(id) {
   document.getElementById('qr-copy-btn').onclick = () => copyPkgConfig(p.id);
   document.getElementById('qr-download-btn').onclick = () => downloadPkgFile(p.id);
   document.getElementById('qr-wa-btn').href = `https://wa.me/${encodeURIComponent(state.settings.whatsapp)}?text=${encodeURIComponent(`Hi VEXORA LABS, I need help importing ${p.title}.`)}`;
+  document.getElementById('qr-wa-group-btn').href = state.settings.whatsappGroup || DEFAULT_SETTINGS.whatsappGroup;
 
   const qrBox = document.getElementById('qrcode-canvas');
   const tooLong = document.getElementById('qr-too-long');
@@ -1412,13 +1573,16 @@ function renderAdminPackages() {
     const isPh = (p.config || '').includes('REPLACE-WITH-YOUR-UUID');
     return `
       <div class="glass-card rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div class="space-y-1 min-w-0">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2 py-0.5 rounded-md bg-red-500/15 border border-red-500/30 text-[10px] font-black text-red-300 uppercase">${escapeHtml(p.network)}</span>
-            <span class="font-bold text-white text-sm">${escapeHtml(p.title)}</span>
-            ${isPh ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-[10px] font-bold text-amber-300">Needs UUID</span>` : ''}
+        <div class="flex items-start gap-3 min-w-0">
+          ${renderIspLogoHtml(p.network, 'sm')}
+          <div class="space-y-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-red-500/15 border border-red-500/30 text-[10px] font-black text-red-300 uppercase">${escapeHtml(p.network)}</span>
+              <span class="font-bold text-white text-sm">${escapeHtml(p.title)}</span>
+              ${isPh ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-[10px] font-bold text-amber-300">Needs UUID</span>` : ''}
+            </div>
+            <div class="text-xs font-mono text-zinc-400 truncate">${escapeHtml(p.filename)} • ${formatDate(p.updatedAt)}</div>
           </div>
-          <div class="text-xs font-mono text-zinc-400 truncate">${escapeHtml(p.filename)} • ${formatDate(p.updatedAt)}</div>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <select onchange="changePkgStatus('${escapeHtml(p.id)}', this.value)" class="px-2.5 py-1.5 rounded-xl bg-zinc-950 border border-white/10 text-xs text-white">
@@ -1567,6 +1731,8 @@ function populateSettingsForm() {
   document.getElementById('set-logo-url').value = s.logoUrl || '';
   document.getElementById('set-eyebrow').value = s.eyebrow || '';
   document.getElementById('set-wa').value = s.whatsapp || '';
+  document.getElementById('set-wa-group').value = s.whatsappGroup || '';
+  document.getElementById('set-fb').value = s.facebook || '';
   document.getElementById('set-title1').value = s.title1 || '';
   document.getElementById('set-title2').value = s.title2 || '';
   document.getElementById('set-subtitle').value = s.subtitle || '';
@@ -1615,6 +1781,8 @@ function saveSiteSettings(e) {
   state.settings.useSvgLogo = !logoUrl;
   state.settings.eyebrow = document.getElementById('set-eyebrow').value.trim();
   state.settings.whatsapp = document.getElementById('set-wa').value.trim();
+  state.settings.whatsappGroup = document.getElementById('set-wa-group').value.trim();
+  state.settings.facebook = document.getElementById('set-fb').value.trim();
   state.settings.title1 = document.getElementById('set-title1').value.trim();
   state.settings.title2 = document.getElementById('set-title2').value.trim();
   state.settings.subtitle = document.getElementById('set-subtitle').value.trim();
