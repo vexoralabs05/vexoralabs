@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="Celebrate Christmas with VEXORA LABS. Get free V2Ray VPN configs on December 24, 25 and 26, 2026 for Airtel, Dialog, Hutch, SLT, and Mobitel.">
+<title>VEXORA Christmas Free VPN | 24–26 December 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Lightweight QR Code Generator -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+      },
+      colors: {
+        vex: {
+          bg: '#09090b',
+          panel: '#121215',
+          panel2: '#18181b',
+          red: '#ef4444',
+          redBright: '#f32635',
+          redDark: '#b80f24',
+          line: 'rgba(255,255,255,0.08)',
+          muted: '#a1a1aa'
+        }
+      }
+    }
+  }
+};
+</script>
+<style>
+  :root {
+    --bg: #09090b;
+    --panel: #121215;
+    --panel2: #18181b;
+    --red: #f32635;
+    --red2: #b80f24;
+    --line: rgba(255,255,255,0.08);
+    --glow: rgba(239,68,68,0.22);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(ellipse 75% 45% at 80% -5%, rgba(239,68,68,0.18), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 10% 35%, rgba(184,15,36,0.08), transparent 60%),
+      var(--bg);
+    color: #f7f8fb;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    overflow-x: hidden;
+  }
+  .glass-nav {
+    background: rgba(9,9,11,0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+  }
+  .glass-card {
+    background: linear-gradient(155deg, rgba(24,24,27,0.88), rgba(18,18,21,0.94));
+    border: 1px solid var(--line);
+  }
+  .btn-crimson {
+    background: linear-gradient(110deg, #ef4444, #b80f24);
+    border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 8px 26px var(--glow);
+    transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+  }
+  .btn-crimson:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 12px 32px rgba(239,68,68,0.34);
+  }
+  .orbit-wrap {
+    width: min(370px, 82vw);
+    aspect-ratio: 1;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 9999px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    background: radial-gradient(circle, rgba(239,68,68,0.16), rgba(18,18,21,0.2) 58%, transparent 72%);
+  }
+  .orbit-wrap::before,
+  .orbit-wrap::after {
+    content: "";
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+  }
+  .orbit-wrap::before {
+    inset: 18px;
+    border: 1px dashed rgba(243,38,53,0.42);
+    animation: spinCW 28s linear infinite;
+  }
+  .orbit-wrap::after {
+    inset: 44px;
+    border: 1px dashed rgba(255,255,255,0.14);
+    animation: spinCCW 36s linear infinite;
+  }
+  .logo-core {
+    position: relative;
+    z-index: 2;
+    width: 176px;
+    height: 176px;
+    border-radius: 28px;
+    padding: 4px;
+    background: linear-gradient(145deg, rgba(239,68,68,0.85), rgba(184,15,36,0.25) 48%, rgba(255,255,255,0.14));
+    box-shadow: 0 20px 60px rgba(239,68,68,0.28), 0 0 0 1px rgba(255,255,255,0.06);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .logo-core-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 24px;
+    background: #0d0d10;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  @keyframes spinCW { to { transform: rotate(360deg); } }
+  @keyframes spinCCW { to { transform: rotate(-360deg); } }
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .55; transform: scale(0.88); }
+  }
+  .pulse-dot { animation: pulseDot 1.8s ease-in-out infinite; }
+  #snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.45;
+  }
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #09090b; }
+  ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+  @media (max-width: 640px) {
+    .logo-core { width: 138px; height: 138px; border-radius: 24px; }
+    .logo-core-inner { border-radius: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .orbit-wrap::before, .orbit-wrap::after, .pulse-dot { animation: none !important; }
+    #snow-canvas { display: none !important; }
+  }
+  .qr-box canvas, .qr-box img { margin: 0 auto; border-radius: 12px; }
+</style>
+</head>
+<body class="antialiased selection:bg-red-500/30 selection:text-white">
+
+<!-- Toggleable Light Snowfall Canvas -->
+<canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+<!-- Toast Notification Container -->
+<div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-[90vw] sm:max-w-sm pointer-events-none"></div>
+
+<!-- =====================================================================
+     TOP STICKY NAVBAR
+====================================================================== -->
+<nav class="glass-nav sticky top-0 z-40">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[74px] flex items-center justify-between gap-3">
+    <!-- Brand -->
+    <a href="#top" class="flex items-center gap-3 shrink-0 group">
+      <div class="w-10 h-10 rounded-xl border border-red-500/60 bg-gradient-to-br from-red-500/20 to-zinc-900 p-0.5 overflow-hidden shadow-[0_0_20px_rgba(239,68,68,0.22)] flex items-center justify-center">
+        <img id="nav-logo-img" src="assets/images/vex.jpg" alt="VEXORA" class="w-full h-full object-cover rounded-[10px]" onerror="handleLogoFallback(this, 'nav')">
+        <svg id="nav-logo-svg" class="hidden w-6 h-6 text-red-500" viewBox="0 0 64 64" fill="none">
+          <path d="M10 14L32 54L54 14H42L32 34L22 14H10Z" fill="url(#vexGradNav)"/>
+          <defs>
+            <linearGradient id="vexGradNav" x1="10" y1="14" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#ff4b58"/><stop offset="1" stop-color="#b80f24"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="leading-tight">
+        <div class="font-black tracking-[0.14em] text-sm sm:text-base text-white">VEXORA LABS</div>
+        <div class="text-[9px] sm:text-[10px] tracking-[0.2em] text-zinc-400 font-semibold uppercase">Technology • Digital • Commerce</div>
+      </div>
+    </a>
+
+    <!-- Live SLST Clock (Desktop) -->
+    <div id="slst-clock" class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900/90 border border-white/10 text-[11px] font-mono text-zinc-300">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+      <span>SLST --:--:--</span>
+    </div>
+
+    <!-- Desktop Links -->
+    <div class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-zinc-300">
+      <a href="#dates" class="hover:text-white transition">Dates</a>
+      <a href="#how" class="hover:text-white transition">How It Works</a>
+      <a href="#packages" class="hover:text-white transition">V2Ray Files</a>
+      <a id="nav-main-site" href="https://vexoralabs.com.lk/" target="_blank" rel="noopener" class="hover:text-white transition">Main Site</a>
+    </div>
+
+    <!-- Right Actions (Admin Button Hidden) -->
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="snow-toggle-btn" type="button" title="Toggle Snowfall" onclick="toggleSnow()" class="p-2.5 rounded-xl bg-zinc-900 border border-white/10 text-zinc-300 hover:text-white hover:border-white/20 transition text-sm">❄️</button>
+      <a id="nav-wa-cta" href="https://wa.me/94727397294?text=Hi%20VEXORA%20LABS%2C%20I%20want%20to%20claim%20the%20Christmas%20Free%20VPN%20offer." target="_blank" rel="noopener" class="btn-crimson px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-[13px] font-extrabold text-white whitespace-nowrap">
+        Claim Free VPN ↗
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- =====================================================================
+     PUBLIC SITE WRAPPER
+====================================================================== -->
+<div id="public-view" class="relative z-10">
+
+  <!-- HERO SECTION -->
+  <header id="top" class="relative overflow-hidden border-b border-white/[0.08] py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-12 items-center">
+      <!-- Left Column -->
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-red-500/40 bg-red-500/10 text-red-300 text-[11px] font-black tracking-[0.16em] uppercase">
+          <span class="w-2 h-2 rounded-full bg-red-500 pulse-dot shadow-[0_0_12px_#ef4444]"></span>
+          <span id="hero-eyebrow">VEXORA CHRISTMAS SPECIAL • 2026</span>
+        </div>
+
+        <h1 class="mt-6 font-black tracking-[-0.045em] leading-[1.02] text-[clamp(2.6rem,6vw,4.8rem)]">
+          <span id="hero-title-line1" class="block text-white">Christmas is</span>
+          <span id="hero-title-line2" class="block text-red-500 drop-shadow-[0_0_32px_rgba(239,68,68,0.28)]">better connected.</span>
+        </h1>
+
+        <p id="hero-subtitle" class="mt-6 max-w-xl text-zinc-400 text-base sm:text-lg leading-relaxed">
+          Celebrate the season with VEXORA LABS. Download complimentary, dedicated V2Ray VPN config files for Sri Lankan network packages during our limited three-day Christmas promotion.
+        </p>
+
+        <!-- Live Countdown Chip -->
+        <div id="countdown-chip" class="mt-6 inline-flex flex-wrap items-center gap-2.5 px-4 py-2 rounded-2xl bg-zinc-900/90 border border-white/10 text-xs font-mono text-zinc-200">
+          <span class="w-2 h-2 rounded-full bg-red-500 pulse-dot"></span>
+          <span id="countdown-text">Calculating promotion timer...</span>
+        </div>
+
+        <!-- CTAs -->
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#packages" class="btn-crimson px-6 py-3.5 rounded-xl font-extrabold text-sm text-white inline-flex items-center gap-2">
+            🎄 Get V2Ray Files
+          </a>
+          <a id="hero-wa-btn" href="https://wa.me/94727397294?text=Hi%20VEXORA%20LABS%2C%20I%20need%20help%20with%20the%20Christmas%20Free%20VPN%20V2Ray%20config." target="_blank" rel="noopener" class="px-6 py-3.5 rounded-xl font-bold text-sm text-zinc-200 bg-zinc-900 border border-white/10 hover:border-white/25 hover:text-white transition inline-flex items-center gap-2">
+            WhatsApp Support ↗
+          </a>
+        </div>
+
+        <div class="mt-5 text-[11px] font-semibold tracking-[0.14em] text-zinc-500 uppercase">
+          DECEMBER 24–26, 2026 &nbsp;•&nbsp; LIMITED-TIME CHRISTMAS OFFER
+        </div>
+      </div>
+
+      <!-- Right Column: Animated Orbit Rings with VEXORA LABS LOGO -->
+      <div class="lg:col-span-5 flex justify-center items-center py-6">
+        <div class="orbit-wrap">
+          <div class="logo-core">
+            <div class="logo-core-inner">
+              <!-- Default points to assets/images/vex.jpg or Admin-uploaded logo -->
+              <img id="hero-logo-img" src="assets/images/vex.jpg" alt="VEXORA LABS Logo" class="w-full h-full object-cover" onerror="handleLogoFallback(this, 'hero')">
+              <!-- Crisp Geometric VEXORA "V" SVG Fallback -->
+              <div id="hero-logo-svg" class="hidden flex-col items-center justify-center w-full h-full bg-gradient-to-br from-zinc-950 via-[#160a0d] to-zinc-950 p-4 select-none">
+                <svg class="w-20 h-20 sm:w-24 sm:h-24 drop-shadow-[0_0_24px_rgba(239,68,68,0.55)]" viewBox="0 0 100 100" fill="none">
+                  <path d="M14 20L50 84L86 20H67L50 53L33 20H14Z" fill="url(#vexHeroGrad)"/>
+                  <path d="M38 20L50 42L62 20H38Z" fill="rgba(255,255,255,0.18)"/>
+                  <defs>
+                    <linearGradient id="vexHeroGrad" x1="14" y1="20" x2="86" y2="84" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#ff4d5a"/>
+                      <stop offset="0.55" stop-color="#ef4444"/>
+                      <stop offset="1" stop-color="#991b1b"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span class="mt-1 text-[11px] font-black tracking-[0.32em] text-zinc-200">VEXORA</span>
+              </div>
+            </div>
+          </div>
+
+          <span class="absolute top-6 left-0 sm:-left-3 z-10 px-3.5 py-2 rounded-xl bg-zinc-950/95 border border-white/10 text-[11px] font-extrabold tracking-[0.1em] text-white shadow-xl">
+            3 DAYS • 0 COST
+          </span>
+          <span class="absolute bottom-8 right-0 sm:-right-4 z-10 px-3.5 py-2 rounded-xl bg-zinc-950/95 border border-red-500/30 text-[11px] font-extrabold tracking-[0.1em] text-red-400 shadow-xl">
+            STAY CONNECTED
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6">
+
+    <!-- PROMOTION DATES -->
+    <section id="dates" class="py-16 sm:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="text-[11px] font-black tracking-[0.2em] text-red-400 uppercase">Mark your calendar</div>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight text-white">Three days. One Christmas gift.</h2>
+        </div>
+        <p class="max-w-md text-sm text-zinc-400">Free V2Ray VPN configs are available during the dates below. Pick your network package and import the file in seconds.</p>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+          <div class="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-red-500/15 blur-xl pointer-events-none"></div>
+          <span class="text-[11px] font-black tracking-[0.16em] text-red-400 uppercase">Christmas Eve</span>
+          <div class="mt-1 text-4xl font-black text-white">24</div>
+          <p class="mt-1 text-xs text-zinc-400">Thursday • December 2026</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 relative overflow-hidden border-red-500/30">
+          <div class="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-red-500/20 blur-xl pointer-events-none"></div>
+          <span class="text-[11px] font-black tracking-[0.16em] text-red-400 uppercase">Christmas Day</span>
+          <div class="mt-1 text-4xl font-black text-white">25</div>
+          <p class="mt-1 text-xs text-zinc-400">Friday • December 2026</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+          <div class="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-red-500/15 blur-xl pointer-events-none"></div>
+          <span class="text-[11px] font-black tracking-[0.16em] text-red-400 uppercase">Boxing Day</span>
+          <div class="mt-1 text-4xl font-black text-white">26</div>
+          <p class="mt-1 text-xs text-zinc-400">Saturday • December 2026</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="py-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="text-[11px] font-black tracking-[0.2em] text-red-400 uppercase">Quick activation</div>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight text-white">How to claim your free access.</h2>
+        </div>
+        <p class="max-w-md text-sm text-zinc-400">Three simple steps. No complicated checkout rituals required.</p>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-4">
+        <article class="glass-card rounded-2xl p-6">
+          <div class="text-[11px] font-black tracking-[0.16em] text-red-400">STEP 01</div>
+          <h3 class="mt-3 text-base font-bold text-white">Check your active network package</h3>
+          <p class="mt-2 text-sm text-zinc-400">Make sure one of the compatible social, YouTube, TikTok, or Zoom packages is active on your SIM card or router.</p>
+        </article>
+        <article class="glass-card rounded-2xl p-6">
+          <div class="text-[11px] font-black tracking-[0.16em] text-red-400">STEP 02</div>
+          <h3 class="mt-3 text-base font-bold text-white">Copy or download your V2Ray file</h3>
+          <p class="mt-2 text-sm text-zinc-400">Select your network card below to copy the V2Ray URI, download the dedicated config file, or scan the QR code.</p>
+        </article>
+        <article class="glass-card rounded-2xl p-6">
+          <div class="text-[11px] font-black tracking-[0.16em] text-red-400">STEP 03</div>
+          <h3 class="mt-3 text-base font-bold text-white">Import &amp; connect</h3>
+          <p class="mt-2 text-sm text-zinc-400">Import into v2rayNG, V2RayBox, NetMod, or Netch and tap connect. Need help? Message our WhatsApp support anytime.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SUPPORTED PACKAGES & V2RAY FILES -->
+    <section id="packages" class="py-16 sm:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="text-[11px] font-black tracking-[0.2em] text-red-400 uppercase">Dedicated V2Ray Distribution</div>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight text-white">Supported packages &amp; V2Ray files.</h2>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-zinc-400">
+          <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="sync-status-text">Local Mode</span>
+        </div>
+      </div>
+
+      <!-- Filter Tabs & Search -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+        <div id="filter-tabs" class="flex flex-wrap gap-2"></div>
+        <div class="relative w-full lg:w-72">
+          <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+          <input id="pkg-search" type="text" placeholder="Search package or network..." oninput="renderPackages()" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-900/90 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-red-500/60 transition">
+        </div>
+      </div>
+
+      <!-- Package Cards Grid -->
+      <div id="packages-grid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+
+      <!-- Important Notice Banner -->
+      <div id="promo-notice-banner" class="mt-8 p-5 rounded-2xl border border-red-500/25 border-l-4 border-l-red-500 bg-red-500/[0.06] text-sm text-zinc-300 leading-relaxed">
+        <strong class="text-white">Important:</strong> A compatible package must already be active on your SIM card or router to use the VPN service. Free VPN access does not mean free mobile data. Need help importing? <a href="https://wa.me/94727397294" target="_blank" rel="noopener" class="text-red-400 font-semibold underline hover:text-red-300">Message WhatsApp Support</a>.
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-10">
+      <div class="mb-8">
+        <div class="text-[11px] font-black tracking-[0.2em] text-red-400 uppercase">Good to know</div>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight text-white">Frequently asked questions.</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4">
+        <article class="glass-card rounded-2xl p-6">
+          <h3 class="font-bold text-white text-base">When is the free VPN active?</h3>
+          <p class="mt-2 text-sm text-zinc-400">Our Christmas Free VPN promotion runs for three full days: December 24, 25, and 26, 2026 (Sri Lanka Standard Time).</p>
+        </article>
+        <article class="glass-card rounded-2xl p-6">
+          <h3 class="font-bold text-white text-base">Which networks are supported?</h3>
+          <p class="mt-2 text-sm text-zinc-400">We provide dedicated V2Ray configs for Airtel, Dialog Router, Dialog Mobile, Hutch, SLT, and Mobitel compatible packages.</p>
+        </article>
+        <article class="glass-card rounded-2xl p-6">
+          <h3 class="font-bold text-white text-base">How do I import the V2Ray file?</h3>
+          <p class="mt-2 text-sm text-zinc-400">Tap "Copy Config" and import from clipboard inside v2rayNG (Android), V2RayBox (iOS), NetMod, or Netch (PC) — or use the QR code.</p>
+        </article>
+        <article class="glass-card rounded-2xl p-6">
+          <h3 class="font-bold text-white text-base">What if a config isn't connecting?</h3>
+          <p class="mt-2 text-sm text-zinc-400">Toggle Airplane Mode for 5 seconds (IP hunt on Mobitel/Hutch), verify your package is active, or check if the card status says Updating.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <section class="py-12 pb-20">
+      <div class="rounded-3xl border border-red-500/30 p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6" style="background: radial-gradient(circle at 90% 0%, rgba(239,68,68,0.22), transparent 45%), linear-gradient(135deg, #16161a, #0e0e11);">
+        <div>
+          <div class="text-[11px] font-black tracking-[0.2em] text-red-400 uppercase">A little Christmas gift from VEXORA</div>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-black text-white">Get connected. Celebrate more.</h2>
+          <p class="mt-2 text-sm text-zinc-400">Promotion dates: 24–26 December 2026. Contact our team on WhatsApp if you need activation help.</p>
+        </div>
+        <a id="bottom-wa-btn" href="https://wa.me/94727397294?text=Hi%20VEXORA%20LABS%2C%20please%20help%20me%20with%20the%20Christmas%20Free%20VPN%202026%20offer." target="_blank" rel="noopener" class="btn-crimson px-6 py-4 rounded-xl font-extrabold text-sm text-white whitespace-nowrap self-start md:self-center">
+          Contact on WhatsApp ↗
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/[0.08] py-8 text-xs text-zinc-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <div class="font-black tracking-[0.14em] text-white">VEXORA LABS</div>
+        <div class="mt-1 tracking-[0.16em] text-[10px] uppercase">Technology • Digital • Commerce</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a id="footer-main-site" href="https://vexoralabs.com.lk/" target="_blank" rel="noopener" class="hover:text-white transition">vexoralabs.com.lk</a>
+        <a id="footer-wa-link" href="https://wa.me/94727397294" target="_blank" rel="noopener" class="hover:text-white transition">WhatsApp +94 72 739 7294</a>
+      </div>
+      <!-- Secret 5-Tap Admin Trigger -->
+      <div id="secret-admin-trigger" onclick="handleSecretAdminTap()" class="select-none cursor-default">© 2026 VEXORA LABS. All rights reserved.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- =====================================================================
+     VIEW / QR CODE MODAL
+====================================================================== -->
+<div id="qr-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+  <div class="glass-card w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl border-white/15 max-h-[92vh] flex flex-col">
+    <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between gap-4 bg-zinc-950/60">
+      <div>
+        <div id="qr-modal-network" class="text-[11px] font-black tracking-[0.16em] text-red-400 uppercase">Network</div>
+        <h3 id="qr-modal-title" class="text-lg font-bold text-white">Package Title</h3>
+      </div>
+      <button type="button" onclick="closeQrModal()" class="p-2 rounded-xl bg-zinc-900 border border-white/10 text-zinc-400 hover:text-white transition">✕</button>
+    </div>
+    <div class="p-6 overflow-y-auto space-y-5">
+      <div id="qr-placeholder-warn" class="hidden p-3.5 rounded-xl bg-red-500/10 border border-red-500/40 text-xs text-red-300">
+        ⚠️ <strong>Placeholder Config Detected:</strong> This package still contains <code>REPLACE-WITH-YOUR-UUID</code>. Paste your real V2Ray URI/JSON inside the Admin Portal.
+      </div>
+      <div class="grid sm:grid-cols-12 gap-5 items-center">
+        <div class="sm:col-span-5 flex flex-col items-center justify-center p-4 rounded-2xl bg-white">
+          <div id="qrcode-canvas" class="qr-box"></div>
+          <div id="qr-too-long" class="hidden text-center text-xs text-zinc-700 font-medium p-3">Config is large JSON — please use Download File or Copy Config button.</div>
+        </div>
+        <div class="sm:col-span-7 space-y-3 text-sm">
+          <div class="flex flex-wrap gap-2">
+            <span id="qr-modal-proto" class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-zinc-200">VLESS</span>
+            <span id="qr-modal-region" class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/10 text-xs text-zinc-300">Singapore</span>
+            <span id="qr-modal-file" class="px-2.5 py-1 rounded-lg bg-red-500/10 border border-red-500/30 text-xs font-mono text-red-300">file.txt</span>
+          </div>
+          <p id="qr-modal-note" class="text-xs text-zinc-400 leading-relaxed"></p>
+          <div class="p-3 rounded-xl bg-zinc-950 border border-white/10 text-xs text-zinc-400 space-y-1">
+            <div class="font-bold text-white mb-1">Recommended Apps:</div>
+            <div>• <strong>Android:</strong> v2rayNG / NetMod Syna</div>
+            <div>• <strong>iOS:</strong> V2RayBox / Shadowrocket</div>
+            <div>• <strong>Windows:</strong> v2rayN / Netch / NetMod</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <label class="text-xs font-bold text-zinc-300 uppercase tracking-wider">Full V2Ray Configuration</label>
+          <button type="button" id="qr-copy-btn" class="text-xs font-bold text-red-400 hover:text-red-300">Copy Config</button>
+        </div>
+        <textarea id="qr-modal-config" readonly rows="5" class="w-full p-3.5 rounded-xl bg-zinc-950 border border-white/10 font-mono text-xs text-emerald-300 focus:outline-none"></textarea>
+      </div>
+      <div class="flex flex-wrap gap-3 pt-1">
+        <button type="button" id="qr-download-btn" class="btn-crimson px-5 py-2.5 rounded-xl text-xs font-extrabold text-white">Download File</button>
+        <a id="qr-wa-btn" href="#" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 hover:border-white/25 text-xs font-bold text-zinc-200 transition">Ask Help on WhatsApp ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     ADMIN PORTAL (HIDDEN — OPENS AFTER 5 TAPS ON COPYRIGHT TEXT)
+====================================================================== -->
+<div id="admin-view" class="hidden fixed inset-0 z-50 bg-[#09090b] overflow-y-auto">
+
+  <!-- Admin Top Bar -->
+  <div class="glass-nav sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[70px] flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-red-500/15 border border-red-500/40 grid place-items-center text-red-400 font-black">V</div>
+        <div>
+          <div class="font-extrabold text-sm text-white tracking-wide">VEXORA Admin Portal</div>
+          <div id="admin-storage-badge" class="text-[11px] text-zinc-400">Local Mode</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="admin-logout-btn" onclick="logoutAdmin()" class="hidden px-3 py-2 rounded-xl bg-zinc-900 border border-white/10 text-xs font-semibold text-zinc-300 hover:text-white transition">Lock</button>
+        <button type="button" onclick="closeAdminPortal()" class="px-4 py-2 rounded-xl bg-zinc-900 border border-white/10 text-xs font-bold text-white hover:border-red-500/40 transition">← Back to Public Site</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Gate -->
+  <div id="admin-login-gate" class="max-w-md mx-auto px-4 py-24">
+    <div class="glass-card rounded-3xl p-8 text-center shadow-2xl">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-red-500/15 border border-red-500/40 grid place-items-center text-red-400 mb-5">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+      </div>
+      <h2 class="text-xl font-black text-white">Admin Access</h2>
+      <p class="mt-1.5 text-xs text-zinc-400">Enter passcode to manage V2Ray files, logos, and promo settings.</p>
+      <form onsubmit="submitAdminLogin(event)" class="mt-6 space-y-4">
+        <input id="admin-passcode-input" type="password" placeholder="Enter passcode" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white text-center tracking-widest focus:outline-none focus:border-red-500/60" required>
+        <button type="submit" class="btn-crimson w-full py-3 rounded-xl text-sm font-extrabold text-white">Unlock Admin Portal</button>
+      </form>
+      <p class="mt-5 text-[11px] text-zinc-500">Initial demo passcode: <code class="text-zinc-300">vexora2026</code> (change inside Brand Settings before public launch).</p>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Content -->
+  <div id="admin-dashboard" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+    <!-- Summary Row -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="glass-card rounded-2xl p-5">
+        <div class="text-xs text-zinc-400 font-medium">Total Packages</div>
+        <div id="stat-total" class="mt-1 text-3xl font-black text-white">0</div>
+      </div>
+      <div class="glass-card rounded-2xl p-5">
+        <div class="text-xs text-zinc-400 font-medium">Active V2Ray Files</div>
+        <div id="stat-active" class="mt-1 text-3xl font-black text-emerald-400">0</div>
+      </div>
+      <div class="glass-card rounded-2xl p-5">
+        <div class="text-xs text-zinc-400 font-medium">Updating / Offline</div>
+        <div id="stat-inactive" class="mt-1 text-3xl font-black text-amber-400">0</div>
+      </div>
+      <div class="glass-card rounded-2xl p-5">
+        <div class="text-xs text-zinc-400 font-medium">Last Updated</div>
+        <div id="stat-updated" class="mt-2 text-xs font-mono text-zinc-200">—</div>
+      </div>
+    </div>
+
+    <!-- Admin Tabs -->
+    <div class="flex flex-wrap gap-2 border-b border-white/10 pb-3">
+      <button type="button" data-admin-tab="packages" onclick="switchAdminTab('packages')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-red-500 text-white">V2Ray Packages</button>
+      <button type="button" data-admin-tab="settings" onclick="switchAdminTab('settings')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-300 border border-white/10">Brand, Logo &amp; Settings</button>
+      <button type="button" data-admin-tab="backup" onclick="switchAdminTab('backup')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-300 border border-white/10">Import / Export &amp; Backup</button>
+      <button type="button" data-admin-tab="logs" onclick="switchAdminTab('logs')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-300 border border-white/10">Activity Log</button>
+    </div>
+
+    <!-- TAB 1: PACKAGES MANAGER -->
+    <div id="admin-tab-packages" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <input id="admin-pkg-search" type="text" placeholder="Filter packages in admin..." oninput="renderAdminPackages()" class="w-full sm:w-80 px-4 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-red-500/60">
+        <button type="button" onclick="openPkgEditor(null)" class="btn-crimson px-5 py-2.5 rounded-xl text-xs font-extrabold text-white">+ Add New Package</button>
+      </div>
+      <div id="admin-packages-list" class="grid gap-3"></div>
+    </div>
+
+    <!-- TAB 2: BRAND, LOGO & SETTINGS -->
+    <div id="admin-tab-settings" class="hidden">
+      <form onsubmit="saveSiteSettings(event)" class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <h3 class="text-lg font-bold text-white">VEXORA Logo &amp; Hero Control</h3>
+        <div class="grid md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-4 flex flex-col items-center p-5 rounded-2xl bg-zinc-950 border border-white/10">
+            <div class="w-28 h-28 rounded-2xl overflow-hidden border border-red-500/40 bg-zinc-900 grid place-items-center mb-3">
+              <img id="settings-logo-preview" src="assets/images/vex.jpg" alt="Logo preview" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('settings-logo-preview-svg').classList.remove('hidden');">
+              <svg id="settings-logo-preview-svg" class="hidden w-14 h-14 text-red-500" viewBox="0 0 100 100" fill="none">
+                <path d="M14 20L50 84L86 20H67L50 53L33 20H14Z" fill="#ef4444"/>
+              </svg>
+            </div>
+            <div class="text-[11px] text-zinc-400">Live Hero Orbit Logo Preview</div>
+          </div>
+          <div class="md:col-span-8 space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Logo Image URL or Data URL</label>
+              <input id="set-logo-url" type="text" placeholder="assets/images/vex.jpg" class="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-red-500/60">
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <label class="cursor-pointer px-4 py-2 rounded-xl bg-zinc-800 border border-white/10 text-xs font-bold text-white hover:bg-zinc-700 transition">
+                Upload Logo File (PNG/JPG/WebP/SVG)
+                <input type="file" accept="image/*" class="hidden" onchange="uploadLogoFile(event)">
+              </label>
+              <button type="button" onclick="useDefaultSvgLogo()" class="px-4 py-2 rounded-xl bg-zinc-900 border border-white/10 text-xs font-bold text-zinc-300 hover:text-white transition">Use Default V SVG</button>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-white/10">
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Hero Eyebrow Badge</label>
+            <input id="set-eyebrow" type="text" class="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-red-500/60">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">WhatsApp Number (with country code)</label>
+            <input id="set-wa" type="text" placeholder="94727397294" class="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-red-500/60">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Hero Title (Line 1)</label>
+            <input id="set-title1" type="text" class="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-red-500/60">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Hero Title (Red Glow Line 2)</label>
+            <input id="set-title2" type="text" class="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-red-500/60">
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Hero Subtitle</label>
+            <textarea id="set-subtitle" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-red-500/60"></textarea>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Notice Banner Text</label>
+            <textarea id="set-notice" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-red-500/60"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Main Website URL</label>
+            <input id="set-website" type="text" class="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-red-500/60">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">New Admin Passcode (leave blank to keep)</label>
+            <input id="set-passcode" type="password" placeholder="Optional new passcode" class="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-red-500/60">
+          </div>
+        </div>
+
+        <label class="inline-flex items-center gap-2.5 text-sm text-zinc-300 cursor-pointer">
+          <input id="set-snow" type="checkbox" class="accent-red-500 w-4 h-4">
+          Enable light snowfall overlay by default
+        </label>
+
+        <div class="pt-2">
+          <button type="submit" class="btn-crimson px-6 py-3 rounded-xl text-sm font-extrabold text-white">Save Settings</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- TAB 3: IMPORT / EXPORT & BACKUP -->
+    <div id="admin-tab-backup" class="hidden grid md:grid-cols-2 gap-5">
+      <div class="glass-card rounded-3xl p-6 space-y-4">
+        <h3 class="text-base font-bold text-white">Export &amp; Backup</h3>
+        <p class="text-xs text-zinc-400">Download your packages and settings, copy static JS code for GitHub Pages, or generate a ready-to-upload standalone HTML file.</p>
+        <div class="flex flex-col gap-3">
+          <button type="button" onclick="exportJsonBackup()" class="px-4 py-3 rounded-xl bg-zinc-800 border border-white/10 text-xs font-bold text-white hover:bg-zinc-700 text-left">⬇ Export JSON Backup (`vexora-v2ray-backup.json`)</button>
+          <button type="button" onclick="copyDefaultPackagesCode()" class="px-4 py-3 rounded-xl bg-zinc-800 border border-white/10 text-xs font-bold text-white hover:bg-zinc-700 text-left">📋 Copy `DEFAULT_PACKAGES` JS Code</button>
+          <button type="button" onclick="downloadStandaloneHtml()" class="btn-crimson px-4 py-3 rounded-xl text-xs font-extrabold text-white text-left">🚀 Download Standalone HTML</button>
+        </div>
+      </div>
+      <div class="glass-card rounded-3xl p-6 space-y-4">
+        <h3 class="text-base font-bold text-white">Restore &amp; Reset</h3>
+        <p class="text-xs text-zinc-400">Restore a previously exported JSON backup or reset the portal back to the initial 6 Sri Lankan placeholder packages.</p>
+        <div class="flex flex-col gap-3">
+          <label class="cursor-pointer px-4 py-3 rounded-xl bg-zinc-800 border border-white/10 text-xs font-bold text-white hover:bg-zinc-700 text-left">
+            ⬆ Import JSON Backup File
+            <input type="file" accept=".json,application/json" class="hidden" onchange="importJsonBackup(event)">
+          </label>
+          <button type="button" onclick="resetToDefaults()" class="px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs font-bold text-red-400 hover:bg-red-500/20 text-left">♻ Reset to Default Seed Data</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ACTIVITY LOG -->
+    <div id="admin-tab-logs" class="hidden glass-card rounded-3xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold text-white">Audit &amp; Activity Log</h3>
+        <button type="button" onclick="clearLogs()" class="text-xs text-zinc-400 hover:text-red-400">Clear Log</button>
+      </div>
+      <div id="admin-logs-list" class="space-y-2 max-h-[500px] overflow-y-auto"></div>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     ADD / EDIT PACKAGE MODAL
+====================================================================== -->
+<div id="pkg-editor-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+  <form onsubmit="savePackageForm(event)" class="glass-card w-full max-w-3xl rounded-3xl overflow-hidden shadow-2xl border-white/15 max-h-[92vh] flex flex-col">
+    <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-zinc-950/70">
+      <h3 id="editor-modal-heading" class="text-base font-bold text-white">Edit Package</h3>
+      <button type="button" onclick="closePkgEditor()" class="p-2 rounded-xl bg-zinc-900 border border-white/10 text-zinc-400 hover:text-white">✕</button>
+    </div>
+    <div class="p-6 overflow-y-auto space-y-4">
+      <input type="hidden" id="edit-id">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1">Network</label>
+          <input id="edit-network" list="network-options" required class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-red-500/60">
+          <datalist id="network-options">
+            <option value="Airtel"></option>
+            <option value="Dialog Router"></option>
+            <option value="Dialog Mobile"></option>
+            <option value="Hutch"></option>
+            <option value="SLT"></option>
+            <option value="Mobitel"></option>
+          </datalist>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1">Status</label>
+          <select id="edit-status" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-red-500/60">
+            <option value="Active">Active</option>
+            <option value="Updating">Updating</option>
+            <option value="Offline">Offline</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1">Package Title</label>
+          <input id="edit-title" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-red-500/60">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1">Subtitle / Compatible Packs</label>
+          <input id="edit-subtitle" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-red-500/60">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1">Protocol Badge</label>
+          <input id="edit-protocol" type="text" placeholder="VLESS • WS • TLS" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-red-500/60">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1">Server Region</label>
+          <input id="edit-region" type="text" placeholder="Singapore" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-red-500/60">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1">Download Filename</label>
+          <input id="edit-filename" type="text" required placeholder="vexora-xmas-airtel.txt" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm font-mono text-white focus:outline-none focus:border-red-500/60">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1">Setup Note / Tip</label>
+          <input id="edit-note" type="text" placeholder="Android only — IP hunt required" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-red-500/60">
+        </div>
+      </div>
+
+      <!-- Flyer / Banner Image -->
+      <div class="grid sm:grid-cols-12 gap-3 items-end">
+        <div class="sm:col-span-8">
+          <label class="block text-xs font-semibold text-zinc-300 mb-1">Flyer / Card Image URL (optional)</label>
+          <input id="edit-image" type="text" placeholder="https://... or upload" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-red-500/60">
+        </div>
+        <div class="sm:col-span-4">
+          <label class="cursor-pointer w-full block text-center px-3.5 py-2.5 rounded-xl bg-zinc-800 border border-white/10 text-xs font-bold text-white hover:bg-zinc-700 transition">
+            Upload Image
+            <input type="file" accept="image/*" class="hidden" onchange="uploadPackageImage(event)">
+          </label>
+        </div>
+      </div>
+
+      <!-- V2Ray Config Editor + File Picker -->
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+          <label class="text-xs font-semibold text-zinc-300">V2Ray Config (VLESS / VMess / Trojan / JSON)</label>
+          <label class="cursor-pointer px-3 py-1 rounded-lg bg-red-500/15 border border-red-500/30 text-[11px] font-bold text-red-300 hover:bg-red-500/25 transition">
+            ⬆ Upload .txt / .json / .conf
+            <input type="file" accept=".txt,.json,.conf" class="hidden" onchange="uploadV2RayFile(event)">
+          </label>
+        </div>
+        <textarea id="edit-config" rows="6" required placeholder="vless://UUID@server:443?..." class="w-full p-3.5 rounded-xl bg-zinc-950 border border-white/10 font-mono text-xs text-emerald-300 focus:outline-none focus:border-red-500/60"></textarea>
+      </div>
+    </div>
+    <div class="px-6 py-4 border-t border-white/10 flex justify-end gap-3 bg-zinc-950/70">
+      <button type="button" onclick="closePkgEditor()" class="px-5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-xs font-bold text-zinc-300 hover:text-white">Cancel</button>
+      <button type="submit" class="btn-crimson px-6 py-2.5 rounded-xl text-xs font-extrabold text-white">Save &amp; Publish</button>
+    </div>
+  </form>
+</div>
+
+<!-- =====================================================================
+     CONFIRM MODAL (NO browser alert/confirm)
+====================================================================== -->
+<div id="confirm-modal" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+  <div class="glass-card w-full max-w-sm rounded-2xl p-6 text-center space-y-4">
+    <h4 id="confirm-title" class="font-bold text-white text-base">Are you sure?</h4>
+    <p id="confirm-msg" class="text-xs text-zinc-400"></p>
+    <div class="flex justify-center gap-3 pt-2">
+      <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-zinc-900 border border-white/10 text-xs font-bold text-zinc-300">Cancel</button>
+      <button type="button" id="confirm-ok-btn" class="btn-crimson px-4 py-2 rounded-xl text-xs font-extrabold text-white">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     APPLICATION LOGIC (In-memory + localStorage + Secret 5-Tap Trigger)
+====================================================================== -->
+<script>
+const STORAGE_KEYS = {
+  packages: 'vexora_xmas_2026_packages',
+  settings: 'vexora_xmas_2026_settings',
+  logs: 'vexora_xmas_2026_logs'
+};
+
+const DEFAULT_SETTINGS = {
+  logoUrl: 'assets/images/vex.jpg',
+  useSvgLogo: false,
+  eyebrow: 'VEXORA CHRISTMAS SPECIAL • 2026',
+  title1: 'Christmas is',
+  title2: 'better connected.',
+  subtitle: 'Celebrate the season with VEXORA LABS. Download complimentary, dedicated V2Ray VPN config files for Sri Lankan network packages during our limited three-day Christmas promotion.',
+  notice: 'A compatible package must already be active on your SIM card or router to use the VPN service. Free VPN access does not mean free mobile data.',
+  whatsapp: '94727397294',
+  website: 'https://vexoralabs.com.lk/',
+  snowEnabled: true,
+  passcode: 'vexora2026'
+};
+
+const DEFAULT_PACKAGES = [
+  {
+    id: 'airtel-yt',
+    network: 'Airtel',
+    title: 'Airtel YouTube, TikTok & Zoom (215)',
+    subtitle: 'Singapore / Sri Lankan IP options',
+    protocol: 'VLESS • WS • TLS',
+    region: 'Singapore',
+    status: 'Active',
+    filename: 'vexora-xmas-airtel.txt',
+    note: 'Works on Airtel 215, YouTube & TikTok social packs.',
+    image: '',
+    config: 'vless://REPLACE-WITH-YOUR-UUID@sg1.example.vexoralabs.com.lk:443?encryption=none&security=tls&type=ws&path=%2Fvexora&sni=youtube.com#VEXORA-XMAS-AIRTEL',
+    updatedAt: '2026-12-22T09:00:00.000Z'
+  },
+  {
+    id: 'dialog-router',
+    network: 'Dialog Router',
+    title: 'Dialog Router Work & Learn / Zoom',
+    subtitle: 'Compatible with 298 / 724 router packages',
+    protocol: 'VLESS • WS • TLS',
+    region: 'Singapore',
+    status: 'Active',
+    filename: 'vexora-xmas-dialog-router.txt',
+    note: 'Ideal for Dialog 4G Home Broadband routers.',
+    image: '',
+    config: 'vless://REPLACE-WITH-YOUR-UUID@sg2.example.vexoralabs.com.lk:443?encryption=none&security=tls&type=ws&path=%2Fvexora&sni=zoom.us#VEXORA-XMAS-DIALOG-ROUTER',
+    updatedAt: '2026-12-22T09:00:00.000Z'
+  },
+  {
+    id: 'dialog-mobile',
+    network: 'Dialog Mobile',
+    title: 'Dialog Mobile Video, TikTok & Social',
+    subtitle: 'Video Conferencing, TikTok & Social Media packs',
+    protocol: 'VLESS • WS • TLS',
+    region: 'Singapore',
+    status: 'Active',
+    filename: 'vexora-xmas-dialog-mobile.txt',
+    note: 'Disable Private DNS if connection drops.',
+    image: '',
+    config: 'vless://REPLACE-WITH-YOUR-UUID@sg3.example.vexoralabs.com.lk:443?encryption=none&security=tls&type=ws&path=%2Fvexora&sni=zoom.us#VEXORA-XMAS-DIALOG-MOBILE',
+    updatedAt: '2026-12-22T09:00:00.000Z'
+  },
+  {
+    id: 'hutch-zoom',
+    network: 'Hutch',
+    title: 'Hutch Zoom (224 / 494 / 794) & SL IP',
+    subtitle: 'Zoom & Study packages',
+    protocol: 'VLESS • WS • TLS',
+    region: 'Sri Lanka',
+    status: 'Active',
+    filename: 'vexora-xmas-hutch-zoom.txt',
+    note: 'Toggle Airplane Mode if speed slows down.',
+    image: '',
+    config: 'vless://REPLACE-WITH-YOUR-UUID@lk1.example.vexoralabs.com.lk:443?encryption=none&security=tls&type=ws&path=%2Fvexora&sni=zoom.us#VEXORA-XMAS-HUTCH',
+    updatedAt: '2026-12-22T09:00:00.000Z'
+  },
+  {
+    id: 'slt-zoom',
+    network: 'SLT',
+    title: 'SLT Fibre / 4G / ADSL Zoom & Netflix',
+    subtitle: 'Work & Learn, Zoom & Netflix add-ons',
+    protocol: 'VLESS • WS • TLS',
+    region: 'Singapore',
+    status: 'Active',
+    filename: 'vexora-xmas-slt-zoom.txt',
+    note: 'Fastest on SLT Fibre connections.',
+    image: '',
+    config: 'vless://REPLACE-WITH-YOUR-UUID@sg4.example.vexoralabs.com.lk:443?encryption=none&security=tls&type=ws&path=%2Fvexora&sni=zoom.us#VEXORA-XMAS-SLT',
+    updatedAt: '2026-12-22T09:00:00.000Z'
+  },
+  {
+    id: 'mobitel-zoom',
+    network: 'Mobitel',
+    title: 'Mobitel Zoom Package',
+    subtitle: 'Active Zoom study package required',
+    protocol: 'VLESS • WS • TLS',
+    region: 'Singapore',
+    status: 'Active',
+    filename: 'vexora-xmas-mobitel-zoom.txt',
+    note: 'Android only — IP hunting required.',
+    image: '',
+    config: 'vless://REPLACE-WITH-YOUR-UUID@sg5.example.vexoralabs.com.lk:443?encryption=none&security=tls&type=ws&path=%2Fvexora&sni=zoom.us#VEXORA-XMAS-MOBITEL',
+    updatedAt: '2026-12-22T09:00:00.000Z'
+  }
+];
+
+let state = {
+  packages: [],
+  settings: { ...DEFAULT_SETTINGS },
+  logs: [],
+  activeFilter: 'All',
+  isAdminAuthed: false,
+  firebaseReady: false,
+  pendingConfirm: null
+};
+
+const NETWORK_COLORS = {
+  'Airtel': 'from-red-600/35 to-zinc-900 text-red-300 border-red-500/30',
+  'Dialog Router': 'from-amber-500/30 to-zinc-900 text-amber-300 border-amber-500/30',
+  'Dialog Mobile': 'from-orange-500/30 to-zinc-900 text-orange-300 border-orange-500/30',
+  'Hutch': 'from-yellow-500/25 to-zinc-900 text-yellow-200 border-yellow-500/30',
+  'SLT': 'from-sky-500/30 to-zinc-900 text-sky-300 border-sky-500/30',
+  'Mobitel': 'from-emerald-500/30 to-zinc-900 text-emerald-300 border-emerald-500/30'
+};
+
+// ---------------- Secret 5-Tap Admin Trigger ----------------
+let secretTapCount = 0;
+let secretTapTimer = null;
+
+function handleSecretAdminTap() {
+  secretTapCount++;
+  clearTimeout(secretTapTimer);
+  if (secretTapCount >= 5) {
+    secretTapCount = 0;
+    openAdminPortal();
+  } else {
+    secretTapTimer = setTimeout(() => {
+      secretTapCount = 0;
+    }, 2500);
+  }
+}
+
+// ---------------- Utility Helpers ----------------
+function escapeHtml(str) {
+  return String(str ?? '').replace(/[&<>"']/g, m => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[m]);
+}
+
+function showToast(message, type = 'info') {
+  const container = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  const colors = type === 'error'
+    ? 'bg-red-950/95 border-red-500/50 text-red-100'
+    : type === 'success'
+    ? 'bg-emerald-950/95 border-emerald-500/40 text-emerald-100'
+    : 'bg-zinc-900/95 border-white/15 text-white';
+  el.className = `pointer-events-auto px-4 py-3 rounded-xl border text-xs font-semibold shadow-2xl backdrop-blur-md transition-all duration-300 ${colors}`;
+  el.textContent = message;
+  container.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(8px)';
+    setTimeout(() => el.remove(), 300);
+  }, 3200);
+}
+
+function formatRelativeDate(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  if (isNaN(d)) return '—';
+  return d.toLocaleString('en-LK', {
+    month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+  });
+}
+
+function maskConfig(cfg) {
+  if (!cfg) return '';
+  if (cfg.length <= 54) return cfg;
+  return cfg.slice(0, 32) + '••••••' + cfg.slice(-18);
+}
+
+function copyText(text, successMsg = 'Copied to clipboard!') {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast(successMsg, 'success');
+  } catch (e) {
+    showToast('Copy failed. Please copy manually.', 'error');
+  }
+  ta.remove();
+}
+
+function triggerDownload(filename, content, mime = 'text/plain;charset=utf-8') {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  showToast(`Downloaded ${filename}`, 'success');
+}
+
+// ---------------- Persistence (localStorage) ----------------
+function loadLocalState() {
+  try {
+    const p = localStorage.getItem(STORAGE_KEYS.packages);
+    const s = localStorage.getItem(STORAGE_KEYS.settings);
+    const l = localStorage.getItem(STORAGE_KEYS.logs);
+    state.packages = p ? JSON.parse(p) : structuredClone(DEFAULT_PACKAGES);
+    state.settings = s ? { ...DEFAULT_SETTINGS, ...JSON.parse(s) } : { ...DEFAULT_SETTINGS };
+    state.logs = l ? JSON.parse(l) : [
+      { time: new Date().toISOString(), action: 'Portal initialized with 6 default Sri Lankan packages.' }
+    ];
+  } catch {
+    state.packages = structuredClone(DEFAULT_PACKAGES);
+    state.settings = { ...DEFAULT_SETTINGS };
+    state.logs = [];
+  }
+}
+
+function saveLocalState() {
+  try {
+    localStorage.setItem(STORAGE_KEYS.packages, JSON.stringify(state.packages));
+    localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(state.settings));
+    localStorage.setItem(STORAGE_KEYS.logs, JSON.stringify(state.logs));
+  } catch (e) {
+    showToast('Storage quota exceeded (try a smaller image).', 'error');
+  }
+}
+
+function addLog(action) {
+  state.logs.unshift({ time: new Date().toISOString(), action });
+  if (state.logs.length > 80) state.logs.pop();
+  saveLocalState();
+  renderAdminLogs();
+}
+
+// ---------------- Logo Handling ----------------
+function handleLogoFallback(imgEl, slot) {
+  imgEl.classList.add('hidden');
+  const svg = document.getElementById(slot === 'hero' ? 'hero-logo-svg' : 'nav-logo-svg');
+  if (svg) {
+    svg.classList.remove('hidden');
+    if (slot === 'hero') svg.classList.add('flex');
+  }
+}
+
+function applySettingsToUI() {
+  const s = state.settings;
+  document.getElementById('hero-eyebrow').textContent = s.eyebrow;
+  document.getElementById('hero-title-line1').textContent = s.title1;
+  document.getElementById('hero-title-line2').textContent = s.title2;
+  document.getElementById('hero-subtitle').textContent = s.subtitle;
+
+  const waUrl = `https://wa.me/${encodeURIComponent(s.whatsapp)}?text=${encodeURIComponent('Hi VEXORA LABS, I want to claim the Christmas Free VPN 2026 offer.')}`;
+  document.getElementById('nav-wa-cta').href = waUrl;
+  document.getElementById('hero-wa-btn').href = waUrl;
+  document.getElementById('bottom-wa-btn').href = waUrl;
+  document.getElementById('footer-wa-link').href = `https://wa.me/${encodeURIComponent(s.whatsapp)}`;
+  document.getElementById('footer-wa-link').textContent = `WhatsApp +${s.whatsapp}`;
+  document.getElementById('nav-main-site').href = s.website;
+  document.getElementById('footer-main-site').href = s.website;
+
+  document.getElementById('promo-notice-banner').innerHTML =
+    `<strong class="text-white">Important:</strong> ${escapeHtml(s.notice)} Need help importing? <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener" class="text-red-400 font-semibold underline hover:text-red-300">Message WhatsApp Support</a>.`;
+
+  const heroImg = document.getElementById('hero-logo-img');
+  const heroSvg = document.getElementById('hero-logo-svg');
+  const navImg = document.getElementById('nav-logo-img');
+  const navSvg = document.getElementById('nav-logo-svg');
+
+  if (s.useSvgLogo || !s.logoUrl) {
+    heroImg.classList.add('hidden');
+    heroSvg.classList.remove('hidden'); heroSvg.classList.add('flex');
+    navImg.classList.add('hidden');
+    navSvg.classList.remove('hidden');
+  } else {
+    heroSvg.classList.add('hidden'); heroSvg.classList.remove('flex');
+    heroImg.classList.remove('hidden');
+    heroImg.src = s.logoUrl;
+    navSvg.classList.add('hidden');
+    navImg.classList.remove('hidden');
+    navImg.src = s.logoUrl;
+  }
+
+  snowActive = !!s.snowEnabled;
+  updateSnowVisibility();
+}
+
+// ---------------- Live Clock & Countdown ----------------
+function updateClocks() {
+  const now = new Date();
+  const slstStr = now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Colombo', hour12: false });
+  const clockEl = document.getElementById('slst-clock');
+  if (clockEl) clockEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>SLST ${slstStr}</span>`;
+
+  const start = new Date('2026-12-24T00:00:00+05:30').getTime();
+  const end = new Date('2026-12-26T23:59:59+05:30').getTime();
+  const t = now.getTime();
+  const chip = document.getElementById('countdown-text');
+  if (!chip) return;
+
+  if (t < start) {
+    const diff = start - t;
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    chip.textContent = `Starts in ${d}d ${h}h ${m}m ${s}s (Dec 24 SLST)`;
+  } else if (t <= end) {
+    chip.textContent = `🎄 LIVE NOW — Free VPN active until Dec 26, 23:59 SLST`;
+  } else {
+    chip.textContent = `Offer Ended — Thank you for celebrating with VEXORA LABS`;
+  }
+}
+
+// ---------------- Public Packages Rendering ----------------
+function renderFilterTabs() {
+  const tabs = ['All', ...new Set(state.packages.map(p => p.network))];
+  const wrap = document.getElementById('filter-tabs');
+  wrap.innerHTML = tabs.map(t => {
+    const active = state.activeFilter === t;
+    return `<button type="button" onclick="setFilter('${escapeHtml(t)}')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${active ? 'bg-red-500 text-white shadow-[0_0_16px_rgba(239,68,68,0.3)]' : 'bg-zinc-900 border border-white/10 text-zinc-300 hover:text-white'}">${escapeHtml(t)}</button>`;
+  }).join('');
+}
+
+function setFilter(network) {
+  state.activeFilter = network;
+  renderFilterTabs();
+  renderPackages();
+}
+
+function renderPackages() {
+  const q = (document.getElementById('pkg-search')?.value || '').trim().toLowerCase();
+  const list = state.packages.filter(p => {
+    const matchNet = state.activeFilter === 'All' || p.network === state.activeFilter;
+    const matchQ = !q || `${p.network} ${p.title} ${p.subtitle} ${p.protocol} ${p.region}`.toLowerCase().includes(q);
+    return matchNet && matchQ;
+  });
+
+  const grid = document.getElementById('packages-grid');
+  if (!list.length) {
+    grid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-10 text-center text-sm text-zinc-400">No packages match your search.</div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(p => {
+    const isActive = p.status === 'Active';
+    const isPlaceholder = (p.config || '').includes('REPLACE-WITH-YOUR-UUID');
+    const netStyle = NETWORK_COLORS[p.network] || 'from-red-500/25 to-zinc-900 text-red-300 border-red-500/30';
+    const statusClass = p.status === 'Active'
+      ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+      : p.status === 'Updating'
+      ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+      : 'bg-zinc-800 text-zinc-400 border-white/10';
+    const waHelp = `https://wa.me/${encodeURIComponent(state.settings.whatsapp)}?text=${encodeURIComponent(`Hi VEXORA LABS, I need help with the ${p.title} V2Ray config.`)}`;
+
+    const banner = p.image
+      ? `<div class="h-36 bg-zinc-950 overflow-hidden border-b border-white/10"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover"></div>`
+      : `<div class="h-24 bg-gradient-to-br ${netStyle} border-b border-white/10 p-5 flex items-end justify-between">
+           <span class="font-black tracking-wider text-sm uppercase">${escapeHtml(p.network)}</span>
+           <span class="text-[10px] font-mono opacity-80">${escapeHtml(p.region || 'SG')}</span>
+         </div>`;
+
+    return `
+      <article class="glass-card rounded-2xl overflow-hidden flex flex-col hover:border-red-500/40 transition duration-200">
+        ${banner}
+        <div class="p-5 flex-1 flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-white text-[15px] leading-snug">${escapeHtml(p.title)}</h3>
+              <p class="mt-0.5 text-xs text-zinc-400">${escapeHtml(p.subtitle || '')}</p>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-full border text-[10px] font-bold uppercase ${statusClass}">${escapeHtml(p.status)}</span>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 text-[10px] font-mono">
+            <span class="px-2 py-0.5 rounded-md bg-zinc-900 border border-white/10 text-zinc-300">${escapeHtml(p.protocol || 'VLESS')}</span>
+            <span class="px-2 py-0.5 rounded-md bg-zinc-900 border border-white/10 text-zinc-400">Updated ${formatRelativeDate(p.updatedAt)}</span>
+            ${isPlaceholder ? `<span class="px-2 py-0.5 rounded-md bg-red-500/15 border border-red-500/40 text-red-300">Placeholder UUID</span>` : ''}
+          </div>
+
+          ${p.note ? `<div class="text-xs text-zinc-400 bg-zinc-950/60 border border-white/5 rounded-xl px-3 py-2">💡 ${escapeHtml(p.note)}</div>` : ''}
+
+          <!-- Dedicated V2Ray File Box -->
+          <div class="mt-auto pt-2">
+            <div class="p-3 rounded-xl bg-zinc-950 border border-white/10">
+              <div class="flex items-center justify-between text-[10px] font-mono text-zinc-500 mb-1">
+                <span>V2RAY FILE</span>
+                <span class="text-red-400 truncate max-w-[160px]">${escapeHtml(p.filename)}</span>
+              </div>
+              <div class="font-mono text-[11px] text-emerald-300 truncate">${escapeHtml(maskConfig(p.config))}</div>
+            </div>
+
+            ${isActive ? `
+              <div class="mt-3 grid grid-cols-2 gap-2">
+                <button type="button" onclick="copyPkgConfig('${escapeHtml(p.id)}')" class="btn-crimson py-2.5 rounded-xl text-xs font-extrabold text-white">Copy Config</button>
+                <button type="button" onclick="downloadPkgFile('${escapeHtml(p.id)}')" class="py-2.5 rounded-xl bg-zinc-800 border border-white/10 hover:bg-zinc-700 text-xs font-bold text-white transition">Download</button>
+              </div>
+              <div class="mt-2 flex gap-2">
+                <button type="button" onclick="openQrModal('${escapeHtml(p.id)}')" class="flex-1 py-2 rounded-xl bg-zinc-900 border border-white/10 hover:border-white/25 text-xs font-semibold text-zinc-200 transition">View / QR</button>
+                <a href="${escapeHtml(waHelp)}" target="_blank" rel="noopener" title="WhatsApp Help" class="px-3.5 py-2 rounded-xl bg-zinc-900 border border-white/10 hover:border-emerald-500/40 text-xs font-bold text-emerald-400 transition">WA ↗</a>
+              </div>
+            ` : `
+              <div class="mt-3 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-[11px] text-amber-200 flex items-center justify-between">
+                <span>Config ${escapeHtml(p.status.toLowerCase())}.</span>
+                <a href="${escapeHtml(waHelp)}" target="_blank" rel="noopener" class="font-bold underline">WhatsApp ↗</a>
+              </div>
+            `}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function getPkg(id) {
+  return state.packages.find(p => p.id === id);
+}
+
+function copyPkgConfig(id) {
+  const p = getPkg(id);
+  if (!p) return;
+  copyText(p.config, `Copied ${p.network} V2Ray config!`);
+}
+
+function downloadPkgFile(id) {
+  const p = getPkg(id);
+  if (!p) return;
+  const isJson = (p.filename || '').toLowerCase().endsWith('.json');
+  triggerDownload(p.filename || 'vexora-config.txt', p.config, isJson ? 'application/json;charset=utf-8' : 'text/plain;charset=utf-8');
+}
+
+// ---------------- QR Modal ----------------
+function openQrModal(id) {
+  const p = getPkg(id);
+  if (!p) return;
+  document.getElementById('qr-modal-network').textContent = p.network;
+  document.getElementById('qr-modal-title').textContent = p.title;
+  document.getElementById('qr-modal-proto').textContent = p.protocol || 'VLESS';
+  document.getElementById('qr-modal-region').textContent = p.region || 'Singapore';
+  document.getElementById('qr-modal-file').textContent = p.filename;
+  document.getElementById('qr-modal-note').textContent = p.note || 'Import this config into your V2Ray client and tap connect.';
+  document.getElementById('qr-modal-config').value = p.config;
+  document.getElementById('qr-placeholder-warn').classList.toggle('hidden', !(p.config || '').includes('REPLACE-WITH-YOUR-UUID'));
+
+  document.getElementById('qr-copy-btn').onclick = () => copyPkgConfig(p.id);
+  document.getElementById('qr-download-btn').onclick = () => downloadPkgFile(p.id);
+  document.getElementById('qr-wa-btn').href = `https://wa.me/${encodeURIComponent(state.settings.whatsapp)}?text=${encodeURIComponent(`Hi VEXORA LABS, I need help importing ${p.title}.`)}`;
+
+  const qrBox = document.getElementById('qrcode-canvas');
+  const tooLong = document.getElementById('qr-too-long');
+  qrBox.innerHTML = '';
+  if ((p.config || '').length > 900 || typeof QRCode === 'undefined') {
+    tooLong.classList.remove('hidden');
+  } else {
+    tooLong.classList.add('hidden');
+    new QRCode(qrBox, {
+      text: p.config,
+      width: 170,
+      height: 170,
+      colorDark: '#09090b',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  }
+
+  document.getElementById('qr-modal').classList.remove('hidden');
+}
+
+function closeQrModal() {
+  document.getElementById('qr-modal').classList.add('hidden');
+}
+
+// ---------------- Admin Portal ----------------
+function openAdminPortal() {
+  document.getElementById('admin-view').classList.remove('hidden');
+  if (state.isAdminAuthed) {
+    document.getElementById('admin-login-gate').classList.add('hidden');
+    document.getElementById('admin-dashboard').classList.remove('hidden');
+    document.getElementById('admin-logout-btn').classList.remove('hidden');
+    refreshAdminDashboard();
+  } else {
+    document.getElementById('admin-login-gate').classList.remove('hidden');
+    document.getElementById('admin-dashboard').classList.add('hidden');
+    document.getElementById('admin-logout-btn').classList.add('hidden');
+    document.getElementById('admin-passcode-input').focus();
+  }
+}
+
+function closeAdminPortal() {
+  document.getElementById('admin-view').classList.add('hidden');
+}
+
+function submitAdminLogin(e) {
+  e.preventDefault();
+  const val = document.getElementById('admin-passcode-input').value;
+  if (val === state.settings.passcode) {
+    state.isAdminAuthed = true;
+    document.getElementById('admin-passcode-input').value = '';
+    showToast('Welcome to VEXORA Admin Portal', 'success');
+    addLog('Admin logged in.');
+    openAdminPortal();
+  } else {
+    showToast('Incorrect passcode.', 'error');
+  }
+}
+
+function logoutAdmin() {
+  state.isAdminAuthed = false;
+  openAdminPortal();
+  showToast('Admin portal locked.');
+}
+
+function switchAdminTab(tab) {
+  document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+    const active = btn.dataset.adminTab === tab;
+    btn.className = active
+      ? 'admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-red-500 text-white'
+      : 'admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-300 border border-white/10';
+  });
+  ['packages', 'settings', 'backup', 'logs'].forEach(t => {
+    document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
+  });
+  if (tab === 'settings') populateSettingsForm();
+  if (tab === 'logs') renderAdminLogs();
+}
+
+function refreshAdminDashboard() {
+  document.getElementById('stat-total').textContent = state.packages.length;
+  document.getElementById('stat-active').textContent = state.packages.filter(p => p.status === 'Active').length;
+  document.getElementById('stat-inactive').textContent = state.packages.filter(p => p.status !== 'Active').length;
+  const latest = state.packages.reduce((acc, p) => (!acc || p.updatedAt > acc ? p.updatedAt : acc), null);
+  document.getElementById('stat-updated').textContent = formatRelativeDate(latest);
+  renderAdminPackages();
+  renderAdminLogs();
+}
+
+function renderAdminPackages() {
+  const q = (document.getElementById('admin-pkg-search')?.value || '').trim().toLowerCase();
+  const list = state.packages.filter(p => !q || `${p.network} ${p.title} ${p.filename}`.toLowerCase().includes(q));
+  const wrap = document.getElementById('admin-packages-list');
+
+  wrap.innerHTML = list.map(p => {
+    const isPh = (p.config || '').includes('REPLACE-WITH-YOUR-UUID');
+    return `
+      <div class="glass-card rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-red-500/15 border border-red-500/30 text-[10px] font-black text-red-300 uppercase">${escapeHtml(p.network)}</span>
+            <span class="font-bold text-white text-sm">${escapeHtml(p.title)}</span>
+            ${isPh ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-[10px] font-bold text-amber-300">Needs Real UUID</span>` : ''}
+          </div>
+          <div class="text-xs font-mono text-zinc-400 truncate">${escapeHtml(p.filename)} • ${escapeHtml(p.protocol)} • Updated ${formatRelativeDate(p.updatedAt)}</div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <select onchange="changePkgStatus('${escapeHtml(p.id)}', this.value)" class="px-3 py-1.5 rounded-xl bg-zinc-950 border border-white/10 text-xs text-white focus:outline-none">
+            <option value="Active" ${p.status === 'Active' ? 'selected' : ''}>Active</option>
+            <option value="Updating" ${p.status === 'Updating' ? 'selected' : ''}>Updating</option>
+            <option value="Offline" ${p.status === 'Offline' ? 'selected' : ''}>Offline</option>
+          </select>
+          <button type="button" onclick="openPkgEditor('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-xl bg-zinc-800 border border-white/10 text-xs font-bold text-white hover:bg-zinc-700">Edit</button>
+          <button type="button" onclick="duplicatePkg('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-white/10 text-xs font-bold text-zinc-300 hover:text-white">Duplicate</button>
+          <button type="button" onclick="confirmDeletePkg('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-xl bg-red-500/10 border border-red-500/30 text-xs font-bold text-red-400 hover:bg-red-500/20">Delete</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function changePkgStatus(id, status) {
+  const p = getPkg(id);
+  if (!p) return;
+  p.status = status;
+  p.updatedAt = new Date().toISOString();
+  saveLocalState();
+  addLog(`Status of "${p.title}" changed to ${status}.`);
+  renderPackages();
+  refreshAdminDashboard();
+  showToast(`Status set to ${status}`, 'success');
+}
+
+function duplicatePkg(id) {
+  const p = getPkg(id);
+  if (!p) return;
+  const copy = {
+    ...structuredClone(p),
+    id: 'pkg-' + Date.now(),
+    title: p.title + ' (Copy)',
+    updatedAt: new Date().toISOString()
+  };
+  state.packages.push(copy);
+  saveLocalState();
+  addLog(`Duplicated package "${p.title}".`);
+  renderFilterTabs();
+  renderPackages();
+  refreshAdminDashboard();
+  showToast('Package duplicated', 'success');
+}
+
+function confirmDeletePkg(id) {
+  const p = getPkg(id);
+  if (!p) return;
+  openConfirmModal('Delete Package?', `Remove "${p.title}" and its V2Ray config file?`, () => {
+    state.packages = state.packages.filter(x => x.id !== id);
+    saveLocalState();
+    addLog(`Deleted package "${p.title}".`);
+    renderFilterTabs();
+    renderPackages();
+    refreshAdminDashboard();
+    showToast('Package deleted');
+  });
+}
+
+// ---------------- Package Editor ----------------
+function openPkgEditor(id) {
+  const isNew = !id;
+  const p = isNew ? {
+    id: '', network: 'Airtel', title: '', subtitle: '', protocol: 'VLESS • WS • TLS',
+    region: 'Singapore', status: 'Active', filename: 'vexora-xmas-config.txt',
+    note: '', image: '', config: ''
+  } : getPkg(id);
+  if (!p) return;
+  document.getElementById('editor-modal-heading').textContent = isNew ? 'Add New Package' : 'Edit Package';
+  document.getElementById('edit-id').value = p.id;
+  document.getElementById('edit-network').value = p.network;
+  document.getElementById('edit-status').value = p.status;
+  document.getElementById('edit-title').value = p.title;
+  document.getElementById('edit-subtitle').value = p.subtitle || '';
+  document.getElementById('edit-protocol').value = p.protocol || '';
+  document.getElementById('edit-region').value = p.region || '';
+  document.getElementById('edit-filename').value = p.filename || '';
+  document.getElementById('edit-note').value = p.note || '';
+  document.getElementById('edit-image').value = p.image || '';
+  document.getElementById('edit-config').value = p.config || '';
+  document.getElementById('pkg-editor-modal').classList.remove('hidden');
+}
+
+function closePkgEditor() {
+  document.getElementById('pkg-editor-modal').classList.add('hidden');
+}
+
+function uploadV2RayFile(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    document.getElementById('edit-config').value = String(reader.result || '').trim();
+    document.getElementById('edit-filename').value = file.name;
+    showToast(`Loaded ${file.name} into editor`, 'success');
+  };
+  reader.readAsText(file);
+}
+
+function uploadPackageImage(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    document.getElementById('edit-image').value = String(reader.result || '');
+    showToast('Image loaded into package', 'success');
+  };
+  reader.readAsDataURL(file);
+}
+
+function savePackageForm(e) {
+  e.preventDefault();
+  const id = document.getElementById('edit-id').value;
+  const data = {
+    id: id || ('pkg-' + Date.now()),
+    network: document.getElementById('edit-network').value.trim(),
+    status: document.getElementById('edit-status').value,
+    title: document.getElementById('edit-title').value.trim(),
+    subtitle: document.getElementById('edit-subtitle').value.trim(),
+    protocol: document.getElementById('edit-protocol').value.trim(),
+    region: document.getElementById('edit-region').value.trim(),
+    filename: document.getElementById('edit-filename').value.trim(),
+    note: document.getElementById('edit-note').value.trim(),
+    image: document.getElementById('edit-image').value.trim(),
+    config: document.getElementById('edit-config').value.trim(),
+    updatedAt: new Date().toISOString()
+  };
+
+  if (id) {
+    const idx = state.packages.findIndex(p => p.id === id);
+    if (idx >= 0) state.packages[idx] = data;
+    addLog(`Updated package "${data.title}" (${data.filename}).`);
+  } else {
+    state.packages.push(data);
+    addLog(`Added new package "${data.title}" (${data.filename}).`);
+  }
+
+  saveLocalState();
+  closePkgEditor();
+  renderFilterTabs();
+  renderPackages();
+  refreshAdminDashboard();
+  showToast('Package saved & published!', 'success');
+}
+
+// ---------------- Brand Settings ----------------
+function populateSettingsForm() {
+  const s = state.settings;
+  document.getElementById('set-logo-url').value = s.logoUrl || '';
+  document.getElementById('set-eyebrow').value = s.eyebrow || '';
+  document.getElementById('set-wa').value = s.whatsapp || '';
+  document.getElementById('set-title1').value = s.title1 || '';
+  document.getElementById('set-title2').value = s.title2 || '';
+  document.getElementById('set-subtitle').value = s.subtitle || '';
+  document.getElementById('set-notice').value = s.notice || '';
+  document.getElementById('set-website').value = s.website || '';
+  document.getElementById('set-passcode').value = '';
+  document.getElementById('set-snow').checked = !!s.snowEnabled;
+
+  const prev = document.getElementById('settings-logo-preview');
+  const prevSvg = document.getElementById('settings-logo-preview-svg');
+  if (s.useSvgLogo || !s.logoUrl) {
+    prev.classList.add('hidden'); prevSvg.classList.remove('hidden');
+  } else {
+    prevSvg.classList.add('hidden'); prev.classList.remove('hidden'); prev.src = s.logoUrl;
+  }
+}
+
+function uploadLogoFile(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const url = String(reader.result || '');
+    document.getElementById('set-logo-url').value = url;
+    state.settings.useSvgLogo = false;
+    const prev = document.getElementById('settings-logo-preview');
+    prev.src = url;
+    prev.classList.remove('hidden');
+    document.getElementById('settings-logo-preview-svg').classList.add('hidden');
+    showToast('Logo uploaded — click Save Settings to apply.', 'success');
+  };
+  reader.readAsDataURL(file);
+}
+
+function useDefaultSvgLogo() {
+  state.settings.useSvgLogo = true;
+  document.getElementById('set-logo-url').value = '';
+  document.getElementById('settings-logo-preview').classList.add('hidden');
+  document.getElementById('settings-logo-preview-svg').classList.remove('hidden');
+  showToast('Selected default VEXORA SVG logo.');
+}
+
+function saveSiteSettings(e) {
+  e.preventDefault();
+  const logoUrl = document.getElementById('set-logo-url').value.trim();
+  state.settings.logoUrl = logoUrl;
+  state.settings.useSvgLogo = !logoUrl;
+  state.settings.eyebrow = document.getElementById('set-eyebrow').value.trim();
+  state.settings.whatsapp = document.getElementById('set-wa').value.trim();
+  state.settings.title1 = document.getElementById('set-title1').value.trim();
+  state.settings.title2 = document.getElementById('set-title2').value.trim();
+  state.settings.subtitle = document.getElementById('set-subtitle').value.trim();
+  state.settings.notice = document.getElementById('set-notice').value.trim();
+  state.settings.website = document.getElementById('set-website').value.trim();
+  state.settings.snowEnabled = document.getElementById('set-snow').checked;
+  const newPass = document.getElementById('set-passcode').value;
+  if (newPass) state.settings.passcode = newPass;
+
+  saveLocalState();
+  applySettingsToUI();
+  renderPackages();
+  addLog('Updated brand, logo & promotion settings.');
+  showToast('Settings saved!', 'success');
+}
+
+// ---------------- Backup / Import / Export ----------------
+function exportJsonBackup() {
+  const payload = JSON.stringify({ packages: state.packages, settings: state.settings, exportedAt: new Date().toISOString() }, null, 2);
+  triggerDownload('vexora-v2ray-backup.json', payload, 'application/json;charset=utf-8');
+  addLog('Exported JSON backup.');
+}
+
+function importJsonBackup(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result || '{}'));
+      if (Array.isArray(parsed.packages)) state.packages = parsed.packages;
+      if (parsed.settings) state.settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+      saveLocalState();
+      applySettingsToUI();
+      renderFilterTabs();
+      renderPackages();
+      refreshAdminDashboard();
+      addLog(`Imported backup from ${file.name}.`);
+      showToast('Backup restored successfully!', 'success');
+    } catch {
+      showToast('Invalid JSON backup file.', 'error');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function copyDefaultPackagesCode() {
+  const code = `const DEFAULT_PACKAGES = ${JSON.stringify(state.packages, null, 2)};`;
+  copyText(code, 'Copied DEFAULT_PACKAGES JS code!');
+}
+
+function downloadStandaloneHtml() {
+  let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  triggerDownload('vexora-christmas-free-vpn-2026.html', html, 'text/html;charset=utf-8');
+  addLog('Downloaded standalone HTML snapshot.');
+}
+
+function resetToDefaults() {
+  openConfirmModal('Reset All Data?', 'This restores the 6 default placeholder packages and initial settings.', () => {
+    state.packages = structuredClone(DEFAULT_PACKAGES);
+    state.settings = { ...DEFAULT_SETTINGS };
+    saveLocalState();
+    applySettingsToUI();
+    renderFilterTabs();
+    renderPackages();
+    refreshAdminDashboard();
+    addLog('Reset portal to default seed data.');
+    showToast('Reset complete.');
+  });
+}
+
+// ---------------- Logs ----------------
+function renderAdminLogs() {
+  const wrap = document.getElementById('admin-logs-list');
+  if (!wrap) return;
+  if (!state.logs.length) {
+    wrap.innerHTML = `<div class="text-xs text-zinc-500">No activity recorded yet.</div>`;
+    return;
+  }
+  wrap.innerHTML = state.logs.map(l => `
+    <div class="p-3 rounded-xl bg-zinc-950/70 border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
+      <span class="text-zinc-200">${escapeHtml(l.action)}</span>
+      <span class="font-mono text-[11px] text-zinc-500 shrink-0">${formatRelativeDate(l.time)}</span>
+    </div>
+  `).join('');
+}
+
+function clearLogs() {
+  state.logs = [];
+  saveLocalState();
+  renderAdminLogs();
+  showToast('Activity log cleared.');
+}
+
+// ---------------- Confirm Modal ----------------
+function openConfirmModal(title, msg, onConfirm) {
+  document.getElementById('confirm-title').textContent = title;
+  document.getElementById('confirm-msg').textContent = msg;
+  state.pendingConfirm = onConfirm;
+  document.getElementById('confirm-ok-btn').onclick = () => {
+    closeConfirmModal();
+    if (onConfirm) onConfirm();
+  };
+  document.getElementById('confirm-modal').classList.remove('hidden');
+}
+
+function closeConfirmModal() {
+  document.getElementById('confirm-modal').classList.add('hidden');
+  state.pendingConfirm = null;
+}
+
+// ---------------- Light Snowfall Canvas ----------------
+let snowActive = true;
+const snowCanvas = document.getElementById('snow-canvas');
+const snowCtx = snowCanvas.getContext('2d');
+let flakes = [];
+
+function resizeSnow() {
+  snowCanvas.width = window.innerWidth;
+  snowCanvas.height = window.innerHeight;
+  flakes = Array.from({ length: 42 }, () => ({
+    x: Math.random() * snowCanvas.width,
+    y: Math.random() * snowCanvas.height,
+    r: Math.random() * 1.8 + 0.6,
+    s: Math.random() * 0.6 + 0.25,
+    d: Math.random() * 0.5 - 0.25
+  }));
+}
+
+function drawSnow() {
+  if (snowActive) {
+    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    snowCtx.fillStyle = 'rgba(255,255,255,0.65)';
+    snowCtx.beginPath();
+    for (const f of flakes) {
+      snowCtx.moveTo(f.x, f.y);
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      f.y += f.s;
+      f.x += f.d;
+      if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+      if (f.x > snowCanvas.width) f.x = 0;
+      if (f.x < 0) f.x = snowCanvas.width;
+    }
+    snowCtx.fill();
+  }
+  requestAnimationFrame(drawSnow);
+}
+
+function updateSnowVisibility() {
+  snowCanvas.style.display = snowActive ? 'block' : 'none';
+}
+
+function toggleSnow() {
+  snowActive = !snowActive;
+  updateSnowVisibility();
+  showToast(snowActive ? 'Snowfall enabled' : 'Snowfall hidden');
+}
+
+// ---------------- Boot ----------------
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeQrModal();
+    closePkgEditor();
+    closeConfirmModal();
+  }
+});
+
+window.addEventListener('resize', resizeSnow);
+
+window.onload = () => {
+  loadLocalState();
+  applySettingsToUI();
+  renderFilterTabs();
+  renderPackages();
+  updateClocks();
+  setInterval(updateClocks, 1000);
+  resizeSnow();
+  drawSnow();
+};
+</script>
+</body>
+</html>
