@@ -4,7 +4,11 @@
   var V = window.Vexora;
   if (!V) { console.error('Vexora shared script did not load. Check assets/js/main.js.'); return; }
   var D = V.data || {};
-  D.vpnConfigs = Array.isArray(D.vpnConfigs) ? D.vpnConfigs : [];
+  // Never wipe the prerendered cards if the data script failed to load.
+  if (!Array.isArray(D.vpnConfigs) || !D.vpnConfigs.length) {
+    console.error('VPN configuration data unavailable; preserving the static listing.');
+    return;
+  }
   D.vpnPlans = Array.isArray(D.vpnPlans) ? D.vpnPlans : [];
   var state = { carrier: 'all', query: '', selectedId: null };
 
@@ -19,6 +23,7 @@
   var grid = V.$('#vpn-grid'), empty = V.$('#no-results'), modal = V.$('#vpn-order-modal');
   if (modal) document.body.appendChild(modal);
   var lastFocus = null;
+  var hasInitialRender = false;
 
   function filtered() {
     var q = state.query.toLowerCase().trim();
@@ -32,11 +37,12 @@
     });
   }
 
-  function renderCards() {
+  function renderCards(animate) {
     var list = filtered();
     var count = V.$('#vpn-count');
     if (count) count.textContent = list.length + (list.length === 1 ? ' config' : ' configs');
     if (!grid) return;
+    grid.classList.toggle('vpn-filter-animate', animate === true && hasInitialRender);
     if (!list.length) { grid.innerHTML = ''; if (empty) empty.classList.remove('hidden'); return; }
     if (empty) empty.classList.add('hidden');
     grid.innerHTML = list.map(function (c) {
@@ -64,8 +70,7 @@
           '<button type="button" data-config="' + V.esc(c.id) + '" class="open-modal w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-500/10 hover:bg-brand-500 text-brand-400 hover:text-white text-sm font-semibold rounded-lg transition-all border border-brand-500/20 hover:border-brand-500"><i class="fa-solid fa-gear text-xs" aria-hidden="true"></i>Configure plan</button>' +
         '</div></article>';
     }).join('');
-    V.reveal(grid.parentNode);
-    grid.classList.add('revealed');
+    // Catalog contents are visible independently of scroll observers.
   }
 
   /* ---- plan list: Sri Lankan IP carries a LKR 150 surcharge ---- */
@@ -150,12 +155,12 @@
       tabs.forEach(function (b) { b.classList.remove.apply(b.classList, ACTIVE); b.classList.add.apply(b.classList, IDLE); b.setAttribute('aria-pressed', 'false'); });
       btn.classList.remove.apply(btn.classList, IDLE); btn.classList.add.apply(btn.classList, ACTIVE); btn.setAttribute('aria-pressed', 'true');
       state.carrier = btn.getAttribute('data-carrier');
-      renderCards();
+      renderCards(true);
     });
   });
-  var serverTabs = V.$$('.server-tab'); serverTabs.forEach(function (btn) { btn.addEventListener('click', function () { serverTabs.forEach(function (b) { b.classList.remove.apply(b.classList, ACTIVE); b.classList.add.apply(b.classList, IDLE); b.setAttribute('aria-pressed', 'false'); }); btn.classList.remove.apply(btn.classList, IDLE); btn.classList.add.apply(btn.classList, ACTIVE); btn.setAttribute('aria-pressed', 'true'); renderCards(); }); });
+  var serverTabs = V.$$('.server-tab'); serverTabs.forEach(function (btn) { btn.addEventListener('click', function () { serverTabs.forEach(function (b) { b.classList.remove.apply(b.classList, ACTIVE); b.classList.add.apply(b.classList, IDLE); b.setAttribute('aria-pressed', 'false'); }); btn.classList.remove.apply(btn.classList, IDLE); btn.classList.add.apply(btn.classList, ACTIVE); btn.setAttribute('aria-pressed', 'true'); renderCards(true); }); });
   var search = V.$('#vpn-search'), t;
-  if (search) search.addEventListener('input', function (e) { clearTimeout(t); t = setTimeout(function () { state.query = e.target.value; renderCards(); }, 200); });
+  if (search) search.addEventListener('input', function (e) { clearTimeout(t); t = setTimeout(function () { state.query = e.target.value; renderCards(true); }, 200); });
   var clear = V.$('#vpn-clear-filters');
   if (clear) clear.addEventListener('click', function () {
     state.query = '';
@@ -185,6 +190,7 @@
   renderPlans();
   if (modal) modal.setAttribute('aria-hidden', modal.classList.contains('hidden') ? 'true' : 'false');
   if (state.carrier !== 'all') { var t0 = V.$('.carrier-tab[data-carrier="' + state.carrier + '"]'); if (t0) t0.click(); } else { renderCards(); }
+  hasInitialRender = true;
 })();
 
 
