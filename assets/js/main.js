@@ -334,17 +334,6 @@
       var section = inTools && target === '/free-tools';
       if (target === page || section) {
         a.setAttribute('aria-current', section ? 'location' : 'page');
-        a.classList.add('is-current');
-
-        var dropdown = a.closest('.nav-dropdown, .mobile-nav-group');
-
-        if (dropdown) {
-          var trigger = $('.nav-trigger, .mobile-nav-group-toggle', dropdown);
-
-          if (trigger) {
-            trigger.classList.add('is-current');
-          }
-        }
       }
     });
   }
