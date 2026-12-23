@@ -51,3 +51,11 @@ footer .vx-brand-lockup{flex-shrink:0}
  footer .vx-wordmark{font-size:clamp(23px,6.2vw,28px)!important}
 }
 @media(max-width:350px){.site-header .site-header-inner{padding-inline:8px!important}.site-header .site-brand{gap:5px}.site-header .site-brand img{width:29px;height:29px}.site-header .mobile-nav-toggle,.site-header .vx-top-search-trigger{width:34px;min-width:34px}.site-header .site-header-actions{gap:4px!important}}
+
+/* Compact mobile slogan; keep the complete wording, readable wrapping and desktop sizing. */
+@media(max-width:767px){
+ .vx-brand-slogan{font-size:9px!important;letter-spacing:.01em!important;line-height:1.18!important;text-wrap:balance}
+ header .vx-brand-slogan,.site-header .site-brand-copy .vx-brand-slogan{display:block!important;visibility:visible!important;opacity:1!important;font-size:clamp(7.5px,1.95vw,9px)!important;line-height:1.15!important;letter-spacing:.01em!important;max-width:min(100%,35ch);text-wrap:balance}
+ footer .vx-brand-slogan{font-size:9px!important;line-height:1.2!important;letter-spacing:.01em!important;max-width:35ch;text-wrap:balance}
+ header .site-brand-copy,header .vx-brand-lockup{gap:2px}
+}
