@@ -9,7 +9,6 @@
 .desktop-nav{display:flex;align-items:center;gap:clamp(12px,1.8vw,25px)}
 .site-nav-link{display:inline-flex;align-items:center;gap:8px;color:#c4c4ce;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap;transition:color .2s}
 .site-nav-link:hover,.site-nav-link.is-current,.site-nav-link[aria-current=page]{color:#fff}
-.site-nav-link.is-current:after,.site-nav-link[aria-current=page]:after{content:"";height:2px;background:#ef4444;position:absolute;bottom:-9px;left:0;right:0;border-radius:3px}
 .nav-dropdown{position:relative}
 .nav-trigger{background:none;border:0;padding:12px 0;cursor:pointer;position:relative;font-family:inherit}
 .nav-trigger i{font-size:10px;transition:transform .2s}
