@@ -42,10 +42,26 @@
     grid.innerHTML = list.map(function (c) {
       var ipType = String(c.ipType || 'Sri Lankan IP');
       var sg = ipType.toLowerCase().indexOf('singapore') !== -1;
-      return '<div class="vx-card group rounded-xl overflow-hidden">' +
+      var art = {};
+      art.SLT = 'url(/assets/images/slt-banner.webp) center/cover';
+      art.Dialog = 'linear-gradient(135deg,#241006,#b97918 50%,#17101c)';
+      art.Airtel = 'linear-gradient(135deg,#19070b,#a81028 55%,#1b0b15)';
+      art.Mobitel = 'linear-gradient(135deg,#041a13,#087b49 55%,#061419)';
+      art.Hutch = 'linear-gradient(135deg,#271005,#e87716 55%,#171018)';
+      var logos = {Dialog:'dialog-logo.png',SLT:'slt-new-logo.webp',Airtel:'airtel-logo.png',
+        Mobitel:'mobitel-logo.png',Hutch:'hutch-logo.png'};
+        var logo = 'assets/images/' + (logos[c.network] || 'vex.jpg');
+        return '<div class="vx-card group rounded-xl overflow-hidden">' +
         '<div class="p-5 flex flex-col h-full">' +
-      '<div class="mb-4 flex items-center gap-3 rounded-lg border border-white/10 bg-gradient-to-r from-brand-500/15 to-transparent p-3"><div class="w-12 h-12 shrink-0 rounded-lg bg-white p-1.5 flex items-center justify-center"><img src="assets/images/' + ({Dialog:'dialog-logo.png',SLT:'slt-new-logo.webp',Airtel:'airtel-logo.png',Mobitel:'mobitel-logo.png',Hutch:'hutch-logo.png'}[c.network] || 'vex.jpg') + '" alt="" class="w-full h-full object-contain"></div><div class="min-w-0"><span class="block text-[10px] uppercase tracking-widest text-gray-400">Network</span><span class="block text-sm font-bold text-white">' + V.esc(c.network) + '</span></div></div>' +
-          '<div class="flex items-center justify-between mb-4 gap-2">' +
+          '<div class="relative -mx-5 -mt-5 mb-4 h-44 overflow-hidden" style="background:' + (art[c.network] || '#172033') + '">' +
+          '<div class="pointer-events-none absolute inset-x-0 bottom-0 h-20" ' +
+          'style="background:linear-gradient(transparent,#17171c);backdrop-filter:blur(4px);mask-image:linear-gradient(transparent,black)"></div>' +
+                    (c.network === 'SLT' ? '' : '<img src="' + logo + '" alt="" class="absolute right-5 top-4 h-20 w-24 rounded-xl bg-white p-3 object-contain">') +
+          '<div class="absolute inset-x-0 bottom-0 flex items-center gap-3 bg-gradient-to-t from-black/90 to-transparent p-3 pt-6">' +
+          '<img src="' + logo + '" alt="" class="h-10 w-10 rounded-lg bg-white p-1 object-contain">' +
+          '<div><span class="block text-[10px] uppercase tracking-widest text-gray-300">Network</span>' +
+          '<span class="block text-sm font-bold text-white">' + V.esc(c.network) + '</span></div></div></div>' +
+                    '<div class="flex items-center justify-between mb-4 gap-2">' +
             '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold border ' + (CARRIER_STYLE[c.network] || 'bg-gray-500/10 text-gray-400 border-gray-500/20') + '"><i class="fa-solid fa-signal text-[10px]" aria-hidden="true"></i>' + V.esc(c.network) + '</span>' +
             '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-medium ' + (sg ? 'bg-brand-500/10 text-brand-400' : 'bg-emerald-500/10 text-emerald-400') + '"><i class="fa-solid ' + (sg ? 'fa-bolt' : 'fa-earth-asia') + ' text-[9px]" aria-hidden="true"></i>' + V.esc(sg ? 'Singapore Direct' : 'Sri Lankan IP') + '</span>' +
           '</div>' +
