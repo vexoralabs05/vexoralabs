@@ -171,78 +171,56 @@
 <link rel="stylesheet" href="/assets/css/whatsapp-fab.css?v=20261224">
 <link rel="stylesheet" href="/assets/css/site-particles.css?v=20261224">
 <link rel="preload" href="/assets/fonts/vexora-wordmark.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/css/navigation.css?v=responsive-20261224">
 <link rel="stylesheet" href="/assets/css/brand-lockup.css?v=responsive-20261224">
 <link rel="stylesheet" href="/assets/css/viewport-layout.css?v=wide-20261224">
+<link rel="stylesheet" href="/assets/css/ru-navigation.css?v=20261224">
 </head>
 <body class="vx-has-floating-wa antialiased min-h-screen flex flex-col bg-grid overflow-x-hidden">
 
     <!-- ═══════════════ НАВИГАЦИЯ (HEADER) ═══════════════ -->
-    <header class="sticky top-0 z-50 glass-header">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-[68px] sm:h-[72px]">
-
-                <!-- Logo -->
-                <a href="#home" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-[#111116] border border-brand-400/20 shadow-lg shadow-brand-500/20 group-hover:scale-105 transition-transform shrink-0">
-                        <img src="assets/images/vex.jpg" alt="Vexora Labs logo" class="w-full h-full object-contain" fetchpriority="high">
-                    </div>
-                    <div>
-                        <span class="vx-wordmark">Vexora Labs</span><small class="vx-brand-slogan">Creation where imagination meets innovation</small>
-                    </div>
-                </a>
-
-                <!-- Desktop Nav -->
-                <nav class="hidden lg:flex items-center space-x-3">
-                    <a href="#home" class="nav-link text-xs font-semibold text-gray-300 hover:text-white transition-colors" data-i18n="nav_home">Главная</a>
-                    <a href="#packages" class="nav-link text-xs font-semibold text-gray-300 hover:text-white transition-colors" data-i18n="nav_packages">Тарифы VPN</a>
-                    <a href="https://vexoralabs.com.lk/usage" aria-label="Check VPN data usage" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-brand-600/15 border border-brand-500/35 text-brand-300 hover:bg-brand-600 hover:text-white text-[13px] font-bold transition-all" data-i18n="nav_usage"><i class="fa-solid fa-chart-simple"></i> Проверить трафик</a>
-                    <a href="#features" class="nav-link text-xs font-semibold text-gray-300 hover:text-white transition-colors" data-i18n="nav_features">Преимущества</a>
-                    <a href="#setup" class="nav-link text-xs font-semibold text-gray-300 hover:text-white transition-colors" data-i18n="nav_setup">Установка</a>
-                    <a href="#about" class="nav-link text-xs font-semibold text-gray-300 hover:text-white transition-colors" data-i18n="nav_about">О нас</a>
-                    <a href="/clothing" class="nav-link text-xs font-semibold text-gray-300 hover:text-white transition-colors" data-i18n="nav_clothing">Одежда</a>
-                    <a href="#contact" class="nav-link text-xs font-semibold text-gray-300 hover:text-white transition-colors" data-i18n="nav_contact">Контакты</a>
-                </nav>
-
-                <!-- Language Toggle + CTA + Mobile Button -->
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <!-- RU / EN Language Switcher Button -->
-                    <button id="lang-toggle-btn" onclick="toggleLanguage()" type="button"
-                            class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#14141f] hover:bg-[#1f1f30] border border-[#2a2a3c] hover:border-brand-500/50 text-xs font-bold text-white transition-all shadow-sm"
-                            title="Switch Language / Сменить язык">
-                        <i class="fa-solid fa-earth-americas text-brand-400 text-sm"></i>
-                        <span id="lang-btn-label" class="font-mono tracking-wider">EN</span>
-                    </button>
-
-                    <a href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" class="hidden md:flex bg-brand-600 hover:bg-brand-500 text-white px-4 lg:px-5 py-2.5 rounded-xl text-xs lg:text-sm font-semibold transition-all shadow-lg shadow-brand-600/25 items-center gap-2">
-                        <i class="fa-brands fa-whatsapp text-base"></i> <span data-i18n="nav_cta">Заказать в WhatsApp</span>
-                    </a>
-                    <button id="mobile-menu-btn" class="lg:hidden p-2.5 text-gray-300 hover:text-white bg-[#111116] border border-[#1e1e2a] rounded-xl" aria-label="Меню">
-                        <i class="fa-solid fa-bars text-lg" id="menu-icon"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Mobile Drawer -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-[#0c0c10]/95 backdrop-blur-xl border-b border-[#1e1e2a] px-4 py-5 space-y-2">
-            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl font-medium text-white bg-white/5 border border-white/10 text-sm" data-i18n="nav_home">Главная</a>
-            <a href="#packages" class="mobile-link block px-4 py-3 rounded-xl font-medium text-gray-300 hover:text-white hover:bg-white/5 text-sm" data-i18n="nav_packages">Тарифы VPN</a>
-            <a href="https://vexoralabs.com.lk/usage" aria-label="Check VPN data usage" class="mobile-link block px-4 py-3 rounded-xl font-bold text-white bg-brand-600 hover:bg-brand-500 text-sm transition-colors" data-i18n="nav_usage"><i class="fa-solid fa-chart-simple mr-2"></i> Проверить трафик</a>
-            <a href="#features" class="mobile-link block px-4 py-3 rounded-xl font-medium text-gray-300 hover:text-white hover:bg-white/5 text-sm" data-i18n="nav_features">Преимущества</a>
-            <a href="#setup" class="mobile-link block px-4 py-3 rounded-xl font-medium text-gray-300 hover:text-white hover:bg-white/5 text-sm" data-i18n="nav_setup">Установка</a>
-            <a href="#about" class="mobile-link block px-4 py-3 rounded-xl font-medium text-gray-300 hover:text-white hover:bg-white/5 text-sm" data-i18n="nav_about">О нас</a>
-            <a href="/clothing" class="mobile-link block px-4 py-3 rounded-xl font-medium text-gray-300 hover:text-white hover:bg-white/5 text-sm" data-i18n="nav_clothing">Одежда</a>
-            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl font-medium text-gray-300 hover:text-white hover:bg-white/5 text-sm" data-i18n="nav_contact">Контакты</a>
-            <div class="pt-2 flex flex-col sm:flex-row gap-2">
-                <button onclick="toggleLanguage()" type="button" class="w-full py-3 bg-[#161622] border border-[#2a2a3c] text-white text-center rounded-xl font-bold text-sm flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-language text-brand-400"></i> <span id="mobile-lang-label">Switch to English (EN)</span>
-                </button>
-                <a href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" class="block w-full py-3 bg-emerald-600 text-white text-center rounded-xl font-bold text-sm">
-                    <i class="fa-brands fa-whatsapp mr-1"></i> <span data-i18n="nav_cta">Заказать в WhatsApp</span>
-                </a>
-            </div>
-        </div>
-    </header>
+    <header class="site-header ru-site-header">
+ <div class="site-header-inner">
+  <a href="#home" class="site-brand" aria-label="Vexora Labs">
+   <img src="/assets/images/vex.jpg" alt="Vexora Labs logo" width="43" height="43" fetchpriority="high">
+   <span class="site-brand-copy"><strong class="vx-wordmark">Vexora Labs</strong><small class="vx-brand-slogan">Creation where imagination meets innovation</small></span>
+  </a>
+  <nav class="desktop-nav" aria-label="Навигация / Navigation">
+   <a class="site-nav-link" href="#home" data-i18n="nav_home">Главная</a>
+   <a class="site-nav-link" href="#packages" data-i18n="nav_packages">Тарифы VPN</a>
+   <a class="site-nav-link ru-usage-link" href="/usage" data-i18n="nav_usage"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> Проверить трафик</a>
+   <a class="site-nav-link" href="#setup" data-i18n="nav_setup">Установка</a>
+   <details class="nav-dropdown ru-nav-more" id="ru-nav-more">
+    <summary class="site-nav-link nav-trigger"><span data-i18n="nav_more">Ещё</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+    <div class="nav-dropdown-menu">
+     <a href="#features" data-i18n="nav_features">Преимущества</a>
+     <a href="#about" data-i18n="nav_about">О нас</a>
+     <a href="/clothing" data-i18n="nav_clothing">Одежда</a>
+     <a href="#contact" data-i18n="nav_contact">Контакты</a>
+     <a href="/" data-i18n="nav_main_site">Главный сайт</a>
+    </div>
+   </details>
+  </nav>
+  <div class="site-header-actions">
+   <button class="ru-lang-toggle" id="lang-toggle-btn" type="button" onclick="toggleLanguage()" title="Switch Language / Сменить язык" aria-label="Switch language"><i class="fa-solid fa-globe" aria-hidden="true"></i><span id="lang-btn-label">EN</span></button>
+   <a class="header-whatsapp ru-header-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span data-i18n="nav_cta">Заказать в WhatsApp</span></a>
+   <button class="mobile-nav-toggle" id="mobile-menu-btn" type="button" aria-label="Меню / Menu" aria-controls="mobile-menu" aria-expanded="false"><i class="fa-solid fa-bars" id="menu-icon" aria-hidden="true"></i></button>
+  </div>
+ </div>
+ <nav id="mobile-menu" class="mobile-nav-panel ru-mobile-panel" aria-label="Навигация / Navigation" hidden>
+  <a class="mobile-nav-link mobile-link" href="#home" data-i18n="nav_home">Главная</a>
+  <a class="mobile-nav-link mobile-link" href="#packages" data-i18n="nav_packages">Тарифы VPN</a>
+  <a class="mobile-nav-link mobile-link ru-usage-link" href="/usage" data-i18n="nav_usage">Проверить трафик</a>
+  <a class="mobile-nav-link mobile-link" href="#features" data-i18n="nav_features">Преимущества</a>
+  <a class="mobile-nav-link mobile-link" href="#setup" data-i18n="nav_setup">Установка</a>
+  <a class="mobile-nav-link mobile-link" href="#about" data-i18n="nav_about">О нас</a>
+  <a class="mobile-nav-link mobile-link" href="/clothing" data-i18n="nav_clothing">Одежда</a>
+  <a class="mobile-nav-link mobile-link" href="#contact" data-i18n="nav_contact">Контакты</a>
+  <a class="mobile-nav-link mobile-link" href="/" data-i18n="nav_main_site">Главный сайт</a>
+  <button type="button" class="ru-drawer-language" onclick="toggleLanguage()"><i class="fa-solid fa-language" aria-hidden="true"></i><span id="mobile-lang-label">Switch to English (EN)</span></button>
+  <a class="mobile-whatsapp mobile-link" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span data-i18n="nav_cta">Заказать в WhatsApp</span></a>
+ </nav>
+</header>
 
     <main class="flex-grow">
 
@@ -898,7 +876,7 @@
         const translations = {
             ru: {
                 brand_sub: 'VPN Сервис • Россия',
-                nav_home: 'Главная',
+                nav_home: 'Главная', nav_more: 'Ещё', nav_main_site: 'Главный сайт',
                 nav_packages: 'Тарифы VPN',
                 nav_usage: '<i class="fa-solid fa-chart-simple mr-2"></i> Проверить трафик',
                 nav_features: 'Преимущества',
@@ -1041,7 +1019,7 @@
             },
             en: {
                 brand_sub: 'VPN Service • Russia',
-                nav_home: 'Home',
+                nav_home: 'Home', nav_more: 'More', nav_main_site: 'Main site',
                 nav_packages: 'VPN Plans',
                 nav_usage: '<i class="fa-solid fa-chart-simple mr-2"></i> Check Data Usage',
                 nav_features: 'Features',
@@ -1184,7 +1162,7 @@
             },
             fr: {
                 brand_sub: 'Service VPN • Russie',
-                nav_home: 'Accueil', nav_packages: 'Forfaits VPN',
+                nav_home: 'Accueil', nav_more: 'Plus', nav_main_site: 'Site principal', nav_packages: 'Forfaits VPN',
                 nav_usage: '<i class="fa-solid fa-chart-simple mr-2"></i> Vérifier la consommation',
                 nav_features: 'Avantages', nav_setup: 'Guide d’installation',
                 nav_clothing: 'Vêtements', nav_about: 'À propos', nav_contact: 'Contact', nav_cta: 'Commander sur WhatsApp',
@@ -1353,18 +1331,39 @@
             const mobileMenu = document.getElementById('mobile-menu');
             const menuIcon = document.getElementById('menu-icon');
 
-            if (menuBtn && mobileMenu) {
+            const more = document.getElementById('ru-nav-more');
+            function closeMenu(restoreFocus = false) {
+                mobileMenu.hidden = true;
+                menuBtn.setAttribute('aria-expanded','false');
+                menuIcon.className = 'fa-solid fa-bars';
+                if (restoreFocus) menuBtn.focus();
+            }
+            if (menuBtn && mobileMenu && menuIcon) {
                 menuBtn.addEventListener('click', () => {
-                    const isHidden = mobileMenu.classList.toggle('hidden');
-                    menuIcon.className = isHidden ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
+                    if (!mobileMenu.hidden) { closeMenu(); return; }
+                    if (more) more.open = false;
+                    mobileMenu.hidden = false;
+                    menuBtn.setAttribute('aria-expanded','true');
+                    menuIcon.className = 'fa-solid fa-xmark';
                 });
-
-                document.querySelectorAll('.mobile-link').forEach(link => {
-                    link.addEventListener('click', () => {
-                        mobileMenu.classList.add('hidden');
-                        menuIcon.className = 'fa-solid fa-bars text-lg';
-                    });
+                mobileMenu.querySelectorAll('.mobile-link').forEach(link => {
+                    link.addEventListener('click', () => closeMenu());
                 });
+                document.addEventListener('keydown', event => {
+                    if (event.key !== 'Escape') return;
+                    if (!mobileMenu.hidden) closeMenu(true);
+                    if (more && more.open) { more.open = false; more.querySelector('summary').focus(); }
+                });
+                const wide = window.matchMedia && window.matchMedia('(min-width:1101px)');
+                if (wide && wide.addEventListener) wide.addEventListener('change', event => {
+                    if (event.matches) closeMenu();
+                    else if (more) more.open = false;
+                });
+                document.addEventListener('click', event => {
+                    if (!event.target.closest('.ru-site-header') && !mobileMenu.hidden) closeMenu();
+                    if (more && !more.contains(event.target)) more.open = false;
+                });
+                if (more) more.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { more.open = false; }));
             }
 
             // Generate animated particles like original site
@@ -1406,7 +1405,7 @@
         if (document.readyState !== 'loading') animateCustomerCounter();
 </script>
 <script src="/assets/js/data.js"></script>
-<script src="/assets/js/mobile-nav.js?v=compact-20261224" defer></script>
+<script src="/assets/js/mobile-nav.js?v=russia-20261224" defer></script>
 <script src="/assets/js/card-motion.js?v=20261224" defer></script>
 <a class="vx-floating-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" aria-label="Chat with Vexora Labs on WhatsApp" title="WhatsApp support"><img src="/assets/images/footer-whatsapp.webp" width="39" height="39" alt="" decoding="async"></a>
 <script src="/assets/js/site-particles.js?v=20261224" defer></script>

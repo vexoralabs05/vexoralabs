@@ -91,6 +91,7 @@ html,body{overflow-x:clip;max-width:100%}:root{color-scheme:dark}.contact-main-v
               <a href="/setup-guide" data-nav-page="setup-guide.html"><i class="fa-solid fa-book-open"></i><span><b>Setup Guide</b><small>Installation and connection help</small></span></a>
               <a href="/usage" data-nav-page="usage.html"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span><b>Usage</b><small>Check VPN data usage</small></span></a>
               <a href="/free-vpn" data-nav-page="free-vpn.html"><i class="fa-solid fa-gift" aria-hidden="true"></i><span><b>Free VPN</b><small>Explore free VPN availability</small></span></a>
+              <a href="/ru" data-nav-page="ru.html"><i class="fa-solid fa-globe" aria-hidden="true"></i><span><b>VPN for Russia</b><small>VPN plans for Russia</small></span></a>
             </div>
           </div>
           <div class="nav-dropdown">
@@ -121,6 +122,7 @@ html,body{overflow-x:clip;max-width:100%}:root{color-scheme:dark}.contact-main-v
             <a href="/setup-guide" data-nav-page="setup-guide.html">Setup Guide</a>
             <a href="/usage" data-nav-page="usage.html">Usage</a>
             <a href="/free-vpn" data-nav-page="free-vpn.html">Free VPN</a>
+            <a href="/ru" data-nav-page="ru.html">VPN for Russia</a>
           </div>
         </section>
         <section class="mobile-nav-group">
@@ -291,7 +293,7 @@ html,body{overflow-x:clip;max-width:100%}:root{color-scheme:dark}.contact-main-v
     <script src="/assets/js/main.js?v=clothing-20261224"></script>
     <script src="/assets/js/christmas-effects.js?v=20261224" defer></script>
 <script>function handleContactSubmit(event){event.preventDefault();var form=event.currentTarget;if(!form.reportValidity())return;var get=function(id){return(document.getElementById(id).value||'').trim()};var device=form.querySelector('input[name="device_platform"]:checked');var message=['Hello Vexora Labs! I would like some assistance.','Name: '+get('contact-name'),'Network: '+get('contact-carrier'),'Interest: '+get('contact-interest'),'Device: '+(device?device.value:'Not specified')];var notes=get('contact-notes');if(notes)message.push('Message: '+notes);var url='https://wa.me/94727397294?text='+encodeURIComponent(message.join('\n'));window.location.assign(url);}</script>
-<script src="/assets/js/mobile-nav.js?v=compact-20261224" defer></script>
+<script src="/assets/js/mobile-nav.js?v=russia-20261224" defer></script>
 <script src="/assets/js/card-motion.js?v=20261224" defer></script>
 <a class="vx-floating-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" aria-label="Chat with Vexora Labs on WhatsApp" title="WhatsApp support"><img src="/assets/images/footer-whatsapp.webp" width="39" height="39" alt="" decoding="async"></a>
 <script src="/assets/js/site-particles.js?v=20261224" defer></script>
