@@ -1,0 +1,15 @@
+/* A single support shortcut on non-Home pages only. */
+.vx-floating-whatsapp{position:fixed;right:20px;bottom:20px;z-index:40;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(12,51,35,.92);box-shadow:0 9px 24px #0007,0 0 23px rgba(37,211,102,.25);text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s;touch-action:manipulation}
+.vx-floating-whatsapp img{display:block;width:39px;height:39px;object-fit:contain;pointer-events:none}
+.vx-floating-whatsapp:focus-visible{outline:3px solid #95ffc3;outline-offset:3px}
+body.vx-has-floating-wa .back-to-top{bottom:84px!important}
+body.modal-open .vx-floating-whatsapp,body:has(dialog[open]) .vx-floating-whatsapp,body:has(#qr-modal:not(.hidden)) .vx-floating-whatsapp,body:has(.modal-wrap:not(.hidden):not([hidden])) .vx-floating-whatsapp{display:none}
+@media(hover:hover) and (pointer:fine){.vx-floating-whatsapp:hover{transform:translateY(-3px);border-color:#78f5aa;box-shadow:0 11px 26px #0008,0 0 29px #25d36654}}
+@media(max-width:767px){
+ .vx-floating-whatsapp{right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:46px;height:46px}
+ .vx-floating-whatsapp img{width:34px;height:34px}
+ body.vx-site-dock-active .vx-floating-whatsapp{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+ body.vx-has-floating-wa .back-to-top{bottom:calc(70px + env(safe-area-inset-bottom,0px))!important}
+ body.vx-has-floating-wa.vx-site-dock-active .back-to-top{bottom:calc(124px + env(safe-area-inset-bottom,0px))!important}
+}
+@media(prefers-reduced-motion:reduce){.vx-floating-whatsapp{transition:none!important;transform:none!important}}

@@ -44,13 +44,15 @@
 <meta property="og:image:height" content="630">
 <link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=motion-20261224">
 <link rel="stylesheet" href="/assets/css/mobile-nav.css?v=compact-20261224">
+<link rel="stylesheet" href="/assets/css/whatsapp-fab.css?v=20261224">
+<link rel="stylesheet" href="/assets/css/site-particles.css?v=20261224">
 </head>
-<body class="font-sans text-gray-200 antialiased min-h-screen bg-grid">
+<body class="vx-has-floating-wa font-sans text-gray-200 antialiased min-h-screen bg-grid">
     <a href="#main" class="skip-link">Skip to content</a>
 
     <!-- Shared animated background (matches index.html visual style) -->
     <div class="site-bg-animation" aria-hidden="true">
-        <div id="hero-particles" class="hero-particles"></div>
+        <div id="legacy-hero-particles" class="hero-particles"></div>
         <div class="glow-orb site-glow-orb site-glow-orb-one"></div>
         <div class="glow-orb site-glow-orb site-glow-orb-two"></div>
         <div class="glow-orb site-glow-orb site-glow-orb-three"></div>
@@ -382,10 +384,7 @@
     </footer>
 
     <!-- ===== WhatsApp FAB ===== -->
-    <a href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer"
-       class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 hover:bg-green-400 rounded-full flex items-center justify-center shadow-lg shadow-green-600/30 hover:shadow-green-500/40 transition-all duration-300 hover:scale-110 group" aria-label="Vexora Labs WhatsApp support">
-        <i class="fab fa-whatsapp text-white text-2xl group-hover:rotate-12 transition-transform"></i>
-    </a>
+    
 
     <!-- ===== SCRIPTS ===== -->
 
@@ -580,5 +579,7 @@
     <script src="assets/js/christmas-effects.js?v=20261224" defer></script>
 <script src="/assets/js/mobile-nav.js?v=compact-20261224" defer></script>
 <script src="/assets/js/card-motion.js?v=20261224" defer></script>
+<a class="vx-floating-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" aria-label="Chat with Vexora Labs on WhatsApp" title="WhatsApp support"><img src="/assets/images/footer-whatsapp.webp" width="39" height="39" alt="" decoding="async"></a>
+<script src="/assets/js/site-particles.js?v=20261224" defer></script>
 </body>
 </html>
