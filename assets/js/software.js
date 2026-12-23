@@ -51,7 +51,9 @@
             (s.originalPrice ? '<span class="text-gray-500 line-through text-sm">LKR ' + V.money(s.originalPrice) + '</span>' : '') + '</div>' +
             (off ? '<span class="bg-brand-500/15 text-brand-400 text-xs font-bold px-2 py-1 rounded-lg">' + off + '% OFF</span>' : '') +
           '</div>' +
-          '<button type="button" data-order="' + V.esc(s.id) + '" class="order-btn w-full py-3 rounded-xl text-white font-semibold text-sm flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i>Order on WhatsApp</button>' +
+          (s.inStock === false
+            ? '<button disabled type="button" class="w-full py-3 rounded-xl font-semibold text-sm" style="background:#35181d;color:#fecaca;cursor:not-allowed">Out of Stock</button>'
+            : '<button type="button" data-order="' + V.esc(s.id) + '" class="order-btn w-full py-3 rounded-xl text-white font-semibold text-sm flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i>Order on WhatsApp</button>') +
         '</div></article>';
     }).join('');
     grid.classList.remove('revealed');

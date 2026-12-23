@@ -149,6 +149,10 @@ tailwind.config = {
     .orbit-wrap::before, .pulse-dot, .animate-fade-in { animation: none !important; }
     #snow-canvas { display: none !important; }
   }
+  #isp-cards-grid > *, .glass-card { min-width: 0; overflow-wrap: anywhere; }
+  @media (max-width: 639px) {
+    #isp-cards-grid { row-gap: 1.5rem; }
+  }
 </style>
 </head>
 <body class="antialiased selection:bg-red-500/30 selection:text-white">

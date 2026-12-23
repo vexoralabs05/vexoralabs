@@ -4,16 +4,16 @@
 ========================================================= */
 
 :root {
-    --ft-bg: #080d18;
-    --ft-surface: rgba(15, 23, 42, 0.75);
-    --ft-surface-2: rgba(30, 41, 59, 0.65);
-    --ft-border: rgba(56, 189, 248, 0.16);
-    --ft-border-hover: rgba(56, 189, 248, 0.45);
-    --ft-primary: #38bdf8;
-    --ft-primary-hover: #0ea5e9;
-    --ft-accent: #6366f1;
+    --ft-bg: #09090b;
+    --ft-surface: rgba(18, 18, 24, 0.75);
+    --ft-surface-2: rgba(35, 35, 42, 0.65);
+    --ft-border: rgba(239, 68, 68, 0.16);
+    --ft-border-hover: rgba(239, 68, 68, 0.45);
+    --ft-primary: #ff6262;
+    --ft-primary-hover: #ff8585;
+    --ft-accent: #dc2626;
     --ft-text: #f8fafc;
-    --ft-muted: #94a3b8;
+    --ft-muted: #adaeb9;
     --ft-radius: 16px;
 }
 
@@ -27,8 +27,8 @@
 body.free-tools-body {
     background-color: var(--ft-bg);
     background-image: 
-        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08), transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.08), transparent 40%);
+        radial-gradient(circle at 15% 15%, rgba(239, 68, 68, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(168, 18, 30, 0.08), transparent 40%);
     color: var(--ft-text);
     margin: 0;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -64,8 +64,8 @@ body.free-tools-body {
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    background: rgba(8, 13, 24, 0.85);
-    border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+    background: rgba(9, 9, 11, 0.85);
+    border-bottom: 1px solid rgba(239, 68, 68, 0.12);
     -webkit-backdrop-filter: blur(18px);
     backdrop-filter: blur(18px);
 }
@@ -90,7 +90,7 @@ body.free-tools-body {
     flex: 0 0 42px;
     object-fit: cover;
     border-radius: 10px;
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    border: 1px solid rgba(239, 68, 68, 0.3);
 }
 
 .site-header .brand span {
@@ -151,7 +151,7 @@ body.free-tools-body {
     top: 0;
     left: 50%;
     transform: translateX(-50%);
-    background: radial-gradient(circle, rgba(56, 189, 248, 0.14), rgba(99, 102, 241, 0.08), transparent 70%);
+    background: radial-gradient(circle, rgba(239, 68, 68, 0.14), rgba(168, 18, 30, 0.08), transparent 70%);
     filter: blur(90px);
     pointer-events: none;
     z-index: -1;
@@ -163,10 +163,10 @@ body.free-tools-body {
     align-items: center;
     gap: 8px;
     padding: 7px 16px;
-    border: 1px solid rgba(56, 189, 248, 0.28);
+    border: 1px solid rgba(239, 68, 68, 0.28);
     border-radius: 999px;
     color: var(--ft-primary);
-    background: rgba(56, 189, 248, 0.08);
+    background: rgba(239, 68, 68, 0.08);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1.5px;
@@ -194,7 +194,7 @@ body.free-tools-body {
 
 .ft-hero h1 span,
 .tools-hero h1 span {
-    background: linear-gradient(95deg, #38bdf8, #818cf8 55%, #c084fc);
+    background: linear-gradient(95deg, #ff6262, #ef4444 55%, #ff9090);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -226,7 +226,7 @@ body.free-tools-body {
     min-height: 56px;
     padding: 0 85px 0 48px;
     color: #ffffff;
-    background: rgba(15, 23, 42, 0.82);
+    background: rgba(18, 18, 24, 0.82);
     border: 1px solid var(--ft-border);
     border-radius: 14px;
     font-size: 15px;
@@ -238,12 +238,12 @@ body.free-tools-body {
 .ft-search:focus,
 .tool-search input:focus {
     border-color: var(--ft-primary);
-    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.12);
 }
 
 .ft-search::placeholder,
 .tool-search input::placeholder {
-    color: #64748b;
+    color: #a1a1aa;
 }
 
 .ft-search-icon,
@@ -267,7 +267,7 @@ body.free-tools-body {
     font-family: inherit;
     font-weight: 600;
     color: var(--ft-muted);
-    background: rgba(30, 41, 59, 0.8);
+    background: rgba(35, 35, 42, 0.8);
     border: 1px solid rgba(148, 163, 184, 0.2);
     border-radius: 6px;
     pointer-events: none;
@@ -276,7 +276,7 @@ body.free-tools-body {
 .search-status {
     margin-top: 12px !important;
     font-size: 13px !important;
-    color: #64748b !important;
+    color: #a1a1aa !important;
 }
 
 /* ---------- TOOL SECTION & GRID ---------- */
@@ -301,7 +301,7 @@ body.free-tools-body {
     flex-direction: column;
     min-width: 0;
     padding: 28px;
-    background: linear-gradient(145deg, rgba(15, 23, 42, 0.85), rgba(11, 17, 32, 0.92));
+    background: linear-gradient(145deg, rgba(18, 18, 24, 0.85), rgba(14, 14, 19, 0.92));
     border: 1px solid var(--ft-border);
     border-radius: var(--ft-radius);
     backdrop-filter: blur(16px);
@@ -327,7 +327,7 @@ body.free-tools-body {
 .tool-card:hover {
     transform: translateY(-5px);
     border-color: var(--ft-border-hover);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4), 0 0 25px rgba(56, 189, 248, 0.08);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4), 0 0 25px rgba(239, 68, 68, 0.08);
 }
 
 .ft-tool-card:hover::before,
@@ -349,8 +349,8 @@ body.free-tools-body {
     display: grid;
     place-items: center;
     color: var(--ft-primary);
-    background: rgba(56, 189, 248, 0.1);
-    border: 1px solid rgba(56, 189, 248, 0.22);
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.22);
     border-radius: 13px;
     font-size: 22px;
     font-weight: 700;
@@ -360,7 +360,7 @@ body.free-tools-body {
 .ft-tool-card:hover .ft-tool-icon,
 .tool-card:hover .tool-icon {
     transform: scale(1.06) rotate(-3deg);
-    background: rgba(56, 189, 248, 0.16);
+    background: rgba(239, 68, 68, 0.16);
 }
 
 .tool-tag {
@@ -369,9 +369,9 @@ body.free-tools-body {
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: #93c5fd;
-    background: rgba(59, 130, 246, 0.12);
-    border: 1px solid rgba(59, 130, 246, 0.24);
+    color: #ffaaaa;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.24);
     border-radius: 999px;
 }
 
@@ -408,7 +408,7 @@ body.free-tools-body {
 
 .ft-tool-link:hover,
 .tool-link:hover {
-    color: #7dd3fc;
+    color: #ff9898;
     gap: 10px;
 }
 
@@ -448,7 +448,7 @@ body.free-tools-body {
     width: 100%;
     padding: 14px 16px;
     color: #ffffff;
-    background: rgba(8, 13, 24, 0.9);
+    background: rgba(9, 9, 11, 0.9);
     border: 1px solid var(--ft-border);
     border-radius: 10px;
     font-size: 14px;
@@ -474,8 +474,8 @@ body.free-tools-body {
     gap: 9px;
     min-height: 46px;
     padding: 12px 22px;
-    color: #080d18;
-    background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+    color: #09090b;
+    background: linear-gradient(135deg, #ff6262, #ff8585);
     border: none;
     border-radius: 10px;
     font-size: 14px;
@@ -486,7 +486,7 @@ body.free-tools-body {
 
 .ft-button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(56, 189, 248, 0.3);
+    box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3);
 }
 
 .ft-button-secondary {
@@ -504,7 +504,7 @@ body.free-tools-body {
     margin-top: 20px;
     padding: 18px;
     color: #e2e8f0;
-    background: rgba(8, 13, 24, 0.9);
+    background: rgba(9, 9, 11, 0.9);
     border: 1px solid var(--ft-border);
     border-radius: 12px;
     overflow-wrap: anywhere;
@@ -571,8 +571,8 @@ body.free-tools-body {
 .tools-footer {
     padding: 28px 20px;
     text-align: center;
-    color: #64748b;
-    border-top: 1px solid rgba(56, 189, 248, 0.1);
+    color: #a1a1aa;
+    border-top: 1px solid rgba(239, 68, 68, 0.1);
     font-size: 13px;
 }
 
@@ -647,4 +647,45 @@ body.free-tools-body {
     .tool-card {
         padding: 22px;
     }
+}
+
+/* Shared Vexora workspace */
+body.free-tools-body { min-height:100vh; color-scheme:dark; }
+.free-tools-body *, .free-tools-body *::before, .free-tools-body *::after { box-sizing:border-box; }
+.tool-workspace { width:min(880px,92%); margin:auto; padding:clamp(24px,6vw,72px) 0; }
+.back-link { color:var(--ft-primary); font-weight:700; display:inline-block; padding:10px 0; }
+.workspace-head { margin:28px 0; }
+.workspace-head .eyebrow { color:#ff8484; font-size:12px; letter-spacing:.14em; font-weight:800; }
+.workspace-head h1 { font-size:clamp(1.9rem,5vw,3.6rem); font-weight:900; line-height:1.1; letter-spacing:-.04em; margin:12px 0; }
+.workspace-head p,.notice { color:var(--ft-muted); }
+.tool-panel { background-color:#121217; padding:clamp(18px,4vw,36px); border:1px solid #303039; border-radius:20px; animation:ftFadeUp .45s ease both; }
+.tool-panel label { font-weight:600; }
+.tool-panel :is(textarea,input[type=text]) { display:block; width:100%; background:#09090c; border:1px solid #393940; border-radius:12px; padding:14px; margin:10px 0; color:white; font-size:16px; }
+.tool-panel textarea { min-height:150px; resize:vertical; }
+.tool-panel input { accent-color:#ef4444; }
+.range-row input { width:100%; margin:20px 0; }
+.tool-actions,.option-row { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0; }
+.tool-btn { background:#cd2029; color:white; min-height:46px; padding:10px 18px; border-radius:12px; font-weight:700; cursor:pointer; }
+.tool-btn.secondary { background:#24242c; border:1px solid #393940; }
+.tool-btn:hover { background:#b91c1c; }
+.free-tools-body :focus-visible { outline:2px solid #ff7777; outline-offset:3px; }
+.stats-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:20px; }
+.stat { background:#0b0b10; padding:16px 6px; border-radius:12px; text-align:center; }
+.stat strong { display:block; font-size:24px; color:#ff6969; }
+.stat span { font-size:11px; letter-spacing:.04em; }
+@media(max-width:900px) {
+  .site-header { flex-wrap:wrap; gap:6px; padding:10px 4%; }
+  .site-header .main-nav { display:flex; flex-wrap:wrap; justify-content:center; width:100%; gap:0 16px; }
+  .site-header .main-nav a { display:grid; place-items:center; min-height:42px; }
+}
+@media(max-width:640px) {
+  .stats-grid,.site-header .main-nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .site-header .main-nav { grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; }
+  .site-header { position:relative; justify-content:center; }
+  .tool-btn { flex:1 1 110px; }
+  .ft-hero { padding:36px 0; }
+  .ft-search { font-size:16px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .free-tools-body * { animation:none!important; transition:none!important; }
 }

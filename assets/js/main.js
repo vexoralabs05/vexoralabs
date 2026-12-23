@@ -530,6 +530,7 @@
     var sw = (DATA.softwares || []).filter(function (s) {
       return s.id === id;
     })[0];
+    if (sw && sw.inStock === false) return;
 
     var lines = [
       'Hello Vexora Labs! 👋',

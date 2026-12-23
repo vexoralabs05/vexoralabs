@@ -186,3 +186,28 @@ body > .skip-link {
     animation: none;
   }
 }
+
+/* Shared card surfaces and mobile gutters */
+:is(.vx-card, .tool-panel, .tool-card, .ft-tool-card, section.grid > article) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  background-image: radial-gradient(ellipse at 0 0, rgba(220,38,38,.08), transparent 68%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 12px 30px rgba(0,0,0,.16);
+}
+.grid > *, .tool-workspace > * { min-width: 0; }
+@media (max-width: 639px) {
+  .grid:has(> .vx-card, > article):not(.vx-hero-pillars, .vx-stats-grid, .vx-vpn-grid, .vx-business-grid),
+  .tool-grid, .ft-tools-grid { row-gap: 1.5rem; }
+  .tool-panel :is(input, textarea, select, button) { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vx-card, .tool-card, .ft-tool-card { transition: none; }
+  .vx-card:hover, .tool-card:hover, .ft-tool-card:hover { transform: none; }
+}
+
+.site-header, .w-full, .vx-card, .vx-card *, .tool-workspace, .tool-workspace * {
+  box-sizing: border-box;
+}
+
+.vx-card.flex > * { min-width: 0; }
+@media (min-width:768px) { .vx-card.flex > button.w-full.md\:w-auto { width:auto; } }

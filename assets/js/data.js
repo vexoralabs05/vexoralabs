@@ -82,10 +82,10 @@
     /* ---- Software catalogue -------------------------------------------- */
     softwares: [
       {
-        id: "soft-gemini", name: "Google Gemini Advanced / AI Pro", category: "ai", price: 1200, originalPrice: 3200,
-        badge: "Trending Hot 🔥", badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/40", icon: "fa-brain",
+        id: "soft-gemini", inStock: false, name: "Google Gemini Advanced / AI Pro", category: "ai", price: 1200, originalPrice: 3200,
+        badge: "", badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/40", icon: "fa-brain",
         description: "Full access to Google's most capable AI model (Gemini 1.5 Pro). Solves Sri Lankan location restrictions, with 1M context window and cloud storage.",
-        features: ["Full Gemini 1.5 Pro & Ultra Reasoning", "Fixes 'Location Not Available' restrictions", "Code execution & file analysis suite", "Instant delivery & activation instructions", "100% private and guaranteed access"],
+        features: ["Full Gemini 1.5 Pro & Ultra Reasoning", "Fixes 'Location Not Available' restrictions", "Code execution & file analysis suite", "100% private and guaranteed access"],
         bestFor: "Developers, researchers, content creators & students", highlight: "Solves Antigravity & AI location blocks"
       },
       {
