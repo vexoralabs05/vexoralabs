@@ -24,7 +24,10 @@
     return D.vpnConfigs.filter(function (c) {
       var okCarrier = state.carrier === 'all' || c.network === state.carrier;
       var okQuery = !q || [c.name, c.network, c.speed, c.ipType].join(' ').toLowerCase().indexOf(q) !== -1;
-      return okCarrier && okQuery;
+      var activeServer = document.querySelector('.server-tab[aria-pressed="true"]');
+      var server = activeServer ? activeServer.getAttribute('data-server') : 'all';
+      var sg = String(c.ipType || 'Sri Lankan IP').toLowerCase().indexOf('singapore') !== -1;
+      return okCarrier && okQuery && (server === 'all' || (server === 'singapore' ? sg : !sg));
     });
   }
 
@@ -152,6 +155,7 @@
       renderCards();
     });
   });
+  var serverTabs = V.$$('.server-tab'); serverTabs.forEach(function (btn) { btn.addEventListener('click', function () { serverTabs.forEach(function (b) { b.classList.remove.apply(b.classList, ACTIVE); b.classList.add.apply(b.classList, IDLE); b.setAttribute('aria-pressed', 'false'); }); btn.classList.remove.apply(btn.classList, IDLE); btn.classList.add.apply(btn.classList, ACTIVE); btn.setAttribute('aria-pressed', 'true'); renderCards(); }); });
   var search = V.$('#vpn-search'), t;
   if (search) search.addEventListener('input', function (e) { clearTimeout(t); t = setTimeout(function () { state.query = e.target.value; renderCards(); }, 200); });
   var backdrop = V.$('#modal-backdrop');
