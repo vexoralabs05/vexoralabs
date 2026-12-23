@@ -166,7 +166,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=20261224">
+<link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=motion-20261224">
+<link rel="stylesheet" href="/assets/css/mobile-nav.css?v=compact-20261224">
 </head>
 <body class="antialiased min-h-screen flex flex-col bg-grid overflow-x-hidden">
 
@@ -822,18 +823,10 @@
                         Надежный провайдер высокоскоростных VPN-конфигураций V2Ray для пользователей из России. Свободный доступ к YouTube, Discord и мировым сервисам без ограничений.
                     </p>
                     <div class="flex items-center gap-3">
-                        <a href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#111118] border border-[#1e1e2a] flex items-center justify-center hover:bg-emerald-600 hover:border-transparent transition-all" title="WhatsApp">
-                            <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
-                        </a>
-                        <a href="https://www.tiktok.com/@vexora_lab?_r=1&_t=ZS-9AT9QMRMRku" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#111118] border border-[#1e1e2a] flex items-center justify-center hover:bg-brand-600 hover:border-transparent transition-all" title="TikTok">
-                            <i class="fa-brands fa-tiktok text-gray-200 text-base"></i>
-                        </a>
-                        <a href="https://www.facebook.com/share/1FaZW1dVMD/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#111118] border border-[#1e1e2a] flex items-center justify-center text-gray-400 hover:bg-blue-600 hover:text-white hover:border-transparent transition-all" title="Facebook">
-                            <i class="fa-brands fa-facebook-f"></i>
-                        </a>
-                        <a href="https://instagram.com/vexora_labss?cplk=MWQ4Znk3cWp0bjgzeg%3D%3D" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#111118] border border-[#1e1e2a] flex items-center justify-center hover:bg-pink-600 hover:border-transparent transition-all" title="Instagram">
-                            <i class="fa-brands fa-instagram text-pink-400 text-base"></i>
-                        </a>
+                        <a href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#111118] border border-[#1e1e2a] flex items-center justify-center hover:bg-emerald-600 hover:border-transparent transition-all" title="WhatsApp" aria-label="WhatsApp"><img class="vx-footer-social-logo" src="/assets/images/footer-whatsapp.webp" alt="" width="26" height="26" loading="lazy" decoding="async"></a>
+                        <a href="https://www.tiktok.com/@vexora_lab?_r=1&_t=ZS-9AT9QMRMRku" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#111118] border border-[#1e1e2a] flex items-center justify-center hover:bg-brand-600 hover:border-transparent transition-all" title="TikTok" aria-label="TikTok"><img class="vx-footer-social-logo" src="/assets/images/footer-tiktok.webp" alt="" width="26" height="26" loading="lazy" decoding="async"></a>
+                        <a href="https://www.facebook.com/share/1FaZW1dVMD/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#111118] border border-[#1e1e2a] flex items-center justify-center text-gray-400 hover:bg-blue-600 hover:text-white hover:border-transparent transition-all" title="Facebook" aria-label="Facebook"><img class="vx-footer-social-logo" src="/assets/images/footer-facebook.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></a>
+                        <a href="https://instagram.com/vexora_labss?cplk=MWQ4Znk3cWp0bjgzeg%3D%3D" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#111118] border border-[#1e1e2a] flex items-center justify-center hover:bg-pink-600 hover:border-transparent transition-all" title="Instagram" aria-label="Instagram"><img class="vx-footer-social-logo" src="/assets/images/footer-instagram.webp" alt="" width="26" height="26" loading="lazy" decoding="async"></a>
                     </div>
                 </div>
 
@@ -1412,5 +1405,8 @@
         document.addEventListener('DOMContentLoaded', animateCustomerCounter);
         if (document.readyState !== 'loading') animateCustomerCounter();
 </script>
+<script src="/assets/js/data.js"></script>
+<script src="/assets/js/mobile-nav.js?v=compact-20261224" defer></script>
+<script src="/assets/js/card-motion.js?v=20261224" defer></script>
 </body>
 </html>
