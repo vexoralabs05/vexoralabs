@@ -2,6 +2,7 @@
 (() => {
   "use strict";
   if (window.__vexoraChristmasEffectsLoaded) return;
+  if (Date.now() >= Date.parse("2026-12-27T00:00:00+05:30")) return;
   window.__vexoraChristmasEffectsLoaded = true;
 
   const reducedMotion = window.matchMedia &&
@@ -43,7 +44,7 @@
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = width < 600 ? 28 : 58;
+      const count = width < 600 ? 16 : 32;
       flakes = Array.from({length:count}, () => ({
         x:Math.random()*width, y:Math.random()*height,
         r:Math.random()*2.1+.7, speed:Math.random()*.65+.35,

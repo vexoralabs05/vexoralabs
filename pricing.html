@@ -12,8 +12,8 @@
     <!-- Google Fonts & Tailwind CSS -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/style.css?v=audit614">
-<link rel="stylesheet" href="assets/css/navigation.css?v=home617">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261224">
+<link rel="stylesheet" href="assets/css/navigation.css?v=20261224">
     <meta name="theme-color" content="#09090b">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Vexora Labs">
@@ -36,15 +36,17 @@
     <link rel="canonical" href="https://vexoralabs.com.lk/pricing">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta property="og:url" content="https://vexoralabs.com.lk/pricing">
-    <meta property="og:image" content="https://vexoralabs.com.lk/assets/images/vex.jpg">
-    <meta property="og:image:alt" content="VEXORA LABS brand logo">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://vexoralabs.com.lk/assets/images/social/pricing.jpg">
+    <meta property="og:image:alt" content="Plans & pricing | Vexora Labs">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="VPN & Digital Product Prices in Sri Lanka | VEXORA LABS">
     <meta name="twitter:description" content="View VEXORA LABS pricing for VPN data plans and digital products in Sri Lanka. Compare available packages and confirm current prices before ordering.">
-    <meta name="twitter:image" content="https://vexoralabs.com.lk/assets/images/vex.jpg">
-    <meta name="twitter:image:alt" content="VEXORA LABS brand logo">
+    <meta name="twitter:image" content="https://vexoralabs.com.lk/assets/images/social/pricing.jpg">
+    <meta name="twitter:image:alt" content="Plans & pricing | Vexora Labs">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Complete Pricing","description":"Official Vexora Labs rate sheet. Transparent pricing for Singapore VPN bandwidth from 160 LKR and software licenses (Canva, Gemini, Windows, Office) from 300 LKR.","url":"https://vexoralabs.com.lk/pricing","isPartOf":{"@type":"WebSite","name":"VEXORA LABS","url":"https://vexoralabs.com.lk/"}}</script>
-  </head>
+  <meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+</head>
 <body class="antialiased min-h-screen flex flex-col bg-grid">
     <a href="#main" class="skip-link">Skip to content</a>
 
@@ -75,6 +77,8 @@
               <a href="/vpn" data-nav-page="vpn.html"><i class="fa-solid fa-sliders"></i><span><b>VPN Config</b><small>Browse and order VPN configurations</small></span></a>
               <a href="/pricing" data-nav-page="pricing.html"><i class="fa-solid fa-tags"></i><span><b>Pricing</b><small>Compare available VPN plans</small></span></a>
               <a href="/setup-guide" data-nav-page="setup-guide.html"><i class="fa-solid fa-book-open"></i><span><b>Setup Guide</b><small>Installation and connection help</small></span></a>
+              <a href="/usage" data-nav-page="usage.html"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span><b>Usage</b><small>Check VPN data usage</small></span></a>
+              <a href="/free-vpn" data-nav-page="free-vpn.html"><i class="fa-solid fa-gift" aria-hidden="true"></i><span><b>Free VPN</b><small>Explore free VPN availability</small></span></a>
             </div>
           </div>
           <div class="nav-dropdown">
@@ -102,6 +106,8 @@
             <a href="/vpn" data-nav-page="vpn.html">VPN Config</a>
             <a href="/pricing" data-nav-page="pricing.html">Pricing</a>
             <a href="/setup-guide" data-nav-page="setup-guide.html">Setup Guide</a>
+            <a href="/usage" data-nav-page="usage.html">Usage</a>
+            <a href="/free-vpn" data-nav-page="free-vpn.html">Free VPN</a>
           </div>
         </section>
         <section class="mobile-nav-group">
@@ -148,7 +154,11 @@
                     </span>
                 </div>
 
-                <div id="vpn-plan-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 pt-3"></div>
+                <div id="vpn-plan-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 pt-3">
+<!-- VEXORA_STATIC_START:vpn-plan-grid -->
+<div class="bg-[#121217] p-5 rounded-2xl border border-[#242436] flex flex-col justify-between relative"><div><span class="text-xs text-gray-400 font-semibold uppercase">Starter</span><div class="text-3xl font-black text-white mt-1">100 GB</div><div class="text-2xl font-bold text-gray-300 mt-2">160 LKR</div><p class="text-[11px] text-gray-500 mt-1">Light browsing</p></div><a href="/vpn" class="mt-5 w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-200 text-xs font-semibold text-center transition-all">Configure plan</a></div><div class="bg-[#121217] p-5 rounded-2xl border border-[#242436] flex flex-col justify-between relative"><div><span class="text-xs text-gray-400 font-semibold uppercase">Standard</span><div class="text-3xl font-black text-white mt-1">150 GB</div><div class="text-2xl font-bold text-gray-300 mt-2">200 LKR</div><p class="text-[11px] text-gray-500 mt-1">Everyday use</p></div><a href="/vpn" class="mt-5 w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-200 text-xs font-semibold text-center transition-all">Configure plan</a></div><div class="bg-[#121217] p-5 rounded-2xl border border-[#242436] flex flex-col justify-between relative"><div><span class="text-xs text-gray-400 font-semibold uppercase">Economy</span><div class="text-3xl font-black text-white mt-1">200 GB</div><div class="text-2xl font-bold text-gray-300 mt-2">260 LKR</div><p class="text-[11px] text-gray-500 mt-1">Social &amp; video calls</p></div><a href="/vpn" class="mt-5 w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-200 text-xs font-semibold text-center transition-all">Configure plan</a></div><div class="bg-[#121217] p-5 rounded-2xl border border-brand-500/40 flex flex-col justify-between relative"><span class="absolute -top-3 left-4 bg-brand-600 text-white text-[10px] font-black uppercase px-3 py-1 rounded-full tracking-wider">Best value</span><div><span class="text-xs text-brand-400 font-semibold uppercase">Plus</span><div class="text-3xl font-black text-white mt-1">250 GB</div><div class="text-2xl font-bold text-brand-400 mt-2">300 LKR</div><p class="text-[11px] text-gray-500 mt-1">Gaming &amp; HD streaming</p></div><a href="/vpn" class="mt-5 w-full py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold text-center transition-all">Configure plan</a></div><div class="bg-[#121217] p-5 rounded-2xl border border-[#242436] flex flex-col justify-between relative"><div><span class="text-xs text-gray-400 font-semibold uppercase">Advanced</span><div class="text-3xl font-black text-white mt-1">300 GB</div><div class="text-2xl font-bold text-gray-300 mt-2">360 LKR</div><p class="text-[11px] text-gray-500 mt-1">Streaming</p></div><a href="/vpn" class="mt-5 w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-200 text-xs font-semibold text-center transition-all">Configure plan</a></div><div class="bg-[#121217] p-5 rounded-2xl border border-brand-500/40 flex flex-col justify-between relative"><span class="absolute -top-3 left-4 bg-brand-600 text-white text-[10px] font-black uppercase px-3 py-1 rounded-full tracking-wider">Best value</span><div><span class="text-xs text-brand-400 font-semibold uppercase">Power User</span><div class="text-3xl font-black text-white mt-1">400 GB</div><div class="text-2xl font-bold text-brand-400 mt-2">400 LKR</div><p class="text-[11px] text-gray-500 mt-1">Heavy downloads</p></div><a href="/vpn" class="mt-5 w-full py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold text-center transition-all">Configure plan</a></div><div class="bg-[#121217] p-5 rounded-2xl border border-[#242436] flex flex-col justify-between relative"><div><span class="text-xs text-gray-400 font-semibold uppercase">Heavy Duty</span><div class="text-3xl font-black text-white mt-1">500 GB</div><div class="text-2xl font-bold text-gray-300 mt-2">500 LKR</div><p class="text-[11px] text-gray-500 mt-1">4K streaming</p></div><a href="/vpn" class="mt-5 w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-200 text-xs font-semibold text-center transition-all">Configure plan</a></div><div class="bg-[#121217] p-5 rounded-2xl border border-brand-500/40 flex flex-col justify-between relative"><span class="absolute -top-3 left-4 bg-brand-600 text-white text-[10px] font-black uppercase px-3 py-1 rounded-full tracking-wider">Best value</span><span class="absolute -top-3 left-4 bg-white text-black text-[10px] font-black uppercase px-3 py-1 rounded-full tracking-wider">VIP</span><div><span class="text-xs text-brand-400 font-semibold uppercase">Ultimate</span><div class="text-3xl font-black text-white mt-1">Unlimited</div><div class="text-2xl font-bold text-brand-400 mt-2">700 LKR</div><p class="text-[11px] text-gray-500 mt-1">No data limits</p></div><a href="/vpn" class="mt-5 w-full py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold text-center transition-all">Configure plan</a></div>
+<!-- VEXORA_STATIC_END:vpn-plan-grid -->
+</div>
             </div>
 
             <!-- SECTION 2: SOFTWARE CATALOG RATES -->
@@ -174,7 +184,11 @@
                                 <th class="py-3.5 px-4 font-semibold text-right">Order Via WhatsApp</th>
                             </tr>
                         </thead>
-                        <tbody id="software-table-body" class="divide-y divide-[#20202d] text-gray-300 font-medium"></tbody>
+                        <tbody id="software-table-body" class="divide-y divide-[#20202d] text-gray-300 font-medium">
+<!-- VEXORA_STATIC_START:software-table-body -->
+<tr class="hover:bg-white/[0.02]"><td class="py-4 px-4 font-bold text-white"><span class="flex items-center gap-2 min-w-[14rem]"><i class="fa-solid fa-robot text-amber-400" aria-hidden="true"></i>Google Gemini Advanced / AI Pro</span></td><td class="py-4 px-4 text-xs text-gray-400 whitespace-nowrap">AI &amp; Cloud</td><td class="py-4 px-4 font-bold text-white font-mono whitespace-nowrap">1,200 LKR</td><td class="py-4 px-4 text-xs text-gray-300">100% private and guaranteed access</td><td class="py-4 px-4 text-right"><span class="text-sm font-bold text-red-300">Out of Stock</span></td></tr><tr class="hover:bg-white/[0.02]"><td class="py-4 px-4 font-bold text-white"><span class="flex items-center gap-2 min-w-[14rem]"><i class="fa-solid fa-palette text-brand-400" aria-hidden="true"></i>Canva Pro Account</span></td><td class="py-4 px-4 text-xs text-gray-400 whitespace-nowrap">Design &amp; Media</td><td class="py-4 px-4 font-bold text-white font-mono whitespace-nowrap">300 LKR</td><td class="py-4 px-4 text-xs text-gray-300">Full replacement warranty</td><td class="py-4 px-4 text-right"><button type="button" data-order="soft-canva" class="px-3.5 py-1.5 rounded-lg bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white border border-emerald-500/30 text-xs font-bold transition-all inline-flex items-center gap-1.5"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Order</button></td></tr><tr class="hover:bg-white/[0.02]"><td class="py-4 px-4 font-bold text-white"><span class="flex items-center gap-2 min-w-[14rem]"><i class="fa-solid fa-palette text-brand-400" aria-hidden="true"></i>CapCut Pro</span></td><td class="py-4 px-4 text-xs text-gray-400 whitespace-nowrap">Design &amp; Media</td><td class="py-4 px-4 font-bold text-white font-mono whitespace-nowrap">800 LKR</td><td class="py-4 px-4 text-xs text-gray-300">Cloud Space for video projects</td><td class="py-4 px-4 text-right"><button type="button" data-order="soft-capcut" class="px-3.5 py-1.5 rounded-lg bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white border border-emerald-500/30 text-xs font-bold transition-all inline-flex items-center gap-1.5"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Order</button></td></tr><tr class="hover:bg-white/[0.02]"><td class="py-4 px-4 font-bold text-white"><span class="flex items-center gap-2 min-w-[14rem]"><i class="fa-solid fa-file-word text-sky-400" aria-hidden="true"></i>Microsoft Office 2024 Pro Plus</span></td><td class="py-4 px-4 text-xs text-gray-400 whitespace-nowrap">Office Suite</td><td class="py-4 px-4 font-bold text-white font-mono whitespace-nowrap">1,000 LKR</td><td class="py-4 px-4 text-xs text-gray-300">Seamless Windows 11 &amp; Windows 10 support</td><td class="py-4 px-4 text-right"><button type="button" data-order="soft-ms2024" class="px-3.5 py-1.5 rounded-lg bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white border border-emerald-500/30 text-xs font-bold transition-all inline-flex items-center gap-1.5"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Order</button></td></tr><tr class="hover:bg-white/[0.02]"><td class="py-4 px-4 font-bold text-white"><span class="flex items-center gap-2 min-w-[14rem]"><i class="fa-brands fa-windows text-sky-400" aria-hidden="true"></i>Windows 11 Pro Retail Key</span></td><td class="py-4 px-4 text-xs text-gray-400 whitespace-nowrap">Operating System</td><td class="py-4 px-4 font-bold text-white font-mono whitespace-nowrap">900 LKR</td><td class="py-4 px-4 text-xs text-gray-300">Instant digital key delivery via WhatsApp</td><td class="py-4 px-4 text-right"><button type="button" data-order="soft-win11" class="px-3.5 py-1.5 rounded-lg bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white border border-emerald-500/30 text-xs font-bold transition-all inline-flex items-center gap-1.5"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Order</button></td></tr><tr class="hover:bg-white/[0.02]"><td class="py-4 px-4 font-bold text-white"><span class="flex items-center gap-2 min-w-[14rem]"><i class="fa-solid fa-palette text-brand-400" aria-hidden="true"></i>Adobe Creative Cloud All Apps</span></td><td class="py-4 px-4 text-xs text-gray-400 whitespace-nowrap">Design &amp; Media</td><td class="py-4 px-4 font-bold text-white font-mono whitespace-nowrap">3,500 LKR</td><td class="py-4 px-4 text-xs text-gray-300">Comprehensive setup assistance included</td><td class="py-4 px-4 text-right"><button type="button" data-order="soft-adobe" class="px-3.5 py-1.5 rounded-lg bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white border border-emerald-500/30 text-xs font-bold transition-all inline-flex items-center gap-1.5"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Order</button></td></tr><tr class="hover:bg-white/[0.02]"><td class="py-4 px-4 font-bold text-white"><span class="flex items-center gap-2 min-w-[14rem]"><i class="fa-solid fa-file-word text-sky-400" aria-hidden="true"></i>Microsoft Office 2021 Pro Plus</span></td><td class="py-4 px-4 text-xs text-gray-400 whitespace-nowrap">Office Suite</td><td class="py-4 px-4 font-bold text-white font-mono whitespace-nowrap">900 LKR</td><td class="py-4 px-4 text-xs text-gray-300">Zero recurring subscription fees</td><td class="py-4 px-4 text-right"><button type="button" data-order="soft-ms2021" class="px-3.5 py-1.5 rounded-lg bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white border border-emerald-500/30 text-xs font-bold transition-all inline-flex items-center gap-1.5"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Order</button></td></tr><tr class="hover:bg-white/[0.02]"><td class="py-4 px-4 font-bold text-white"><span class="flex items-center gap-2 min-w-[14rem]"><i class="fa-solid fa-file-word text-sky-400" aria-hidden="true"></i>Microsoft Office 2019 Pro Plus</span></td><td class="py-4 px-4 text-xs text-gray-400 whitespace-nowrap">Office Suite</td><td class="py-4 px-4 font-bold text-white font-mono whitespace-nowrap">900 LKR</td><td class="py-4 px-4 text-xs text-gray-300">Free remote setup assistance if needed</td><td class="py-4 px-4 text-right"><button type="button" data-order="soft-ms2019" class="px-3.5 py-1.5 rounded-lg bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white border border-emerald-500/30 text-xs font-bold transition-all inline-flex items-center gap-1.5"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Order</button></td></tr><tr class="hover:bg-white/[0.02]"><td class="py-4 px-4 font-bold text-white"><span class="flex items-center gap-2 min-w-[14rem]"><i class="fa-brands fa-windows text-sky-400" aria-hidden="true"></i>Windows 10 Pro Retail Key</span></td><td class="py-4 px-4 text-xs text-gray-400 whitespace-nowrap">Operating System</td><td class="py-4 px-4 font-bold text-white font-mono whitespace-nowrap">900 LKR</td><td class="py-4 px-4 text-xs text-gray-300">100% money-back activation guarantee</td><td class="py-4 px-4 text-right"><button type="button" data-order="soft-win10" class="px-3.5 py-1.5 rounded-lg bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white border border-emerald-500/30 text-xs font-bold transition-all inline-flex items-center gap-1.5"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Order</button></td></tr>
+<!-- VEXORA_STATIC_END:software-table-body -->
+</tbody>
                     </table>
                 </div>
             </div>
@@ -253,7 +267,8 @@
             </div>
 
         </div>
-    </main>
+    <noscript><p class="p-4 text-center">For help and ordering, <a href="/contact" class="underline">contact Vexora Labs</a>. Enable JavaScript to use filters and interactive pricing.</p></noscript>
+</main>
 
     <!-- FOOTER -->
     <footer class="bg-[#08080b] border-t border-[#1e1e28] pt-16 pb-12 mt-auto">
@@ -294,8 +309,8 @@
     </footer>
 
     <script src="assets/js/data.js"></script>
-    <script src="assets/js/main.js?v=nav616"></script>
+    <script src="assets/js/main.js?v=seo-20261224"></script>
     <script src="assets/js/pricing.js?v=audit614"></script>
-    <script src="assets/js/christmas-effects.js" defer></script>
+    <script src="assets/js/christmas-effects.js?v=20261224" defer></script>
 </body>
 </html>
