@@ -76,3 +76,11 @@ footer.vx-cinematic-footer a[class*="rounded-full"], footer.vx-cinematic-footer 
   footer.vx-cinematic-footer::before { animation:none!important; }
   footer.vx-cinematic-footer a { transition:none!important;transform:none!important; }
 }
+
+/* Self-hosted brand image icons; keep existing social destinations intact. */
+footer.vx-cinematic-footer .vx-footer-social-logo{width:26px;height:26px;max-width:100%;object-fit:contain;flex-shrink:0;display:block;filter:drop-shadow(0 2px 5px #0005);transition:transform .2s ease}
+footer.vx-cinematic-footer a:hover .vx-footer-social-logo{transform:scale(1.07)}
+footer.vx-cinematic-footer .vx-footer-social-link{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;border-radius:50%;border:1px solid #ffffff19;background:#121219b0;box-shadow:0 4px 14px #0004;text-decoration:none}
+footer.vx-cinematic-footer .vx-footer-social-link:hover{border-color:#ef444463;background:#25171e}
+footer.vx-cinematic-footer .vx-footer-social-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;width:100%;padding:14px 8px 0;box-sizing:border-box}
+@media(prefers-reduced-motion:reduce){footer.vx-cinematic-footer .vx-footer-social-logo{transition:none!important;transform:none!important}}
