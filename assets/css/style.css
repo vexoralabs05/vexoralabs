@@ -211,3 +211,12 @@ body > .skip-link {
 
 .vx-card.flex > * { min-width: 0; }
 @media (min-width:768px) { .vx-card.flex > button.w-full.md\:w-auto { width:auto; } }
+
+/* Legibility on dark surfaces and visible keyboard focus */
+:is(.text-gray-500,.text-gray-600,.text-zinc-500,.text-slate-500) { color:#a8a8b4; }
+:focus-visible { outline: 2px solid #ff8585; outline-offset: 3px; }
+.mobile-nav-link.is-current,.mobile-nav-group-toggle.is-current { color:white; background:#351419; }
+
+.bg-emerald-600.text-white { background-color:#047857; }
+.bg-emerald-600.text-white:hover { background-color:#065f46; }
+#netch-installer-code { background-color:#09090b; }

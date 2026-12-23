@@ -14,7 +14,7 @@
         '<div class="text-3xl font-black text-white mt-1">' + V.esc(p.label) + '</div>' +
         '<div class="text-2xl font-bold ' + (p.popular ? 'text-brand-400' : p.vip ? 'text-white' : 'text-gray-300') + ' mt-2">' + V.money(p.price) + ' LKR</div>' +
         '<p class="text-[11px] text-gray-500 mt-1">' + V.esc(p.note) + '</p></div>' +
-        '<a href="vpn.html" class="mt-5 w-full py-2 rounded-xl ' + (p.popular ? 'bg-brand-600 hover:bg-brand-500 text-white' : 'bg-white/5 hover:bg-white/10 text-gray-200') + ' text-xs font-semibold text-center transition-all">Configure plan</a></div>';
+        '<a href="/vpn" class="mt-5 w-full py-2 rounded-xl ' + (p.popular ? 'bg-brand-600 hover:bg-brand-500 text-white' : 'bg-white/5 hover:bg-white/10 text-gray-200') + ' text-xs font-semibold text-center transition-all">Configure plan</a></div>';
     }).join('');
   }
 
@@ -30,7 +30,10 @@
         '<td class="py-4 px-4 text-xs text-gray-400 whitespace-nowrap">' + V.esc(LABELS[s.category]) + '</td>' +
         '<td class="py-4 px-4 font-bold text-white font-mono whitespace-nowrap">' + V.money(s.price) + ' LKR</td>' +
         '<td class="py-4 px-4 text-xs text-gray-300">' + V.esc((s.features || []).slice(-1)[0] || '') + '</td>' +
-        '<td class="py-4 px-4 text-right"><button type="button" data-order="' + V.esc(s.id) + '" class="px-3.5 py-1.5 rounded-lg bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white border border-emerald-500/30 text-xs font-bold transition-all inline-flex items-center gap-1.5"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Order</button></td></tr>';
+        '<td class="py-4 px-4 text-right">' +
+          (s.inStock === false
+            ? '<span class="text-sm font-bold text-red-300">Out of Stock</span>'
+            : '<button type="button" data-order="' + V.esc(s.id) + '" class="px-3.5 py-1.5 rounded-lg bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white border border-emerald-500/30 text-xs font-bold transition-all inline-flex items-center gap-1.5"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Order</button>') + '</td></tr>';
     }).join('');
     tbody.addEventListener('click', function (e) { var b = e.target.closest('[data-order]'); if (b) window.orderSoftwareViaWhatsApp(b.getAttribute('data-order')); });
   }
@@ -48,7 +51,7 @@
   }
   var softBox = V.$('#calc-software-checkboxes');
   if (softBox) {
-    softBox.innerHTML = D.softwares.map(function (s) {
+    softBox.innerHTML = D.softwares.filter(function (s) { return s.inStock !== false; }).map(function (s) {
       return '<label class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-[#272738] bg-[#101017] hover:border-gray-500 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-500/10 cursor-pointer transition-all">' +
         '<span class="flex items-center gap-3 min-w-0"><input type="checkbox" value="' + s.price + '" data-name="' + V.esc(s.name) + '" class="calc-soft-check rounded"><span class="text-xs font-bold text-white">' + V.esc(s.name) + '</span></span>' +
         '<span class="text-xs font-mono font-bold text-gray-300 whitespace-nowrap">' + V.money(s.price) + ' LKR</span></label>';

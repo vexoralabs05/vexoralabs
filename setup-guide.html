@@ -18,7 +18,7 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=audit614">
     <link rel="stylesheet" href="assets/css/navigation.css">
 
     <meta name="theme-color" content="#09090b">
@@ -30,9 +30,7 @@
 
     <script>
         if (window.location.pathname.endsWith('.html')) {
-            window.location.replace(
-                window.location.pathname.replace(/\.html$/, '')
-            );
+            window.location.replace(window.location.pathname.slice(0, -5) + window.location.search + window.location.hash);
         }
     </script>
 
@@ -98,7 +96,7 @@
 
                     <div class="nav-dropdown-menu" id="vpn-dropdown">
 
-                        <a href="vpn.html" data-nav-page="vpn.html">
+                        <a href="/vpn" data-nav-page="vpn.html">
                             <i class="fa-solid fa-sliders"></i>
                             <span>
                                 <b>VPN Config</b>
@@ -106,7 +104,7 @@
                             </span>
                         </a>
 
-                        <a href="pricing.html" data-nav-page="pricing.html">
+                        <a href="/pricing" data-nav-page="pricing.html">
                             <i class="fa-solid fa-tags"></i>
                             <span>
                                 <b>Pricing</b>
@@ -114,7 +112,7 @@
                             </span>
                         </a>
 
-                        <a href="setup-guide.html" data-nav-page="setup-guide.html">
+                        <a href="/setup-guide" data-nav-page="setup-guide.html">
                             <i class="fa-solid fa-book-open"></i>
                             <span>
                                 <b>Setup Guide</b>
@@ -133,7 +131,7 @@
 
                     <div class="nav-dropdown-menu" id="service-dropdown">
 
-                        <a href="software.html" data-nav-page="software.html">
+                        <a href="/software" data-nav-page="software.html">
                             <i class="fa-solid fa-box-open"></i>
                             <span>
                                 <b>Software Store</b>
@@ -141,7 +139,7 @@
                             </span>
                         </a>
 
-                        <a href="web-development.html" data-nav-page="web-development.html">
+                        <a href="/web-development" data-nav-page="web-development.html">
                             <i class="fa-solid fa-code"></i>
                             <span>
                                 <b>Web Development</b>
@@ -149,7 +147,7 @@
                             </span>
                         </a>
 
-                        <a href="iptv.html" data-nav-page="iptv.html">
+                        <a href="/iptv" data-nav-page="iptv.html">
                             <i class="fa-solid fa-tv"></i>
                             <span>
                                 <b>IPTV</b>
@@ -160,9 +158,9 @@
                     </div>
                 </div>
 
-                <a class="site-nav-link" href="free-tools.html" data-nav-page="free-tools.html">Free Tools</a>
-                <a class="site-nav-link" href="about.html" data-nav-page="about.html">About</a>
-                <a class="site-nav-link" href="contact.html" data-nav-page="contact.html">Contact</a>
+                <a class="site-nav-link" href="/free-tools" data-nav-page="free-tools.html">Free Tools</a>
+                <a class="site-nav-link" href="/about" data-nav-page="about.html">About</a>
+                <a class="site-nav-link" href="/contact" data-nav-page="contact.html">Contact</a>
 
             </nav>
 
@@ -185,7 +183,7 @@
 
         <div id="mobile-menu" class="mobile-nav-panel" hidden>
 
-            <a class="mobile-nav-link" href="index.html" data-nav-page="index.html">Home</a>
+            <a class="mobile-nav-link" href="/" data-nav-page="index.html">Home</a>
 
             <section class="mobile-nav-group">
 
@@ -194,9 +192,9 @@
                 </button>
 
                 <div class="mobile-nav-submenu" hidden>
-                    <a href="vpn.html" data-nav-page="vpn.html">VPN Config</a>
-                    <a href="pricing.html" data-nav-page="pricing.html">Pricing</a>
-                    <a href="setup-guide.html" data-nav-page="setup-guide.html">Setup Guide</a>
+                    <a href="/vpn" data-nav-page="vpn.html">VPN Config</a>
+                    <a href="/pricing" data-nav-page="pricing.html">Pricing</a>
+                    <a href="/setup-guide" data-nav-page="setup-guide.html">Setup Guide</a>
                 </div>
 
             </section>
@@ -208,16 +206,16 @@
                 </button>
 
                 <div class="mobile-nav-submenu" hidden>
-                    <a href="software.html" data-nav-page="software.html">Software Store</a>
-                    <a href="web-development.html" data-nav-page="web-development.html">Web Development</a>
-                    <a href="iptv.html" data-nav-page="iptv.html">IPTV</a>
+                    <a href="/software" data-nav-page="software.html">Software Store</a>
+                    <a href="/web-development" data-nav-page="web-development.html">Web Development</a>
+                    <a href="/iptv" data-nav-page="iptv.html">IPTV</a>
                 </div>
 
             </section>
 
-            <a class="mobile-nav-link" href="free-tools.html" data-nav-page="free-tools.html">Free Tools</a>
-            <a class="mobile-nav-link" href="about.html" data-nav-page="about.html">About</a>
-            <a class="mobile-nav-link" href="contact.html" data-nav-page="contact.html">Contact</a>
+            <a class="mobile-nav-link" href="/free-tools" data-nav-page="free-tools.html">Free Tools</a>
+            <a class="mobile-nav-link" href="/about" data-nav-page="about.html">About</a>
+            <a class="mobile-nav-link" href="/contact" data-nav-page="contact.html">Contact</a>
 
             <a class="mobile-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer">
                 <i class="fa-brands fa-whatsapp"></i>
@@ -933,10 +931,10 @@ if ($exeFile) {
                     <ul class="space-y-2.5 text-sm">
 
                         <li><a href="https://vexoralabs.com.lk" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
-                        <li><a href="vpn.html" class="text-gray-400 hover:text-white transition-colors">VPN Configs</a></li>
-                        <li><a href="software.html" class="text-gray-400 hover:text-white transition-colors">Software Services</a></li>
-                        <li><a href="pricing.html" class="text-gray-400 hover:text-white transition-colors">Pricing</a></li>
-                        <li><a href="setup-guide.html" class="text-gray-400 hover:text-white transition-colors">Setup Guide</a></li>
+                        <li><a href="/vpn" class="text-gray-400 hover:text-white transition-colors">VPN Configs</a></li>
+                        <li><a href="/software" class="text-gray-400 hover:text-white transition-colors">Software Services</a></li>
+                        <li><a href="/pricing" class="text-gray-400 hover:text-white transition-colors">Pricing</a></li>
+                        <li><a href="/setup-guide" class="text-gray-400 hover:text-white transition-colors">Setup Guide</a></li>
 
                     </ul>
 
@@ -985,9 +983,9 @@ if ($exeFile) {
                 </p>
 
                 <div class="flex gap-4">
-                    <a href="about.html" class="hover:text-gray-300">About</a>
-                    <a href="contact.html" class="hover:text-gray-300">Support</a>
-                    <a href="pricing.html" class="hover:text-gray-300">Pricing</a>
+                    <a href="/about" class="hover:text-gray-300">About</a>
+                    <a href="/contact" class="hover:text-gray-300">Support</a>
+                    <a href="/pricing" class="hover:text-gray-300">Pricing</a>
                 </div>
 
             </div>
@@ -999,7 +997,7 @@ if ($exeFile) {
     <!-- SCRIPTS -->
 
     <script src="assets/js/data.js"></script>
-    <script src="assets/js/main.js"></script>
+    <script src="assets/js/main.js?v=audit614"></script>
     <script src="assets/js/christmas-effects.js" defer></script>
 
 </body>

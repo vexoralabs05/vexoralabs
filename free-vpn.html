@@ -6,22 +6,27 @@
 <meta name="theme-color" content="#09090b">
 <meta name="description" content="VEXORA LABS Christmas Free V2Ray VPN — December 24, 25 and 26, 2026 for Airtel, Dialog, Hutch, SLT, and Mobitel.">
 <title>VEXORA Christmas Free VPN | 24–26 Dec 2026</title>
+<meta property="og:title" content="VEXORA Christmas Free VPN | 24–26 Dec 2026">
+<meta property="og:description" content="VEXORA LABS Christmas Free V2Ray VPN — December 24, 25 and 26, 2026 for Airtel, Dialog, Hutch, SLT, and Mobitel.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vexoralabs.com.lk/free-vpn">
+<meta property="og:image" content="https://vexoralabs.com.lk/assets/images/vex.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://vexoralabs.com.lk/free-vpn">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="assets/css/campaign.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
-        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
-      }
-    }
+function handleLogoFallback(imgEl, slot) {
+  imgEl.classList.add('hidden');
+  const svg = document.getElementById(slot === 'hero' ? 'hero-logo-svg' : 'nav-logo-svg');
+  if (svg) {
+    svg.classList.remove('hidden');
+    if (slot === 'hero') svg.classList.add('flex');
   }
-};
+}
 </script>
 <style>
   :root {
@@ -437,8 +442,7 @@ tailwind.config = {
         <a id="footer-wa-group" href="https://chat.whatsapp.com/LLowzAbAcLKLQcbSaccTUO" target="_blank" rel="noopener" class="text-emerald-400/90 hover:text-emerald-300 transition">WhatsApp Group</a>
         <a id="footer-fb-link" href="https://www.facebook.com/vexoralabs.com.lk" target="_blank" rel="noopener" class="text-sky-400/90 hover:text-sky-300 transition">Facebook</a>
       </div>
-      <!-- Secret 5-Tap Admin Trigger -->
-      <div id="secret-admin-trigger" onclick="handleSecretAdminTap()" class="select-none cursor-default touch-manipulation py-1">© 2026 VEXORA LABS. All rights reserved.</div>
+      <div class="select-none cursor-default touch-manipulation py-1">© 2026 VEXORA LABS. All rights reserved.</div>
     </div>
   </footer>
 </div>
@@ -459,9 +463,6 @@ tailwind.config = {
       <button type="button" onclick="closeQrModal()" class="p-2 rounded-xl bg-zinc-900 border border-white/10 text-zinc-400 hover:text-white shrink-0">✕</button>
     </div>
     <div class="p-5 overflow-y-auto space-y-4">
-      <div id="qr-placeholder-warn" class="hidden p-3 rounded-xl bg-red-500/10 border border-red-500/40 text-xs text-red-300">
-        ⚠️ Placeholder config detected (<code>REPLACE-WITH-YOUR-UUID</code>). Update it in the Admin Portal.
-      </div>
       <div class="flex flex-col items-center justify-center p-4 rounded-2xl bg-white">
         <div id="qrcode-canvas" class="qr-box"></div>
         <div id="qr-too-long" class="hidden text-center text-xs text-zinc-700 font-medium p-2">Config too long for QR — use Copy or Download below.</div>
@@ -486,296 +487,9 @@ tailwind.config = {
 </div>
 
 <!-- =====================================================================
-     ADMIN PORTAL (HIDDEN — OPENS AFTER 5 TAPS ON COPYRIGHT TEXT)
-====================================================================== -->
-<div id="admin-view" class="hidden fixed inset-0 z-50 bg-[#09090b] overflow-y-auto">
-  <div class="glass-nav sticky top-0 z-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-xl bg-red-500/15 border border-red-500/40 grid place-items-center text-red-400 font-black text-sm shrink-0">V</div>
-        <div class="font-extrabold text-sm text-white truncate">Admin Portal</div>
-      </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button type="button" id="admin-logout-btn" onclick="logoutAdmin()" class="hidden px-3 py-2 rounded-xl bg-zinc-900 border border-white/10 text-xs font-semibold text-zinc-300">Lock</button>
-        <button type="button" onclick="closeAdminPortal()" class="px-3.5 py-2 rounded-xl bg-zinc-900 border border-white/10 text-xs font-bold text-white">← Site</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Admin Login Gate -->
-  <div id="admin-login-gate" class="max-w-sm mx-auto px-4 py-16 sm:py-24">
-    <div class="glass-card rounded-3xl p-6 sm:p-8 text-center shadow-2xl">
-      <div class="w-12 h-12 mx-auto rounded-2xl bg-red-500/15 border border-red-500/40 grid place-items-center text-red-400 mb-4">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-      </div>
-      <h2 class="text-lg font-black text-white">Admin Access</h2>
-      <p class="mt-1 text-xs text-zinc-400">Enter passcode to manage V2Ray files &amp; settings.</p>
-      <form onsubmit="submitAdminLogin(event)" class="mt-5 space-y-3">
-        <input id="admin-passcode-input" type="password" placeholder="Enter passcode" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white text-center tracking-widest focus:outline-none focus:border-red-500/60" required>
-        <button type="submit" class="btn-crimson w-full py-3 rounded-xl text-sm font-extrabold text-white">Unlock</button>
-      </form>
-      <p class="mt-4 text-[11px] text-zinc-500">Default passcode: <code class="text-zinc-300">vexora2026</code></p>
-    </div>
-  </div>
-
-  <!-- Admin Dashboard -->
-  <div id="admin-dashboard" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
-    <!-- Stats -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-      <div class="glass-card rounded-2xl p-4">
-        <div class="text-[11px] text-zinc-400">Total</div>
-        <div id="stat-total" class="mt-1 text-2xl font-black text-white">0</div>
-      </div>
-      <div class="glass-card rounded-2xl p-4">
-        <div class="text-[11px] text-zinc-400">Active</div>
-        <div id="stat-active" class="mt-1 text-2xl font-black text-emerald-400">0</div>
-      </div>
-      <div class="glass-card rounded-2xl p-4">
-        <div class="text-[11px] text-zinc-400">Offline / Updating</div>
-        <div id="stat-inactive" class="mt-1 text-2xl font-black text-amber-400">0</div>
-      </div>
-      <div class="glass-card rounded-2xl p-4">
-        <div class="text-[11px] text-zinc-400">Updated</div>
-        <div id="stat-updated" class="mt-1.5 text-xs font-mono text-zinc-200 truncate">—</div>
-      </div>
-    </div>
-
-    <!-- Scrollable Admin Tabs -->
-    <div class="flex gap-2 overflow-x-auto no-scrollbar border-b border-white/10 pb-3">
-      <button type="button" data-admin-tab="packages" onclick="switchAdminTab('packages')" class="admin-tab-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-red-500 text-white">Packages</button>
-      <button type="button" data-admin-tab="settings" onclick="switchAdminTab('settings')" class="admin-tab-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-300 border border-white/10">Settings</button>
-      <button type="button" data-admin-tab="backup" onclick="switchAdminTab('backup')" class="admin-tab-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-300 border border-white/10">Backup</button>
-      <button type="button" data-admin-tab="logs" onclick="switchAdminTab('logs')" class="admin-tab-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-300 border border-white/10">Logs</button>
-    </div>
-
-    <!-- TAB 1: PACKAGES -->
-    <div id="admin-tab-packages" class="space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <input id="admin-pkg-search" type="text" placeholder="Filter packages..." oninput="renderAdminPackages()" class="w-full sm:w-72 px-4 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-red-500/60">
-        <button type="button" onclick="openPkgEditor(null)" class="btn-crimson w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-extrabold text-white">+ Add Package</button>
-      </div>
-      <div id="admin-packages-list" class="grid gap-3"></div>
-    </div>
-
-    <!-- TAB 2: SETTINGS -->
-    <div id="admin-tab-settings" class="hidden">
-      <form onsubmit="saveSiteSettings(event)" class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
-        <h3 class="text-base font-bold text-white">Brand, Logo &amp; Promo Settings</h3>
-        <div class="flex flex-col sm:flex-row gap-4 items-center">
-          <div class="w-24 h-24 rounded-2xl overflow-hidden border border-red-500/40 bg-zinc-900 grid place-items-center shrink-0">
-            <img id="settings-logo-preview" src="assets/images/vex.jpg" alt="Logo" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('settings-logo-preview-svg').classList.remove('hidden');">
-            <svg id="settings-logo-preview-svg" class="hidden w-12 h-12 text-red-500" viewBox="0 0 100 100" fill="none">
-              <path d="M14 20L50 84L86 20H67L50 53L33 20H14Z" fill="#ef4444"/>
-            </svg>
-          </div>
-          <div class="w-full space-y-3">
-            <input id="set-logo-url" type="text" placeholder="assets/images/vex.jpg" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-red-500/60">
-            <div class="flex flex-wrap gap-2">
-              <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-zinc-800 border border-white/10 text-xs font-bold text-white">
-                Upload Logo
-                <input type="file" accept="image/*" class="hidden" onchange="uploadLogoFile(event)">
-              </label>
-              <button type="button" onclick="useDefaultSvgLogo()" class="px-3.5 py-2 rounded-xl bg-zinc-900 border border-white/10 text-xs font-bold text-zinc-300">Default V SVG</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-zinc-300 mb-1">Eyebrow Badge</label>
-            <input id="set-eyebrow" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-zinc-300 mb-1">WhatsApp Number</label>
-            <input id="set-wa" type="text" placeholder="94727397294" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-zinc-300 mb-1">WhatsApp Announcement Group URL</label>
-            <input id="set-wa-group" type="text" placeholder="https://chat.whatsapp.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-zinc-300 mb-1">Facebook Page URL</label>
-            <input id="set-fb" type="text" placeholder="https://www.facebook.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-zinc-300 mb-1">Hero Title Line 1</label>
-            <input id="set-title1" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-zinc-300 mb-1">Hero Title Line 2 (Red)</label>
-            <input id="set-title2" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white">
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-zinc-300 mb-1">Hero Subtitle</label>
-            <textarea id="set-subtitle" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white"></textarea>
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-zinc-300 mb-1">Notice Banner Text</label>
-            <textarea id="set-notice" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white"></textarea>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-zinc-300 mb-1">Main Website URL</label>
-            <input id="set-website" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-zinc-300 mb-1">New Admin Passcode (optional)</label>
-            <input id="set-passcode" type="password" placeholder="Leave blank to keep" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white">
-          </div>
-        </div>
-
-        <label class="inline-flex items-center gap-2.5 text-sm text-zinc-300 cursor-pointer">
-          <input id="set-snow" type="checkbox" class="accent-red-500 w-4 h-4">
-          Enable background snowfall
-        </label>
-
-        <div>
-          <button type="submit" class="btn-crimson w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-extrabold text-white">Save Settings</button>
-        </div>
-      </form>
-    </div>
-
-    <!-- TAB 3: BACKUP -->
-    <div id="admin-tab-backup" class="hidden grid sm:grid-cols-2 gap-4">
-      <div class="glass-card rounded-3xl p-5 space-y-3">
-        <h3 class="text-sm font-bold text-white">Export</h3>
-        <button type="button" onclick="exportJsonBackup()" class="w-full px-4 py-3 rounded-xl bg-zinc-800 border border-white/10 text-xs font-bold text-white text-left">⬇ Export JSON Backup</button>
-        <button type="button" onclick="copyDefaultPackagesCode()" class="w-full px-4 py-3 rounded-xl bg-zinc-800 border border-white/10 text-xs font-bold text-white text-left">📋 Copy DEFAULT_PACKAGES JS</button>
-        <button type="button" onclick="downloadStandaloneHtml()" class="btn-crimson w-full px-4 py-3 rounded-xl text-xs font-extrabold text-white text-left">🚀 Download Standalone HTML</button>
-      </div>
-      <div class="glass-card rounded-3xl p-5 space-y-3">
-        <h3 class="text-sm font-bold text-white">Restore &amp; Reset</h3>
-        <label class="block cursor-pointer w-full px-4 py-3 rounded-xl bg-zinc-800 border border-white/10 text-xs font-bold text-white">
-          ⬆ Import JSON Backup
-          <input type="file" accept=".json,application/json" class="hidden" onchange="importJsonBackup(event)">
-        </label>
-        <button type="button" onclick="resetToDefaults()" class="w-full px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs font-bold text-red-400 text-left">♻ Reset to Defaults</button>
-      </div>
-    </div>
-
-    <!-- TAB 4: LOGS -->
-    <div id="admin-tab-logs" class="hidden glass-card rounded-3xl p-5">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-sm font-bold text-white">Activity Log</h3>
-        <button type="button" onclick="clearLogs()" class="text-xs text-zinc-400 hover:text-red-400">Clear</button>
-      </div>
-      <div id="admin-logs-list" class="space-y-2 max-h-[420px] overflow-y-auto"></div>
-    </div>
-  </div>
-</div>
-
-<!-- =====================================================================
-     ADD / EDIT PACKAGE MODAL
-====================================================================== -->
-<div id="pkg-editor-modal" class="hidden fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85 backdrop-blur-sm">
-  <form onsubmit="savePackageForm(event)" class="glass-card w-full sm:max-w-2xl rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border-white/15 max-h-[92vh] flex flex-col">
-    <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-zinc-950/70">
-      <h3 id="editor-modal-heading" class="text-base font-bold text-white">Edit Package</h3>
-      <button type="button" onclick="closePkgEditor()" class="p-2 rounded-xl bg-zinc-900 border border-white/10 text-zinc-400">✕</button>
-    </div>
-    <div class="p-5 overflow-y-auto space-y-4">
-      <input type="hidden" id="edit-id">
-      <div class="grid sm:grid-cols-2 gap-3">
-        <div>
-          <label class="block text-xs font-semibold text-zinc-300 mb-1">Network (ISP)</label>
-          <input id="edit-network" list="network-options" required class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white">
-          <datalist id="network-options">
-            <option value="Airtel"></option>
-            <option value="Dialog Router"></option>
-            <option value="Dialog Mobile"></option>
-            <option value="Hutch"></option>
-            <option value="SLT"></option>
-            <option value="Mobitel"></option>
-          </datalist>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-zinc-300 mb-1">Status</label>
-          <select id="edit-status" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white">
-            <option value="Active">Active</option>
-            <option value="Updating">Updating</option>
-            <option value="Offline">Offline</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-zinc-300 mb-1">Package Title</label>
-          <input id="edit-title" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-zinc-300 mb-1">Subtitle</label>
-          <input id="edit-subtitle" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-zinc-300 mb-1">Protocol</label>
-          <input id="edit-protocol" type="text" placeholder="VLESS • TCP • TLS" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-zinc-300 mb-1">Server Region</label>
-          <input id="edit-region" type="text" placeholder="Singapore" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-zinc-300 mb-1">Filename</label>
-          <input id="edit-filename" type="text" required placeholder="vexora-xmas-airtel.txt" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm font-mono text-white">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-zinc-300 mb-1">Note / Tip</label>
-          <input id="edit-note" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white">
-        </div>
-      </div>
-
-      <div class="grid sm:grid-cols-12 gap-2.5 items-end">
-        <div class="sm:col-span-8">
-          <label class="block text-xs font-semibold text-zinc-300 mb-1">Card Image URL (optional)</label>
-          <input id="edit-image" type="text" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white">
-        </div>
-        <div class="sm:col-span-4">
-          <label class="cursor-pointer w-full block text-center px-3.5 py-2.5 rounded-xl bg-zinc-800 border border-white/10 text-xs font-bold text-white">
-            Upload Image
-            <input type="file" accept="image/*" class="hidden" onchange="uploadPackageImage(event)">
-          </label>
-        </div>
-      </div>
-
-      <div>
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-          <label class="text-xs font-semibold text-zinc-300">V2Ray Config</label>
-          <label class="cursor-pointer px-3 py-1 rounded-lg bg-red-500/15 border border-red-500/30 text-[11px] font-bold text-red-300">
-            ⬆ Upload .txt / .json
-            <input type="file" accept=".txt,.json,.conf" class="hidden" onchange="uploadV2RayFile(event)">
-          </label>
-        </div>
-        <textarea id="edit-config" rows="5" required placeholder="vless://UUID@server:443?..." class="w-full p-3 rounded-xl bg-zinc-950 border border-white/10 font-mono text-xs text-emerald-300 focus:outline-none focus:border-red-500/60"></textarea>
-      </div>
-    </div>
-    <div class="px-5 py-4 border-t border-white/10 flex justify-end gap-2.5 bg-zinc-950/70">
-      <button type="button" onclick="closePkgEditor()" class="px-4 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-xs font-bold text-zinc-300">Cancel</button>
-      <button type="submit" class="btn-crimson px-5 py-2.5 rounded-xl text-xs font-extrabold text-white">Save &amp; Publish</button>
-    </div>
-  </form>
-</div>
-
-<!-- =====================================================================
-     CONFIRM MODAL
-====================================================================== -->
-<div id="confirm-modal" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-  <div class="glass-card w-full max-w-sm rounded-2xl p-6 text-center space-y-4">
-    <h4 id="confirm-title" class="font-bold text-white text-base">Are you sure?</h4>
-    <p id="confirm-msg" class="text-xs text-zinc-400"></p>
-    <div class="flex justify-center gap-3 pt-1">
-      <button type="button" onclick="closeConfirmModal()" class="px-4 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-xs font-bold text-zinc-300">Cancel</button>
-      <button type="button" id="confirm-ok-btn" class="btn-crimson px-4 py-2.5 rounded-xl text-xs font-extrabold text-white">Confirm</button>
-    </div>
-  </div>
-</div>
-
-<!-- =====================================================================
      APP SCRIPT
 ====================================================================== -->
 <script>
-const STORAGE_KEYS = {
-  packages: 'vexora_xmas_2026_packages_v2',
-  settings: 'vexora_xmas_2026_settings',
-  logs: 'vexora_xmas_2026_logs'
-};
-
 const DEFAULT_SETTINGS = {
   logoUrl: 'assets/images/vex.jpg',
   useSvgLogo: false,
@@ -789,7 +503,6 @@ const DEFAULT_SETTINGS = {
   facebook: 'https://www.facebook.com/vexoralabs.com.lk',
   website: 'https://vexoralabs.com.lk/',
   snowEnabled: true,
-  passcode: 'vexora2026'
 };
 
 // ISP logo files (checks assets/images/<file> first, then automatically falls back to ./<file>)
@@ -956,9 +669,7 @@ const DEFAULT_PACKAGES = [
 let state = {
   packages: [],
   settings: { ...DEFAULT_SETTINGS },
-  logs: [],
   selectedIsp: null,
-  isAdminAuthed: false
 };
 
 const NETWORK_BADGE = {
@@ -1055,22 +766,6 @@ function closeMobileMenu() {
   document.getElementById('menu-icon-close').classList.add('hidden');
 }
 
-// ---------------- Secret 5-Tap Admin Trigger ----------------
-let secretTapCount = 0;
-let secretTapTimer = null;
-
-function handleSecretAdminTap() {
-  secretTapCount++;
-  clearTimeout(secretTapTimer);
-  if (secretTapCount >= 5) {
-    secretTapCount = 0;
-    openAdminPortal();
-  } else {
-    secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 2500);
-  }
-}
-
-// ---------------- Utilities ----------------
 function escapeHtml(str) {
   return String(str ?? '').replace(/[&<>"']/g, m => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -1142,48 +837,6 @@ function triggerDownload(filename, content, mime = 'text/plain;charset=utf-8') {
 }
 
 // ---------------- Persistence ----------------
-function loadLocalState() {
-  try {
-    const p = localStorage.getItem(STORAGE_KEYS.packages);
-    const s = localStorage.getItem(STORAGE_KEYS.settings);
-    const l = localStorage.getItem(STORAGE_KEYS.logs);
-    state.packages = p ? JSON.parse(p) : structuredClone(DEFAULT_PACKAGES);
-    state.settings = s ? { ...DEFAULT_SETTINGS, ...JSON.parse(s) } : { ...DEFAULT_SETTINGS };
-    state.logs = l ? JSON.parse(l) : [{ time: new Date().toISOString(), action: 'Portal initialized.' }];
-  } catch {
-    state.packages = structuredClone(DEFAULT_PACKAGES);
-    state.settings = { ...DEFAULT_SETTINGS };
-    state.logs = [];
-  }
-}
-
-function saveLocalState() {
-  try {
-    localStorage.setItem(STORAGE_KEYS.packages, JSON.stringify(state.packages));
-    localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(state.settings));
-    localStorage.setItem(STORAGE_KEYS.logs, JSON.stringify(state.logs));
-  } catch {
-    showToast('Storage full — try a smaller image.', 'error');
-  }
-}
-
-function addLog(action) {
-  state.logs.unshift({ time: new Date().toISOString(), action });
-  if (state.logs.length > 60) state.logs.pop();
-  saveLocalState();
-  renderAdminLogs();
-}
-
-// ---------------- Logo & Settings ----------------
-function handleLogoFallback(imgEl, slot) {
-  imgEl.classList.add('hidden');
-  const svg = document.getElementById(slot === 'hero' ? 'hero-logo-svg' : 'nav-logo-svg');
-  if (svg) {
-    svg.classList.remove('hidden');
-    if (slot === 'hero') svg.classList.add('flex');
-  }
-}
-
 function applySettingsToUI() {
   const s = state.settings;
   document.getElementById('hero-eyebrow').textContent = s.eyebrow;
@@ -1240,7 +893,7 @@ function applySettingsToUI() {
     navImg.src = s.logoUrl;
   }
 
-  snowActive = !!s.snowEnabled;
+  snowActive = !!s.snowEnabled && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   snowCanvas.style.display = snowActive ? 'block' : 'none';
 }
 
@@ -1262,7 +915,14 @@ function updateCountdown() {
   } else if (now <= end) {
     el.textContent = `LIVE NOW — Active until Dec 26, 23:59 SLST`;
   } else {
-    el.textContent = `Offer Ended — Thank you!`;
+    if (!el.querySelector('a')) {
+      el.textContent = 'Offer ended. ';
+      const link = document.createElement('a');
+      link.href = '/vpn';
+      link.className = 'underline';
+      link.textContent = 'See current VPN plans';
+      el.appendChild(link);
+    }
   }
 }
 
@@ -1488,7 +1148,6 @@ function openQrModal(id) {
   document.getElementById('qr-modal-file').textContent = p.filename;
   document.getElementById('qr-modal-note').textContent = p.note || 'Import into v2rayNG, V2RayBox, NetMod, or Netch.';
   document.getElementById('qr-modal-config').value = p.config;
-  document.getElementById('qr-placeholder-warn').classList.toggle('hidden', !(p.config || '').includes('REPLACE-WITH-YOUR-UUID'));
 
   document.getElementById('qr-copy-btn').onclick = () => copyPkgConfig(p.id);
   document.getElementById('qr-download-btn').onclick = () => downloadPkgFile(p.id);
@@ -1516,391 +1175,6 @@ function openQrModal(id) {
 
 function closeQrModal() {
   document.getElementById('qr-modal').classList.add('hidden');
-}
-
-// ---------------- Admin Portal ----------------
-function openAdminPortal() {
-  document.getElementById('admin-view').classList.remove('hidden');
-  if (state.isAdminAuthed) {
-    document.getElementById('admin-login-gate').classList.add('hidden');
-    document.getElementById('admin-dashboard').classList.remove('hidden');
-    document.getElementById('admin-logout-btn').classList.remove('hidden');
-    refreshAdminDashboard();
-  } else {
-    document.getElementById('admin-login-gate').classList.remove('hidden');
-    document.getElementById('admin-dashboard').classList.add('hidden');
-    document.getElementById('admin-logout-btn').classList.add('hidden');
-    document.getElementById('admin-passcode-input').focus();
-  }
-}
-
-function closeAdminPortal() {
-  document.getElementById('admin-view').classList.add('hidden');
-}
-
-function submitAdminLogin(e) {
-  e.preventDefault();
-  const val = document.getElementById('admin-passcode-input').value;
-  if (val === state.settings.passcode) {
-    state.isAdminAuthed = true;
-    document.getElementById('admin-passcode-input').value = '';
-    showToast('Admin Portal unlocked', 'success');
-    addLog('Admin logged in.');
-    openAdminPortal();
-  } else {
-    showToast('Incorrect passcode.', 'error');
-  }
-}
-
-function logoutAdmin() {
-  state.isAdminAuthed = false;
-  openAdminPortal();
-  showToast('Locked.');
-}
-
-function switchAdminTab(tab) {
-  document.querySelectorAll('.admin-tab-btn').forEach(btn => {
-    const active = btn.dataset.adminTab === tab;
-    btn.className = active
-      ? 'admin-tab-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-red-500 text-white'
-      : 'admin-tab-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-300 border border-white/10';
-  });
-  ['packages', 'settings', 'backup', 'logs'].forEach(t => {
-    document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
-  });
-  if (tab === 'settings') populateSettingsForm();
-  if (tab === 'logs') renderAdminLogs();
-}
-
-function refreshAdminDashboard() {
-  document.getElementById('stat-total').textContent = state.packages.length;
-  document.getElementById('stat-active').textContent = state.packages.filter(p => p.status === 'Active').length;
-  document.getElementById('stat-inactive').textContent = state.packages.filter(p => p.status !== 'Active').length;
-  const latest = state.packages.reduce((acc, p) => (!acc || p.updatedAt > acc ? p.updatedAt : acc), null);
-  document.getElementById('stat-updated').textContent = formatDate(latest);
-  renderAdminPackages();
-  renderAdminLogs();
-}
-
-function renderAdminPackages() {
-  const q = (document.getElementById('admin-pkg-search')?.value || '').trim().toLowerCase();
-  const list = state.packages.filter(p => !q || `${p.network} ${p.title} ${p.filename}`.toLowerCase().includes(q));
-  const wrap = document.getElementById('admin-packages-list');
-
-  wrap.innerHTML = list.map(p => {
-    const isPh = (p.config || '').includes('REPLACE-WITH-YOUR-UUID');
-    return `
-      <div class="glass-card rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div class="flex items-start gap-3 min-w-0">
-          ${renderIspLogoHtml(p.network, 'sm')}
-          <div class="space-y-1 min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-red-500/15 border border-red-500/30 text-[10px] font-black text-red-300 uppercase">${escapeHtml(p.network)}</span>
-              <span class="font-bold text-white text-sm">${escapeHtml(p.title)}</span>
-              ${isPh ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-[10px] font-bold text-amber-300">Needs UUID</span>` : ''}
-            </div>
-            <div class="text-xs font-mono text-zinc-400 truncate">${escapeHtml(p.filename)} • ${formatDate(p.updatedAt)}</div>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <select onchange="changePkgStatus('${escapeHtml(p.id)}', this.value)" class="px-2.5 py-1.5 rounded-xl bg-zinc-950 border border-white/10 text-xs text-white">
-            <option value="Active" ${p.status === 'Active' ? 'selected' : ''}>Active</option>
-            <option value="Updating" ${p.status === 'Updating' ? 'selected' : ''}>Updating</option>
-            <option value="Offline" ${p.status === 'Offline' ? 'selected' : ''}>Offline</option>
-          </select>
-          <button type="button" onclick="openPkgEditor('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-xl bg-zinc-800 border border-white/10 text-xs font-bold text-white">Edit</button>
-          <button type="button" onclick="duplicatePkg('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-white/10 text-xs font-bold text-zinc-300">Copy</button>
-          <button type="button" onclick="confirmDeletePkg('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-xl bg-red-500/10 border border-red-500/30 text-xs font-bold text-red-400">Delete</button>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-function changePkgStatus(id, status) {
-  const p = getPkg(id);
-  if (!p) return;
-  p.status = status;
-  p.updatedAt = new Date().toISOString();
-  saveLocalState();
-  addLog(`"${p.title}" → ${status}`);
-  renderPackagesSection();
-  refreshAdminDashboard();
-  showToast(`Status: ${status}`, 'success');
-}
-
-function duplicatePkg(id) {
-  const p = getPkg(id);
-  if (!p) return;
-  state.packages.push({
-    ...structuredClone(p),
-    id: 'pkg-' + Date.now(),
-    title: p.title + ' (Copy)',
-    updatedAt: new Date().toISOString()
-  });
-  saveLocalState();
-  addLog(`Duplicated "${p.title}".`);
-  renderPackagesSection();
-  refreshAdminDashboard();
-  showToast('Duplicated', 'success');
-}
-
-function confirmDeletePkg(id) {
-  const p = getPkg(id);
-  if (!p) return;
-  openConfirmModal('Delete Package?', `Remove "${p.title}"?`, () => {
-    state.packages = state.packages.filter(x => x.id !== id);
-    saveLocalState();
-    addLog(`Deleted "${p.title}".`);
-    renderPackagesSection();
-    refreshAdminDashboard();
-    showToast('Deleted');
-  });
-}
-
-// ---------------- Package Editor ----------------
-function openPkgEditor(id) {
-  const isNew = !id;
-  const p = isNew ? {
-    id: '', network: state.selectedIsp || 'Airtel', title: '', subtitle: '', protocol: 'VLESS • TCP • TLS',
-    region: 'Singapore', status: 'Active', filename: 'vexora-xmas-config.txt',
-    note: '', image: '', config: ''
-  } : getPkg(id);
-  if (!p) return;
-  document.getElementById('editor-modal-heading').textContent = isNew ? 'Add Package' : 'Edit Package';
-  document.getElementById('edit-id').value = p.id;
-  document.getElementById('edit-network').value = p.network;
-  document.getElementById('edit-status').value = p.status;
-  document.getElementById('edit-title').value = p.title;
-  document.getElementById('edit-subtitle').value = p.subtitle || '';
-  document.getElementById('edit-protocol').value = p.protocol || '';
-  document.getElementById('edit-region').value = p.region || '';
-  document.getElementById('edit-filename').value = p.filename || '';
-  document.getElementById('edit-note').value = p.note || '';
-  document.getElementById('edit-image').value = p.image || '';
-  document.getElementById('edit-config').value = p.config || '';
-  document.getElementById('pkg-editor-modal').classList.remove('hidden');
-}
-
-function closePkgEditor() {
-  document.getElementById('pkg-editor-modal').classList.add('hidden');
-}
-
-function uploadV2RayFile(event) {
-  const file = event.target.files?.[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    document.getElementById('edit-config').value = String(reader.result || '').trim();
-    document.getElementById('edit-filename').value = file.name;
-    showToast(`Loaded ${file.name}`, 'success');
-  };
-  reader.readAsText(file);
-}
-
-function uploadPackageImage(event) {
-  const file = event.target.files?.[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    document.getElementById('edit-image').value = String(reader.result || '');
-    showToast('Image loaded', 'success');
-  };
-  reader.readAsDataURL(file);
-}
-
-function savePackageForm(e) {
-  e.preventDefault();
-  const id = document.getElementById('edit-id').value;
-  const data = {
-    id: id || ('pkg-' + Date.now()),
-    network: document.getElementById('edit-network').value.trim(),
-    status: document.getElementById('edit-status').value,
-    title: document.getElementById('edit-title').value.trim(),
-    subtitle: document.getElementById('edit-subtitle').value.trim(),
-    protocol: document.getElementById('edit-protocol').value.trim(),
-    region: document.getElementById('edit-region').value.trim(),
-    filename: document.getElementById('edit-filename').value.trim(),
-    note: document.getElementById('edit-note').value.trim(),
-    image: document.getElementById('edit-image').value.trim(),
-    config: document.getElementById('edit-config').value.trim(),
-    updatedAt: new Date().toISOString()
-  };
-
-  if (id) {
-    const idx = state.packages.findIndex(p => p.id === id);
-    if (idx >= 0) state.packages[idx] = data;
-    addLog(`Updated "${data.title}".`);
-  } else {
-    state.packages.push(data);
-    addLog(`Added "${data.title}".`);
-  }
-
-  saveLocalState();
-  closePkgEditor();
-  renderPackagesSection();
-  refreshAdminDashboard();
-  showToast('Saved!', 'success');
-}
-
-// ---------------- Brand Settings ----------------
-function populateSettingsForm() {
-  const s = state.settings;
-  document.getElementById('set-logo-url').value = s.logoUrl || '';
-  document.getElementById('set-eyebrow').value = s.eyebrow || '';
-  document.getElementById('set-wa').value = s.whatsapp || '';
-  document.getElementById('set-wa-group').value = s.whatsappGroup || '';
-  document.getElementById('set-fb').value = s.facebook || '';
-  document.getElementById('set-title1').value = s.title1 || '';
-  document.getElementById('set-title2').value = s.title2 || '';
-  document.getElementById('set-subtitle').value = s.subtitle || '';
-  document.getElementById('set-notice').value = s.notice || '';
-  document.getElementById('set-website').value = s.website || '';
-  document.getElementById('set-passcode').value = '';
-  document.getElementById('set-snow').checked = !!s.snowEnabled;
-
-  const prev = document.getElementById('settings-logo-preview');
-  const prevSvg = document.getElementById('settings-logo-preview-svg');
-  if (s.useSvgLogo || !s.logoUrl) {
-    prev.classList.add('hidden'); prevSvg.classList.remove('hidden');
-  } else {
-    prevSvg.classList.add('hidden'); prev.classList.remove('hidden'); prev.src = s.logoUrl;
-  }
-}
-
-function uploadLogoFile(event) {
-  const file = event.target.files?.[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    const url = String(reader.result || '');
-    document.getElementById('set-logo-url').value = url;
-    state.settings.useSvgLogo = false;
-    const prev = document.getElementById('settings-logo-preview');
-    prev.src = url;
-    prev.classList.remove('hidden');
-    document.getElementById('settings-logo-preview-svg').classList.add('hidden');
-    showToast('Logo uploaded — click Save Settings.', 'success');
-  };
-  reader.readAsDataURL(file);
-}
-
-function useDefaultSvgLogo() {
-  state.settings.useSvgLogo = true;
-  document.getElementById('set-logo-url').value = '';
-  document.getElementById('settings-logo-preview').classList.add('hidden');
-  document.getElementById('settings-logo-preview-svg').classList.remove('hidden');
-}
-
-function saveSiteSettings(e) {
-  e.preventDefault();
-  const logoUrl = document.getElementById('set-logo-url').value.trim();
-  state.settings.logoUrl = logoUrl;
-  state.settings.useSvgLogo = !logoUrl;
-  state.settings.eyebrow = document.getElementById('set-eyebrow').value.trim();
-  state.settings.whatsapp = document.getElementById('set-wa').value.trim();
-  state.settings.whatsappGroup = document.getElementById('set-wa-group').value.trim();
-  state.settings.facebook = document.getElementById('set-fb').value.trim();
-  state.settings.title1 = document.getElementById('set-title1').value.trim();
-  state.settings.title2 = document.getElementById('set-title2').value.trim();
-  state.settings.subtitle = document.getElementById('set-subtitle').value.trim();
-  state.settings.notice = document.getElementById('set-notice').value.trim();
-  state.settings.website = document.getElementById('set-website').value.trim();
-  state.settings.snowEnabled = document.getElementById('set-snow').checked;
-  const newPass = document.getElementById('set-passcode').value;
-  if (newPass) state.settings.passcode = newPass;
-
-  saveLocalState();
-  applySettingsToUI();
-  renderPackagesSection();
-  addLog('Updated settings.');
-  showToast('Settings saved!', 'success');
-}
-
-// ---------------- Backup ----------------
-function exportJsonBackup() {
-  const payload = JSON.stringify({ packages: state.packages, settings: state.settings, exportedAt: new Date().toISOString() }, null, 2);
-  triggerDownload('vexora-v2ray-backup.json', payload, 'application/json;charset=utf-8');
-  addLog('Exported JSON backup.');
-}
-
-function importJsonBackup(event) {
-  const file = event.target.files?.[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const parsed = JSON.parse(String(reader.result || '{}'));
-      if (Array.isArray(parsed.packages)) state.packages = parsed.packages;
-      if (parsed.settings) state.settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
-      saveLocalState();
-      applySettingsToUI();
-      renderPackagesSection();
-      refreshAdminDashboard();
-      addLog(`Imported ${file.name}.`);
-      showToast('Backup restored!', 'success');
-    } catch {
-      showToast('Invalid JSON file.', 'error');
-    }
-  };
-  reader.readAsText(file);
-}
-
-function copyDefaultPackagesCode() {
-  copyText(`const DEFAULT_PACKAGES = ${JSON.stringify(state.packages, null, 2)};`, 'Copied JS code!');
-}
-
-function downloadStandaloneHtml() {
-  triggerDownload('vexora-christmas-free-vpn-2026.html', '<!DOCTYPE html>\n' + document.documentElement.outerHTML, 'text/html;charset=utf-8');
-  addLog('Downloaded HTML snapshot.');
-}
-
-function resetToDefaults() {
-  openConfirmModal('Reset All Data?', 'Restores the default packages and settings.', () => {
-    state.packages = structuredClone(DEFAULT_PACKAGES);
-    state.settings = { ...DEFAULT_SETTINGS };
-    state.selectedIsp = null;
-    saveLocalState();
-    applySettingsToUI();
-    renderPackagesSection();
-    refreshAdminDashboard();
-    addLog('Reset to defaults.');
-    showToast('Reset complete.');
-  });
-}
-
-// ---------------- Logs & Confirm ----------------
-function renderAdminLogs() {
-  const wrap = document.getElementById('admin-logs-list');
-  if (!wrap) return;
-  wrap.innerHTML = state.logs.length
-    ? state.logs.map(l => `
-        <div class="p-3 rounded-xl bg-zinc-950/70 border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
-          <span class="text-zinc-200">${escapeHtml(l.action)}</span>
-          <span class="font-mono text-[11px] text-zinc-500 shrink-0">${formatDate(l.time)}</span>
-        </div>`).join('')
-    : `<div class="text-xs text-zinc-500">No activity yet.</div>`;
-}
-
-function clearLogs() {
-  state.logs = [];
-  saveLocalState();
-  renderAdminLogs();
-  showToast('Logs cleared.');
-}
-
-function openConfirmModal(title, msg, onConfirm) {
-  document.getElementById('confirm-title').textContent = title;
-  document.getElementById('confirm-msg').textContent = msg;
-  document.getElementById('confirm-ok-btn').onclick = () => {
-    closeConfirmModal();
-    if (onConfirm) onConfirm();
-  };
-  document.getElementById('confirm-modal').classList.remove('hidden');
-}
-
-function closeConfirmModal() {
-  document.getElementById('confirm-modal').classList.add('hidden');
 }
 
 // ---------------- Light Background Snowfall ----------------
@@ -1945,8 +1219,8 @@ function drawSnow() {
 window.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     closeQrModal();
-    closePkgEditor();
-    closeConfirmModal();
+
+
     closeMobileMenu();
   }
 });
@@ -1954,13 +1228,13 @@ window.addEventListener('keydown', e => {
 window.addEventListener('resize', resizeSnow);
 
 window.onload = () => {
-  loadLocalState();
+  state.packages = DEFAULT_PACKAGES;
   applySettingsToUI();
   renderPackagesSection();
   updateCountdown();
   setInterval(updateCountdown, 1000);
   resizeSnow();
-  drawSnow();
+  if (snowActive) drawSnow();
 };
 </script>
 </body>

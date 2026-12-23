@@ -323,23 +323,23 @@
   /* ---------- active navigation ---------- */
 
   function initActiveNav() {
-    var page = (
-      location.pathname.split('/').pop() || 'index.html'
-    ).toLowerCase();
-
-    if (!page) page = 'index.html';
-
+    function route(path) {
+      return path.toLowerCase().replace(/\.html$/, '').replace(/\/$/, '') || '/';
+    }
+    var page = route(location.pathname);
+    if (page === '/index') page = '/';
+    var inTools = ['/password-generator', '/word-counter', '/text-case-converter', '/url-encoder-decoder'].includes(page);
     $$('[data-nav-page]').forEach(function (a) {
-      if (
-        (a.getAttribute('data-nav-page') || '').toLowerCase() === page
-      ) {
-        a.setAttribute('aria-current', 'page');
+      var target = route(a.pathname);
+      var section = inTools && target === '/free-tools';
+      if (target === page || section) {
+        a.setAttribute('aria-current', section ? 'location' : 'page');
         a.classList.add('is-current');
 
-        var dropdown = a.closest('.nav-dropdown');
+        var dropdown = a.closest('.nav-dropdown, .mobile-nav-group');
 
         if (dropdown) {
-          var trigger = $('.nav-trigger', dropdown);
+          var trigger = $('.nav-trigger, .mobile-nav-group-toggle', dropdown);
 
           if (trigger) {
             trigger.classList.add('is-current');
@@ -597,6 +597,17 @@
     initMenu();
     initDropdowns();
     initActiveNav();
+    $$('[data-product-availability]').forEach(function (badge) {
+      var product = (DATA.softwares || []).find(function (item) {
+        return item.id === badge.dataset.productAvailability;
+      });
+      if (!product || product.inStock === false) return;
+      var link = document.createElement('a');
+      link.href = '/software?category=' + encodeURIComponent(product.category);
+      link.className = badge.className + ' bg-brand-600 text-white';
+      link.textContent = 'View Details';
+      badge.replaceWith(link);
+    });
     initYear();
     initCounters();
     initParticles();
