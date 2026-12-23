@@ -39,7 +39,7 @@
         (s.badge ? '<span class="absolute top-4 right-4 ' + badgeClass(s.badge) + ' text-xs font-bold px-2.5 py-1 rounded-full">' + V.esc(s.badge) + '</span>' : '') +
         '<div class="p-5 sm:p-6 flex flex-col flex-1">' +
           '<div class="flex items-start gap-4 mb-4 pr-16">' +
-            '<div class="w-12 h-12 bg-brand-500/10 rounded-xl flex items-center justify-center flex-shrink-0"><i class="' + icon(s.name) + ' text-brand-400 text-xl" aria-hidden="true"></i></div>' +
+            '<div class="w-12 h-12 bg-brand-500/10 rounded-xl flex items-center justify-center flex-shrink-0">' + (s.id === 'soft-canva' ? '<img src="/assets/images/canva.png" alt="Canva logo" width="44" height="44" class="vexora-product-logo" style="width:44px;height:44px;object-fit:contain;border-radius:9px" decoding="async">' : '<i class="' + icon(s.name) + ' text-brand-400 text-xl" aria-hidden="true"></i>') + '</div>' +
             '<div class="min-w-0"><h3 class="text-white font-bold text-base leading-snug">' + V.esc(s.name) + '</h3><span class="text-gray-500 text-xs">' + V.esc(LABELS[s.category] || s.category) + '</span></div>' +
           '</div>' +
           '<p class="text-gray-400 text-sm leading-relaxed mb-4">' + V.esc(s.description) + '</p>' +
