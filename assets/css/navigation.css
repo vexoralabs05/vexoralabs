@@ -58,7 +58,7 @@ body > .site-header {
 .site-header .mobile-nav-group-toggle,.site-header .mobile-nav-link { font-family:Arial,sans-serif; }
 @media(max-width:480px){
  .site-header-inner{padding:0 .85rem;gap:.5rem}
- .site-brand-copy small{display:none}
+ 
  .site-brand-copy strong{font-size:1rem}
 }
 html::-webkit-scrollbar { width:10px; height:10px; }
