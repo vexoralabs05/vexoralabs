@@ -26,7 +26,7 @@
     tbody.innerHTML = D.softwares.map(function (s) {
       var brand = s.category === 'windows' ? 'fa-brands' : 'fa-solid';
       return '<tr class="hover:bg-white/[0.02]">' +
-        '<td class="py-4 px-4 font-bold text-white"><span class="flex items-center gap-2 min-w-[14rem]"><i class="' + brand + ' ' + ICONS[s.category] + '" aria-hidden="true"></i>' + V.esc(s.name) + '</span></td>' +
+        '<td class="py-4 px-4 font-bold text-white"><span class="flex items-center gap-2 min-w-[14rem]">' + (s.id === 'soft-canva' ? '<img src="/assets/images/canva.png" alt="Canva logo" width="28" height="28" style="width:28px;height:28px;object-fit:contain;border-radius:5px;flex-shrink:0" decoding="async">' : '<i class="' + brand + ' ' + ICONS[s.category] + '" aria-hidden="true"></i>') + '' + V.esc(s.name) + '</span></td>' +
         '<td class="py-4 px-4 text-xs text-gray-400 whitespace-nowrap">' + V.esc(LABELS[s.category]) + '</td>' +
         '<td class="py-4 px-4 font-bold text-white font-mono whitespace-nowrap">' + V.money(s.price) + ' LKR</td>' +
         '<td class="py-4 px-4 text-xs text-gray-300">' + V.esc((s.features || []).slice(-1)[0] || '') + '</td>' +
@@ -53,7 +53,7 @@
   if (softBox) {
     softBox.innerHTML = D.softwares.filter(function (s) { return s.inStock !== false; }).map(function (s) {
       return '<label class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-[#272738] bg-[#101017] hover:border-gray-500 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-500/10 cursor-pointer transition-all">' +
-        '<span class="flex items-center gap-3 min-w-0"><input type="checkbox" value="' + s.price + '" data-name="' + V.esc(s.name) + '" class="calc-soft-check rounded"><span class="text-xs font-bold text-white">' + V.esc(s.name) + '</span></span>' +
+        '<span class="flex items-center gap-3 min-w-0"><input type="checkbox" value="' + s.price + '" data-name="' + V.esc(s.name) + '" class="calc-soft-check rounded">' + (s.id === 'soft-canva' ? '<img src="/assets/images/canva.png" alt="Canva logo" width="28" height="28" style="width:28px;height:28px;object-fit:contain;border-radius:5px;flex-shrink:0" decoding="async">' : '') + '<span class="text-xs font-bold text-white">' + V.esc(s.name) + '</span></span>' +
         '<span class="text-xs font-mono font-bold text-gray-300 whitespace-nowrap">' + V.money(s.price) + ' LKR</span></label>';
     }).join('');
   }
