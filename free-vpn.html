@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="dark scroll-smooth">
 <head>
+    <link rel="preload" href="/assets/images/vex.jpg" as="image" fetchpriority="high">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <meta name="theme-color" content="#09090b">
@@ -160,7 +161,7 @@ function handleLogoFallback(imgEl, slot) {
   }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="assets/css/navigation.css?v=nav616">
+<link rel="stylesheet" href="assets/css/navigation.css?v=home617">
 <style>.campaign-shortcuts{display:flex;justify-content:center;gap:10px 22px;flex-wrap:wrap;font:600 13px/1.6 Inter,sans-serif;color:#ddd;padding:13px}#packages,#faq,#how{scroll-margin-top:84px}</style>
 </head>
 <body class="antialiased selection:bg-red-500/30 selection:text-white">
@@ -177,7 +178,7 @@ function handleLogoFallback(imgEl, slot) {
 <header class="site-header sticky top-0 z-50">
       <div class="site-header-inner">
         <a href="/" class="site-brand" aria-label="Vexora Labs home">
-          <img src="assets/images/vex.jpg" alt="Vexora Labs" width="43" height="43">
+          <img src="assets/images/vex.jpg" alt="Vexora Labs" width="43" height="43" fetchpriority="high" decoding="sync">
           <span class="site-brand-copy"><strong>Vexora Labs</strong><small>Technology • Digital • Commerce</small></span>
         </a>
         <nav class="desktop-nav" aria-label="Main navigation">

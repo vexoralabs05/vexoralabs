@@ -2,6 +2,7 @@
 <html lang="en" class="dark scroll-smooth">
 
 <head>
+    <link rel="preload" href="/assets/images/vex.jpg" as="image" fetchpriority="high">
     <link rel="stylesheet" href="assets/css/christmas-effects.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -47,7 +48,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
     <link rel="stylesheet" href="assets/css/style.css?v=audit614">
-<link rel="stylesheet" href="assets/css/navigation.css?v=nav616">
+<link rel="stylesheet" href="assets/css/navigation.css?v=home617">
     <meta name="theme-color" content="#09090b">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Vexora Labs">
@@ -86,7 +87,7 @@
 <header class="site-header sticky top-0 z-50">
       <div class="site-header-inner">
         <a href="/" class="site-brand" aria-label="Vexora Labs home">
-          <img src="assets/images/vex.jpg" alt="Vexora Labs" width="43" height="43">
+          <img src="assets/images/vex.jpg" alt="Vexora Labs" width="43" height="43" fetchpriority="high" decoding="sync">
           <span class="site-brand-copy"><strong>Vexora Labs</strong><small>Technology • Digital • Commerce</small></span>
         </a>
         <nav class="desktop-nav" aria-label="Main navigation">

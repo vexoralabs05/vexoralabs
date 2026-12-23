@@ -64,3 +64,27 @@ body > .site-header {
 html::-webkit-scrollbar { width:10px; height:10px; }
 html::-webkit-scrollbar-thumb { background:#454553; border-radius:8px; }
 html::-webkit-scrollbar-track { background:#09090b; }
+
+/* One opaque header above the seasonal canvas on every route. */
+body > #vx-snow-canvas { z-index: 40; }
+body > .site-header {
+  isolation: isolate;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid #1e1e23;
+  view-transition-name: site-navigation;
+}
+.site-header .site-brand img { background:#0b0b10; }
+.site-header .mobile-nav-toggle { align-items:center; justify-content:center; }
+.site-header .mobile-nav-toggle i { width:18px; height:18px; line-height:18px; }
+.site-header .nav-trigger i { flex:0 0 11px; height:10px; line-height:10px; }
+.site-header .header-whatsapp i { flex:0 0 13px; height:13px; line-height:13px; }
+.site-header .nav-dropdown-menu small { color:#aaaab7; }
+.site-header .header-whatsapp:hover,.site-header .mobile-whatsapp:hover { background:#126b34; }
+@media (prefers-reduced-motion:no-preference) {
+  @view-transition { navigation:auto; }
+  ::view-transition-group(site-navigation) { animation:none; z-index:2; }
+  ::view-transition-old(site-navigation) { display:none; }
+  ::view-transition-new(site-navigation) { animation:none; mix-blend-mode:normal; }
+  ::view-transition-group(root) { animation-duration:100ms; }
+}
