@@ -1,0 +1,43 @@
+/* Vexora fluid desktop layout. Keep phone layouts and all interactions unchanged. */
+@media(max-width:1100px){
+ .site-header .site-brand img{width:40px!important;height:40px!important;min-width:40px;flex:0 0 40px}
+}
+@media(min-width:1101px){
+ :root{--vx-desktop-width:min(96vw,2880px);--vx-desktop-gutter:clamp(20px,2.1vw,48px)}
+ body>.site-header{max-width:var(--vx-desktop-width);width:calc(100% - 24px)}
+ .site-header .site-header-inner{max-width:none}
+ .about-shell,.contact-wrap,.usage-main,.ft-container{width:var(--vx-desktop-width);max-width:calc(100% - 40px)}
+ .cl-wrap{width:100%;max-width:var(--vx-desktop-width);padding-inline:var(--vx-desktop-gutter)}
+ main.tool-workspace{width:min(92vw,1600px)}
+ body:has(.status-gradient) :is(div,section).max-w-5xl{width:100%;max-width:var(--vx-desktop-width)}
+ body:has(.tree-card) .wrap{width:min(94vw,1800px)}
+}
+@media(min-width:1366px){
+ /* The layout containers are distinct from the prose/dialog width utilities. */
+ main.max-w-6xl,main.max-w-7xl,
+ main :is(.max-w-6xl,.max-w-7xl),
+ body>section:is(.max-w-6xl,.max-w-7xl),
+ body>section :is(.max-w-6xl,.max-w-7xl),
+ body>div.max-w-7xl,body>header :is(.max-w-6xl,.max-w-7xl),
+ footer :is(.max-w-6xl,.max-w-7xl),
+ footer[class*="lg:max-w-7xl"]{max-width:var(--vx-desktop-width)!important}
+ footer[class*="lg:max-w-7xl"]{width:var(--vx-desktop-width);margin-inline:auto}
+ /* Catalogue and feature grids can use more width without shrinking text. */
+ .vx-hero-pillars,.vx-stats-grid,.ft-search-wrapper{max-width:min(100%,1220px)}
+ .vx-hero-pillars{width:min(100%,1220px)}
+ .vx-stats-grid{width:min(100%,880px)}
+}
+@media(min-width:1600px){
+ html:has(body>.site-header){font-size:clamp(100%,.90vw,120%)}
+ .site-header .site-nav-link{font-size:clamp(13px,.8vw,17px)}
+ .site-header .header-whatsapp{font-size:clamp(12px,.72vw,15px)}
+ .ft-tool-card p,.tool-card p,.cl-intro{font-size:clamp(15px,.85vw,18px)}
+ .cl-hero-art .garment-art{max-width:clamp(440px,28vw,660px)}
+}
+@media(min-width:2200px){
+ #vpn-grid,#softwareGrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .cl-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:2800px){
+ #vpn-grid,#softwareGrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
