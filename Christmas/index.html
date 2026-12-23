@@ -119,8 +119,9 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opac
 
 </style>
 <link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=motion-20261224">
+<link rel="stylesheet" href="/assets/css/whatsapp-fab.css?v=20261224">
 </head>
-<body data-bg="aurora">
+<body class="vx-has-floating-wa" data-bg="aurora">
 <div class="scene" id="scene"></div><div class="veil"></div>
 <header class="top">
 <a class="brand" href="/Christmas/"><span class="brand-mark">✦</span><span>VEXORA<small>CHRISTMAS WISH TREE</small></span></a>
@@ -610,4 +611,5 @@ if(slug){$('homePage').classList.add('hidden');$('treePage').classList.remove('h
 addEventListener('beforeunload',()=>{if(channel)db.removeChannel(channel);if(animationFrame)cancelAnimationFrame(animationFrame);clearInterval(showWish.timer)});
 </script>
 <script src="/assets/js/card-motion.js?v=20261224" defer></script>
+<a class="vx-floating-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" aria-label="Chat with Vexora Labs on WhatsApp" title="WhatsApp support"><img src="/assets/images/footer-whatsapp.webp" width="39" height="39" alt="" decoding="async"></a>
 </body></html>
