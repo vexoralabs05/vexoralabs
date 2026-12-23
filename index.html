@@ -262,6 +262,35 @@
   <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=20261224">
+
+<style id="vx-mobile-dock-style">
+#vx-mobile-dock{display:none}
+#vx-mobile-search{border:1px solid rgba(255,255,255,.15);border-radius:20px;color:#fff;background:linear-gradient(160deg,#25202bfa,#101014fa);width:min(470px,calc(100% - 24px));max-height:80dvh;overflow:auto;padding:20px;margin:auto;box-shadow:0 22px 70px #0009}
+#vx-mobile-search::backdrop{background:#060609b8;backdrop-filter:blur(5px)}
+#vx-mobile-search h2{font-size:19px;font-weight:850;line-height:1.3;color:#fff}
+#vx-mobile-search .vx-search-caption{font-size:12px;color:#bbb8c2;margin:4px 0 14px}
+#vx-mobile-search label{font-size:12px;color:#e7e4e9;font-weight:700;display:block;margin-bottom:6px}
+#vx-mobile-search input{width:100%;background:#0c0c11;border:1px solid #55464e;color:white;border-radius:11px;padding:13px;font-size:16px;outline:none}
+#vx-mobile-search input:focus{border-color:#f87171;box-shadow:0 0 0 2px #ef444433}
+#vx-search-results{display:grid;gap:6px;margin-top:14px}
+#vx-search-results a{display:flex;flex-direction:column;gap:4px;text-decoration:none;padding:12px;border:1px solid #3a333c;border-radius:10px;background:#18171d;color:#fff;min-height:48px}
+#vx-search-results a:hover,#vx-search-results a:focus-visible{border-color:#f87171;outline:none;background:#22181c}
+#vx-search-results strong{font-size:13px;font-weight:750;line-height:1.3}#vx-search-results small{color:#bcb6bf;font-size:11px;line-height:1.4}
+#vx-search-count{font-size:12px;color:#bbb8c2;margin-top:12px}
+#vx-close-search{display:grid;place-items:center;flex-shrink:0;background:#302932;border:1px solid #56494f;width:42px;height:42px;border-radius:11px;color:white;font-size:22px;cursor:pointer}
+@media(max-width:767px){
+ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+ #vx-mobile-dock{position:fixed;z-index:110;left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;max-width:520px;margin-inline:auto;padding:8px;border-radius:20px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(150deg,rgba(28,26,34,.92),rgba(10,10,14,.88));-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%);box-shadow:0 14px 40px #0009,0 0 22px #ef44441f,inset 0 1px 0 #ffffff14}
+ #vx-mobile-dock a,#vx-mobile-dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:57px;min-width:0;border:1px solid transparent;background:transparent;border-radius:13px;padding:6px 2px;text-decoration:none;color:#dedce4;font:700 10px/1.25 Inter,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background .2s,color .2s,border-color .2s,transform .18s}
+ #vx-mobile-dock svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+ #vx-mobile-dock [aria-current=page]{color:#ff9a9d;background:#ef444419;border-color:#ef44443b}
+ #vx-mobile-dock .vx-dock-whatsapp{color:#64e3a1}
+ #vx-mobile-dock a:active,#vx-mobile-dock button:active{transform:scale(.96);background:#ffffff0f}
+ #vx-mobile-dock a:focus-visible,#vx-mobile-dock button:focus-visible{outline:2px solid #f87171;outline-offset:2px}
+ #back-to-top,.back-to-top{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+}
+@media(prefers-reduced-motion:reduce){#vx-mobile-dock a,#vx-mobile-dock button{transition:none!important;transform:none!important}}
+</style>
 </head>
 <body class="antialiased min-h-screen flex flex-col">
     <a href="#main" class="skip-link">Skip to content</a>
@@ -567,5 +596,8 @@
     <script src="assets/js/data.js"></script>
     <script src="assets/js/main.js?v=clothing-20261224"></script>
     <script src="assets/js/christmas-effects.js?v=20261224" defer></script>
+<nav id="vx-mobile-dock" aria-label="Mobile quick navigation"><a href="/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.4 12 3l9 8.4V21h-6v-7H9v7H3z"/></svg><span>Home</span></a><button type="button" id="vx-open-search" aria-haspopup="dialog" aria-controls="vx-mobile-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Search</span></button><a href="/pricing#bundle-calculator" aria-label="Cart · Bundle calculator"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h2.3l2.3 11.5h11.6l2.1-8H6"/><circle cx="9" cy="20" r="1.1"/><circle cx="18" cy="20" r="1.1"/></svg><span>Cart</span></a><a class="vx-dock-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.8 7.4L3 20.5l1.5-4.6A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8.5 7.8c-.7.6-.7 1.7.2 3.1 1.3 2 2.9 3.5 4.8 4.1 1.2.4 2.1-.2 2.5-.9l-2.2-.9-.8.8c-1.5-.7-2.6-1.8-3.3-3.3l.8-.8-.8-2.1z"/></svg><span>WhatsApp</span></a></nav>
+<dialog id="vx-mobile-search" aria-labelledby="vx-search-title"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><h2 id="vx-search-title">Search Vexora</h2><p class="vx-search-caption">Find pages, VPN configurations and digital products.</p></div><button type="button" id="vx-close-search" aria-label="Close search">×</button></div><label for="vx-search-input">Search</label><input id="vx-search-input" type="search" placeholder="Try Canva, Dialog or Clothing" autocomplete="off"><p id="vx-search-count" role="status" aria-live="polite"></p><div id="vx-search-results"></div></dialog>
+<script>(function(){'use strict';const dialog=document.getElementById('vx-mobile-search'),open=document.getElementById('vx-open-search'),close=document.getElementById('vx-close-search'),input=document.getElementById('vx-search-input'),results=document.getElementById('vx-search-results'),count=document.getElementById('vx-search-count');if(!dialog||!open||!input)return;const pages=[['Home','Vexora Labs homepage','/'],['VPN Config','VPN, V2Ray, data packages','/vpn'],['Pricing / Cart','Bundle calculator and rate sheet','/pricing#bundle-calculator'],['Free VPN','Free V2Ray files','/free-vpn'],['Software Store','Digital products and software','/software'],['Clothing','Fashion collection · coming soon','/clothing'],['Usage','Check your VPN data usage','/usage'],['Setup Guide','VPN setup and installation','/setup-guide'],['Free Tools','Password generator, word counter, text tools','/free-tools'],['Web Development','Websites and digital services','/web-development'],['IPTV','Streaming and entertainment','/iptv'],['Status','Network service status','/status'],['About','About Vexora Labs','/about'],['Contact','Support and WhatsApp','/contact'],['Christmas Tree','Share Christmas wishes','/Christmas/']];function entries(){const d=window.VEXORA_DATA||{};return pages.concat((d.vpnConfigs||[]).map(c=>[String(c.name),String(c.network)+' VPN configurations','/vpn?carrier='+encodeURIComponent(c.network)]),(d.softwares||[]).map(s=>[String(s.name),'Software Store · '+(s.inStock===false?'Out of stock':'View product'),'/software?category='+encodeURIComponent(s.category)]));}function render(){const query=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);const all=entries();const matches=query.length?all.filter(row=>query.every(t=>(row[0]+' '+row[1]).toLowerCase().includes(t))):pages.slice(0,8);results.replaceChildren();matches.slice(0,25).forEach(row=>{const a=document.createElement('a'),title=document.createElement('strong'),desc=document.createElement('small');a.href=row[2];title.textContent=row[0];desc.textContent=row[1];a.append(title,desc);results.append(a);});count.textContent=query.length?(matches.length?matches.length+' result'+(matches.length===1?'':'s'):'No results. Try another keyword.'):'Popular destinations';}function dismiss(){if(typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open');open.focus();}open.addEventListener('click',()=>{input.value='';render();if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');input.focus();});close.addEventListener('click',dismiss);dialog.addEventListener('close',()=>open.focus());dialog.addEventListener('click',e=>{if(e.target===dialog)dismiss();});input.addEventListener('input',render);const media=window.matchMedia&&window.matchMedia('(max-width: 767px)');if(media&&media.addEventListener)media.addEventListener('change',e=>{if(!e.matches&&dialog.open)dismiss();});})();</script>
 </body>
 </html>
