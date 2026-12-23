@@ -84,3 +84,18 @@ footer.vx-cinematic-footer .vx-footer-social-link{display:inline-flex;align-item
 footer.vx-cinematic-footer .vx-footer-social-link:hover{border-color:#ef444463;background:#25171e}
 footer.vx-cinematic-footer .vx-footer-social-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;width:100%;padding:14px 8px 0;box-sizing:border-box}
 @media(prefers-reduced-motion:reduce){footer.vx-cinematic-footer .vx-footer-social-logo{transition:none!important;transform:none!important}}
+
+/* A visible, progressive-enhancement card entrance; content never depends on observer or opacity. */
+html.js .stagger-cards > *{opacity:1!important}
+html.js .stagger-cards:not(.revealed)>*{transform:none}
+html.js :is(.vx-card,.cl-product,.glass-card,.about-glass,.contact-way,.contact-info-block,.tool-card,.status-stat)[data-aos]{opacity:1!important}
+@supports selector(:has(*)){
+  html.js [data-aos]:has(:is(.vx-card,.cl-product,.glass-card,.about-glass,.contact-way,.contact-info-block,.tool-card,.status-stat)){opacity:1!important;transform:none}
+}
+@supports (translate:0 10px){
+  @keyframes vxVisibleCardLift{from{translate:0 11px}to{translate:0 0}}
+  @media(prefers-reduced-motion:no-preference){
+    .vx-visible-card-lift{animation:vxVisibleCardLift 340ms cubic-bezier(.18,.72,.28,1) var(--vx-card-delay,0ms) both}
+  }
+}
+@media(prefers-reduced-motion:reduce){.vx-visible-card-lift{animation:none!important;translate:none!important}}

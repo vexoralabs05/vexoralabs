@@ -118,7 +118,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opac
 @media(max-width:720px){.extras-grid{grid-template-columns:1fr}.music-dock{right:10px;bottom:10px}.auth-status{max-width:90px}}
 
 </style>
-<link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=social-20261224">
+<link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=motion-20261224">
 </head>
 <body data-bg="aurora">
 <div class="scene" id="scene"></div><div class="veil"></div>
@@ -609,4 +609,5 @@ try{init3D()}catch(error){console.error('3D rendering unavailable',error);toast(
 if(slug){$('homePage').classList.add('hidden');$('treePage').classList.remove('hidden');$('ownerBtn').classList.remove('hidden');document.querySelector('.nav').classList.add('hidden');loadTree(1,null).then(loadWishReceipt)}
 addEventListener('beforeunload',()=>{if(channel)db.removeChannel(channel);if(animationFrame)cancelAnimationFrame(animationFrame);clearInterval(showWish.timer)});
 </script>
+<script src="/assets/js/card-motion.js?v=20261224" defer></script>
 </body></html>

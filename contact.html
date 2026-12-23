@@ -51,7 +51,7 @@ html,body{overflow-x:clip;max-width:100%}:root{color-scheme:dark}.contact-main-v
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Contact Vexora Labs | Customer Support & WhatsApp","description":"Get in touch with Vexora Labs. Direct WhatsApp line (+94 72 739 7294), bank payment details, and instant setup support.","url":"https://vexoralabs.com.lk/contact","isPartOf":{"@type":"WebSite","name":"VEXORA LABS","url":"https://vexoralabs.com.lk/"}}</script>
   <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=social-20261224">
+<link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=motion-20261224">
 <link rel="stylesheet" href="/assets/css/mobile-nav.css?v=compact-20261224">
 </head>
 <body class="antialiased min-h-screen flex flex-col bg-grid">
@@ -287,5 +287,6 @@ html,body{overflow-x:clip;max-width:100%}:root{color-scheme:dark}.contact-main-v
     <script src="/assets/js/christmas-effects.js?v=20261224" defer></script>
 <script>function handleContactSubmit(event){event.preventDefault();var form=event.currentTarget;if(!form.reportValidity())return;var get=function(id){return(document.getElementById(id).value||'').trim()};var device=form.querySelector('input[name="device_platform"]:checked');var message=['Hello Vexora Labs! I would like some assistance.','Name: '+get('contact-name'),'Network: '+get('contact-carrier'),'Interest: '+get('contact-interest'),'Device: '+(device?device.value:'Not specified')];var notes=get('contact-notes');if(notes)message.push('Message: '+notes);var url='https://wa.me/94727397294?text='+encodeURIComponent(message.join('\n'));window.location.assign(url);}</script>
 <script src="/assets/js/mobile-nav.js?v=compact-20261224" defer></script>
+<script src="/assets/js/card-motion.js?v=20261224" defer></script>
 </body>
 </html>
