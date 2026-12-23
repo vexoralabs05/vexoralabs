@@ -268,7 +268,7 @@
     });
 
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 960) {
+      if (window.innerWidth > 1100) {
         setOpen(false);
       }
     });
