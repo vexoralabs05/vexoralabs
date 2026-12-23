@@ -1,0 +1,24 @@
+/* Self-hosted custom wordmark, matched to supplied angular brand reference. */
+@font-face{font-family:"Vexora Angular Wordmark";src:url("/assets/fonts/vexora-wordmark.ttf") format("truetype");font-display:swap;font-style:normal;font-weight:400}
+.vx-brand-lockup{display:inline-flex!important;flex-direction:column;justify-content:center;gap:3px;min-width:0;max-width:100%;line-height:1.12;vertical-align:middle}
+.vx-wordmark{font-family:"Vexora Angular Wordmark","Arial Black",sans-serif!important;font-weight:400!important;font-style:normal!important;font-synthesis:none;display:block!important;text-transform:uppercase;letter-spacing:0!important;color:white!important;font-size:25px!important;line-height:1.05!important;white-space:nowrap}
+.vx-brand-slogan{display:block!important;font-family:Inter,Arial,sans-serif!important;font-weight:800!important;font-size:8px!important;line-height:1.3!important;letter-spacing:.025em!important;color:#f87171!important;text-transform:uppercase;white-space:normal!important;max-width:230px}
+header .site-brand-copy{gap:3px}
+header .vx-wordmark{font-size:22px!important;line-height:1.08!important}
+header .vx-brand-slogan{font-size:7.5px!important;max-width:205px;color:#f87171!important}
+header .site-brand img{flex-shrink:0}
+footer .vx-wordmark{font-size:24px!important}
+footer .vx-brand-slogan{font-size:8px!important}
+footer .vx-footer-brand-row{width:100%;display:flex;justify-content:center;padding:12px 14px;box-sizing:border-box;text-align:center}
+footer .vx-footer-brand-row .vx-brand-lockup{align-items:center}
+/* Show actual logos, no extra circular tile, border, or frame. */
+footer.vx-cinematic-footer a.vx-footer-logo-only{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:50%!important;
+}
+footer.vx-cinematic-footer a.vx-footer-logo-only:hover{transform:none!important;background:transparent!important;box-shadow:none!important}
+footer.vx-cinematic-footer img.vx-footer-social-logo{width:36px!important;height:36px!important;max-width:none!important;object-fit:contain!important;border-radius:50%;border:none!important;filter:none!important;box-shadow:none!important}
+footer.vx-cinematic-footer img.vx-footer-social-logo[src*="footer-tiktok"]{width:40px!important;height:40px!important}
+@media(max-width:1250px){header .vx-wordmark{font-size:21px!important}header .vx-brand-slogan{max-width:190px}}
+@media(max-width:480px){header .vx-wordmark{font-size:17.5px!important;line-height:1.08!important}header .vx-brand-slogan{font-size:7px!important;line-height:1.2!important;max-width:140px}header .site-brand-copy{gap:2px}footer .vx-wordmark{font-size:22px!important}}
+@media(max-width:350px){header .vx-wordmark{font-size:16px!important}header .vx-brand-slogan{font-size:6.5px!important;max-width:130px}}
+@media(prefers-reduced-motion:reduce){footer.vx-cinematic-footer img.vx-footer-social-logo{transition:none!important;transform:none!important}}

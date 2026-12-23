@@ -174,6 +174,8 @@ function handleLogoFallback(imgEl, slot) {
 <link rel="stylesheet" href="/assets/css/mobile-nav.css?v=compact-20261224">
 <link rel="stylesheet" href="/assets/css/whatsapp-fab.css?v=20261224">
 <link rel="stylesheet" href="/assets/css/site-particles.css?v=20261224">
+<link rel="preload" href="/assets/fonts/vexora-wordmark.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/css/brand-lockup.css?v=20261224">
 </head>
 <body class="vx-has-floating-wa antialiased selection:bg-red-500/30 selection:text-white">
 
@@ -190,7 +192,7 @@ function handleLogoFallback(imgEl, slot) {
       <div class="site-header-inner">
         <a href="/" class="site-brand" aria-label="Vexora Labs home">
           <img src="assets/images/vex.jpg" alt="Vexora Labs" width="43" height="43" fetchpriority="high" decoding="sync">
-          <span class="site-brand-copy"><strong>Vexora Labs</strong><small>Technology • Digital • Commerce</small></span>
+          <span class="site-brand-copy"><strong class="vx-wordmark">Vexora Labs</strong><small class="vx-brand-slogan">Creation where imagination meets innovation</small></span>
         </a>
         <nav class="desktop-nav" aria-label="Main navigation">
           <a class="site-nav-link" href="/" data-nav-page="/">Home</a>
@@ -470,7 +472,7 @@ function handleLogoFallback(imgEl, slot) {
   <!-- SIMPLE FOOTER -->
   <footer class="vx-cinematic-footer border-t border-white/[0.08] py-7 text-xs text-zinc-500">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-      <div class="font-black tracking-[0.12em] text-white">VEXORA LABS</div>
+      <span class="vx-brand-lockup"><span class="vx-wordmark">Vexora Labs</span><small class="vx-brand-slogan">Creation where imagination meets innovation</small></span>
       <div class="flex flex-wrap justify-center items-center gap-4">
         <a id="footer-main-site" href="https://vexoralabs.com.lk/" target="_blank" rel="noopener" class="hover:text-white transition">vexoralabs.com.lk</a>
         <a id="footer-wa-link" href="https://wa.me/94727397294" target="_blank" rel="noopener" class="hover:text-white transition">+94 72 739 7294</a>
@@ -479,7 +481,7 @@ function handleLogoFallback(imgEl, slot) {
       </div>
       <div class="select-none cursor-default touch-manipulation py-1">© 2026 VEXORA LABS. All rights reserved.</div>
     </div>
-  <nav class="vx-footer-social-row" aria-label="Official social channels"><a class="vx-footer-social-link" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><img class="vx-footer-social-logo" src="/assets/images/footer-whatsapp.webp" alt="" width="26" height="26" loading="lazy" decoding="async"></a><a class="vx-footer-social-link" href="https://www.tiktok.com/@vexora_lab" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><img class="vx-footer-social-logo" src="/assets/images/footer-tiktok.webp" alt="" width="26" height="26" loading="lazy" decoding="async"></a><a class="vx-footer-social-link" href="https://www.facebook.com/share/1K8uKt8cj8/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><img class="vx-footer-social-logo" src="/assets/images/footer-facebook.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></a><a class="vx-footer-social-link" href="https://instagram.com/vexora_labss" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><img class="vx-footer-social-logo" src="/assets/images/footer-instagram.webp" alt="" width="26" height="26" loading="lazy" decoding="async"></a></nav>
+  <nav class="vx-footer-social-row" aria-label="Official social channels"><a class="vx-footer-logo-only vx-footer-social-link" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><img class="vx-footer-social-logo" src="/assets/images/footer-whatsapp.webp" alt="" width="26" height="26" loading="lazy" decoding="async"></a><a class="vx-footer-logo-only vx-footer-social-link" href="https://www.tiktok.com/@vexora_lab" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><img class="vx-footer-social-logo" src="/assets/images/footer-tiktok.webp" alt="" width="26" height="26" loading="lazy" decoding="async"></a><a class="vx-footer-logo-only vx-footer-social-link" href="https://www.facebook.com/share/1K8uKt8cj8/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><img class="vx-footer-social-logo" src="/assets/images/footer-facebook.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></a><a class="vx-footer-logo-only vx-footer-social-link" href="https://instagram.com/vexora_labss" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><img class="vx-footer-social-logo" src="/assets/images/footer-instagram.webp" alt="" width="26" height="26" loading="lazy" decoding="async"></a></nav>
 </footer>
 </div>
 
