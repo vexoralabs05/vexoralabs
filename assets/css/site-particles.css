@@ -1,0 +1,8 @@
+/* Shared floating red background particles — decorative only. */
+#vx-site-particles{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none!important;user-select:none;contain:layout paint style}
+#vx-site-particles .vx-site-particle{position:absolute;display:block;left:var(--vx-x);bottom:-12px;width:var(--vx-size);height:var(--vx-size);border-radius:50%;background:rgba(248,113,113,.7);box-shadow:0 0 7px rgba(239,68,68,.55);opacity:0;animation:vxParticleRise var(--vx-duration) linear var(--vx-delay) infinite;pointer-events:none}
+@keyframes vxParticleRise{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.7}78%{opacity:.5}100%{transform:translate3d(var(--vx-drift),calc(-100vh - 24px),0);opacity:0}}
+#vx-site-particles.vx-particles-paused .vx-site-particle{animation-play-state:paused}
+body:has(dialog[open]) #vx-site-particles,body.modal-open #vx-site-particles,body:has(#qr-modal:not(.hidden)) #vx-site-particles,body:has(.modal-wrap:not(.hidden)) #vx-site-particles{visibility:hidden}
+@media(max-width:640px){#vx-site-particles .vx-site-particle{box-shadow:0 0 5px rgba(239,68,68,.5)}}
+@media(prefers-reduced-motion:reduce){#vx-site-particles{display:none!important}#vx-site-particles .vx-site-particle{animation:none!important}}
