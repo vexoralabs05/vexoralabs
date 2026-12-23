@@ -13,7 +13,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/style.css?v=audit614">
-    <link rel="stylesheet" href="assets/css/navigation.css?v=home617">
+    <link rel="stylesheet" href="assets/css/navigation.css?v=ui-refresh">
     <meta name="theme-color" content="#09090b">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Vexora Labs">
@@ -230,7 +230,20 @@
           grid-template-columns: 1fr !important;
         }
       }
-    </style>
+    /* PXN-inspired motion, expressed in Vexora's palette */
+    .vx-ribbons { overflow: hidden; padding: 3rem 0; }
+    .vx-ribbon { width: 110%; margin-left: -5%; overflow: hidden; border-block: 1px solid rgba(248,113,113,.25); background: #211419; transform: rotate(-2deg); }
+    .vx-ribbon + .vx-ribbon { margin-top: 1rem; background: #20172a; transform: rotate(2deg); }
+    .vx-ribbon-track { display: flex; width: max-content; white-space: nowrap; color: #f4c8ce; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .vx-ribbon-track span { display: block; padding: .85rem 1.5rem; }
+    @media (hover: hover) and (min-width: 1024px) { .vx-business-grid { display: flex; gap: 1rem; } .vx-business-grid .vx-division-card { flex: 1 1 0; transition: flex .55s cubic-bezier(.22,1,.36,1), border-color .3s, box-shadow .3s; } .vx-business-grid .vx-division-card:hover, .vx-business-grid .vx-division-card:focus-within { flex: 1.45 1 0; border-color: rgba(248,113,113,.45); box-shadow: 0 16px 42px rgba(0,0,0,.25); } }
+    @keyframes vxEntrance { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes vxGradient { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    @keyframes vxMarquee { to { transform: translateX(-50%); } }
+    @keyframes vxReveal { from { opacity: .35; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: no-preference) { .vx-hero-inner > * { animation: vxEntrance .8s both; } .vx-hero-inner > *:nth-child(2) { animation-delay: .1s; } .vx-hero-inner > *:nth-child(3) { animation-delay: .2s; } .vx-hero-inner > *:nth-child(4) { animation-delay: .3s; } .text-gradient-hero { background-size: 200% 200%; animation: vxGradient 7s ease infinite; } .vx-ribbon-track { animation: vxMarquee 24s linear infinite; } .vx-ribbon + .vx-ribbon .vx-ribbon-track { animation-direction: reverse; animation-duration: 28s; } }
+  @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .vx-division-card { animation: vxReveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; } } }
+  </style>
 
     <!-- Search engine and social sharing metadata -->
     <link rel="canonical" href="https://vexoralabs.com.lk">
@@ -353,6 +366,7 @@
       </div>
     </section>
 
+    <div class="vx-ribbons" aria-hidden="true"><div class="vx-ribbon"><div class="vx-ribbon-track"><span>VEXORA LABS • VPN • DIGITAL • CLOTHING • WEB • VEXORA LABS • VPN • DIGITAL • CLOTHING • WEB • </span><span>VEXORA LABS • VPN • DIGITAL • CLOTHING • WEB • VEXORA LABS • VPN • DIGITAL • CLOTHING • WEB • </span></div></div><div class="vx-ribbon"><div class="vx-ribbon-track"><span>TECHNOLOGY • DIGITAL • COMMERCE • TECHNOLOGY • DIGITAL • COMMERCE • TECHNOLOGY • DIGITAL • COMMERCE • </span><span>TECHNOLOGY • DIGITAL • COMMERCE • TECHNOLOGY • DIGITAL • COMMERCE • TECHNOLOGY • DIGITAL • COMMERCE • </span></div></div></div>
     <!-- BUSINESS DIVISIONS -->
     <section id="business-divisions" class="vx-section py-20 lg:py-28 section-glow-top">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

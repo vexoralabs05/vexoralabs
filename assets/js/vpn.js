@@ -17,6 +17,7 @@
   };
 
   var grid = V.$('#vpn-grid'), empty = V.$('#no-results'), modal = V.$('#vpn-order-modal');
+  if (modal) document.body.appendChild(modal);
   var lastFocus = null;
 
   function filtered() {
@@ -24,7 +25,10 @@
     return D.vpnConfigs.filter(function (c) {
       var okCarrier = state.carrier === 'all' || c.network === state.carrier;
       var okQuery = !q || [c.name, c.network, c.speed, c.ipType].join(' ').toLowerCase().indexOf(q) !== -1;
-      return okCarrier && okQuery;
+      var activeServer = document.querySelector('.server-tab[aria-pressed="true"]');
+      var server = activeServer ? activeServer.getAttribute('data-server') : 'all';
+      var sg = String(c.ipType || 'Sri Lankan IP').toLowerCase().indexOf('singapore') !== -1;
+      return okCarrier && okQuery && (server === 'all' || (server === 'singapore' ? sg : !sg));
     });
   }
 
@@ -40,6 +44,7 @@
       var sg = ipType.toLowerCase().indexOf('singapore') !== -1;
       return '<div class="vx-card group rounded-xl overflow-hidden">' +
         '<div class="p-5 flex flex-col h-full">' +
+        '<div class="w-14 h-14 rounded-full bg-white p-2 mb-4 flex items-center justify-center"><img src="assets/images/' + ({Dialog:'dialog-logo.png',SLT:'slt-new-logo.webp',Airtel:'airtel-logo.png',Mobitel:'mobitel-logo.png',Hutch:'hutch-logo.png'}[c.network] || 'vex.jpg') + '" alt="" class="w-full h-full object-contain"></div>' +
           '<div class="flex items-center justify-between mb-4 gap-2">' +
             '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold border ' + (CARRIER_STYLE[c.network] || 'bg-gray-500/10 text-gray-400 border-gray-500/20') + '"><i class="fa-solid fa-signal text-[10px]" aria-hidden="true"></i>' + V.esc(c.network) + '</span>' +
             '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-medium ' + (sg ? 'bg-brand-500/10 text-brand-400' : 'bg-emerald-500/10 text-emerald-400') + '"><i class="fa-solid ' + (sg ? 'fa-bolt' : 'fa-earth-asia') + ' text-[9px]" aria-hidden="true"></i>' + V.esc(sg ? 'Singapore Direct' : 'Sri Lankan IP') + '</span>' +
@@ -109,7 +114,7 @@
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
     var checked = V.$('input[name="vpn-plan"]:checked') || V.$('input[name="vpn-plan"]');
-    if (checked) { checked.checked = true; checked.focus(); }
+    if (checked) checked.checked = true; var first = focusables()[0]; if (first) first.focus();
   };
   window.closeVpnModal = function () {
     if (!modal || modal.classList.contains('hidden')) return;
@@ -152,6 +157,7 @@
       renderCards();
     });
   });
+  var serverTabs = V.$$('.server-tab'); serverTabs.forEach(function (btn) { btn.addEventListener('click', function () { serverTabs.forEach(function (b) { b.classList.remove.apply(b.classList, ACTIVE); b.classList.add.apply(b.classList, IDLE); b.setAttribute('aria-pressed', 'false'); }); btn.classList.remove.apply(btn.classList, IDLE); btn.classList.add.apply(btn.classList, ACTIVE); btn.setAttribute('aria-pressed', 'true'); renderCards(); }); });
   var search = V.$('#vpn-search'), t;
   if (search) search.addEventListener('input', function (e) { clearTimeout(t); t = setTimeout(function () { state.query = e.target.value; renderCards(); }, 200); });
   var backdrop = V.$('#modal-backdrop');
