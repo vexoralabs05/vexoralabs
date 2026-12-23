@@ -42,12 +42,13 @@
     grid.innerHTML = list.map(function (c) {
       var ipType = String(c.ipType || 'Sri Lankan IP');
       var sg = ipType.toLowerCase().indexOf('singapore') !== -1;
+      // Use the supplied gaming-router artwork consistently across every carrier card.
       var art = {};
       art.SLT = 'url(/assets/images/slt-banner.webp) center/cover';
-      art.Dialog = 'linear-gradient(135deg,#241006,#b97918 50%,#17101c)';
-      art.Airtel = 'linear-gradient(135deg,#19070b,#a81028 55%,#1b0b15)';
-      art.Mobitel = 'linear-gradient(135deg,#041a13,#087b49 55%,#061419)';
-      art.Hutch = 'linear-gradient(135deg,#271005,#e87716 55%,#171018)';
+      art.Dialog = 'url(/assets/images/slt-banner.webp) center/cover';
+      art.Airtel = 'url(/assets/images/slt-banner.webp) center/cover';
+      art.Mobitel = 'url(/assets/images/slt-banner.webp) center/cover';
+      art.Hutch = 'url(/assets/images/slt-banner.webp) center/cover';
       var logos = {Dialog:'dialog-logo.png',SLT:'slt-new-logo.webp',Airtel:'airtel-logo.png',
         Mobitel:'mobitel-logo.png',Hutch:'hutch-logo.png'};
         var logo = 'assets/images/' + (logos[c.network] || 'vex.jpg');
