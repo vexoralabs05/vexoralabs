@@ -1,0 +1,18 @@
+/* RU landing page uses the shared Vexora header with local navigation and language controls. */
+.ru-site-header .site-brand-copy{line-height:1.15}
+.ru-site-header .desktop-nav{gap:clamp(9px,1vw,20px)}
+.ru-site-header .site-nav-link{white-space:nowrap}
+.ru-site-header .ru-lang-toggle,.ru-site-header .ru-drawer-language{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#fff;background:#191922;border:1px solid #383541;border-radius:11px;padding:10px 12px;min-height:40px;font-weight:750;font-size:13px;cursor:pointer;white-space:nowrap}
+.ru-site-header .ru-lang-toggle i,.ru-site-header .ru-drawer-language i{color:#f87171}
+.ru-site-header .ru-usage-link{color:#fca5a5}
+.ru-site-header .ru-nav-more summary{list-style:none;cursor:pointer}
+.ru-site-header .ru-nav-more summary::-webkit-details-marker{display:none}
+.ru-site-header .ru-nav-more[open] .nav-dropdown-menu{display:block;left:auto;right:0;min-width:205px;width:max-content}
+.ru-site-header .ru-nav-more[open] summary i{transform:rotate(180deg)}
+.ru-site-header .ru-nav-more .nav-dropdown-menu a{padding:11px 14px;white-space:nowrap;font-size:13px;font-weight:650}
+.ru-site-header .ru-mobile-panel[hidden]{display:none!important}
+.ru-site-header .ru-drawer-language{width:100%;margin-top:8px;white-space:normal}
+.ru-site-header .mobile-whatsapp{color:white!important}
+@media(max-width:1450px){.ru-site-header .ru-header-whatsapp span{display:none}.ru-site-header .ru-header-whatsapp{min-height:40px;width:40px;padding:0}}
+@media(max-width:1100px){.ru-site-header .desktop-nav,.ru-site-header .ru-header-whatsapp{display:none!important}.ru-site-header .mobile-nav-panel{max-height:calc(100dvh - 110px)}}
+@media(max-width:480px){.ru-site-header .ru-lang-toggle{display:none!important}.ru-site-header .site-brand-copy .vx-brand-slogan{display:block!important}.ru-site-header .site-nav-link{white-space:normal}}
