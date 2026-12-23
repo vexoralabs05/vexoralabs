@@ -670,7 +670,27 @@ footer {
     font-size: 17px;
   }
 }
+
+/* Access code input always permits native selection and paste. */
+.access-code-entry { display:flex; flex:1; min-width:0; gap:8px; }
+.access-code-entry #portalId { font-size:16px; min-width:0; -webkit-user-select:text; user-select:text; -webkit-touch-callout:default; }
+.paste-code-btn { flex-shrink:0; min-height:44px; display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:0 12px; border:1px solid #493138; border-radius:10px; background:#25151b; color:#fca5a5; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+.paste-code-btn:hover { border-color:var(--red2); color:white; }
+.paste-code-btn:focus-visible, #portalId:focus-visible { outline:2px solid #f87171; outline-offset:2px; }
+.paste-help { margin:10px 0 0; font-size:12px; color:var(--muted); text-align:left; line-height:1.5; }
+@media(max-width:600px) { .input-row { flex-direction:column; } .primary-btn { min-height:46px; } .access-code-entry { width:100%; } }
+
 </style>
+<link rel="canonical" href="https://vexoralabs.com.lk/usage">
+<meta name="robots" content="index, follow">
+<meta property="og:url" content="https://vexoralabs.com.lk/usage">
+<meta property="og:image" content="https://vexoralabs.com.lk/assets/images/social/usage.jpg">
+<meta name="twitter:image" content="https://vexoralabs.com.lk/assets/images/social/usage.jpg">
+<meta property="og:image:alt" content="VPN usage dashboard | Vexora Labs">
+<meta name="twitter:image:alt" content="VPN usage dashboard | Vexora Labs">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 </head>
 
 <body>
@@ -730,17 +750,23 @@ footer {
         <label for="portalId">YOUR PRIVATE ACCESS CODE</label>
 
         <div class="input-row">
-
+          <div class="access-code-entry">
           <input
             id="portalId"
             type="text"
             placeholder="Enter your access code"
             autocomplete="off"
             spellcheck="false"
+            autocapitalize="off"
+            aria-describedby="paste-help"
             maxlength="100"
             required
           >
 
+          <button type="button" id="pasteAccessCode" class="paste-code-btn" aria-label="Paste private access code">
+            <i class="fa-solid fa-clipboard" aria-hidden="true"></i> Paste
+          </button>
+          </div>
           <button id="submitBtn" class="primary-btn" type="submit">
             <i class="fa-solid fa-chart-line"></i>
             CHECK USAGE
@@ -749,6 +775,7 @@ footer {
         </div>
 
       </form>
+      <p id="paste-help" class="paste-help" role="status" aria-live="polite">Paste from your clipboard, or use Ctrl+V / long-press on mobile.</p>
 
       <div id="message" role="status" aria-live="polite"></div>
 
@@ -1314,5 +1341,33 @@ refreshBtn.addEventListener("click", function() {
 });
 </script>
 <script src="assets/js/christmas-effects.js" defer></script>
+<script>
+(function () {
+  const field = document.getElementById('portalId');
+  const button = document.getElementById('pasteAccessCode');
+  const help = document.getElementById('paste-help');
+  if (!field || !button || !help) return;
+  // UI-only context menu preference. Never intercept native paste or keyboard shortcuts.
+  document.addEventListener('contextmenu', function (event) {
+    const target = event.target;
+    if (target instanceof Element && target.closest('input, textarea, [contenteditable="true"]')) return;
+    event.preventDefault();
+  });
+  button.addEventListener('click', async function () {
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.readText) throw new Error('Clipboard unavailable');
+      const value = await navigator.clipboard.readText();
+      if (!value.trim()) { help.textContent = 'Clipboard is empty. Copy your access code first.'; field.focus(); return; }
+      field.value = value.trim().slice(0, field.maxLength);
+      field.dispatchEvent(new Event('input', {bubbles:true}));
+      help.textContent = 'Access code pasted. Select Check Usage when ready.';
+      field.focus();
+    } catch (_) {
+      field.focus();
+      help.textContent = 'Use Ctrl+V (or Command+V), or long-press inside the field and select Paste.';
+    }
+  });
+})();
+</script>
 </body>
 </html>

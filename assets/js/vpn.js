@@ -42,34 +42,27 @@
     grid.innerHTML = list.map(function (c) {
       var ipType = String(c.ipType || 'Sri Lankan IP');
       var sg = ipType.toLowerCase().indexOf('singapore') !== -1;
-      // Use the supplied gaming-router artwork consistently across every carrier card.
-      var art = {};
-      art.SLT = 'url(/assets/images/slt-banner.webp) center/cover';
-      art.Dialog = 'url(/assets/images/slt-banner.webp) center/cover';
-      art.Airtel = 'url(/assets/images/slt-banner.webp) center/cover';
-      art.Mobitel = 'url(/assets/images/slt-banner.webp) center/cover';
-      art.Hutch = 'url(/assets/images/slt-banner.webp) center/cover';
-      var logos = {Dialog:'dialog-logo.png',SLT:'slt-new-logo.webp',Airtel:'airtel-logo.png',
-        Mobitel:'mobitel-logo.png',Hutch:'hutch-logo.png'};
-        var logo = 'assets/images/' + (logos[c.network] || 'vex.jpg');
-        return '<div class="vx-card group rounded-xl overflow-hidden">' +
+      // Use the same router backdrop and exactly one carrier logo on every card.
+      var logos = { Dialog:'dialog-logo.png', SLT:'slt-new-logo.webp', Airtel:'airtel-logo.png',
+        Mobitel:'mobitel-logo.png', Hutch:'hutch-logo.png' };
+      var logo = 'assets/images/' + (logos[c.network] || 'vex.jpg');
+      var startingPlan = D.vpnPlans.reduce(function (best, plan) {
+        return best === null || planPrice(plan, c) < planPrice(best, c) ? plan : best;
+      }, null);
+      return '<article class="vx-card group rounded-xl overflow-hidden">' +
         '<div class="p-5 flex flex-col h-full">' +
-          '<div class="relative -mx-5 -mt-5 mb-4 h-44 overflow-hidden" style="background:' + (art[c.network] || '#172033') + '">' +
-          '<div class="pointer-events-none absolute inset-x-0 bottom-0 h-20" ' +
-          'style="background:linear-gradient(transparent,#17171c);backdrop-filter:blur(4px);mask-image:linear-gradient(transparent,black)"></div>' +
-                    (c.network === 'SLT' ? '' : '<img src="' + logo + '" alt="" class="absolute right-5 top-4 h-20 w-24 rounded-xl bg-white p-3 object-contain">') +
+          '<div class="relative -mx-5 -mt-5 mb-4 h-44 overflow-hidden" style="background:url(/assets/images/slt-banner.webp) center/cover">' +
           '<div class="absolute inset-x-0 bottom-0 flex items-center gap-3 bg-gradient-to-t from-black/90 to-transparent p-3 pt-6">' +
-          '<img src="' + logo + '" alt="" class="h-10 w-10 rounded-lg bg-white p-1 object-contain">' +
-          '<div><span class="block text-[10px] uppercase tracking-widest text-gray-300">Network</span>' +
-          '<span class="block text-sm font-bold text-white">' + V.esc(c.network) + '</span></div></div></div>' +
-                    '<div class="flex items-center justify-between mb-4 gap-2">' +
-            '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold border ' + (CARRIER_STYLE[c.network] || 'bg-gray-500/10 text-gray-400 border-gray-500/20') + '"><i class="fa-solid fa-signal text-[10px]" aria-hidden="true"></i>' + V.esc(c.network) + '</span>' +
-            '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-medium ' + (sg ? 'bg-brand-500/10 text-brand-400' : 'bg-emerald-500/10 text-emerald-400') + '"><i class="fa-solid ' + (sg ? 'fa-bolt' : 'fa-earth-asia') + ' text-[9px]" aria-hidden="true"></i>' + V.esc(sg ? 'Singapore Direct' : 'Sri Lankan IP') + '</span>' +
+          '<img src="' + logo + '" alt="" width="44" height="44" loading="lazy" decoding="async" class="h-11 w-11 rounded-lg bg-white p-1 object-contain flex-shrink-0">' +
+          '<span class="block text-sm font-bold text-white">' + V.esc(c.network) + '</span></div></div>' +
+          '<div class="flex items-center justify-between mb-3 gap-2">' +
+            '<span class="inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium ' + (sg ? 'bg-brand-500/10 text-brand-400' : 'bg-emerald-500/10 text-emerald-400') + '">' + V.esc(sg ? 'Singapore Direct' : 'Sri Lankan IP') + '</span>' +
           '</div>' +
-          '<h3 class="text-white font-semibold text-sm mb-2 group-hover:text-brand-400 transition-colors line-clamp-2">' + V.esc(c.name) + '</h3>' +
+          '<h3 class="text-white font-semibold text-sm mb-2 group-hover:text-brand-400 transition-colors">' + V.esc(c.name) + '</h3>' +
           '<div class="flex items-center gap-2 mb-4 mt-auto pt-1"><i class="fa-solid fa-gauge-high text-gray-600 text-xs" aria-hidden="true"></i><span class="text-gray-400 text-xs">' + V.esc(c.speed || 'Speed varies by network') + '</span></div>' +
+          (startingPlan ? '<p class="text-sm text-gray-300 mb-3">From <strong class="text-white text-base">LKR ' + V.money(planPrice(startingPlan, c)) + '</strong> · ' + V.esc(startingPlan.label) + '</p>' : '') +
           '<button type="button" data-config="' + V.esc(c.id) + '" class="open-modal w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-500/10 hover:bg-brand-500 text-brand-400 hover:text-white text-sm font-semibold rounded-lg transition-all border border-brand-500/20 hover:border-brand-500"><i class="fa-solid fa-gear text-xs" aria-hidden="true"></i>Configure plan</button>' +
-        '</div></div>';
+        '</div></article>';
     }).join('');
     V.reveal(grid.parentNode);
     grid.classList.add('revealed');
@@ -97,20 +90,6 @@
               '<div><span class="text-white font-medium text-sm">' + V.esc(p.label) + '</span><p class="text-gray-500 text-xs">' + V.esc(p.note) + '</p></div>' +
             '</div><span class="text-brand-400 font-bold text-sm">LKR ' + V.money(price) + '</span>' +
           '</label></div>';
-      }).join('');
-    }
-    var body = V.$('#rate-sheet-body');
-    if (body) {
-      body.innerHTML = D.vpnPlans.map(function (p) {
-        var perGb = p.gb ? (p.price / p.gb).toFixed(2) : '—';
-        var tag = p.popular ? ' <span class="text-[10px] px-1.5 py-0.5 bg-brand-500/20 text-brand-400 rounded font-semibold">POPULAR</span>'
-                : p.vip ? ' <span class="text-[10px] px-1.5 py-0.5 bg-violet-500/20 text-violet-400 rounded font-semibold">MAX</span>' : '';
-        return '<tr class="hover:bg-white/[0.02] transition-colors' + (p.popular ? ' bg-brand-500/[0.03]' : '') + '">' +
-          '<td class="px-6 py-4 font-medium text-white whitespace-nowrap">' + V.esc(p.tier) + tag + '</td>' +
-          '<td class="px-6 py-4 text-gray-300 whitespace-nowrap">' + V.esc(p.label) + '</td>' +
-          '<td class="px-6 py-4 text-brand-400 font-semibold">' + V.money(p.price) + '</td>' +
-          '<td class="px-6 py-4 text-gray-400">' + perGb + '</td>' +
-          '<td class="px-6 py-4 text-gray-400 whitespace-nowrap">' + V.esc(p.note) + '</td></tr>';
       }).join('');
     }
   }
@@ -177,6 +156,15 @@
   var serverTabs = V.$$('.server-tab'); serverTabs.forEach(function (btn) { btn.addEventListener('click', function () { serverTabs.forEach(function (b) { b.classList.remove.apply(b.classList, ACTIVE); b.classList.add.apply(b.classList, IDLE); b.setAttribute('aria-pressed', 'false'); }); btn.classList.remove.apply(btn.classList, IDLE); btn.classList.add.apply(btn.classList, ACTIVE); btn.setAttribute('aria-pressed', 'true'); renderCards(); }); });
   var search = V.$('#vpn-search'), t;
   if (search) search.addEventListener('input', function (e) { clearTimeout(t); t = setTimeout(function () { state.query = e.target.value; renderCards(); }, 200); });
+  var clear = V.$('#vpn-clear-filters');
+  if (clear) clear.addEventListener('click', function () {
+    state.query = '';
+    if (search) search.value = '';
+    var allCarrier = V.$('.carrier-tab[data-carrier="all"]');
+    var allServer = V.$('.server-tab[data-server="all"]');
+    if (allCarrier) allCarrier.click();
+    if (allServer) allServer.click();
+  });
   var backdrop = V.$('#modal-backdrop');
   if (backdrop) backdrop.addEventListener('click', window.closeVpnModal);
   document.addEventListener('keydown', function (e) {

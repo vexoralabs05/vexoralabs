@@ -163,10 +163,10 @@
           if (!entry.isIntersecting) return;
 
           var el = entry.target;
-          var delay = parseInt(
+          var delay = Math.min(120, parseInt(
             el.getAttribute('data-aos-delay') || '0',
             10
-          );
+          ) || 0);
 
           setTimeout(function () {
             el.classList.add('aos-animate', 'revealed');
