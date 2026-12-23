@@ -61,6 +61,53 @@
 <link rel="preload" href="/assets/fonts/vexora-wordmark.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/assets/css/brand-lockup.css?v=compact-slogan-20261224">
 <link rel="stylesheet" href="/assets/css/viewport-layout.css?v=wide-20261224">
+<style>
+/* Setup Guide only: responsive single-page device chooser. */
+.vx-guide{padding:clamp(32px,5vw,70px) 0 72px;--sg-muted:#b5b1bd;--sg-border:#ffffff19}
+.vx-guide [id]{scroll-margin-top:12px}
+.vx-guide [hidden]{display:none!important}
+.sg-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(22px,4vw,64px);padding:clamp(26px,4.5vw,65px);border:1px solid #ffffff1f;border-radius:28px;background:radial-gradient(ellipse at 0% 0%,#dc262624,transparent 65%),linear-gradient(135deg,#19161d,#0e0e13);box-shadow:0 20px 65px #0006;margin-bottom:clamp(35px,6vw,76px)}
+.sg-eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;color:#fca5a5;text-transform:uppercase}
+.sg-hero h1{font-size:clamp(36px,5vw,74px);font-weight:900;line-height:1.05;letter-spacing:-.045em;color:white;margin:16px 0}
+.sg-hero h1 span{color:#f87171}
+.sg-hero p,.sg-section-heading p{font-size:15px;line-height:1.65;color:var(--sg-muted);max-width:52ch}
+.sg-hero-actions,.sg-app-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.sg-primary,.sg-secondary{display:inline-flex;min-height:46px;align-items:center;justify-content:center;gap:9px;border-radius:12px;padding:12px 18px;color:white;font-size:14px;font-weight:800;text-decoration:none}
+.sg-primary{background:#dc2626;box-shadow:0 10px 24px #dc262632}.sg-primary:hover{background:#ef4444}.sg-secondary{border:1px solid #ffffff24;background:#ffffff08}.sg-secondary:hover{background:#ffffff14}
+.sg-progress{border-radius:22px;background:#0b0b10b8;border:1px solid #fff2;padding:22px}
+.sg-progress ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:0}
+.sg-progress li{display:flex;gap:13px;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff12}.sg-progress li:last-child{border:0;padding-bottom:0}
+.sg-number{display:grid;place-items:center;width:39px;height:39px;flex:none;border-radius:12px;background:#dc26261c;border:1px solid #f8717140;color:#fca5a5;font-weight:850;font-size:12px}
+.sg-progress strong{display:block;color:white;font-size:14px}.sg-progress small{display:block;color:var(--sg-muted);font-size:12px;margin-top:4px}
+.sg-device-section{margin-bottom:clamp(32px,5vw,62px)}
+.sg-section-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:20px}
+.sg-section-heading h2{color:white;font-weight:850;font-size:clamp(24px,3vw,38px);line-height:1.1;margin:8px 0}
+.sg-text-link{font-size:13px;font-weight:750;color:#fca5a5;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;text-decoration:none;padding:9px 0}
+.sg-device-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.sg-device{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;border:1px solid var(--sg-border);border-radius:16px;padding:18px;background:linear-gradient(135deg,#ffffff0c,#ffffff03);text-decoration:none;transition:border-color .2s,background .2s}
+.sg-device i{font-size:24px;color:#fca5a5;margin-bottom:3px}.sg-device strong{font-size:15px;color:#fff}.sg-device small{font-size:12px;color:var(--sg-muted)}
+.sg-device:hover,.sg-device[aria-current="true"]{background:linear-gradient(135deg,#ef44441d,#ffffff04);border-color:#f8717180}
+.sg-device[aria-current="true"] strong{color:#ffaaaa}
+.sg-apps{display:grid;gap:22px;margin-bottom:clamp(35px,6vw,75px)}
+.sg-app{padding:clamp(20px,3vw,40px)!important;min-width:0;overflow:hidden;box-shadow:0 15px 48px #0003}
+.sg-app p,.sg-app div.text-xs{font-size:14px;line-height:1.65}
+.sg-app h2{line-height:1.2}
+.sg-app-actions a{min-height:46px;justify-content:center}
+.sg-quick{height:100%;background:linear-gradient(145deg,#171720,#101017)!important}
+.sg-quick>div:first-child{margin-left:0!important}
+.sg-quick-list{display:grid;gap:10px;list-style:none;margin:13px 0 20px;padding:0}
+.sg-quick-list li{font-size:13px;color:#e3e1e7;display:flex;align-items:center;gap:10px}
+.sg-quick-list li span{display:grid;place-items:center;flex:none;width:24px;height:24px;background:#ffffff0b;border:1px solid #ffffff18;border-radius:7px;font-weight:800;color:#fca5a5;font-size:11px}
+.sg-advanced{margin-top:26px;border:1px solid #ffffff1a;border-radius:14px;background:#0f0f16;overflow:hidden}
+.sg-advanced summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:17px 18px;font-size:14px;font-weight:800;color:#fca5a5}.sg-advanced summary::-webkit-details-marker{display:none}.sg-advanced[open] summary>i:last-child{transform:rotate(180deg)}
+.sg-advanced-content{padding:18px;border-top:1px solid #ffffff15}
+.sg-security-notice{display:flex;align-items:flex-start;gap:10px;background:#eab30812;color:#fde68a;border:1px solid #eab3083c;border-radius:10px;padding:12px;margin-bottom:18px}.sg-security-notice p{font-size:13px;line-height:1.55}
+.sg-carrier,.sg-support{border-radius:20px;min-width:0}
+.vx-guide :is(a,button,summary):focus-visible{outline:2px solid #fca5a5;outline-offset:3px}
+@media(max-width:900px){.sg-hero{grid-template-columns:1fr}.sg-device-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.vx-guide{padding-top:22px}.sg-hero{padding:22px 17px;border-radius:20px;gap:20px}.sg-hero h1{font-size:clamp(33px,8vw,46px)}.sg-progress{padding:16px}.sg-hero-actions a,.sg-app-actions a{width:100%}.sg-section-heading{align-items:flex-start;flex-direction:column;gap:4px}.sg-device-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sg-device{padding:14px;min-height:96px}.sg-device strong{font-size:14px}.sg-app{padding:18px!important}.sg-app .grid{gap:20px}.sg-app p{font-size:14px}.sg-quick{padding:17px!important}.sg-advanced-content{padding:12px}.sg-carrier,.sg-support{padding:18px!important}.sg-carrier>div:first-child{flex-wrap:wrap}.sg-support a{width:100%;white-space:normal;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.sg-device{transition:none}}
+</style>
 </head>
 
 <body class="vx-has-floating-wa antialiased min-h-screen flex flex-col bg-grid">
@@ -147,65 +194,43 @@
 
     <!-- MAIN CONTENT -->
 
-    <main id="main" class="flex-grow py-12">
+    <main id="main" class="vx-guide flex-grow">
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-            <!-- PAGE HEADER -->
-
-            <div class="text-center max-w-3xl mx-auto mb-16">
-
-                <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-500/10 border border-blue-500/20 text-blue-400 inline-block mb-3">
-                    Simple 4-Step Connection Process
-                </span>
-
-                <h1 class="text-4xl sm:text-5xl font-black text-white mb-4">
-                    App Downloads & Tutorials
-                </h1>
-
-                <p class="text-gray-400 text-base leading-relaxed">
-                    Everything you need to set up Vexora Labs high-speed VPN configurations on your Windows PC, Android device, iPhone, or MacBook.
-                </p>
-
-            </div>
-
-            <!-- QUICK OVERVIEW -->
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
-
-                <div class="vx-card p-6 relative">
-                    <span class="w-8 h-8 rounded-full bg-brand-600 text-white font-black text-sm flex items-center justify-center mb-4">1</span>
-                    <h3 class="text-base font-bold text-white mb-2">Download App</h3>
-                    <p class="text-xs text-gray-400">Install the official client application for your specific device from the verified links below.</p>
+            <section class="sg-hero" aria-labelledby="guide-title">
+                <div class="sg-hero-copy"><span class="sg-eyebrow"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> VEXORA VPN · SETUP GUIDE</span>
+                <h1 id="guide-title">Get connected.<br><span>In four easy steps.</span></h1>
+                <p>Choose your device, download the right VPN client, and follow the setup steps. All application downloads and video tutorials are in one place.</p>
+                <div class="sg-hero-actions"><a class="sg-primary" href="#guide-devices"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> Choose your device</a><a class="sg-secondary" href="/vpn"><i class="fa-solid fa-shield" aria-hidden="true"></i> Explore VPN plans</a></div></div>
+                <div class="sg-progress" aria-label="Setup overview">
+                  <span class="sg-eyebrow">YOUR CONNECTION JOURNEY</span>
+                  <ol>
+                    <li><span class="sg-number">01</span><div><strong>Download</strong><small>Install the client for your device.</small></div></li>
+                    <li><span class="sg-number">02</span><div><strong>Order configuration</strong><small>Choose your plan and carrier.</small></div></li>
+                    <li><span class="sg-number">03</span><div><strong>Import</strong><small>Add the configuration we send you.</small></div></li>
+                    <li><span class="sg-number">04</span><div><strong>Connect</strong><small>Select the appropriate connection mode.</small></div></li>
+                  </ol>
                 </div>
-
-                <div class="vx-card p-6 relative">
-                    <span class="w-8 h-8 rounded-full bg-brand-600 text-white font-black text-sm flex items-center justify-center mb-4">2</span>
-                    <h3 class="text-base font-bold text-white mb-2">Order Config</h3>
-                    <p class="text-xs text-gray-400">Choose your data plan and carrier on our VPN page or via WhatsApp.</p>
-                </div>
-
-                <div class="vx-card p-6 relative">
-                    <span class="w-8 h-8 rounded-full bg-brand-600 text-white font-black text-sm flex items-center justify-center mb-4">3</span>
-                    <h3 class="text-base font-bold text-white mb-2">Import Config</h3>
-                    <p class="text-xs text-gray-400">Open the client app, tap Import / Add Profile, and select the config file sent to you.</p>
-                </div>
-
-                <div class="vx-card p-6 relative">
-                    <span class="w-8 h-8 rounded-full bg-brand-600 text-white font-black text-sm flex items-center justify-center mb-4">4</span>
-                    <h3 class="text-base font-bold text-white mb-2">Hit Connect</h3>
-                    <p class="text-xs text-gray-400">Configure the correct connection mode and connect to your selected server.</p>
-                </div>
-
-            </div>
-
+            </section>
+            <section class="sg-device-section" id="guide-devices" aria-labelledby="device-title">
+              <div class="sg-section-heading"><div><span class="sg-eyebrow">STEP 01 · DEVICE</span><h2 id="device-title">Choose your device</h2><p>Jump straight to the instructions that apply to you.</p></div><a class="sg-text-link" href="#mobitel-guide">Mobitel IP guide <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a></div>
+              <nav class="sg-device-grid" aria-label="Filter VPN setup guides">
+                <a class="sg-device" href="#guide-apps" data-guide-filter="all" aria-current="true"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><strong>All devices</strong><small>5 applications</small></a>
+                <a class="sg-device" href="#windows" data-guide-filter="windows"><i class="fa-brands fa-windows" aria-hidden="true"></i><strong>Windows</strong><small>NetMod &amp; Netch</small></a>
+                <a class="sg-device" href="#android" data-guide-filter="android"><i class="fa-brands fa-android" aria-hidden="true"></i><strong>Android</strong><small>NetMod Syna</small></a>
+                <a class="sg-device" href="#ios" data-guide-filter="ios"><i class="fa-brands fa-apple" aria-hidden="true"></i><strong>iPhone / iPad</strong><small>NPV Tunnel</small></a>
+                <a class="sg-device" href="#macos" data-guide-filter="macos"><i class="fa-solid fa-laptop" aria-hidden="true"></i><strong>macOS</strong><small>Fair VPN</small></a>
+              </nav>
+            </section>
+            <div class="sg-section-heading sg-app-heading" id="guide-apps"><div><span class="sg-eyebrow">STEP 02 · DOWNLOAD &amp; INSTALL</span><h2 id="sg-results-title">App downloads &amp; tutorials</h2><p id="sg-results-count" aria-live="polite">Showing all five application guides.</p></div><a href="#guide-devices" class="sg-text-link"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Change device</a></div>
             <!-- DEVICE APPLICATION SUITE -->
 
-            <div class="space-y-12 mb-20">
+            <div class="sg-apps" id="sg-app-list">
 
                 <!-- WINDOWS NETMOD -->
 
-                <div id="windows" class="vx-card p-8 md:p-10 border-blue-500/30">
+                <div id="windows" data-guide-device="windows" class="sg-app vx-card p-8 md:p-10 border-blue-500/30">
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
@@ -231,7 +256,7 @@
                                 <div><i class="fa-solid fa-circle-check text-blue-400"></i> Connection management</div>
                             </div>
 
-                            <div class="flex flex-wrap gap-4">
+                            <div class="sg-app-actions flex flex-wrap gap-4">
 
                                 <a href="https://sourceforge.net/projects/netmodhttp/" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg transition-all flex items-center gap-2">
                                     <i class="fa-solid fa-download"></i>
@@ -247,7 +272,7 @@
 
                         </div>
 
-                        <div class="lg:col-span-4 bg-[#101017] p-6 rounded-2xl border border-[#242436] text-center">
+                        <div class="sg-quick lg:col-span-4 bg-[#101017] p-6 rounded-2xl border border-[#242436]">
 
                             <div class="w-16 h-16 rounded-2xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-3xl mx-auto mb-4">
                                 <i class="fa-brands fa-windows"></i>
@@ -255,9 +280,7 @@
 
                             <h4 class="text-white font-bold text-base mb-1">Quick Instructions</h4>
 
-                            <p class="text-xs text-gray-400 mb-4">
-                                Download installer &gt; Open NetMod &gt; Import Config &gt; Enable TUN Mode &gt; Start.
-                            </p>
+                            <ol class="sg-quick-list"><li><span>1</span>Download the installer</li><li><span>2</span>Open NetMod</li><li><span>3</span>Import your configuration</li><li><span>4</span>Enable TUN mode if required, then start</li></ol>
 
                             <span class="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
                                 Windows Client
@@ -271,7 +294,7 @@
 
                 <!-- WINDOWS NETCH -->
 
-                <div id="netch" class="vx-card p-8 md:p-10 border-red-500/30">
+                <div id="netch" data-guide-device="windows" class="sg-app vx-card p-8 md:p-10 border-red-500/30">
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
@@ -306,7 +329,7 @@
 
                             </div>
 
-                            <div class="flex flex-wrap gap-4">
+                            <div class="sg-app-actions flex flex-wrap gap-4">
 
                                 <a href="https://github.com/netchx/netch/releases" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm flex items-center gap-2">
                                     <i class="fa-solid fa-download"></i>
@@ -322,7 +345,7 @@
 
                         </div>
 
-                        <div class="lg:col-span-4 bg-[#101017] p-6 rounded-2xl border border-[#242436] text-center">
+                        <div class="sg-quick lg:col-span-4 bg-[#101017] p-6 rounded-2xl border border-[#242436]">
 
                             <div class="w-16 h-16 rounded-2xl bg-red-500/20 text-red-400 flex items-center justify-center text-3xl mx-auto mb-4">
                                 <i class="fa-brands fa-windows"></i>
@@ -333,7 +356,7 @@
                             </h4>
 
                             <p class="text-xs text-gray-400 mb-4">
-                                Copy the installation command, open PowerShell as Administrator, paste the command and press Enter.
+                                Use the official release download above. The optional advanced installer is below; review its security notice before running anything.
                             </p>
 
                             <span class="text-[11px] font-mono text-red-400 bg-red-500/10 px-3 py-1 rounded-full border border-red-500/20">
@@ -346,7 +369,8 @@
 
                     <!-- NETCH INSTALLATION GUIDE -->
 
-                    <div class="mt-8 pt-8 border-t border-[#242436]">
+                    <details class="sg-advanced"><summary><span><i class="fa-solid fa-terminal" aria-hidden="true"></i> Advanced Netch installer</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div class="sg-advanced-content">
+<div class="sg-security-notice"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><p><strong>Security notice:</strong> The existing installer requires Administrator privileges and adds C:\Netch to Windows Defender exclusions, reducing scanning protection. Use the official release download above if you do not need the advanced installer. Review the script before running it.</p></div>
 
                         <h3 class="text-xl font-bold text-white mb-3">
                             <i class="fa-solid fa-terminal text-red-400 mr-2"></i>
@@ -497,23 +521,16 @@ if ($exeFile) {
 
                         </div>
 
-                        <div class="mt-5 flex gap-3 items-start">
-
-                            <i class="fa-solid fa-shield-halved text-yellow-400 mt-1"></i>
-
-                            <p class="text-xs text-gray-400">
-                                Security notice: Review the script before running it. It requires Administrator privileges. The script also adds C:\Netch to Windows Defender exclusions, which reduces scanning protection for that folder.
-                            </p>
-
-                        </div>
+                        
 
                     </div>
 
-                </div>
+                </details>
+</div>
 
                 <!-- ANDROID -->
 
-                <div id="android" class="vx-card p-8 md:p-10 border-emerald-500/30">
+                <div id="android" data-guide-device="android" class="sg-app vx-card p-8 md:p-10 border-emerald-500/30">
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
@@ -539,7 +556,7 @@ if ($exeFile) {
                                 <div><i class="fa-solid fa-circle-check text-emerald-400"></i> Easy connection controls</div>
                             </div>
 
-                            <div class="flex flex-wrap gap-4">
+                            <div class="sg-app-actions flex flex-wrap gap-4">
 
                                 <a href="https://play.google.com/store/apps/details?id=com.netmod.syna&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg transition-all flex items-center gap-2">
                                     <i class="fa-brands fa-google-play"></i>
@@ -555,7 +572,7 @@ if ($exeFile) {
 
                         </div>
 
-                        <div class="lg:col-span-4 bg-[#101017] p-6 rounded-2xl border border-[#242436] text-center">
+                        <div class="sg-quick lg:col-span-4 bg-[#101017] p-6 rounded-2xl border border-[#242436]">
 
                             <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl mx-auto mb-4">
                                 <i class="fa-brands fa-android"></i>
@@ -563,9 +580,7 @@ if ($exeFile) {
 
                             <h4 class="text-white font-bold text-base mb-1">Quick Instructions</h4>
 
-                            <p class="text-xs text-gray-400 mb-4">
-                                Install app &gt; Import Config &gt; Select the file sent on WhatsApp &gt; Connect.
-                            </p>
+                            <ol class="sg-quick-list"><li><span>1</span>Install NetMod</li><li><span>2</span>Choose Import Config</li><li><span>3</span>Select the file sent to you</li><li><span>4</span>Tap Connect</li></ol>
 
                             <span class="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
                                 Android Client
@@ -579,7 +594,7 @@ if ($exeFile) {
 
                 <!-- IOS -->
 
-                <div id="ios" class="vx-card p-8 md:p-10 border-purple-500/30">
+                <div id="ios" data-guide-device="ios" class="sg-app vx-card p-8 md:p-10 border-purple-500/30">
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
@@ -605,7 +620,7 @@ if ($exeFile) {
                                 <div><i class="fa-solid fa-circle-check text-purple-400"></i> QR / URL import support</div>
                             </div>
 
-                            <div class="flex flex-wrap gap-4">
+                            <div class="sg-app-actions flex flex-wrap gap-4">
 
                                 <a href="https://apps.apple.com/us/app/npv-tunnel/id1629465476" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm shadow-lg transition-all flex items-center gap-2">
                                     <i class="fa-brands fa-app-store-ios"></i>
@@ -621,7 +636,7 @@ if ($exeFile) {
 
                         </div>
 
-                        <div class="lg:col-span-4 bg-[#101017] p-6 rounded-2xl border border-[#242436] text-center">
+                        <div class="sg-quick lg:col-span-4 bg-[#101017] p-6 rounded-2xl border border-[#242436]">
 
                             <div class="w-16 h-16 rounded-2xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-3xl mx-auto mb-4">
                                 <i class="fa-brands fa-apple"></i>
@@ -629,9 +644,7 @@ if ($exeFile) {
 
                             <h4 class="text-white font-bold text-base mb-1">Quick Instructions</h4>
 
-                            <p class="text-xs text-gray-400 mb-4">
-                                Download NPV Tunnel &gt; Import from Clipboard &gt; Allow VPN Profile &gt; Connect.
-                            </p>
+                            <ol class="sg-quick-list"><li><span>1</span>Download NPV Tunnel</li><li><span>2</span>Import from Clipboard</li><li><span>3</span>Allow the VPN profile</li><li><span>4</span>Tap Connect</li></ol>
 
                             <span class="text-[11px] font-mono text-purple-400 bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">
                                 iOS Client
@@ -645,7 +658,7 @@ if ($exeFile) {
 
                 <!-- MACOS -->
 
-                <div id="macos" class="vx-card p-8 md:p-10 border-indigo-500/30">
+                <div id="macos" data-guide-device="macos" class="sg-app vx-card p-8 md:p-10 border-indigo-500/30">
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
@@ -671,7 +684,7 @@ if ($exeFile) {
                                 <div><i class="fa-solid fa-circle-check text-indigo-400"></i> Configuration import</div>
                             </div>
 
-                            <div class="flex flex-wrap gap-4">
+                            <div class="sg-app-actions flex flex-wrap gap-4">
 
                                 <a href="https://apps.apple.com/us/app/fair-vpn/id1533873488" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg transition-all flex items-center gap-2">
                                     <i class="fa-brands fa-apple"></i>
@@ -687,7 +700,7 @@ if ($exeFile) {
 
                         </div>
 
-                        <div class="lg:col-span-4 bg-[#101017] p-6 rounded-2xl border border-[#242436] text-center">
+                        <div class="sg-quick lg:col-span-4 bg-[#101017] p-6 rounded-2xl border border-[#242436]">
 
                             <div class="w-16 h-16 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-3xl mx-auto mb-4">
                                 <i class="fa-solid fa-laptop"></i>
@@ -695,9 +708,7 @@ if ($exeFile) {
 
                             <h4 class="text-white font-bold text-base mb-1">Quick Instructions</h4>
 
-                            <p class="text-xs text-gray-400 mb-4">
-                                Install Fair VPN &gt; Import URL or File &gt; Select Server &gt; Enable VPN.
-                            </p>
+                            <ol class="sg-quick-list"><li><span>1</span>Install Fair VPN</li><li><span>2</span>Import the URL or file</li><li><span>3</span>Select your server</li><li><span>4</span>Enable VPN</li></ol>
 
                             <span class="text-[11px] font-mono text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
                                 macOS Client
@@ -713,7 +724,7 @@ if ($exeFile) {
 
             <!-- MOBITEL IP HUNTING GUIDE -->
 
-            <div class="vx-card p-8 md:p-10 mb-16 border-emerald-500/30 bg-gradient-to-r from-[#141d18] to-[#121217]">
+            <section id="mobitel-guide" class="sg-carrier vx-card p-8 md:p-10 mb-16 border-emerald-500/30 bg-gradient-to-r from-[#141d18] to-[#121217]">
 
                 <div class="flex items-center gap-3 mb-4">
 
@@ -759,11 +770,11 @@ if ($exeFile) {
 
                 </div>
 
-            </div>
+            </section>
 
             <!-- SUPPORT -->
 
-            <div class="vx-card p-8 text-center border-brand-500/40">
+            <div class="sg-support vx-card p-8 text-center border-brand-500/40">
 
                 <h3 class="text-2xl font-bold text-white mb-2">
                     Still Having Trouble Connecting?
@@ -913,5 +924,26 @@ if ($exeFile) {
 <script src="/assets/js/card-motion.js?v=20261224" defer></script>
 <a class="vx-floating-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" aria-label="Chat with Vexora Labs on WhatsApp" title="WhatsApp support"><img src="/assets/images/footer-whatsapp.webp" width="39" height="39" alt="" decoding="async"></a>
 <script src="/assets/js/site-particles.js?v=20261224" defer></script>
+<script>
+(function(){
+ const filters=[...document.querySelectorAll('[data-guide-filter]')];
+ const cards=[...document.querySelectorAll('[data-guide-device]')];
+ const heading=document.getElementById('sg-results-title');
+ const count=document.getElementById('sg-results-count');
+ const labels={all:'App downloads & tutorials',windows:'Windows setup guides',android:'Android setup guide',ios:'iPhone & iPad setup guide',macos:'macOS setup guide'};
+ function select(key){
+   if(!labels[key])key='all';
+   filters.forEach(link=>{if(link.dataset.guideFilter===key)link.setAttribute('aria-current','true');else link.removeAttribute('aria-current')});
+   let visible=0;
+   cards.forEach(card=>{card.hidden=key!=='all'&&card.dataset.guideDevice!==key;if(!card.hidden)visible++});
+   heading.textContent=labels[key];
+   count.textContent=visible===1?'Showing 1 application guide.':'Showing '+visible+' application guides.';
+ }
+ function fromHash(){const hash=location.hash.slice(1);if(hash==='netch')select('windows');else if(labels[hash]&&hash!=='all')select(hash);else if(hash==='guide-apps')select('all');}
+ filters.forEach(link=>link.addEventListener('click',()=>select(link.dataset.guideFilter)));
+ window.addEventListener('hashchange',fromHash);
+ fromHash();
+})();
+</script>
 </body>
 </html>
