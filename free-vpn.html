@@ -58,6 +58,8 @@ function handleLogoFallback(imgEl, slot) {
   .isp-card {
     transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
   }
+  .free-vpn-router-art { display:block; width:100%; height:clamp(115px, 18vw, 155px); object-fit:cover; object-position:center; border-radius:12px; border:1px solid rgba(255,255,255,.08); background:#09090b; }
+  .free-vpn-package-art { display:block; width:100%; height:clamp(140px, 24vw, 176px); object-fit:cover; object-position:center; border-bottom:1px solid rgba(255,255,255,.08); background:#09090b; }
   .isp-card:hover {
     transform: translateY(-2px);
     border-color: rgba(239,68,68,0.45);
@@ -1021,6 +1023,7 @@ function renderIspCards() {
 
     return `
       <button type="button" onclick="selectIsp('${escapeHtml(isp.name)}')" class="glass-card isp-card group rounded-2xl p-5 text-left flex flex-col gap-4 w-full cursor-pointer">
+        <img class="free-vpn-router-art" src="/assets/images/slt-banner.webp" alt="" width="640" height="320" loading="lazy" decoding="async">
         <div class="flex items-start justify-between gap-3 w-full">
           ${renderIspLogoHtml(isp.name, 'lg')}
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-950/80 border border-white/10 text-[11px] font-semibold text-zinc-300 shrink-0">
@@ -1091,7 +1094,7 @@ function renderPackages() {
 
     return `
       <article class="glass-card rounded-2xl overflow-hidden flex flex-col hover:border-red-500/35 transition">
-        ${p.image ? `<div class="h-32 bg-zinc-950 overflow-hidden border-b border-white/10"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover"></div>` : ''}
+        <img src="${escapeHtml(p.image || '/assets/images/slt-banner.webp')}" alt="" width="640" height="320" class="free-vpn-package-art" loading="lazy" decoding="async">
         <div class="p-4 sm:p-5 flex-1 flex flex-col gap-3">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
