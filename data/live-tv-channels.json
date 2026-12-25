@@ -1,0 +1,11 @@
+[
+  {"id":"itn","name":"ITN","country":"LK","category":"SN","abbr":"ITN","color":"gold","website":"https://itn.lk/live/","embed":"https://cp.comcities.com/embed/k9qpbqnle3q6lhi7"},
+  {"id":"vasantham","name":"Vasantham TV","country":"LK","category":"TA","abbr":"VT","color":"gold","website":"https://vasantham.lk/","embed":"https://cp.comcities.com/embed/46xo3ma55o7ofv3l"},
+  {"id":"derana","name":"TV Derana","country":"LK","category":"SN","abbr":"D","color":"red","website":"https://www.derana.lk/live/index.php"},
+  {"id":"hiru","name":"Hiru TV","country":"LK","category":"SN","abbr":"H","color":"gold","website":"https://www.hirutv.lk/"},
+  {"id":"rupavahini","name":"Rupavahini","country":"LK","category":"SN","abbr":"R","color":"blue","website":"https://tv.rupavahini.lk/"},
+  {"id":"sirasa","name":"Sirasa TV","country":"LK","category":"SN","abbr":"S","color":"red","website":"https://sirasatv.lk/"},
+  {"id":"siyatha","name":"Siyatha TV","country":"LK","category":"SN","abbr":"SY","color":"blue","website":"https://siyathatv.lk/live"},
+  {"id":"shakthi","name":"Shakthi TV","country":"LK","category":"TA","abbr":"SH","color":"purple","website":"https://api.shakthitv.lk/watch-live/"},
+  {"id":"verbum","name":"Verbum TV","country":"LK","category":"FA","abbr":"V","color":"green","website":"https://www.verbumtv.com/#live"}
+]
