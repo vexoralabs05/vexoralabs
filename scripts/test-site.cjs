@@ -45,6 +45,24 @@ vpn.window.close();
 for(const [file,selector] of [['software.html','#softwareGrid article'],['pricing.html','#vpn-plan-grid > div'],['pricing.html','#software-table-body tr']]) {
  const dom=new JSDOM(read(file));assert(dom.window.document.querySelectorAll(selector).length>0);dom.window.close();
 }
+
+// Installer must not weaken endpoint protection; inspect only, never execute it.
+const setup=new JSDOM(read('setup-guide.html'));
+const setupDoc=setup.window.document;
+const netchCode=setupDoc.querySelector('#netch-installer-code');
+assert(netchCode, 'Netch installation command must remain available');
+const netchScript=netchCode.value;
+assert(!/\b(?:Add-MpPreference|Set-MpPreference|Remove-MpPreference|DisableRealtimeMonitoring|ExclusionPath|Unblock-File)\b|ExecutionPolicy\s+Bypass/i.test(netchScript), 'Installer must not alter security protections or bypass warnings');
+for(const expected of ['api.github.com/repos/netchx/netch/releases','Invoke-WebRequest','Expand-Archive','CreateShortcut','Start-Process']){
+ assert(netchScript.includes(expected), 'Existing install step missing: '+expected);
+}
+assert(setupDoc.querySelector('#copy-netch-command')?.getAttribute('onclick')?.includes('netch-installer-code'));
+assert(setupDoc.querySelector('a[href="https://github.com/netchx/netch/releases"]'), 'Official release link must remain available');
+assert(setupDoc.querySelector('.sg-security-notice')?.textContent.includes('does not change Microsoft Defender'));
+assert(setupDoc.querySelector('.sg-security-notice')?.textContent.includes('stop if Windows Security warns'));
+setup.window.close();
+console.log('PASS: Netch installer leaves endpoint protection unchanged and retains download, extraction, shortcut and launch instructions.');
+
 console.log('PASS: 20 sitemap URLs, public canonicals, noindex controls, both nav menus, static product listings, 24 single-logo VPN cards, filters, modal, rate-sheet removal.');
 (async()=>{
  for(const p of ['usage.html','usage/index.html']){
