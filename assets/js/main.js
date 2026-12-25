@@ -328,7 +328,7 @@
     }
     var page = route(location.pathname);
     if (page === '/index') page = '/';
-    var inTools = ['/password-generator', '/word-counter', '/text-case-converter', '/url-encoder-decoder'].includes(page);
+    var inTools = ['/password-generator', '/word-counter', '/text-case-converter', '/url-encoder-decoder', '/website-audit'].includes(page);
     $$('[data-nav-page]').forEach(function (a) {
       var target = route(a.pathname);
       var section = inTools && target === '/free-tools';

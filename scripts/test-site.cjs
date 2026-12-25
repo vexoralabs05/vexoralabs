@@ -4,8 +4,8 @@ const {JSDOM} = require('jsdom');
 const read=p=>fs.readFileSync(p,'utf8');
 const base='https://vexoralabs.com.lk';
 const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-assert.equal(urls.length,18);assert.equal(new Set(urls).size,18);
-for(const route of ['/usage','/status','/ru','/free-vpn']) assert(urls.includes(base+route));
+assert.equal(urls.length,20);assert.equal(new Set(urls).size,20);
+for(const route of ['/usage','/status','/ru','/free-vpn','/website-audit']) assert(urls.includes(base+route));
 assert(!urls.some(u=>u.includes('testing')));
 for(const file of fs.readdirSync('.').filter(n=>n.endsWith('.html'))){
  const doc=new JSDOM(read(file)).window.document;
@@ -45,7 +45,7 @@ vpn.window.close();
 for(const [file,selector] of [['software.html','#softwareGrid article'],['pricing.html','#vpn-plan-grid > div'],['pricing.html','#software-table-body tr']]) {
  const dom=new JSDOM(read(file));assert(dom.window.document.querySelectorAll(selector).length>0);dom.window.close();
 }
-console.log('PASS: 18 sitemap URLs, public canonicals, noindex controls, both nav menus, static product listings, 24 single-logo VPN cards, filters, modal, rate-sheet removal.');
+console.log('PASS: 20 sitemap URLs, public canonicals, noindex controls, both nav menus, static product listings, 24 single-logo VPN cards, filters, modal, rate-sheet removal.');
 (async()=>{
  for(const p of ['usage.html','usage/index.html']){
   const dom=new JSDOM(read(p),{url:base+'/usage',runScripts:'outside-only'}),w=dom.window,d=w.document;
