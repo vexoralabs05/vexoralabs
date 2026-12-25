@@ -15,4 +15,4 @@
 .ru-site-header .mobile-whatsapp{color:white!important}
 @media(max-width:1450px){.ru-site-header .ru-header-whatsapp span{display:none}.ru-site-header .ru-header-whatsapp{min-height:40px;width:40px;padding:0}}
 @media(max-width:1100px){.ru-site-header .desktop-nav,.ru-site-header .ru-header-whatsapp{display:none!important}.ru-site-header .mobile-nav-panel{max-height:calc(100dvh - 110px)}}
-@media(max-width:480px){.ru-site-header .ru-lang-toggle{display:none!important}.ru-site-header .site-brand-copy .vx-brand-slogan{display:block!important}.ru-site-header .site-nav-link{white-space:normal}}
+@media(max-width:480px){.ru-site-header .ru-lang-toggle{display:none!important}.ru-site-header .site-nav-link{white-space:normal}}
