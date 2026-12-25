@@ -370,7 +370,7 @@
                     <!-- NETCH INSTALLATION GUIDE -->
 
                     <details class="sg-advanced"><summary><span><i class="fa-solid fa-terminal" aria-hidden="true"></i> Advanced Netch installer</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div class="sg-advanced-content">
-<div class="sg-security-notice"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><p><strong>Security notice:</strong> The existing installer requires Administrator privileges and adds C:\Netch to Windows Defender exclusions, reducing scanning protection. Use the official release download above if you do not need the advanced installer. Review the script before running it.</p></div>
+<div class="sg-security-notice"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><p><strong>Security notice:</strong> The optional installer requires Administrator privileges to install to C:\Netch. It does not change Microsoft Defender or Windows security settings. Prefer the official release download above, review the script before running it, and stop if Windows Security warns or blocks the download or launch. If you used a previous version of this installer, review Windows Security's virus and threat protection exclusions and remove the old C:\Netch exclusion if it is no longer needed.</p></div>
 
                         <h3 class="text-xl font-bold text-white mb-3">
                             <i class="fa-solid fa-terminal text-red-400 mr-2"></i>
@@ -484,13 +484,7 @@ if (-not (Test-Path $installDir)) {
 Expand-Archive -Path $zipPath -DestinationPath $installDir -Force
 Remove-Item $zipPath -Force
 
-# Add Windows Defender exclusion
-try {
-    Add-MpPreference -ExclusionPath $installDir -ErrorAction Stop
-    Write-Host "4. Windows Defender exclusion added." -ForegroundColor Green
-} catch {
-    Write-Host "4. Skipped Defender exclusion (likely not running as Administrator)." -ForegroundColor Yellow
-}
+Write-Host "4. Windows security settings unchanged." -ForegroundColor Green
 
 # Locate executable and create an Admin Desktop shortcut
 $exeFile = Get-ChildItem -Path $installDir -Filter "Netch.App.exe" -Recurse | Select-Object -First 1
