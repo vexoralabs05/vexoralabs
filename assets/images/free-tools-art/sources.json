@@ -1,0 +1,234 @@
+[
+  {
+    "slug": "images-to-pdf",
+    "topic": "printed photographs and documents",
+    "creator": "George Milton",
+    "data_search": "jpg jpeg png ඡායාරූප පින්තූර",
+    "source": "https://www.pexels.com/photo/printed-photos-scattered-on-wooden-table-7015073/",
+    "asset": "https://images.pexels.com/photos/7015073/pexels-photo-7015073.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_sha256": "8620a6ff4d3d8a1e5b555989bd229dd181695233da1c6f88c8281525ec6638eb",
+    "source_size": [
+      500,
+      750
+    ],
+    "output": "images-to-pdf.webp",
+    "output_sha256": "ecf26e6fe9852553abc7d7f76db339b23b8d4bb868774f69460aed7e39d71942",
+    "output_dimensions": [
+      960,
+      540
+    ],
+    "modifications": "Center crop 16:9, downsample and optimize WebP; illustrative tool theme, not actual product UI."
+  },
+  {
+    "slug": "image-compressor",
+    "topic": "photo files and editing workstation",
+    "creator": "Leeloo The First",
+    "data_search": "resize jpg jpeg shrink kb ප්‍රමාණය අඩු",
+    "source": "https://www.pexels.com/photo/a-black-camera-near-the-laptop-7610441/",
+    "asset": "https://images.pexels.com/photos/7610441/pexels-photo-7610441.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_sha256": "3c8c7dedf28a98df33082afd670b1dfc13ab5ee103f4f988bf96862b8b4b41bf",
+    "source_size": [
+      501,
+      750
+    ],
+    "output": "image-compressor.webp",
+    "output_sha256": "8b4cb376b6a9b67a812552119105c6d3f19e64a6f0576615cde4fd625c966fd3",
+    "output_dimensions": [
+      960,
+      540
+    ],
+    "modifications": "Center crop 16:9, downsample and optimize WebP; illustrative tool theme, not actual product UI. Additional aspect-preserving crop to exclude incidental manufacturer marking or screen portraits.",
+    "final_crop_from_960x540": [
+      122,
+      158,
+      798,
+      538
+    ]
+  },
+  {
+    "slug": "background-remover",
+    "topic": "isolated product on plain backdrop",
+    "creator": "Cup of Couple",
+    "data_search": "remove plain color product පසුබිම",
+    "source": "https://www.pexels.com/photo/a-white-box-on-a-white-surface-8015704/",
+    "asset": "https://images.pexels.com/photos/8015704/pexels-photo-8015704.jpeg?cs=srgb&dl=pexels-cup-of-couple-8015704.jpg&fm=jpg",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_sha256": "1fa6414567c18a2d60adb50da386fb5a2f27b9f0f44a75390750c4542a741db6",
+    "source_size": [
+      5464,
+      8192
+    ],
+    "output": "background-remover.webp",
+    "output_sha256": "6cbda9d2bc7c2aa57493a2607f0afefb6506070be55442ce8384c57f253b23bd",
+    "output_dimensions": [
+      960,
+      540
+    ],
+    "modifications": "Center crop 16:9, downsample and optimize WebP; illustrative tool theme, not actual product UI."
+  },
+  {
+    "slug": "vpn-plan-finder",
+    "topic": "cellular connectivity",
+    "creator": "AS Photography",
+    "data_search": "carrier dialog hutch data mobile network plans මිල",
+    "source": "https://www.pexels.com/photo/broadcast-tower-94844/",
+    "asset": "https://images.pexels.com/photos/94844/pexels-photo-94844.jpeg?cs=srgb&dl=pexels-asphotography-94844.jpg&fm=jpg",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_sha256": "70fd47242f8ed25bfcb8c7eed3f96d2f596f286530e164f04a4190fc9b28eda6",
+    "source_size": [
+      4608,
+      3072
+    ],
+    "output": "vpn-plan-finder.webp",
+    "output_sha256": "a916483471ef7bf992abba8895c8088568d3d719f7c12d37d8de2d2c34661fbd",
+    "output_dimensions": [
+      960,
+      540
+    ],
+    "modifications": "Center crop 16:9, downsample and optimize WebP; illustrative tool theme, not actual product UI."
+  },
+  {
+    "slug": "english-to-sinhala",
+    "topic": "language learning and global knowledge",
+    "creator": "Marina Leonova",
+    "data_search": "language translation ඉංග්‍රීසි සිංහල පරිවර්තනය",
+    "source": "https://www.pexels.com/photo/am-open-book-near-globes-on-stand-7634760/",
+    "asset": "https://images.pexels.com/photos/7634760/pexels-photo-7634760.jpeg?cs=srgb&dl=pexels-marina-zasorina-7634760.jpg&fm=jpg",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_sha256": "b4aab673356825d01ee8d02249efe659eaae5bb98f4a811a46c17b350a791cb1",
+    "source_size": [
+      4000,
+      2667
+    ],
+    "output": "english-to-sinhala.webp",
+    "output_sha256": "ff446fe95b99fb2f1c47a8c6e60f1f57c8d5d29b67aa8d51241d9d5815809e18",
+    "output_dimensions": [
+      960,
+      540
+    ],
+    "modifications": "Center crop 16:9, downsample and optimize WebP; illustrative tool theme, not actual product UI."
+  },
+  {
+    "slug": "password-generator",
+    "topic": "combination lock and secure passwords",
+    "creator": "Modun Studio",
+    "data_search": "password generator secure random strong password security",
+    "source": "https://www.pexels.com/photo/close-up-of-padlock-with-code-5192037/",
+    "asset": "https://images.pexels.com/photos/5192037/pexels-photo-5192037.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_sha256": "b84dbb1f9ece8c7288d1bcf52b4a23cd47d80bd0a4d05808f7aa2ba827f82c0f",
+    "source_size": [
+      563,
+      750
+    ],
+    "output": "password-generator.webp",
+    "output_sha256": "ec6b768e7a4f91ee6981dff900d82a5b3912e6a8dccf0d723d9f260a58fdd91b",
+    "output_dimensions": [
+      960,
+      540
+    ],
+    "modifications": "Center crop 16:9, downsample and optimize WebP; illustrative tool theme, not actual product UI. Additional aspect-preserving crop to exclude incidental manufacturer marking or screen portraits.",
+    "final_crop_from_960x540": [
+      35,
+      105,
+      715,
+      488
+    ]
+  },
+  {
+    "slug": "word-counter",
+    "topic": "writing manuscript",
+    "creator": "Tima Miroshnichenko",
+    "data_search": "word character counter text count lines writing",
+    "source": "https://www.pexels.com/photo/close-up-shot-of-a-typewriter-9572521/",
+    "asset": "https://images.pexels.com/photos/9572521/pexels-photo-9572521.jpeg?cs=srgb&dl=pexels-tima-miroshnichenko-9572521.jpg&fm=jpg",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_sha256": "4ced0e35eca59e310b74560a8f0de171157f720f9dff5830643b000efb38a455",
+    "source_size": [
+      6000,
+      4000
+    ],
+    "output": "word-counter.webp",
+    "output_sha256": "2b734f4763b7d187888f45888fd7f35e67ca94a8151d2862de8374a4c882f962",
+    "output_dimensions": [
+      960,
+      540
+    ],
+    "modifications": "Center crop 16:9, downsample and optimize WebP; illustrative tool theme, not actual product UI."
+  },
+  {
+    "slug": "text-case-converter",
+    "topic": "typography and variations",
+    "creator": "Brett Jordan",
+    "data_search": "text case converter uppercase lowercase title sentence",
+    "source": "https://www.pexels.com/photo/letters-on-black-background-6475819/",
+    "asset": "https://images.pexels.com/photos/6475819/pexels-photo-6475819.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_sha256": "240314578b1070f69e3768c4c44faaf49ae70d877d6e32564d0be1b64b6048f0",
+    "source_size": [
+      1000,
+      750
+    ],
+    "output": "text-case-converter.webp",
+    "output_sha256": "af8f8b10a0464e3af6a37e9bf7ae1cf6b854ed4c296922987d3bdccda95d4f08",
+    "output_dimensions": [
+      960,
+      540
+    ],
+    "modifications": "Center crop 16:9, downsample and optimize WebP; illustrative tool theme, not actual product UI."
+  },
+  {
+    "slug": "url-encoder-decoder",
+    "topic": "web development code",
+    "creator": "luis gomes",
+    "data_search": "url encoder decoder encode decode link percent",
+    "source": "https://www.pexels.com/photo/close-up-photo-of-programming-of-codes-546819/",
+    "asset": "https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_sha256": "ca54d4b337c4facad1f739107659e13051d70d6461ee56effb3c2e0f33b7ac44",
+    "source_size": [
+      1129,
+      750
+    ],
+    "output": "url-encoder-decoder.webp",
+    "output_sha256": "2c508b09b49bd6f7723ee37b1760731cc44b4745c3f3b3d5a6e3949fd7b802bf",
+    "output_dimensions": [
+      960,
+      540
+    ],
+    "modifications": "Center crop 16:9, downsample and optimize WebP; illustrative tool theme, not actual product UI."
+  },
+  {
+    "slug": "website-audit",
+    "topic": "examining code and technology",
+    "creator": "Kevin Ku",
+    "data_search": "website audit security seo accessibility whois rdap lighthouse https headers",
+    "source": "https://www.pexels.com/photo/data-codes-through-eyeglasses-577585/",
+    "asset": "https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_sha256": "862ebc732c2f6458c8f0750091eaa4f434f72597e01f48c91631c6fad78cd871",
+    "source_size": [
+      1000,
+      750
+    ],
+    "output": "website-audit.webp",
+    "output_sha256": "6654b389ff812ce02036eba10e08b4ebc0e0228dd456151fffa2a5dc30e7bdf9",
+    "output_dimensions": [
+      960,
+      540
+    ],
+    "modifications": "Center crop 16:9, downsample and optimize WebP; illustrative tool theme, not actual product UI."
+  }
+]

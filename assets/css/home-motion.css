@@ -1,0 +1,70 @@
+/* Home only. Static mascot artwork receives restrained, pointer-driven perspective.
+ * Existing vxArt entrance uses translate/scale and stays independent of transform. */
+@media (prefers-reduced-motion:no-preference) {
+  body[data-scene="home"] .mascot img {
+    transform:perspective(900px) translate3d(var(--mascot-x,0px),var(--mascot-y,0px),0)
+      rotateX(var(--mascot-rx,0deg)) rotateY(var(--mascot-ry,0deg)) rotate(-6deg);
+    transition:transform .55s cubic-bezier(.18,.82,.28,1);
+  }
+  body[data-scene="home"] .mascot svg {
+    transform:translate3d(var(--orbit-x,0px),var(--orbit-y,0px),0);
+    transition:transform .55s cubic-bezier(.18,.82,.28,1);
+  }
+  body[data-scene="home"] .mascot.is-pointer-tracking img,
+  body[data-scene="home"] .mascot.is-pointer-tracking svg {
+    transition-duration:.17s;
+    transition-timing-function:ease-out;
+    will-change:transform;
+  }
+  @keyframes vxHomeActionIn {
+    from {opacity:.5;translate:0 6px}
+    to {opacity:1;translate:0 0}
+  }
+  body[data-scene="home"] .intro-actions .store-button {
+    animation:vxHomeActionIn .56s .16s cubic-bezier(.16,.8,.26,1) backwards;
+  }
+  body[data-scene="home"] .intro-actions .store-button:nth-child(2) {
+    animation-delay:.22s;
+  }
+  @media (hover:hover) and (pointer:fine) {
+    body[data-scene="home"] .intro-actions .store-button:hover {
+      transform:translateY(-2px);
+    }
+    body[data-scene="home"] .intro-actions .store-button:active {
+      transform:translateY(0) scale(.98);
+    }
+    body[data-scene="home"] .service-links a svg {
+      transition:transform .3s cubic-bezier(.16,.8,.26,1);
+    }
+    body[data-scene="home"] .service-links a:hover svg {
+      transform:translateY(-3px) scale(1.06);
+    }
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  body[data-scene="home"] .mascot img{transform:rotate(-6deg)}
+  body[data-scene="home"] .mascot svg{transform:none}
+}
+
+/* Reuse locally served software art for dynamic stock substitutions too. */
+body[data-scene="home"] #home-offers .offer:has(a[href*="product=soft-canva#"]){--home-offer-art:url('/assets/images/software-art/soft-canva.webp')}
+body[data-scene="home"] #home-offers .offer:has(a[href*="product=soft-capcut#"]){--home-offer-art:url('/assets/images/software-art/soft-capcut.webp')}
+body[data-scene="home"] #home-offers .offer:has(a[href*="product=soft-win11#"]){--home-offer-art:url('/assets/images/software-art/soft-win11.webp')}
+body[data-scene="home"] #home-offers .offer:has(a[href*="product=soft-win10#"]){--home-offer-art:url('/assets/images/software-art/soft-win10.webp')}
+body[data-scene="home"] #home-offers .offer:has(a[href*="product=soft-ms2024#"]){--home-offer-art:url('/assets/images/software-art/soft-ms2024.webp')}
+body[data-scene="home"] #home-offers .offer:has(a[href*="product=soft-ms2021#"]){--home-offer-art:url('/assets/images/software-art/soft-ms2021.webp')}
+body[data-scene="home"] #home-offers .offer:has(a[href*="product=soft-ms2019#"]){--home-offer-art:url('/assets/images/software-art/soft-ms2019.webp')}
+body[data-scene="home"] #home-offers .offer:has(a[href*="product=soft-adobe#"]){--home-offer-art:url('/assets/images/software-art/soft-adobe.webp')}
+body[data-scene="home"] #home-offers .offer:has(a[href*="product=soft-gemini#"]){--home-offer-art:url('/assets/images/software-art/soft-gemini.webp')}
+body[data-scene="home"] #home-offers .offer{isolation:isolate;overflow:hidden}
+body[data-scene="home"] #home-offers .offer::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;
+  background-image:linear-gradient(90deg,#121116b8,#12111618),var(--home-offer-art,none);
+  background-size:cover,cover;background-position:center,center right;background-repeat:no-repeat;
+  mask-image:radial-gradient(ellipse 100% 100% at 100% 0%,#000 0%,#000e 20%,#0008 55%,transparent 94%);
+  opacity:.64;
+}
+body[data-scene="home"] #home-offers .offer h3{color:#fff;text-shadow:0 1px 4px #000b}
+body[data-scene="home"] #home-offers .offer p{color:#ceccd3}
+@media(max-width:639px){body[data-scene="home"] #home-offers .offer::before{opacity:.48}}
+
