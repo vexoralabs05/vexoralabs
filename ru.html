@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vexora Labs Россия</title>
     <meta name="description" content="Надежный и быстрый V2Ray VPN (VLESS, VMess, Trojan, Reality) для России. Обход блокировок YouTube, Discord, Instagram, ChatGPT и Gemini AI на высокой скорости.">
-    <link rel="icon" type="image/jpeg" href="assets/images/vex.jpg">
+    <link rel="icon" type="image/png" href="/assets/images/favicon.png">
 
     <!-- Fonts & Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css?v=6.4.0">
     
     <link rel="stylesheet" href="/assets/css/style.css?v=store-20261225">
     <style>
@@ -139,14 +139,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=no-seasonal-overlay-20261226">
+<link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=ui-audit-20261226">
 <link rel="stylesheet" href="/assets/css/mobile-nav.css?v=store-20261225">
 <link rel="stylesheet" href="/assets/css/whatsapp-fab.css?v=20261224">
 <link rel="preload" href="/assets/fonts/vexora-wordmark.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/assets/css/navigation.css?v=pnx-20261226">
+<link rel="stylesheet" href="/assets/css/navigation.css?v=ui-audit-20261226">
 <link rel="stylesheet" href="/assets/css/brand-lockup.css?v=compact-slogan-20261224">
 <link rel="stylesheet" href="/assets/css/viewport-layout.css?v=glass-20261226">
-<link rel="stylesheet" href="/assets/css/ru-navigation.css?v=20261224">
+<link rel="stylesheet" href="/assets/css/ru-navigation.css?v=ui-audit-20261226">
 <link rel="stylesheet" href="/assets/css/cinema.css?v=glass-20261226">
 <script src="/assets/js/card-motion.js?v=store-20261225" defer></script>
 </head>
@@ -154,50 +154,23 @@
 <div class="vx-scene" aria-hidden="true"></div>
 
     <!-- ═══════════════ НАВИГАЦИЯ (HEADER) ═══════════════ -->
-    <header class="site-header ru-site-header">
+    <header class="site-header sticky top-0 z-50 ru-site-header">
  <div class="site-header-inner">
   <a href="#home" class="site-brand" aria-label="Vexora Labs">
-   <img src="/assets/images/vex-nav.webp" alt="Vexora Labs logo" width="43" height="43" fetchpriority="high">
+   <img src="/assets/images/vex-nav.webp" data-i18n-alt="logo_alt" alt="Vexora Labs logo" width="43" height="43" fetchpriority="high">
    <span class="site-brand-copy"><strong class="vx-wordmark">Vexora Labs</strong><small class="vx-brand-slogan">Creation where imagination meets innovation</small></span>
   </a>
-  <nav class="desktop-nav" aria-label="Навигация / Navigation">
-   <a class="site-nav-link" href="#home" data-i18n="nav_home">Главная</a>
-   <a class="site-nav-link" href="#packages" data-i18n="nav_packages">Тарифы VPN</a>
-   <a class="site-nav-link ru-usage-link" href="/usage" data-i18n="nav_usage"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> Проверить трафик</a>
-   <a class="site-nav-link" href="#setup" data-i18n="nav_setup">Установка</a>
-   <details class="nav-dropdown ru-nav-more" id="ru-nav-more">
-    <summary class="site-nav-link nav-trigger"><span data-i18n="nav_more">Ещё</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
-    <div class="nav-dropdown-menu">
-     <a href="#features" data-i18n="nav_features">Преимущества</a>
-     <a href="#about" data-i18n="nav_about">О нас</a>
-     <a href="/clothing" data-i18n="nav_clothing">Одежда</a>
-     <a href="#contact" data-i18n="nav_contact">Контакты</a>
-     <a href="/" data-i18n="nav_main_site">Главный сайт</a>
-    </div>
-   </details>
-  </nav>
+  <nav class="desktop-nav" data-i18n-aria-label="nav_label" aria-label="Навигация"><a class="site-nav-link" href="/" data-i18n="nav_home">Главная</a><details class="nav-dropdown ru-nav-more" id="ru-nav-more"><summary class="site-nav-link nav-trigger"><span data-i18n="global_vpn">VPN</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div class="nav-dropdown-menu"><a href="/vpn"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span><b data-i18n="global_config">VPN-конфигурации</b><small data-i18n="desc_config">Просмотр VPN-конфигураций</small></span></a><a href="/pricing"><i class="fa-solid fa-tags" aria-hidden="true"></i><span><b data-i18n="global_pricing">Тарифы</b><small data-i18n="desc_pricing">Сравнение тарифов</small></span></a><a href="/setup-guide"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span><b data-i18n="global_setup">Инструкция</b><small data-i18n="desc_setup">Помощь с установкой</small></span></a><a href="/usage"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span><b data-i18n="global_usage">Трафик</b><small data-i18n="desc_usage">Проверка трафика VPN</small></span></a><a href="/free-vpn"><i class="fa-solid fa-gift" aria-hidden="true"></i><span><b data-i18n="global_freevpn">Бесплатный VPN</b><small data-i18n="desc_freevpn">Бесплатные VPN-конфигурации</small></span></a><a href="/ru"><i class="fa-solid fa-globe" aria-hidden="true"></i><span><b data-i18n="global_russia">VPN для России</b><small data-i18n="desc_russia">VPN-тарифы для России</small></span></a></div></details><details class="nav-dropdown ru-nav-more" id="ru-services-more"><summary class="site-nav-link nav-trigger"><span data-i18n="global_services">Услуги</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div class="nav-dropdown-menu"><a href="/software"><i class="fa-solid fa-box-open" aria-hidden="true"></i><span><b data-i18n="global_store">Магазин ПО</b><small data-i18n="desc_store">Программы и цифровые продукты</small></span></a><a href="/web-development"><i class="fa-solid fa-code" aria-hidden="true"></i><span><b data-i18n="global_web">Веб-разработка</b><small data-i18n="desc_web">Веб-сайты и цифровые решения</small></span></a><a href="/iptv"><i class="fa-solid fa-tv" aria-hidden="true"></i><span><b data-i18n="global_iptv">IPTV</b><small data-i18n="desc_iptv">Стриминг и развлечения</small></span></a></div></details><a class="site-nav-link" href="/clothing" data-i18n="nav_clothing">Одежда</a><a class="site-nav-link" href="/free-tools" data-i18n="global_tools">Инструменты</a><a class="site-nav-link" href="/about" data-i18n="nav_about">О нас</a><a class="site-nav-link" href="/contact" data-i18n="nav_contact">Контакты</a></nav>
   <div class="site-header-actions">
-   <button class="ru-lang-toggle" id="lang-toggle-btn" type="button" onclick="toggleLanguage()" title="Switch Language / Сменить язык" aria-label="Switch language"><i class="fa-solid fa-globe" aria-hidden="true"></i><span id="lang-btn-label">EN</span></button>
-   <a class="header-whatsapp ru-header-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span data-i18n="nav_cta">Заказать в WhatsApp</span></a>
-   <button class="mobile-nav-toggle" id="mobile-menu-btn" type="button" aria-label="Меню / Menu" aria-controls="mobile-menu" aria-expanded="false"><i class="fa-solid fa-bars" id="menu-icon" aria-hidden="true"></i></button>
+   <label class="ru-language-control ru-language-desktop"><i class="fa-solid fa-globe" aria-hidden="true"></i><select id="ru-language-select" class="ru-language-select" data-i18n-aria-label="language_label" title="Язык" aria-label="Язык"><option value="ru" lang="ru">Русский</option><option value="si" lang="si">සිංහල</option><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option></select></label>
+   <a class="header-whatsapp ru-header-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+   <button class="mobile-nav-toggle" id="mobile-menu-btn" type="button" data-i18n-aria-label="menu_open" aria-label="Открыть меню" aria-controls="mobile-menu" aria-expanded="false"><i class="fa-solid fa-bars" id="menu-icon" aria-hidden="true"></i></button>
   </div>
  </div>
- <nav id="mobile-menu" class="mobile-nav-panel ru-mobile-panel" aria-label="Навигация / Navigation" hidden>
-  <a class="mobile-nav-link mobile-link" href="#home" data-i18n="nav_home">Главная</a>
-  <a class="mobile-nav-link mobile-link" href="#packages" data-i18n="nav_packages">Тарифы VPN</a>
-  <a class="mobile-nav-link mobile-link ru-usage-link" href="/usage" data-i18n="nav_usage">Проверить трафик</a>
-  <a class="mobile-nav-link mobile-link" href="#features" data-i18n="nav_features">Преимущества</a>
-  <a class="mobile-nav-link mobile-link" href="#setup" data-i18n="nav_setup">Установка</a>
-  <a class="mobile-nav-link mobile-link" href="#about" data-i18n="nav_about">О нас</a>
-  <a class="mobile-nav-link mobile-link" href="/clothing" data-i18n="nav_clothing">Одежда</a>
-  <a class="mobile-nav-link mobile-link" href="#contact" data-i18n="nav_contact">Контакты</a>
-  <a class="mobile-nav-link mobile-link" href="/" data-i18n="nav_main_site">Главный сайт</a>
-  <button type="button" class="ru-drawer-language" onclick="toggleLanguage()"><i class="fa-solid fa-language" aria-hidden="true"></i><span id="mobile-lang-label">Switch to English (EN)</span></button>
-  <a class="mobile-whatsapp mobile-link" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span data-i18n="nav_cta">Заказать в WhatsApp</span></a>
- </nav>
+ <nav id="mobile-menu" class="mobile-nav-panel ru-mobile-panel" data-i18n-aria-label="nav_label" aria-label="Навигация" hidden><a class="mobile-nav-link mobile-link" href="/" data-i18n="nav_home">Главная</a><details class="mobile-nav-group"><summary class="mobile-nav-group-toggle" style="list-style:none"><span data-i18n="global_vpn">VPN</span><i aria-hidden="true"></i></summary><div class="mobile-nav-submenu"><a class="mobile-link" href="/vpn" data-i18n="global_config">VPN-конфигурации</a><a class="mobile-link" href="/pricing" data-i18n="global_pricing">Тарифы</a><a class="mobile-link" href="/setup-guide" data-i18n="global_setup">Инструкция</a><a class="mobile-link" href="/usage" data-i18n="global_usage">Трафик</a><a class="mobile-link" href="/free-vpn" data-i18n="global_freevpn">Бесплатный VPN</a><a class="mobile-link" href="/ru" data-i18n="global_russia">VPN для России</a></div></details><details class="mobile-nav-group"><summary class="mobile-nav-group-toggle" style="list-style:none"><span data-i18n="global_services">Услуги</span><i aria-hidden="true"></i></summary><div class="mobile-nav-submenu"><a class="mobile-link" href="/software" data-i18n="global_store">Магазин ПО</a><a class="mobile-link" href="/web-development" data-i18n="global_web">Веб-разработка</a><a class="mobile-link" href="/iptv" data-i18n="global_iptv">IPTV</a></div></details><a class="mobile-nav-link mobile-link" href="/clothing" data-i18n="nav_clothing">Одежда</a><a class="mobile-nav-link mobile-link" href="/free-tools" data-i18n="global_tools">Инструменты</a><a class="mobile-nav-link mobile-link" href="/about" data-i18n="nav_about">О нас</a><a class="mobile-nav-link mobile-link" href="/contact" data-i18n="nav_contact">Контакты</a><label class="ru-language-control ru-drawer-language"><i class="fa-solid fa-language" aria-hidden="true"></i><span data-i18n="language_label">Язык</span><select id="ru-mobile-language-select" class="ru-language-select" data-i18n-aria-label="language_label" aria-label="Язык"><option value="ru" lang="ru">Русский</option><option value="si" lang="si">සිංහල</option><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option></select></label><a class="mobile-whatsapp mobile-link" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span data-i18n="nav_cta">Заказать в WhatsApp</span></a></nav>
 </header>
 
-    <main class="flex-grow">
+    <main class="flex-grow"><nav class="ru-section-navigation" data-i18n-aria-label="section_nav_label" aria-label="Разделы VPN для России"><span class="ru-section-caption" data-i18n="section_nav_label">VPN для России</span><a class="ru-section-link" href="#home" data-i18n="nav_home">Главная</a><a class="ru-section-link" href="#packages" data-i18n="nav_packages">Тарифы VPN</a><a class="ru-section-link" href="#features" data-i18n="nav_features">Преимущества</a><a class="ru-section-link" href="#setup" data-i18n="nav_setup">Установка</a><a class="ru-section-link" href="#about" data-i18n="nav_about">О нас</a><a class="ru-section-link" href="#contact" data-i18n="nav_contact">Контакты</a></nav>
 
         <!-- ═══════════════ ГЛАВНЫЙ ЭКРАН (HERO) ═══════════════ -->
         <section id="home" class="relative min-h-[82vh] sm:min-h-[88vh] flex items-center justify-center overflow-hidden">
@@ -367,9 +340,9 @@
                             </p>
                             <div class="flex flex-wrap gap-2">
                                 <span class="px-3 py-1.5 rounded-lg bg-[#09090b] border border-[#1e1e2a] text-xs font-semibold text-gray-200"><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i> YouTube 4K 60fps</span>
-                                <span class="px-3 py-1.5 rounded-lg bg-[#09090b] border border-[#1e1e2a] text-xs font-semibold text-gray-200"><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i> Discord + Voice</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-[#09090b] border border-[#1e1e2a] text-xs font-semibold text-gray-200"><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i> <span data-i18n="spot_discord">Discord + Voice</span></span>
                                 <span class="px-3 py-1.5 rounded-lg bg-[#09090b] border border-[#1e1e2a] text-xs font-semibold text-gray-200"><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i> ChatGPT & Gemini AI</span>
-                                <span class="px-3 py-1.5 rounded-lg bg-[#09090b] border border-[#1e1e2a] text-xs font-semibold text-gray-200"><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i> Anti-DPI Bypass</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-[#09090b] border border-[#1e1e2a] text-xs font-semibold text-gray-200"><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i> <span data-i18n="spot_dpi">Anti-DPI Bypass</span></span>
                             </div>
                         </div>
                         <div class="lg:col-span-4 flex flex-col gap-3">
@@ -533,10 +506,10 @@
                     <div class="vx-card p-6 sm:p-7 border-indigo-500/30 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-4">
-                                <span class="px-3 py-1 rounded-md text-xs font-bold uppercase bg-indigo-500/20 text-indigo-400 border border-indigo-500/40">macOS (M1/M2/M3 & Intel)</span>
+                                <span class="px-3 py-1 rounded-md text-xs font-bold uppercase bg-indigo-500/20 text-indigo-400 border border-indigo-500/40" data-i18n="os_mac">macOS (M1/M2/M3 & Intel)</span>
                                 <i class="fa-solid fa-laptop text-2xl text-indigo-400"></i>
                             </div>
-                            <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2">Fair VPN (MacBook & iMac)</h3>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2" data-i18n="app_mac_t">Fair VPN (MacBook & iMac)</h3>
                             <p class="text-xs text-gray-400 leading-relaxed mb-6" data-i18n="app_mac_d">
                                 Нативный клиент для macOS с поддержкой процессоров Apple Silicon. Работает как системный VPN-туннель для всех программ на вашем Mac.
                             </p>
@@ -585,7 +558,7 @@
                         </div>
                         <div class="lg:col-span-4 flex flex-col items-center justify-center text-center p-6 bg-[#0d0d12] rounded-2xl border border-[#232333]">
                             <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-[#111116] border border-brand-500/25 mb-4 shadow-xl shadow-brand-900/30">
-                                <img src="assets/images/vex-nav.webp" alt="Vexora Labs logo" class="w-full h-full object-contain" loading="lazy">
+                                <img src="assets/images/vex-nav.webp" data-i18n-alt="logo_alt" alt="Vexora Labs logo" class="w-full h-full object-contain" loading="lazy">
                             </div>
                             <h4 class="text-white font-bold text-lg mb-1">Vexora Labs RU</h4>
                             <p class="text-xs text-gray-400 mb-4" data-i18n="about_card_sub">Официальный провайдер VPN конфигураций</p>
@@ -653,7 +626,7 @@
 
                                 <a href="https://www.facebook.com/share/1FaZW1dVMD/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-[#121217] border border-[#222230] hover:border-blue-500 transition-all text-xs group">
                                     <span class="flex items-center gap-3 text-gray-300 group-hover:text-white font-semibold">
-                                        <i class="fa-brands fa-facebook text-blue-500 text-base"></i> Facebook Page
+                                        <i class="fa-brands fa-facebook text-blue-500 text-base"></i> <span data-i18n="social_facebook">Facebook Page</span>
                                     </span>
                                     <i class="fa-solid fa-arrow-up-right-from-square text-gray-500 group-hover:text-blue-400"></i>
                                 </a>
@@ -667,7 +640,7 @@
 
                                 <a href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-[#121217] border border-[#222230] hover:border-emerald-500 transition-all text-xs group">
                                     <span class="flex items-center gap-3 text-gray-300 group-hover:text-white font-semibold">
-                                        <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i> WhatsApp Direct
+                                        <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i> <span data-i18n="social_wa">WhatsApp Direct</span>
                                     </span>
                                     <span class="text-emerald-400 font-mono font-bold">+94 72 739 7294</span>
                                 </a>
@@ -705,19 +678,19 @@
                             <form id="ru-order-form" onsubmit="handleRussianOrder(event)" class="space-y-4">
                                 <div>
                                     <label for="client-name" class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5" data-i18n="lbl_name">Ваше Имя</label>
-                                    <input type="text" id="client-name" required placeholder="Александр / Alexander" 
+                                    <input type="text" id="client-name" required data-i18n-placeholder="name_placeholder" placeholder="Александр / Alexander" 
                                            class="w-full px-4 py-3 rounded-xl bg-[#121218] border border-[#272738] text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-brand-500 transition-colors">
                                 </div>
 
                                 <div>
                                     <label for="selected-plan" class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5" data-i18n="lbl_plan">Выберите Тарифный План</label>
                                     <select id="selected-plan" class="w-full px-4 py-3 rounded-xl bg-[#121218] border border-[#272738] text-sm text-gray-200 focus:outline-none focus:border-brand-500 transition-colors">
-                                        <option value="100 GB — 120 RUB">100 GB — 120 ₽</option>
-                                        <option value="150 GB — 170 RUB">150 GB — 170 ₽</option>
-                                        <option value="200 GB — 190 RUB" selected>200 GB — 190 ₽ (⭐ Best Value)</option>
-                                        <option value="300 GB — 320 RUB">300 GB — 320 ₽</option>
-                                        <option value="400 GB — 420 RUB">400 GB — 420 ₽</option>
-                                        <option value="UNLIMITED — 1000 RUB">UNLIMITED (∞) — 1000 ₽ (👑 VIP)</option>
+                                        <option data-i18n="option_100" value="100 GB — 120 RUB">100 GB — 120 ₽</option>
+                                        <option data-i18n="option_150" value="150 GB — 170 RUB">150 GB — 170 ₽</option>
+                                        <option data-i18n="option_200" value="200 GB — 190 RUB" selected>200 GB — 190 ₽ (⭐ Best Value)</option>
+                                        <option data-i18n="option_300" value="300 GB — 320 RUB">300 GB — 320 ₽</option>
+                                        <option data-i18n="option_400" value="400 GB — 420 RUB">400 GB — 420 ₽</option>
+                                        <option data-i18n="option_unlim" value="UNLIMITED — 1000 RUB">UNLIMITED (∞) — 1000 ₽ (👑 VIP)</option>
                                     </select>
                                 </div>
 
@@ -726,7 +699,7 @@
                                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                                         <label class="p-2.5 rounded-xl border border-[#272738] bg-[#121218] text-center cursor-pointer has-[:checked]:border-brand-500 has-[:checked]:bg-brand-500/10">
                                             <input type="radio" name="device_platform" value="Windows PC" checked class="sr-only">
-                                            <span>Windows PC</span>
+                                            <span data-i18n="platform_win">Windows PC</span>
                                         </label>
                                         <label class="p-2.5 rounded-xl border border-[#272738] bg-[#121218] text-center cursor-pointer has-[:checked]:border-brand-500 has-[:checked]:bg-brand-500/10">
                                             <input type="radio" name="device_platform" value="Android" class="sr-only">
@@ -734,7 +707,7 @@
                                         </label>
                                         <label class="p-2.5 rounded-xl border border-[#272738] bg-[#121218] text-center cursor-pointer has-[:checked]:border-brand-500 has-[:checked]:bg-brand-500/10">
                                             <input type="radio" name="device_platform" value="iPhone / iPad (iOS)" class="sr-only">
-                                            <span>iPhone / iOS</span>
+                                            <span data-i18n="platform_ios">iPhone / iOS</span>
                                         </label>
                                         <label class="p-2.5 rounded-xl border border-[#272738] bg-[#121218] text-center cursor-pointer has-[:checked]:border-brand-500 has-[:checked]:bg-brand-500/10">
                                             <input type="radio" name="device_platform" value="MacBook (macOS)" class="sr-only">
@@ -745,7 +718,7 @@
 
                                 <div>
                                     <label for="client-notes" class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5" data-i18n="lbl_notes">Дополнительный комментарий (необязательно)</label>
-                                    <textarea id="client-notes" rows="3" placeholder="..." 
+                                    <textarea id="client-notes" rows="3" data-i18n-placeholder="notes_placeholder" placeholder="..." 
                                               class="w-full px-4 py-3 rounded-xl bg-[#121218] border border-[#272738] text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-brand-500 transition-colors"></textarea>
                                 </div>
 
@@ -775,7 +748,7 @@
                              onerror="this.outerHTML=`<div class='w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-900 flex items-center justify-center text-white font-black text-xl shadow-md'>V</div>`">
                         <span class="vx-brand-lockup"><span class="vx-wordmark">Vexora Labs</span><small class="vx-brand-slogan">Creation where imagination meets innovation</small></span>
                     </div>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-6 max-w-md">
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6 max-w-md" data-i18n="footer_body">
                         Надёжные VPN-конфигурации, цифровые продукты и веб-разработка от Vexora Labs.
                     </p>
                     <div class="vx-footer-social-row flex flex-wrap items-center gap-3">
@@ -787,29 +760,29 @@
                 </div>
 
                 <div>
-                    <h3 class="text-white font-bold text-xs tracking-[0.15em] uppercase mb-4">Навигация</h3>
+                    <h3 class="text-white font-bold text-xs tracking-[0.15em] uppercase mb-4" data-i18n="footer_navigation">Навигация</h3>
                     <ul class="space-y-2.5 text-sm">
-                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">Главная</a></li>
-                        <li><a href="#packages" class="text-gray-400 hover:text-white transition-colors">Тарифы VPN</a></li>
-                        <li><a href="#features" class="text-gray-400 hover:text-white transition-colors">Преимущества</a></li>
-                        <li><a href="#setup" class="text-gray-400 hover:text-white transition-colors">Установка</a></li>
-                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors">Контакты</a></li>
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors" data-i18n="nav_home">Главная</a></li>
+                        <li><a href="#packages" class="text-gray-400 hover:text-white transition-colors" data-i18n="nav_packages">Тарифы VPN</a></li>
+                        <li><a href="#features" class="text-gray-400 hover:text-white transition-colors" data-i18n="nav_features">Преимущества</a></li>
+                        <li><a href="#setup" class="text-gray-400 hover:text-white transition-colors" data-i18n="nav_setup">Установка</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors" data-i18n="nav_contact">Контакты</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h3 class="text-white font-bold text-xs tracking-[0.15em] uppercase mb-4">Услуги</h3>
+                    <h3 class="text-white font-bold text-xs tracking-[0.15em] uppercase mb-4" data-i18n="footer_services">Услуги</h3>
                     <ul class="space-y-2.5 text-sm">
-                        <li><a href="/vpn" class="text-gray-400 hover:text-white transition-colors">VPN-конфигурации</a></li>
-                        <li><a href="/software" class="text-gray-400 hover:text-white transition-colors">Цифровые продукты</a></li>
-                        <li><a href="/web-development" class="text-gray-400 hover:text-white transition-colors">Веб-разработка</a></li>
-                        <li><a href="/clothing" class="text-gray-400 hover:text-white transition-colors">Одежда</a></li>
-                        <li><a href="/free-tools" class="text-gray-400 hover:text-white transition-colors">Инструменты</a></li>
+                        <li><a href="/vpn" class="text-gray-400 hover:text-white transition-colors" data-i18n="footer_vpn">VPN-конфигурации</a></li>
+                        <li><a href="/software" class="text-gray-400 hover:text-white transition-colors" data-i18n="footer_digital">Цифровые продукты</a></li>
+                        <li><a href="/web-development" class="text-gray-400 hover:text-white transition-colors" data-i18n="footer_web">Веб-разработка</a></li>
+                        <li><a href="/clothing" class="text-gray-400 hover:text-white transition-colors" data-i18n="nav_clothing">Одежда</a></li>
+                        <li><a href="/free-tools" class="text-gray-400 hover:text-white transition-colors" data-i18n="footer_tools">Инструменты</a></li>
                     </ul>
                 </div>
 
                 <!-- Contact -->
                 <div>
-                    <h3 class="text-white font-bold text-xs tracking-[0.15em] uppercase mb-4">Контакты и заказ</h3>
+                    <h3 class="text-white font-bold text-xs tracking-[0.15em] uppercase mb-4" data-i18n="footer_contact">Контакты и заказ</h3>
                     <ul class="space-y-3 text-sm">
                         <li class="flex items-center gap-2 text-gray-400">
                             <i class="fa-brands fa-whatsapp text-emerald-400"></i>
@@ -817,11 +790,11 @@
                         </li>
                         <li class="flex items-center gap-2 text-gray-400">
                             <i class="fa-solid fa-headset text-brand-400"></i>
-                            <span>Поддержка в WhatsApp</span>
+                            <span data-i18n="footer_support">Поддержка в WhatsApp</span>
                         </li>
                         <li class="flex items-center gap-2 text-gray-400">
                             <i class="fa-solid fa-shield-halved text-blue-400"></i>
-                            <span>Помощь с цифровыми продуктами</span>
+                            <span data-i18n="footer_digital_help">Помощь с цифровыми продуктами</span>
                         </li>
                         <li class="flex items-center gap-2 text-gray-400">
                             <i class="fa-solid fa-code text-purple-400"></i>
@@ -834,22 +807,22 @@
 
 
             <div class="vx-footer-payment">
-                <span>Мы принимаем</span>
-                <div class="vx-footer-methods" aria-label="Мы принимаем">
+                <span data-i18n="footer_payment">Мы принимаем</span>
+                <div class="vx-footer-methods" data-i18n-aria-label="footer_payment" aria-label="Мы принимаем">
                     <span class="vx-payment-brand"><img src="/assets/images/dfcc-payment.webp" alt="DFCC Bank" width="96" height="25" loading="lazy" decoding="async"></span><span class="vx-payment-brand"><img src="/assets/images/paypal-payment.jpg" alt="PayPal" width="64" height="40" loading="lazy" decoding="async"></span>
                 </div>
             </div>
             <div class="vx-footer-bottom border-t border-[#141420] pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
-                <p>&copy; <span data-year>2026</span> Vexora Labs. Все права защищены.</p>
+                <p>&copy; <span data-year>2026</span> Vexora Labs. <span data-i18n="footer_rights">Все права защищены.</span></p>
                 <div class="flex gap-4">
-                    <a href="/about" class="hover:text-gray-300">О компании</a>
-                    <a href="/contact" class="hover:text-gray-300">Поддержка</a>
-                    <a href="/pricing" class="hover:text-gray-300">Тарифы</a>
+                    <a href="/about" class="hover:text-gray-300" data-i18n="footer_about">О компании</a>
+                    <a href="/contact" class="hover:text-gray-300" data-i18n="footer_support_link">Поддержка</a>
+                    <a href="/pricing" class="hover:text-gray-300" data-i18n="footer_pricing">Тарифы</a>
                 </div>
 
-                <span class="vx-footer-status is-website-active" title="Website interface active; VPN service availability is not measured by this indicator.">
+                <span class="vx-footer-status is-website-active" data-i18n-title="footer_status_title" title="Интерфейс сайта активен; этот индикатор не измеряет доступность VPN.">
                     <span class="vx-footer-status-icon"><img src="/assets/images/vex-nav.webp" alt="" width="22" height="22" loading="lazy" decoding="async"></span>
-                    <span class="vx-footer-status-dot" aria-hidden="true"></span><span>System Active</span>
+                    <span class="vx-footer-status-dot" aria-hidden="true"></span><span data-i18n="footer_active">System Active</span>
                 </span>
             </div>
         </div>
@@ -859,6 +832,7 @@
     
 
     <!-- ═══════════════ JAVASCRIPT (TRANSLATION + ORDERS) ═══════════════ -->
+    <script src="/assets/js/ru-locales.js?v=20261226"></script>
     <script>
         const WHATSAPP_NUMBER = '94727397294';
         let currentLang = 'ru';
@@ -1259,43 +1233,53 @@
             }
         };
 
-        function applyLanguage(lang) {
-            currentLang = lang;
-            document.documentElement.lang = lang;
-            const dict = { ...translations.en, ...translations[lang] };
-
+        const languages = ['ru', 'si', 'en', 'fr'];
+        const richKeys = new Set(['hero_subtitle', 'spot_title', 'spot_desc', 'about_p2']);
+        function dictionary(lang) {
+            const additions = window.VEXORA_RU_LOCALES || {};
+            return { ...translations.ru, ...additions.ru, ...translations[lang], ...additions[lang] };
+        }
+        function applyLanguage(lang, updateUrl = true) {
+            currentLang = languages.includes(lang) && window.VEXORA_RU_LOCALES?.[lang] ? lang : 'ru';
+            document.documentElement.lang = currentLang;
+            const dict = dictionary(currentLang);
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
-                if (dict[key]) {
-                    el.innerHTML = dict[key];
-                }
+                if (!Object.prototype.hasOwnProperty.call(dict, key)) return;
+                if (richKeys.has(key)) el.innerHTML = dict[key]; // Trusted static page dictionaries only.
+                else el.textContent = dict[key];
             });
-
-            // Update language switcher button labels
-            const desktopLabel = document.getElementById('lang-btn-label');
-            const mobileLabel = document.getElementById('mobile-lang-label');
-            const nextLang = lang === 'ru' ? 'EN' : (lang === 'en' ? 'FR' : 'RU');
-            const nextLabel = lang === 'ru' ? 'Switch to English (EN)' : (lang === 'en' ? 'Passer en français (FR)' : 'Переключить на русский (RU)');
-            if (desktopLabel) desktopLabel.textContent = nextLang;
-            if (mobileLabel) mobileLabel.textContent = nextLabel;
+            ['aria-label','title','placeholder','alt'].forEach(attr => {
+                document.querySelectorAll('[data-i18n-' + attr + ']').forEach(el => {
+                    const key = el.getAttribute('data-i18n-' + attr);
+                    if (dict[key]) el.setAttribute(attr, dict[key]);
+                });
+            });
+            document.title = dict.page_title;
+            const meta = document.querySelector('meta[name="description"]');
+            if (meta) meta.content = dict.page_description;
+            document.querySelectorAll('.ru-language-select').forEach(el => {
+                el.value = currentLang;
+                el.title = dict.language_label;
+            });
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            if (menuBtn) menuBtn.setAttribute('aria-label', menuBtn.getAttribute('aria-expanded') === 'true' ? dict.menu_close : dict.menu_open);
+            if (updateUrl) {
+                const url = new URL(location.href);
+                if (currentLang === 'ru') url.searchParams.delete('lang');
+                else url.searchParams.set('lang', currentLang);
+                history.replaceState(history.state, '', url.href);
+            }
+            document.dispatchEvent(new CustomEvent('vexora-ru-languagechange',{detail:{lang:currentLang}}));
         }
 
-        function toggleLanguage() {
-            const order = ['ru', 'en', 'fr'];
-            const nextLang = order[(order.indexOf(currentLang) + 1) % order.length];
-            applyLanguage(nextLang);
-        }
-
-        // Direct Order Button Function
         function orderVpnPackage(gbPlan, priceRub) {
-            const message = currentLang === 'ru'
-                ? `Здравствуйте, Vexora Labs! 👋\n\nЯ хочу заказать VPN конфигурацию (Россия):\n📦 Тариф: ${gbPlan}\n💳 Стоимость: ${priceRub}\n\nПожалуйста, пришлите реквизиты для оплаты и инструкцию.`
-                : `Hello Vexora Labs! 👋\n\nI would like to order a Russia VPN configuration:\n📦 Plan: ${gbPlan}\n💳 Price: ${priceRub}\n\nPlease send payment details and setup instructions.`;
+            const dict = dictionary(currentLang);
+            const message = dict.order_greeting + '\n\n' + dict.order_direct + '\n📦 ' + dict.order_plan + ': ' + gbPlan + '\n💳 ' + dict.order_price + ': ' + priceRub + '\n\n' + dict.order_instructions;
             const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
             window.open(url, '_blank', 'noopener,noreferrer');
         }
 
-        // Contact Form Order Generator
         function handleRussianOrder(event) {
             event.preventDefault();
             const name = document.getElementById('client-name').value.trim();
@@ -1303,38 +1287,40 @@
             const deviceEl = document.querySelector('input[name="device_platform"]:checked');
             const device = deviceEl ? deviceEl.value : 'Windows PC';
             const notes = document.getElementById('client-notes').value.trim();
-
-            let message = currentLang === 'ru'
-                ? `Здравствуйте, Vexora Labs! 👋\n\nЗаявка на покупку VPN (Россия):\n👤 Имя: ${name}\n📦 Тариф: ${plan}\n💻 Устройство: ${device}`
-                : `Hello Vexora Labs! 👋\n\nNew Russia VPN Order:\n👤 Name: ${name}\n📦 Plan: ${plan}\n💻 Device: ${device}`;
-
-            if (notes) {
-                message += currentLang === 'ru' ? `\n📝 Комментарий: ${notes}` : `\n📝 Notes: ${notes}`;
-            }
-
+            const dict = dictionary(currentLang);
+            let message = dict.order_greeting + '\n\n' + dict.order_form + '\n👤 ' + dict.order_name + ': ' + name + '\n📦 ' + dict.order_plan + ': ' + plan + '\n💻 ' + dict.order_device + ': ' + device;
+            if (notes) message += '\n📝 ' + dict.order_notes + ': ' + notes;
             const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
             window.open(url, '_blank', 'noopener,noreferrer');
         }
 
         // Mobile Menu & Particles Setup
         document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.ru-language-select').forEach(select => select.addEventListener('change', () => applyLanguage(select.value)));
+            applyLanguage(new URL(location.href).searchParams.get('lang') || 'ru', false);
             const menuBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
             const menuIcon = document.getElementById('menu-icon');
 
-            const more = document.getElementById('ru-nav-more');
+            const dropdowns = [...document.querySelectorAll('.desktop-nav details.nav-dropdown')];
+            dropdowns.forEach(group => group.addEventListener('toggle', () => {
+                group.querySelector('summary').setAttribute('aria-expanded', String(group.open));
+                if (group.open) dropdowns.filter(other => other !== group).forEach(other => { other.open = false; });
+            }));
             function closeMenu(restoreFocus = false) {
                 mobileMenu.hidden = true;
                 menuBtn.setAttribute('aria-expanded','false');
+                menuBtn.setAttribute('aria-label', dictionary(currentLang).menu_open);
                 menuIcon.className = 'fa-solid fa-bars';
                 if (restoreFocus) menuBtn.focus();
             }
             if (menuBtn && mobileMenu && menuIcon) {
                 menuBtn.addEventListener('click', () => {
                     if (!mobileMenu.hidden) { closeMenu(); return; }
-                    if (more) more.open = false;
+                    dropdowns.forEach(group => { group.open = false; });
                     mobileMenu.hidden = false;
                     menuBtn.setAttribute('aria-expanded','true');
+                    menuBtn.setAttribute('aria-label', dictionary(currentLang).menu_close);
                     menuIcon.className = 'fa-solid fa-xmark';
                 });
                 mobileMenu.querySelectorAll('.mobile-link').forEach(link => {
@@ -1343,18 +1329,18 @@
                 document.addEventListener('keydown', event => {
                     if (event.key !== 'Escape') return;
                     if (!mobileMenu.hidden) closeMenu(true);
-                    if (more && more.open) { more.open = false; more.querySelector('summary').focus(); }
+                    dropdowns.filter(group => group.open).forEach(group => { group.open = false; group.querySelector('summary').focus(); });
                 });
-                const wide = window.matchMedia && window.matchMedia('(min-width:1101px)');
+                const wide = window.matchMedia && window.matchMedia('(min-width:1281px)');
                 if (wide && wide.addEventListener) wide.addEventListener('change', event => {
                     if (event.matches) closeMenu();
-                    else if (more) more.open = false;
+                    else dropdowns.forEach(group => { group.open = false; });
                 });
                 document.addEventListener('click', event => {
                     if (!event.target.closest('.ru-site-header') && !mobileMenu.hidden) closeMenu();
-                    if (more && !more.contains(event.target)) more.open = false;
+                    dropdowns.filter(group => !group.contains(event.target)).forEach(group => { group.open = false; });
                 });
-                if (more) more.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { more.open = false; }));
+                dropdowns.forEach(group => group.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { group.open = false; })));
             }
 
             // Generate animated particles like original site
@@ -1386,7 +1372,7 @@
             function tick(now) {
                 const progress = Math.min((now - start) / duration, 1);
                 const eased = 1 - Math.pow(1 - progress, 3);
-                counter.textContent = Math.floor(target * eased).toLocaleString();
+                counter.textContent = Math.floor(target * eased).toLocaleString(currentLang);
                 if (progress < 1) requestAnimationFrame(tick);
             }
             requestAnimationFrame(tick);
@@ -1397,7 +1383,8 @@
 </script>
 <script src="/assets/js/data.js"></script>
 <script src="/assets/js/mobile-nav.js?v=without-check-20261226" defer></script>
-<a class="vx-floating-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" aria-label="Chat with Vexora Labs on WhatsApp" title="WhatsApp support"><img src="/assets/images/footer-whatsapp.webp" width="39" height="39" alt="" decoding="async"></a>
+<script src="/assets/js/ru-shared-locale.js?v=20261226" defer></script>
+<a class="vx-floating-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="whatsapp_chat" data-i18n-title="whatsapp_support" aria-label="Чат с Vexora Labs в WhatsApp" title="Поддержка в WhatsApp"><img src="/assets/images/footer-whatsapp.webp" width="39" height="39" alt="" decoding="async"></a>
 
 </body>
 </html>

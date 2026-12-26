@@ -208,3 +208,19 @@ for(const f of fs.readdirSync('.').filter(n=>n.endsWith('.html'))){
 }
 assert(!fs.existsSync('assets/js/footer-status.js'));
 console.log('PASS: nine software art assets; website-active footer badge is not linked.');
+const siteHeader = read('index.html').match(/<header\b[^>]*>[\s\S]*?<\/header>/)[0].replace(/\s+/g,' ');
+const siteFooter = read('index.html').match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)[0].replace(/\s+/g,' ');
+for(const file of [...fs.readdirSync('.').filter(n=>n.endsWith('.html')&&!['ru.html','free-vpntesting.html','working_on_it.html'].includes(n)),'usage/index.html']){
+  const html=read(file);
+  assert.equal(html.match(/<header\b[^>]*>[\s\S]*?<\/header>/)[0].replace(/\s+/g,' '),siteHeader,file);
+  assert.equal(html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)[0].replace(/\s+/g,' '),siteFooter,file);
+  assert(!html.includes('vx-seasonal-snow'),file);
+}
+assert(read('status.html').includes('assets/js/main.js?v=ui-audit-20261226'));
+assert(read('software.html').includes('windows10-mark.svg'));
+assert(read('pricing.html').includes('windows10-mark.svg'));
+assert(read('free-vpntesting.html').includes('/free-vpn')&&!read('free-vpntesting.html').includes('DEFAULT_PACKAGES'));
+assert(read('free-vpn.html').includes('function claimsUnavailable()'));
+assert(fs.existsSync('assets/vendor/fontawesome/webfonts/fa-solid-900.woff2'));
+assert(fs.existsSync('assets/js/ru-locales.js')&&fs.existsSync('assets/js/ru-shared-locale.js'));
+console.log('PASS: identical English shared nav/footer, guarded campaign, local icon assets, RU language files');
