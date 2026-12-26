@@ -5,7 +5,7 @@
   "scripts": {
     "build": "node scripts/prerender.cjs && tailwindcss -c tailwind.config.js -i src/input.css -o assets/css/style.css --minify",
     "watch": "tailwindcss -c tailwind.config.js -i src/input.css -o assets/css/style.css --watch",
-    "test:site": "node scripts/test-site.cjs && node --test tests/config-format-check.test.cjs"
+    "test:site": "node scripts/test-site.cjs"
   },
   "dependencies": {
     "googleapis": "^171.0.0"

@@ -4,9 +4,12 @@ const {JSDOM} = require('jsdom');
 const read=p=>fs.readFileSync(p,'utf8');
 const base='https://vexoralabs.com.lk';
 const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-assert.equal(urls.length,24);assert.equal(new Set(urls).size,24);
-for(const route of ['/image-to-pdf','/image-compressor','/background-remover','/connection-check','/usage','/status','/ru','/free-vpn','/website-audit']) assert(urls.includes(base+route));
+assert.equal(urls.length,23);assert.equal(new Set(urls).size,23);
+for(const route of ['/image-to-pdf','/image-compressor','/background-remover','/usage','/status','/ru','/free-vpn','/website-audit']) assert(urls.includes(base+route));
 assert(!urls.some(u=>u.includes('testing')));
+assert(!urls.includes(base+'/connection-check'));
+assert(!fs.existsSync('connection-check.html'));
+for(const path of ['vpn.html','free-tools.html','setup-guide.html','assets/js/main.js','assets/js/mobile-nav.js']) assert(!read(path).includes('/connection-check'),path);
 for(const file of fs.readdirSync('.').filter(n=>n.endsWith('.html'))){
  const doc=new JSDOM(read(file)).window.document;
  if(doc.querySelector('#vpn-dropdown')) {
@@ -63,7 +66,7 @@ assert(setupDoc.querySelector('.sg-security-notice')?.textContent.includes('stop
 setup.window.close();
 console.log('PASS: Netch installer leaves endpoint protection unchanged and retains download, extraction, shortcut and launch instructions.');
 
-console.log('PASS: 24 sitemap URLs, public canonicals, noindex controls, both nav menus, static product listings, 36 single-logo VPN cards, filters, modal, rate-sheet removal.');
+console.log('PASS: 23 sitemap URLs, public canonicals, noindex controls, both nav menus, static product listings, 36 single-logo VPN cards, filters, modal, rate-sheet removal.');
 (async()=>{
  for(const p of ['usage.html','usage/index.html']){
   const dom=new JSDOM(read(p),{url:base+'/usage',runScripts:'outside-only'}),w=dom.window,d=w.document;
