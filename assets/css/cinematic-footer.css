@@ -278,3 +278,26 @@ body footer.vx-cinematic-footer a:is(.vx-footer-logo-only,.vx-footer-social-link
   width:40px!important;
   height:40px!important;
 }
+
+/* Common site footer: equal optical logo sizes and one responsive layout. */
+body footer.vx-cinematic-footer .vx-footer-shared-grid {
+  display:grid; grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));
+  gap:clamp(20px,3vw,48px); align-items:start;
+}
+body footer.vx-cinematic-footer .vx-footer-shared-grid > * {min-width:0;grid-column:auto!important;}
+body footer.vx-cinematic-footer .vx-footer-shared-grid h3 {font-size:.8rem;line-height:1.3;letter-spacing:.08em;margin-bottom:.85rem;}
+body footer.vx-cinematic-footer .vx-footer-shared-grid ul {margin:0;padding:0;list-style:none;}
+body footer.vx-cinematic-footer .vx-wordmark {font-size:17px!important;line-height:1.25!important;white-space:normal!important;}
+body footer.vx-cinematic-footer .vx-brand-slogan {font-size:9px!important;line-height:1.35!important;white-space:normal!important;}
+body footer.vx-cinematic-footer .vx-footer-social-row {display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap;padding:0;}
+body footer.vx-cinematic-footer .vx-footer-shared-grid .vx-footer-brand > div:first-child {min-width:0;}
+@media(max-width:900px){
+  body footer.vx-cinematic-footer .vx-footer-shared-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px;}
+  body footer.vx-cinematic-footer .vx-footer-shared-grid>.vx-footer-brand,
+  body footer.vx-cinematic-footer .vx-footer-shared-grid>:last-child {grid-column:1/-1!important;}
+  body footer.vx-cinematic-footer .vx-footer-shared-grid ul a {min-height:38px;padding-block:.2rem;}
+  body footer.vx-cinematic-footer .vx-wordmark {font-size:16px!important;}
+}
+/* The Instagram mark stays square internally, clipped to the same visible
+   circle as the Facebook/WhatsApp marks; the glyph is never stretched. */
+body footer.vx-cinematic-footer a.vx-footer-logo-only > img[src$="footer-instagram.webp"] {clip-path:circle(45% at center);}

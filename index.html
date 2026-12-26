@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/style.css?v=store-20261225">
-    <link rel="stylesheet" href="assets/css/navigation.css?v=glass-20261226">
+    <link rel="stylesheet" href="assets/css/navigation.css?v=pnx-20261226">
     <meta name="theme-color" content="#09090b">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Vexora Labs">
@@ -36,7 +36,7 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VEXORA LABS","url":"https://vexoralabs.com.lk/","publisher":{"@type":"Organization","name":"VEXORA LABS","url":"https://vexoralabs.com.lk/"}}</script>
   <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=glass-20261226">
+<link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=pnx-20261226">
 
 
 <link rel="stylesheet" href="/assets/css/mobile-nav.css?v=store-20261225">
@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="/assets/css/brand-lockup.css?v=compact-slogan-20261224">
 <link rel="stylesheet" href="/assets/css/viewport-layout.css?v=glass-20261226">
 <link rel="stylesheet" href="/assets/css/storefront.css">
-<link rel="stylesheet" href="/assets/css/cinema.css?v=glass-20261226">
+<link rel="stylesheet" href="/assets/css/cinema.css?v=pnx-home-20261226">
 <script src="/assets/js/card-motion.js?v=store-20261225" defer></script>
 </head>
 <body data-scene="home" class="antialiased min-h-screen flex flex-col">
@@ -212,19 +212,19 @@
     <!-- ═══════════════ FOOTER ═══════════════ -->
     <footer class="vx-cinematic-footer vx-footer bg-[#07070a] border-t border-[#1a1a26] pt-16 pb-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="vx-footer-grid grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+            <div class="vx-footer-grid vx-footer-shared-grid grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
 
                 <!-- Brand -->
-                <div class="md:col-span-2">
+                <div class="vx-footer-brand">
                     <div class="flex items-center gap-3 mb-4">
-                        <img src="assets/images/vex-nav.webp" alt="Vexora Labs" class="w-10 h-10 rounded-xl object-cover shadow-md"
+                        <img src="/assets/images/vex-nav.webp" alt="Vexora Labs" class="w-10 h-10 rounded-xl object-cover shadow-md"
                              onerror="this.outerHTML=`<div class='w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-900 flex items-center justify-center text-white font-black text-xl shadow-md'>V</div>`">
                         <span class="vx-brand-lockup"><span class="vx-wordmark">Vexora Labs</span><small class="vx-brand-slogan">Creation where imagination meets innovation</small></span>
                     </div>
                     <p class="text-gray-400 text-sm leading-relaxed mb-6 max-w-md">
                         A growing business ecosystem bringing together connectivity solutions, digital products, web development, and fashion &amp; lifestyle services.
                     </p>
-                    <div class="flex items-center gap-3">
+                    <div class="vx-footer-social-row flex flex-wrap items-center gap-3">
                         <a href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" class="vx-footer-logo-only w-10 h-10 rounded-full bg-[#111118] border border-[#1e1e2a] flex items-center justify-center hover:bg-emerald-600 hover:border-transparent transition-all" title="WhatsApp" aria-label="WhatsApp"><img class="vx-footer-social-logo" src="/assets/images/footer-whatsapp.webp" alt="" width="26" height="26" loading="lazy" decoding="async"></a>
                         <a href="https://www.tiktok.com/@vexora_lab" target="_blank" rel="noopener noreferrer" class="vx-footer-logo-only w-10 h-10 rounded-full bg-[#111118] border border-[#1e1e2a] flex items-center justify-center hover:bg-brand-600 hover:border-transparent transition-all" title="TikTok" aria-label="TikTok"><img class="vx-footer-social-logo" src="/assets/images/footer-tiktok.webp" alt="" width="26" height="26" loading="lazy" decoding="async"></a>
                         <a href="https://www.facebook.com/share/1K8uKt8cj8/" target="_blank" rel="noopener noreferrer" class="vx-footer-logo-only w-10 h-10 rounded-full bg-[#111118] border border-[#1e1e2a] flex items-center justify-center text-gray-400 hover:bg-blue-600 hover:text-white hover:border-transparent transition-all" title="Facebook" aria-label="Facebook"><img class="vx-footer-social-logo" src="/assets/images/footer-facebook.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></a>
@@ -232,16 +232,25 @@
                     </div>
                 </div>
 
-                <!-- Quick Links -->
                 <div>
                     <h3 class="text-white font-bold text-xs tracking-[0.15em] uppercase mb-4">Quick Links</h3>
                     <ul class="space-y-2.5 text-sm">
-                        <li><a href="https://vexoralabs.com.lk" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
-                        <li><a href="/vpn" class="text-gray-400 hover:text-white transition-colors">VPN Configs</a></li>
-                        <li><a href="/software" class="text-gray-400 hover:text-white transition-colors">Digital Services</a></li>
-                        <li><a href="/clothing" class="text-gray-400 hover:text-white transition-colors">Clothing</a></li>
+                        <li><a href="/" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="/about" class="text-gray-400 hover:text-white transition-colors">About</a></li>
                         <li><a href="/pricing" class="text-gray-400 hover:text-white transition-colors">Pricing</a></li>
                         <li><a href="/setup-guide" class="text-gray-400 hover:text-white transition-colors">Setup Guide</a></li>
+                        <li><a href="/status" class="text-gray-400 hover:text-white transition-colors">Status</a></li>
+                        <li><a href="/contact" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-xs tracking-[0.15em] uppercase mb-4">Services</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="/vpn" class="text-gray-400 hover:text-white transition-colors">VPN Configurations</a></li>
+                        <li><a href="/software" class="text-gray-400 hover:text-white transition-colors">Digital Products</a></li>
+                        <li><a href="/web-development" class="text-gray-400 hover:text-white transition-colors">Web Development</a></li>
+                        <li><a href="/clothing" class="text-gray-400 hover:text-white transition-colors">Clothing</a></li>
+                        <li><a href="/free-tools" class="text-gray-400 hover:text-white transition-colors">Free Tools</a></li>
                     </ul>
                 </div>
 
