@@ -517,3 +517,21 @@ body footer.vx-cinematic-footer .vx-payment-brand:has(img[src$="paypal-payment.j
 body footer.vx-cinematic-footer .vx-payment-brand img[src$="paypal-payment.jpg"] {
   width:64px;height:40px;object-fit:contain;
 }
+
+/* Mobile audit: larger interactive summary/copy targets without altering content. */
+@media(max-width:767px){
+  body[data-scene="campaign"] #public-view details summary,
+  body[data-scene="tools"] .tool-workspace details summary,
+  body[data-scene="network"] #copy-netch-command,
+  body[data-scene="network"] .sg-advanced summary,
+  body[data-scene="network"] .sg-faq summary {
+    min-height:44px;display:flex;align-items:center;gap:.5rem;
+  }
+}
+/* Same local fallback stack on shared footer even if a page's own font fails. */
+body footer.vx-cinematic-footer {font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;}
+@media(max-width:767px){
+  body[data-scene="tools"] .va-shell details summary {
+    display:flex;align-items:center;min-height:44px;gap:.5rem;
+  }
+}

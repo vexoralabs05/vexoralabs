@@ -8,14 +8,14 @@
 <meta name="description" content="VEXORA VPN Customer Usage Dashboard">
 <title>VEXORA | Usage Dashboard</title>
 
-<link rel="icon" type="image/jpeg" href="/assets/images/vex.jpg">
+<link rel="icon" type="image/png" href="/assets/images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css?v=6.4.0">
 
 <link rel="stylesheet" href="/assets/css/style.css?v=store-20261225">
-<link rel="stylesheet" href="/assets/css/navigation.css?v=pnx-20261226">
+<link rel="stylesheet" href="/assets/css/navigation.css?v=ui-audit-20261226">
 <style>
 :root {
   --bg: #09090b;
@@ -631,17 +631,17 @@ input:focus{border-color:#fb6868;box-shadow:0 0 0 4px rgba(239,68,68,.12)}
 html, body { overflow-x: clip; max-width: 100%; }
 .usage-main { flex: 1 0 auto; width: min(1100px, 92%); max-width: none; margin: 0 auto; }
 @media(max-width:767px) {
-  .vx-footer { padding-top:3rem!important; padding-bottom:2rem!important; }
-  .vx-footer-grid { gap:2rem!important; margin-bottom:2rem!important; }
-  .vx-footer-bottom { text-align:center; padding-top:1.5rem!important; }
+  
+  
+  
 }
 @media(max-width:480px) {
-  .site-header-inner { padding-left:.85rem!important; padding-right:.85rem!important; gap:.5rem!important; }
   
   
-  .header-whatsapp { padding:.5rem .75rem!important; font-size:.8rem!important; }
+  
+  
 }
-@media(max-width:360px) { .header-whatsapp span { display:none!important; } }
+@media(max-width:360px) {  }
 
 /* Frosted, dark glass surfaces for the dashboard only; no change to data/checkout. */
 .usage-main .search-card, .usage-main .welcome-card, .usage-main .panel {
@@ -661,6 +661,77 @@ html, body { overflow-x: clip; max-width: 100%; }
 @media(prefers-reduced-motion:reduce) { .usage-main .panel { transition:none!important; } }
 @media(max-width:600px) { .usage-main .access-code-entry { min-width:0; } .usage-main .search-card { padding:18px; } }
 
+/* Usage portal: compact, scoped glass dashboard. Shared site navigation/footer unchanged. */
+body[data-scene] .usage-main { width:min(1040px,calc(100% - 32px)); margin-inline:auto; }
+body[data-scene] .usage-main .hero { text-align:left; padding:clamp(32px,5vw,56px) 0 22px; min-height:0; display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:28px; align-items:center; }
+body[data-scene] .usage-main .hero h1 { font-size:clamp(32px,4vw,50px); letter-spacing:-.055em; line-height:1.06; margin:14px 0 12px; }
+.usage-main .hero .badge { letter-spacing:.11em; background:rgba(239,68,68,.08); font-size:10px; color:#fecaca; }
+.usage-main .hero .dot { background:#f87171; box-shadow:0 0 10px #ef444488; }
+.usage-main .hero p { margin:0; max-width:34rem; font-size:14px; line-height:1.65; color:#c5c5d0; }
+.usage-main .search-card { width:100%; max-width:none; margin:0; padding:22px; background:linear-gradient(155deg,rgba(35,24,31,.93),rgba(14,15,23,.92)); }
+.usage-main .search-card .input-row { flex-direction:column; }
+.usage-main .search-card .primary-btn { min-height:46px; width:100%; border-radius:12px; font-size:13px; }
+.usage-main .search-card .paste-help { font-size:12px; margin:10px 0 0; }
+.usage-main #message { margin-top:10px; min-height:0; }
+.usage-main #message:empty { display:none; }
+.usage-main #message.error,.usage-main #message.success { padding:10px 12px; border-radius:9px; background:#14141c; border:1px solid #ffffff20; line-height:1.55; }
+.usage-main .dashboard { padding:4px 0 48px; }
+.usage-main .welcome-card { margin:0 0 12px; padding:15px 18px; border-radius:16px; background:linear-gradient(120deg,rgba(97,29,39,.32),rgba(20,19,28,.88)); animation:none; }
+.usage-main .welcome-icon { width:44px; height:44px; font-size:18px; animation:none; }
+.usage-main .welcome-card h2 { font-size:clamp(17px,2vw,21px); line-height:1.25; }
+.usage-main .welcome-card p { color:#c5c5d0; font-size:12px; }
+.usage-main .info-panel { margin:0; padding:16px 18px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px 16px; }
+.usage-main .info-panel h3 { grid-column:1/-1; margin:0; font-size:13px; color:#e4e3ec; }
+.usage-main .info-row { flex-direction:column; gap:6px; padding:10px 0 3px; border:0; }
+.usage-main .info-label { font-size:11px; color:#b8b8c4; }
+.usage-main .info-value { font-size:13px; line-height:1.5; text-align:left; }
+.usage-main .status { color:#d1d5db; background:#ffffff10; box-shadow:none; }
+.usage-main .status.good { color:#86efac; background:#14532d55; }
+.usage-main .status.bad { color:#fca5a5; background:#7f1d1d55; }
+.usage-main .section-heading { display:flex; align-items:center; flex-direction:row; gap:14px; margin:22px 0 12px; }
+.usage-main .section-heading h2 { font-size:20px; margin:0 0 4px; }
+.usage-main .section-heading .updated { font-size:11px; overflow-wrap:anywhere; }
+.usage-main .usage-actions { display:flex; flex-direction:column; gap:6px; align-items:flex-end; text-align:right; flex-shrink:0; }
+.usage-main .refresh-btn { margin:0; min-height:44px; padding:9px 14px; font-size:11px; white-space:nowrap; }
+.usage-main .grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.usage-main .grid .panel { padding:18px; position:relative; }
+.usage-main .grid .panel:first-child { border-color:rgba(74,222,128,.25); background:linear-gradient(145deg,rgba(25,57,43,.45),rgba(18,20,27,.94)); }
+.usage-main .metric-icon { width:34px; height:34px; margin:0 0 14px; animation:none; }
+.usage-main .metric-number { font-size:clamp(21px,3.2vw,32px); color:#f8fafc; margin:8px 0 4px; font-variant-numeric:tabular-nums; }
+.usage-main #remainingGB { color:#86efac; }
+.usage-main .metric-note { font-size:11px; line-height:1.5; }
+.usage-main .analytics { margin-top:12px; gap:12px; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); }
+.usage-main .chart-panel { padding:18px; }
+.usage-main .chart-panel h3 { font-size:14px; margin-bottom:10px; }
+.usage-main .donut-wrap { min-height:168px; }
+.usage-main .legend { margin-top:6px; }
+.usage-main .bar-row { margin:16px 0; }
+.usage-main .bar-title { font-size:12px; }
+.usage-main .traffic-note { color:#b8b8c4; font-size:11px; line-height:1.5; }
+.usage-main .unlimited-note { display:none; }
+.usage-main .dashboard[data-unlimited="true"] .legend,.usage-main .dashboard[data-unlimited="true"] .limit-progress { display:none; }
+.usage-main .dashboard[data-unlimited="true"] .unlimited-note { display:block; text-align:center; color:#86efac; font-size:12px; }
+.usage-main button:focus-visible { outline:2px solid #f87171; outline-offset:3px; }
+@media(max-width:740px) {
+ body[data-scene] .usage-main .hero { grid-template-columns:minmax(0,1fr); gap:18px; padding:28px 0 22px; }
+ .usage-main .info-panel { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .usage-main .analytics { grid-template-columns:minmax(0,1fr); }
+ .usage-main .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .usage-main .grid .panel:first-child { grid-column:1/-1; }
+ .usage-main .grid .panel:first-child .metric-number { font-size:32px; }
+}
+@media(max-width:420px) {
+ body[data-scene] .usage-main { width:calc(100% - 24px); }
+ .usage-main .search-card,.usage-main .info-panel,.usage-main .grid .panel,.usage-main .chart-panel { padding:14px; }
+ .usage-main .section-heading { align-items:flex-start; gap:8px; }
+ .usage-main .section-heading h2 { font-size:17px; }
+ .usage-main .section-heading .updated { font-size:10px; }
+ .usage-main .usage-actions { flex-shrink:1; max-width:46%; }
+ .usage-main .refresh-btn { white-space:normal; font-size:10px; padding:8px 9px; }
+ .usage-main .info-label { flex-shrink:1; }
+}
+@media(prefers-reduced-motion:reduce) { .usage-main *, .usage-main *::before { animation:none!important; transition:none!important; } }
+
 </style>
 <link rel="canonical" href="https://vexoralabs.com.lk/usage">
 <meta name="robots" content="index, follow">
@@ -672,7 +743,7 @@ html, body { overflow-x: clip; max-width: 100%; }
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=no-seasonal-overlay-20261226">
+<link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=ui-audit-20261226">
 <link rel="stylesheet" href="/assets/css/mobile-nav.css?v=store-20261225">
 <link rel="stylesheet" href="/assets/css/whatsapp-fab.css?v=20261224">
 <link rel="preload" href="/assets/fonts/vexora-wordmark.ttf" as="font" type="font/ttf" crossorigin>
@@ -757,21 +828,11 @@ html, body { overflow-x: clip; max-width: 100%; }
   <!-- HERO -->
 
   <section class="hero">
-
-    <span class="badge">
-      <span class="dot"></span>
-      LIVE VPN MONITORING
-    </span>
-
-    <h1>
-      YOUR DATA<br>
-      <span class="gradient"> YOUR  CONTROL! </span>
-    </h1>
-
-    <p>
-      Monitor your VEXORA VPN subscription in real time.<br>
-      Enter your private access code to view your dashboard.
-    </p>
+    <div class="usage-intro">
+      <span class="badge"><span class="dot" aria-hidden="true"></span> VEXORA VPN · CUSTOMER PORTAL</span>
+      <h1>Your VPN<br><span class="gradient">usage dashboard.</span></h1>
+      <p>View your data balance, subscription expiry and latest usage. Enter your private access code to get started.</p>
+    </div>
 
     <!-- ACCESS CODE FORM -->
 
@@ -779,7 +840,7 @@ html, body { overflow-x: clip; max-width: 100%; }
 
       <form id="usageForm">
 
-        <label for="portalId">YOUR PRIVATE ACCESS CODE</label>
+        <label for="portalId">PRIVATE ACCESS CODE</label>
 
         <div class="input-row">
           <div class="access-code-entry">
@@ -833,8 +894,7 @@ html, body { overflow-x: clip; max-width: 100%; }
         <h2 id="welcomeName">Welcome back!</h2>
 
         <p>
-          Your VEXORA VPN account is ready.
-          Here's your latest usage overview.
+          Here is your latest reported subscription and data usage.
         </p>
       </div>
 
@@ -884,8 +944,12 @@ html, body { overflow-x: clip; max-width: 100%; }
         </div>
       </div>
 
-      <div id="updatedAt" class="updated">
-        Waiting for data
+      <div class="usage-actions">
+        <div id="updatedAt" class="updated">Waiting for data</div>
+        <button id="refreshBtn" class="refresh-btn" type="button">
+      <i class="fa-solid fa-rotate"></i>
+      REFRESH USAGE
+    </button>
       </div>
 
     </div>
@@ -893,39 +957,6 @@ html, body { overflow-x: clip; max-width: 100%; }
     <!-- METRICS -->
 
     <div class="grid">
-
-      <article class="panel">
-
-        <div class="metric-icon">
-          <i class="fa-solid fa-chart-column"></i>
-        </div>
-
-        <div class="metric-label">TOTAL DATA</div>
-
-        <div id="totalGB" class="metric-number">0 GB</div>
-
-        <div class="metric-note">
-          Your package allowance
-        </div>
-
-      </article>
-
-      <article class="panel">
-
-        <div class="metric-icon">
-          <i class="fa-solid fa-arrow-up-right-dots"></i>
-        </div>
-
-        <div class="metric-label">DATA USED</div>
-
-        <div id="usedGB" class="metric-number">0 GB</div>
-
-        <div class="metric-note">
-          Upload + Download
-        </div>
-
-      </article>
-
       <article class="panel">
 
         <div class="metric-icon green-icon">
@@ -941,7 +972,36 @@ html, body { overflow-x: clip; max-width: 100%; }
         </div>
 
       </article>
+      <article class="panel">
 
+        <div class="metric-icon">
+          <i class="fa-solid fa-arrow-up-right-dots"></i>
+        </div>
+
+        <div class="metric-label">DATA USED</div>
+
+        <div id="usedGB" class="metric-number">0 GB</div>
+
+        <div class="metric-note">
+          Upload + Download
+        </div>
+
+      </article>
+      <article class="panel">
+
+        <div class="metric-icon">
+          <i class="fa-solid fa-chart-column"></i>
+        </div>
+
+        <div class="metric-label">TOTAL DATA</div>
+
+        <div id="totalGB" class="metric-number">0 GB</div>
+
+        <div class="metric-note">
+          Your package allowance
+        </div>
+
+      </article>
     </div>
 
     <!-- ANALYTICS -->
@@ -965,7 +1025,7 @@ html, body { overflow-x: clip; max-width: 100%; }
 
               <strong id="usagePercent">0%</strong>
 
-              <span>USED</span>
+              <span>PLAN USAGE</span>
 
             </div>
 
@@ -973,6 +1033,7 @@ html, body { overflow-x: clip; max-width: 100%; }
 
         </div>
 
+        <p class="unlimited-note">This plan has no fixed data limit.</p>
         <div class="legend">
           <span><i class="used-dot"></i> Used</span>
           <span><i class="remaining-dot"></i> Remaining</span>
@@ -988,6 +1049,7 @@ html, body { overflow-x: clip; max-width: 100%; }
           <i class="fa-solid fa-chart-bar" style="color:#ef4444"></i>
           Traffic Breakdown
         </h3>
+        <p class="traffic-note">Upload and download bars compare their volumes; the allowance percentage is shown separately.</p>
 
         <div class="bar-row">
 
@@ -1015,10 +1077,10 @@ html, body { overflow-x: clip; max-width: 100%; }
 
         </div>
 
-        <div class="bar-row">
+        <div class="bar-row limit-progress">
 
           <div class="bar-title">
-            <span>Total Usage</span>
+            <span>Plan allowance used</span>
             <strong id="trafficPercent">0%</strong>
           </div>
 
@@ -1032,12 +1094,7 @@ html, body { overflow-x: clip; max-width: 100%; }
 
     </div>
 
-    <!-- REFRESH -->
 
-    <button id="refreshBtn" class="refresh-btn" type="button">
-      <i class="fa-solid fa-rotate"></i>
-      REFRESH LIVE USAGE
-    </button>
 
   </section>
 
@@ -1194,48 +1251,6 @@ function dateFormat(value) {
   }).format(date);
 }
 
-
-/* SMOOTH USAGE ANIMATIONS */
-function animateValue(id, target, suffix = " GB", decimals = 2, duration = 1050) {
-  const el = document.getElementById(id);
-  const start = performance.now();
-  const from = 0;
-  const to = Math.max(0, Number(target) || 0);
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function frame(now) {
-    const t = reduced ? 1 : Math.min(1, (now - start) / duration);
-    const eased = 1 - Math.pow(1 - t, 3);
-    el.textContent = (from + (to - from) * eased).toFixed(decimals) + suffix;
-    if (t < 1) requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-}
-function animatePercent(id, target, duration = 1200) {
-  const el = document.getElementById(id);
-  const start = performance.now();
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function frame(now) {
-    const t = reduced ? 1 : Math.min(1, (now - start) / duration);
-    const eased = 1 - Math.pow(1 - t, 3);
-    el.textContent = (target * eased).toFixed(1) + "%";
-    if (t < 1) requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-}
-function animateRing(percent, unlimited) {
-  const donut = document.getElementById("donut");
-  const target = unlimited ? 360 : Math.max(0, Math.min(360, percent * 3.6));
-  const start = performance.now();
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function frame(now) {
-    const t = reduced ? 1 : Math.min(1, (now - start) / 1350);
-    const eased = 1 - Math.pow(1 - t, 3);
-    donut.style.setProperty("--usage-angle", (target * eased) + "deg");
-    if (t < 1) requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-}
-
 /* UPDATE TEXT */
 
 function setText(id, value) {
@@ -1256,6 +1271,7 @@ function displayUsage(data) {
   const download = Math.max(0, Number(usage.downloadGB) || 0);
 
   const unlimited = usage.unlimited === true;
+  dashboard.dataset.unlimited = String(unlimited);
 
   const percent = unlimited || total <= 0
     ? 0
@@ -1286,17 +1302,21 @@ function displayUsage(data) {
 
   /* TOTAL DATA */
 
-  if (unlimited) setText("totalGB", "Unlimited");
-  else animateValue("totalGB", total);
+  setText(
+    "totalGB",
+    unlimited ? "Unlimited" : gb(total)
+  );
 
   /* USED DATA */
 
-  animateValue("usedGB", used);
+  setText("usedGB", gb(used));
 
   /* REMAINING DATA */
 
-  if (unlimited) setText("remainingGB", "Unlimited");
-  else animateValue("remainingGB", remaining);
+  setText(
+    "remainingGB",
+    unlimited ? "Unlimited" : gb(remaining)
+  );
 
   /* UPLOAD / DOWNLOAD */
 
@@ -1310,33 +1330,31 @@ function displayUsage(data) {
     unlimited ? "∞" : percent.toFixed(1) + "%"
   );
 
-  if (unlimited) setText("trafficPercent", "Unlimited");
-  else animatePercent("trafficPercent", percent);
+  setText(
+    "trafficPercent",
+    unlimited ? "Unlimited" : percent.toFixed(1) + "%"
+  );
 
   /* DONUT CHART */
 
   const donut = document.getElementById("donut");
 
-  if (unlimited) {
-    donut.style.setProperty("--usage-angle", "360deg");
-    donut.style.background = "conic-gradient(#22c55e 360deg, rgba(255,255,255,.09) 0)";
-  } else {
-    donut.style.background = "";
-    animateRing(percent, false);
-  }
+  donut.style.background = unlimited
+    ? "conic-gradient(#22c55e 0deg, #22c55e 360deg)"
+    : `conic-gradient(#ef4444 ${percent}%, #414151 ${percent}% 100%)`;
 
   /* TRAFFIC BARS */
 
   const maxTraffic = Math.max(upload, download, 0.01);
 
-  document.getElementById("uploadBar").style.width = "0%";
-  document.getElementById("downloadBar").style.width = "0%";
-  document.getElementById("trafficBar").style.width = "0%";
-  requestAnimationFrame(() => {
-    document.getElementById("uploadBar").style.width = (upload / maxTraffic * 100) + "%";
-    document.getElementById("downloadBar").style.width = (download / maxTraffic * 100) + "%";
-    document.getElementById("trafficBar").style.width = (unlimited ? 100 : percent) + "%";
-  });
+  document.getElementById("uploadBar").style.width =
+    (upload / maxTraffic * 100) + "%";
+
+  document.getElementById("downloadBar").style.width =
+    (download / maxTraffic * 100) + "%";
+
+  document.getElementById("trafficBar").style.width =
+    percent + "%";
 
   /* PACKAGE NAME */
 
@@ -1354,12 +1372,13 @@ function displayUsage(data) {
 
   /* STATUS */
 
-  const statusText = usage.status || "Unknown";
+  const statusText = String(usage.status || "Unknown");
 
   const status = document.createElement("span");
 
   status.className = "status";
   status.textContent = statusText;
+  if (["active", "enabled"].includes(statusText.toLowerCase())) status.classList.add("good");
 
   if (
     ["expired", "limit reached", "disabled", "inactive"]
@@ -1490,7 +1509,7 @@ refreshBtn.addEventListener("click", function() {
 });
 </script>
 <script src="/assets/js/data.js"></script>
-<script src="/assets/js/main.js?v=without-check-20261226"></script>
+<script src="/assets/js/main.js?v=ui-audit-20261226"></script>
 <script>
 (function () {
   const field = document.getElementById('portalId');

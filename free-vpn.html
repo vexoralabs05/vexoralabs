@@ -162,15 +162,15 @@ function handleLogoFallback(imgEl, slot) {
     #isp-cards-grid { row-gap: 1.5rem; }
   }
 </style>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="assets/css/navigation.css?v=pnx-20261226">
+<link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css?v=6.4.0">
+<link rel="stylesheet" href="assets/css/navigation.css?v=ui-audit-20261226">
 <style>.campaign-shortcuts{display:flex;justify-content:center;gap:10px 22px;flex-wrap:wrap;font:600 13px/1.6 Inter,sans-serif;color:#ddd;padding:13px}#packages,#faq,#how{scroll-margin-top:84px}</style>
 <meta name="twitter:image" content="https://vexoralabs.com.lk/assets/images/social/free-vpn.jpg">
 <meta property="og:image:alt" content="Free VPN availability | Vexora Labs">
 <meta name="twitter:image:alt" content="Free VPN availability | Vexora Labs">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=no-seasonal-overlay-20261226">
+<link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=ui-audit-20261226">
 <link rel="stylesheet" href="/assets/css/mobile-nav.css?v=store-20261225">
 <link rel="stylesheet" href="/assets/css/whatsapp-fab.css?v=20261224">
 <link rel="preload" href="/assets/fonts/vexora-wordmark.ttf" as="font" type="font/ttf" crossorigin>
@@ -195,7 +195,7 @@ function handleLogoFallback(imgEl, slot) {
 <header class="site-header sticky top-0 z-50">
       <div class="site-header-inner">
         <a href="/" class="site-brand" aria-label="Vexora Labs home">
-          <img src="assets/images/vex-nav.webp" alt="Vexora Labs" width="43" height="43" fetchpriority="high" decoding="sync">
+          <img src="/assets/images/vex-nav.webp" alt="Vexora Labs" width="43" height="43" fetchpriority="high" decoding="sync">
           <span class="site-brand-copy"><strong class="vx-wordmark">Vexora Labs</strong><small class="vx-brand-slogan">Creation where imagination meets innovation</small></span>
         </a>
         <nav class="desktop-nav" aria-label="Main navigation">
@@ -257,7 +257,7 @@ function handleLogoFallback(imgEl, slot) {
         <a class="mobile-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
       </div>
     </header>
-<div class="campaign-shortcuts"><a href="#packages" onclick="goToIspSelection()" class="hover:text-white transition">V2Ray Files</a>
+<div class="campaign-shortcuts"><a id="campaign-files-link" href="/vpn" onclick="return goToIspSelection()" class="hover:text-white transition">Current VPN Plans</a>
       <a href="#how" class="hover:text-white transition">How to Use</a>
       <a href="#faq" class="hover:text-white transition">FAQ</a>
       <a id="nav-wa-group" href="https://chat.whatsapp.com/LLowzAbAcLKLQcbSaccTUO" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 transition">Updates Group ↗</a>
@@ -290,13 +290,13 @@ function handleLogoFallback(imgEl, slot) {
         <!-- Countdown Pill -->
         <div class="mt-4 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-zinc-900/90 border border-white/10 text-[11px] sm:text-xs font-mono text-zinc-200 max-w-full">
           <span class="w-1.5 h-1.5 rounded-full bg-red-500 pulse-dot shrink-0"></span>
-          <span id="countdown-text" class="truncate">Loading timer...</span>
+          <span id="countdown-text" role="status" aria-live="polite" class="truncate">Loading timer...</span>
         </div>
 
         <!-- Primary Buttons -->
         <div class="mt-6 flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start gap-2.5">
-          <a href="#packages" onclick="goToIspSelection()" class="btn-crimson px-6 py-3.5 rounded-xl font-extrabold text-sm text-white text-center">
-            Get Free V2Ray Files
+          <a id="claim-cta" href="/vpn" onclick="return goToIspSelection()" class="btn-crimson px-6 py-3.5 rounded-xl font-extrabold text-sm text-white text-center">
+            See Current VPN Plans
           </a>
           <a id="hero-wa-group-btn" href="https://chat.whatsapp.com/LLowzAbAcLKLQcbSaccTUO" target="_blank" rel="noopener" class="px-5 py-3.5 rounded-xl font-bold text-sm text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 text-center transition">
             Join Updates Group ↗
@@ -361,7 +361,7 @@ function handleLogoFallback(imgEl, slot) {
       </div>
 
       <!-- STEP 1: 6 ISP SELECTION CARDS -->
-      <div id="isp-selector-view" class="animate-fade-in">
+      <div id="isp-selector-view" class="hidden animate-fade-in">
         <div id="isp-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
 
@@ -907,6 +907,7 @@ function formatDate(iso) {
 }
 
 function copyText(text, successMsg = 'Copied!') {
+  if (claimsUnavailable()) return;
   if (navigator.clipboard && window.isSecureContext) {
     navigator.clipboard.writeText(text)
       .then(() => showToast(successMsg, 'success'))
@@ -917,6 +918,7 @@ function copyText(text, successMsg = 'Copied!') {
 }
 
 function fallbackCopy(text, successMsg) {
+  if (claimsUnavailable()) return;
   const ta = document.createElement('textarea');
   ta.value = text;
   ta.style.position = 'fixed';
@@ -933,6 +935,7 @@ function fallbackCopy(text, successMsg) {
 }
 
 function triggerDownload(filename, content, mime = 'text/plain;charset=utf-8') {
+  if (claimsUnavailable()) return;
   const blob = new Blob([content], { type: mime });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -999,24 +1002,64 @@ function applySettingsToUI() {
   snowCanvas.style.display = snowActive ? 'block' : 'none';
 }
 
-// ---------------- Countdown ----------------
+// ---------------- Countdown & claim closure ----------------
+const OFFER_END = new Date('2026-12-26T23:59:59+05:30').getTime();
+let offerClosed = false;
+let offerUiReady = false;
+
+function claimsUnavailable() {
+  if (offerClosed || Date.now() > OFFER_END) {
+    closeOffer();
+    return true;
+  }
+  return false;
+}
+
+function closeOffer() {
+  if (offerClosed) return;
+  offerClosed = true;
+  state.selectedIsp = null;
+  document.getElementById('pkg-search').value = '';
+  document.getElementById('isp-selector-view').classList.add('hidden');
+  document.getElementById('isp-packages-view').classList.add('hidden');
+  document.getElementById('isp-cards-grid').replaceChildren();
+  document.getElementById('packages-grid').replaceChildren();
+  closeQrModal();
+  for (const id of ['claim-cta', 'campaign-files-link']) {
+    const link = document.getElementById(id);
+    link.href = '/vpn';
+    link.textContent = 'See Current VPN Plans';
+    link.removeAttribute('onclick');
+  }
+  document.getElementById('packages-step-eyebrow').textContent = 'Offer ended';
+  document.getElementById('packages-step-desc').textContent = 'New free VPN claims are closed. Already obtained configurations are not revoked by this page.';
+  const notice = document.getElementById('promo-notice-banner');
+  notice.replaceChildren('For current packages, ');
+  const plans = document.createElement('a');
+  plans.href = '/vpn';
+  plans.className = 'text-red-400 font-semibold underline';
+  plans.textContent = 'see current VPN plans';
+  const support = document.createElement('a');
+  support.href = 'https://wa.me/' + encodeURIComponent(state.settings.whatsapp);
+  support.target = '_blank';
+  support.rel = 'noopener noreferrer';
+  support.className = 'text-red-400 font-semibold underline';
+  support.textContent = 'contact support';
+  notice.append(plans, '. Existing customers can ', support, '.');
+  const heroSupport = document.getElementById('hero-wa-btn');
+  heroSupport.href = support.href;
+  const subtitle = document.getElementById('hero-subtitle');
+  subtitle.textContent = 'The December 24–26, 2026 Christmas Free VPN offer has ended. See current VPN plans or contact support.';
+}
+
 function updateCountdown() {
   const now = Date.now();
   const start = new Date('2026-12-24T00:00:00+05:30').getTime();
-  const end = new Date('2026-12-26T23:59:59+05:30').getTime();
+  const end = OFFER_END;
   const el = document.getElementById('countdown-text');
   if (!el) return;
 
-  if (now < start) {
-    const diff = start - now;
-    const d = Math.floor(diff / 86400000);
-    const h = Math.floor((diff % 86400000) / 3600000);
-    const m = Math.floor((diff % 3600000) / 60000);
-    const s = Math.floor((diff % 60000) / 1000);
-    el.textContent = `Starts in ${d}d ${h}h ${m}m ${s}s (SLST)`;
-  } else if (now <= end) {
-    el.textContent = `LIVE NOW — Active until Dec 26, 23:59 SLST`;
-  } else {
+  if (claimsUnavailable()) {
     if (!el.querySelector('a')) {
       el.textContent = 'Offer ended. ';
       const link = document.createElement('a');
@@ -1025,6 +1068,23 @@ function updateCountdown() {
       link.textContent = 'See current VPN plans';
       el.appendChild(link);
     }
+  } else if (now < start) {
+    const diff = start - now;
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    el.textContent = `Starts in ${d}d ${h}h ${m}m ${s}s (SLST)`;
+  } else if (now <= end) {
+    el.textContent = `LIVE NOW — Active until Dec 26, 23:59 SLST`;
+  }
+  if (!offerClosed) {
+    const cta = document.getElementById('claim-cta');
+    cta.href = '#packages';
+    cta.textContent = 'Get Free V2Ray Files';
+    const shortcut = document.getElementById('campaign-files-link');
+    shortcut.href = '#packages';
+    shortcut.textContent = 'V2Ray Files';
   }
 }
 
@@ -1048,6 +1108,7 @@ function getPackagesByIsp(ispName) {
 }
 
 function goToIspSelection() {
+  if (claimsUnavailable()) return true;
   state.selectedIsp = null;
   const searchEl = document.getElementById('pkg-search');
   if (searchEl) searchEl.value = '';
@@ -1055,6 +1116,7 @@ function goToIspSelection() {
 }
 
 function selectIsp(ispName) {
+  if (claimsUnavailable()) return;
   state.selectedIsp = ispName;
   const searchEl = document.getElementById('pkg-search');
   if (searchEl) searchEl.value = '';
@@ -1064,6 +1126,7 @@ function selectIsp(ispName) {
 }
 
 function clearSelectedIsp() {
+  if (claimsUnavailable()) return;
   state.selectedIsp = null;
   const searchEl = document.getElementById('pkg-search');
   if (searchEl) searchEl.value = '';
@@ -1071,6 +1134,7 @@ function clearSelectedIsp() {
 }
 
 function renderPackagesSection() {
+  if (claimsUnavailable()) return;
   const ispView = document.getElementById('isp-selector-view');
   const pkgView = document.getElementById('isp-packages-view');
   const eyebrow = document.getElementById('packages-step-eyebrow');
@@ -1093,6 +1157,7 @@ function renderPackagesSection() {
 }
 
 function renderIspCards() {
+  if (claimsUnavailable()) return;
   const grid = document.getElementById('isp-cards-grid');
   if (!grid) return;
 
@@ -1137,6 +1202,7 @@ function renderIspCards() {
 }
 
 function renderPackages() {
+  if (claimsUnavailable()) return;
   if (!state.selectedIsp) return;
 
   const ispInfo = getIspMeta(state.selectedIsp);
@@ -1225,14 +1291,16 @@ function renderPackages() {
   }).join('');
 }
 
-function getPkg(id) { return state.packages.find(p => p.id === id); }
+function getPkg(id) { return claimsUnavailable() ? undefined : state.packages.find(p => p.id === id); }
 
 function copyPkgConfig(id) {
+  if (claimsUnavailable()) return;
   const p = getPkg(id);
   if (p) copyText(p.config, `Copied ${p.network} config!`);
 }
 
 function downloadPkgFile(id) {
+  if (claimsUnavailable()) return;
   const p = getPkg(id);
   if (!p) return;
   const isJson = (p.filename || '').toLowerCase().endsWith('.json');
@@ -1241,6 +1309,7 @@ function downloadPkgFile(id) {
 
 // ---------------- QR Modal ----------------
 function openQrModal(id) {
+  if (claimsUnavailable()) return;
   const p = getPkg(id);
   if (!p) return;
   document.getElementById('qr-modal-logo').innerHTML = renderIspLogoHtml(p.network, 'md');
@@ -1278,6 +1347,10 @@ function openQrModal(id) {
 
 function closeQrModal() {
   document.getElementById('qr-modal').classList.add('hidden');
+  document.getElementById('qr-modal-config').value = '';
+  document.getElementById('qrcode-canvas').replaceChildren();
+  document.getElementById('qr-copy-btn').onclick = null;
+  document.getElementById('qr-download-btn').onclick = null;
 }
 
 // ---------------- Light Background Snowfall ----------------
@@ -1329,18 +1402,24 @@ window.addEventListener('keydown', e => {
 });
 
 window.addEventListener('resize', resizeSnow);
+function refreshOfferIfReady() { if (offerUiReady) updateCountdown(); }
+window.addEventListener('focus', refreshOfferIfReady);
+window.addEventListener('pageshow', refreshOfferIfReady);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshOfferIfReady(); });
+document.addEventListener('click', refreshOfferIfReady, true);
 
 window.onload = () => {
   state.packages = DEFAULT_PACKAGES;
   applySettingsToUI();
-  renderPackagesSection();
+  offerUiReady = true;
   updateCountdown();
+  renderPackagesSection();
   setInterval(updateCountdown, 1000);
   resizeSnow();
   if (snowActive) drawSnow();
 };
 </script>
-<script src="assets/js/main.js?v=without-check-20261226"></script>
+<script src="assets/js/main.js?v=ui-audit-20261226"></script>
 <script src="/assets/js/data.js"></script>
 <script src="/assets/js/mobile-nav.js?v=without-check-20261226" defer></script>
 <a class="vx-floating-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" aria-label="Chat with Vexora Labs on WhatsApp" title="WhatsApp support"><img src="/assets/images/footer-whatsapp.webp" width="39" height="39" alt="" decoding="async"></a>
