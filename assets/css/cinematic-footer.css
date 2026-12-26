@@ -86,3 +86,100 @@ body footer.vx-cinematic-footer .vx-footer-social-link {
     backdrop-filter:none;
   }
 }
+
+/* Rounded-top glass footer card, preserving the original Vexora content and
+   adaptive column grids. A broad, quiet surface rather than copied artwork. */
+body footer.vx-cinematic-footer,
+body[data-scene] footer.vx-cinematic-footer {
+  width:calc(100% - clamp(24px,3.2vw,56px));
+  box-sizing:border-box;
+  margin-inline:auto !important;
+  margin-bottom:0 !important;
+  border:1px solid #ffffff20;
+  border-bottom:0;
+  border-radius:clamp(32px,4vw,72px) clamp(32px,4vw,72px) 0 0;
+  background:radial-gradient(ellipse 92% 105% at 80% 105%,#67303b30,transparent 76%),
+    linear-gradient(155deg,#28252dc5,#15141cc9 56%,#1b1520c8);
+  padding-block:clamp(3rem,5vw,5rem) 2.5rem;
+}
+body footer.vx-cinematic-footer > :is(.max-w-6xl,.max-w-7xl) {
+  padding-inline:clamp(20px,3.5vw,64px);
+}
+body footer.vx-cinematic-footer > .py-12 {padding-block:0;}
+body footer.vx-cinematic-footer .vx-footer-grid {
+  gap:clamp(24px,3.5vw,58px);
+}
+@media(max-width:767px) {
+  body footer.vx-cinematic-footer,
+  body[data-scene] footer.vx-cinematic-footer {
+    width:calc(100% - 12px);
+    border-radius:26px 26px 0 0;
+    padding-block:2.25rem 1.75rem;
+  }
+  body footer.vx-cinematic-footer > :is(.max-w-6xl,.max-w-7xl) {padding-inline:16px;}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  body footer.vx-cinematic-footer,
+  body[data-scene] footer.vx-cinematic-footer {background:#16151b;}
+}
+@media(prefers-reduced-transparency:reduce) {
+  body footer.vx-cinematic-footer,
+  body[data-scene] footer.vx-cinematic-footer {background:#16151b;}
+}
+/* The seasonal route uses its own header markup. Keep its seasonal palette,
+   navigation and button geometry while giving it the same floating shape. */
+body[data-scene="seasonal"] > header.top {
+  width:min(1600px,calc(100% - 48px));
+  box-sizing:border-box;
+  margin:14px auto 0;
+  top:12px;
+  border:1px solid #e8d8b126;
+  border-radius:24px;
+  box-shadow:0 14px 40px #0006;
+}
+@media(max-width:767px) {
+  body[data-scene="seasonal"] > header.top {
+    width:calc(100% - 12px);
+    margin-top:6px;
+    top:6px;
+    border-radius:16px;
+  }
+}
+
+/* Match the four social controls and their visible marks, not merely the
+   padded image boxes. The actual 72x72 TikTok has a 54x54 mark, Instagram
+   has a 64x64 mark; WhatsApp and Facebook already fill their viewboxes. */
+body footer.vx-cinematic-footer :is(.vx-footer-logo-only,.vx-footer-social-link) {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 44px;
+  box-sizing:border-box;
+  width:44px;
+  height:44px;
+  min-width:44px;
+  min-height:44px;
+  max-width:44px;
+  max-height:44px;
+  padding:0;
+  border-radius:50%;
+  aspect-ratio:1;
+}
+body footer.vx-cinematic-footer :is(.vx-footer-logo-only,.vx-footer-social-link) > img.vx-footer-social-logo {
+  display:block;
+  width:26px;
+  height:26px;
+  max-width:none;
+  flex:0 0 auto;
+  aspect-ratio:1;
+  object-fit:contain;
+  object-position:center;
+}
+body footer.vx-cinematic-footer :is(.vx-footer-logo-only,.vx-footer-social-link) > img[src$="footer-tiktok.webp"] {
+  width:34px;
+  height:34px;
+}
+body footer.vx-cinematic-footer :is(.vx-footer-logo-only,.vx-footer-social-link) > img[src$="footer-instagram.webp"] {
+  width:29px;
+  height:29px;
+}
