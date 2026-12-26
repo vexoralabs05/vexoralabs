@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#09090b">
   <title>Connection check | VEXORA LABS</title>
 <meta property="og:title" content="Connection check | VEXORA LABS">
-<meta property="og:description" content="Measure download speed and response time between this device and Vexora Labs.">
+<meta property="og:description" content="Check a VPN link's basic format privately, then measure download and response time between this device and Vexora Labs.">
 <meta property="og:type" content="website">
 
       <link rel="icon" type="image/jpeg" href="assets/images/vex.jpg">
@@ -18,8 +18,9 @@
     <link rel="stylesheet" href="assets/css/style.css?v=store-20261225">
     <link rel="stylesheet" href="assets/css/navigation.css?v=pnx-20261226">
     <link rel="stylesheet" href="assets/css/free-tools.css?v=store-20261225">
-  <link rel="stylesheet" href="/assets/css/connection-check.css">
+  <link rel="stylesheet" href="/assets/css/connection-check.css?v=private-check-20261226">
   <script src="/assets/js/connection-check.js" defer></script>
+  <script src="/assets/js/config-format-check.js?v=private-check-20261226" defer></script>
 
   <!-- html remover -->
     <script>
@@ -37,14 +38,14 @@
     <meta property="og:image:alt" content="Free online tools | Vexora Labs">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Connection check | VEXORA LABS">
-    <meta name="twitter:description" content="Measure download speed and response time between this device and Vexora Labs.">
+    <meta name="twitter:description" content="Check a VPN link's basic format privately, then measure download and response time between this device and Vexora Labs.">
     <meta name="twitter:image" content="https://vexoralabs.com.lk/assets/images/social/free-tools.jpg">
     <meta name="twitter:image:alt" content="Free online tools | Vexora Labs">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Connection check | Vexora Labs","description":"Measure download speed and response time between this device and Vexora Labs.","url":"https://vexoralabs.com.lk/connection-check","isPartOf":{"@type":"WebSite","name":"VEXORA LABS","url":"https://vexoralabs.com.lk/"}}</script>
-    <meta name="description" content="Measure download speed and response time between this device and Vexora Labs.">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Connection check | Vexora Labs","description":"Check a VPN link's basic format privately, then measure download and response time between this device and Vexora Labs.","url":"https://vexoralabs.com.lk/connection-check","isPartOf":{"@type":"WebSite","name":"VEXORA LABS","url":"https://vexoralabs.com.lk/"}}</script>
+    <meta name="description" content="Check a VPN link's basic format privately, then measure download and response time between this device and Vexora Labs.">
   <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=pnx-20261226">
+<link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=payments-20261226">
 <link rel="stylesheet" href="/assets/css/mobile-nav.css?v=store-20261225">
 <link rel="stylesheet" href="/assets/css/whatsapp-fab.css?v=20261224">
 <link rel="preload" href="/assets/fonts/vexora-wordmark.ttf" as="font" type="font/ttf" crossorigin>
@@ -128,9 +129,35 @@
       <a class="back-link" href="/free-tools">← All free tools</a>
       <header class="workspace-head">
         <h1>Connection check</h1>
-        <p>Measure download speed and response time between this device and Vexora Labs.</p>
+        <p>Check a VPN link's basic format privately, then measure download and response time between this device and Vexora Labs.</p>
       </header>
-      <section class="connection-box" aria-label="Vexora download check">
+
+      <section class="connection-box config-box" aria-labelledby="config-title">
+        <div class="config-kicker"><span aria-hidden="true">01</span> PRIVATE FORMAT CHECK</div>
+        <h2 id="config-title">Is your VPN configuration ready?</h2>
+        <p>Check one VLESS, VMess or Trojan share link here before importing it into your VPN app.</p>
+        <p lang="si">VPN link එකේ මූලික format එක මෙතැනින් පරීක්ෂා කරන්න. VPN server එකට සම්බන්ධ වීම පරීක්ෂා කරන්නේ නැහැ.</p>
+        <label for="config-value">Configuration link</label>
+        <input id="config-value" type="password" placeholder="vless://… or vmess://… or trojan://…" maxlength="8192"
+               autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="config-privacy">
+        <p id="config-privacy" class="config-privacy"><i class="fa-solid fa-lock" aria-hidden="true"></i> Checked in this browser only. The checker does not send, save or display your credentials; input clears after checking. Subscription links and order numbers are not supported.</p>
+        <div class="config-actions">
+          <button type="button" id="config-check">Check format</button>
+          <button type="button" class="config-secondary" id="config-clear">Clear</button>
+        </div>
+        <p id="config-result" role="status" aria-live="polite">Not checked yet.</p>
+        <dl id="config-details" class="config-details" hidden>
+          <div><dt>Protocol</dt><dd id="config-protocol">—</dd></div>
+          <div><dt>Port</dt><dd id="config-port">—</dd></div>
+          <div><dt>Transport</dt><dd id="config-transport">—</dd></div>
+          <div><dt>Security</dt><dd id="config-security">—</dd></div>
+        </dl>
+        <p id="config-warning" class="config-warning" hidden></p>
+        <p class="config-note"><strong>Actual tunnel: not tested.</strong> A correct format does not prove that the server is reachable, credentials are accepted, the plan is active, or the connection is secure.</p>
+      </section>
+      <section class="connection-box" aria-labelledby="speed-title">
+        <div class="config-kicker"><span aria-hidden="true">02</span> DEVICE CONNECTION SAMPLE</div>
+        <h2 id="speed-title">How fast is your connection to Vexora?</h2>
         <div class="sample-values">
           <div>Download <output id="download-speed">—</output> Mbps</div>
           <div>Response <output id="response-time">—</output> ms</div>
@@ -139,6 +166,20 @@
         <p lang="si">මෙම වෙබ් අඩවියෙන් පින්තූර තුනක් බාගත කර වේගය මනියි. දත්ත 1.5 MB පමණ වැය වේ. ප්‍රතිඵලය ඔබගේ සම්බන්ධතාවයේ උපරිම වේගය නොවේ.</p>
         <button id="check-speed" type="button">Start download check</button>
         <p id="sample-status" role="status">Starts only when you choose.</p>
+        <p class="config-note">This sample contacts only the Vexora website. It does not contact the VPN endpoint in your configuration and cannot confirm your traffic is routed through a tunnel.</p>
+      </section>
+      <section class="connection-box config-steps" aria-labelledby="verify-tunnel">
+        <div class="config-kicker"><span aria-hidden="true">03</span> VERIFY IN YOUR VPN CLIENT</div>
+        <h2 id="verify-tunnel">Check the actual VPN connection</h2>
+        <ol>
+          <li>Import your own authorized configuration into your VPN client.</li>
+          <li>Connect and review the client status and logs. Confirm any error with your VPN provider.</li>
+          <li>Open a known HTTPS site through the client and optionally run the download sample above. Browsing successfully alone does not prove which route was used.</li>
+          <li>For activation, quota or expiry issues, consult your provider's account dashboard or support.</li>
+        </ol>
+        <a class="config-help" href="/setup-guide">Open Vexora setup guide <span aria-hidden="true">→</span></a>
+        <p>Already have your Vexora access code? Use the live usage portal to check subscription expiry and remaining data. The status page reports monitored service availability separately.</p>
+        <div class="config-actions"><a class="config-help" href="/usage">Check subscription usage <span aria-hidden="true">→</span></a><a class="config-help" href="/status">View service status <span aria-hidden="true">→</span></a></div>
       </section>
       <noscript>Enable JavaScript to use this tool in your browser.</noscript>
     </main>
@@ -194,6 +235,7 @@
                             <i class="fa-brands fa-whatsapp text-emerald-400"></i>
                             <span class="text-white font-mono">+94 72 739 7294</span>
                         </li>
+                        <li><a href="mailto:vexora05@gmail.com">vexora05@gmail.com</a></li>
                         <li class="flex items-center gap-2 text-gray-400">
                             <i class="fa-solid fa-headset text-brand-400"></i>
                             <span>WhatsApp Customer Support</span>
@@ -211,6 +253,13 @@
 
             </div>
 
+
+            <div class="vx-footer-payment">
+                <span>We accept</span>
+                <div class="vx-footer-methods" aria-label="We accept">
+                    <span>Commercial Bank</span><span>DFCC Bank</span><span>PayPal</span>
+                </div>
+            </div>
             <div class="vx-footer-bottom border-t border-[#141420] pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
                 <p>&copy; <span data-year>2026</span> Vexora Labs. All rights reserved.</p>
                 <div class="flex gap-4">
@@ -218,6 +267,11 @@
                     <a href="/contact" class="hover:text-gray-300">Support</a>
                     <a href="/pricing" class="hover:text-gray-300">Pricing</a>
                 </div>
+
+                <a href="/status" class="vx-footer-status is-unknown" data-vx-footer-status data-normal="All systems normal" data-degraded="Service degradation" data-outage="Service disruption" data-stale="Monitoring data is outdated" title="Monitoring data is outdated">
+                    <span class="vx-footer-status-icon"><img src="/assets/images/vex-nav.webp" alt="" width="22" height="22" loading="lazy" decoding="async"></span>
+                    <span class="vx-footer-status-dot" aria-hidden="true"></span><span data-vx-status-label>System status</span>
+                </a>
             </div>
         </div>
     </footer>
@@ -227,5 +281,6 @@
     <script src="assets/js/main.js?v=store-20261225"></script>
     <script src="/assets/js/mobile-nav.js?v=store-20261225" defer></script>
 <a class="vx-floating-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" aria-label="Chat with Vexora Labs on WhatsApp" title="WhatsApp support"><img src="/assets/images/footer-whatsapp.webp" width="39" height="39" alt="" decoding="async"></a>
+<script src="/assets/js/footer-status.js?v=20261226" defer></script>
 </body>
 </html>

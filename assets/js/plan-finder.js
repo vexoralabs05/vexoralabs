@@ -20,10 +20,11 @@
     <div class="finder-setup">
       <p class="finder-eyebrow">Vexora VPN · 30 days</p>
       <h2 id="finder-title">VPN plan finder</h2>
-      <p>Choose your network, IP and package. Match a plan to your usage or compare all prices.</p>
+      <p>Choose your network, server region, IP and package. Match a plan to your usage or compare all prices.</p>
       <p lang="si">ඔබේ ජාලය, IP වර්ගය සහ පැකේජය තෝරන්න. ඔබේ භාවිතයට ගැළපෙන සැලසුමක් සොයා මිල ගණන් සසඳන්න.</p>
       <div class="finder-fields">
         <label>Network<select id="finder-carrier"></select></label>
+        <label>Server region<select id="finder-region"><option value="singapore">Singapore Servers</option><option value="india">Indian Servers</option></select></label>
         <label>IP type<select id="finder-ip"></select></label>
         <label>Configuration<select id="finder-config"></select></label>
         <label>How do you use your data?<select id="finder-usage"></select></label>
@@ -47,6 +48,7 @@
 
   const el = selector => root.querySelector(selector);
   const carrier = el('#finder-carrier');
+  const region = el('#finder-region');
   const ip = el('#finder-ip');
   const config = el('#finder-config');
   const usage = el('#finder-usage');
@@ -54,6 +56,11 @@
   const money = amount => 'LKR ' + amount.toLocaleString('en-US');
   const unique = values => Array.from(new Set(values));
   const optionFor = text => new Option(text, text);
+  const isIndia = () => region.value === 'india';
+  const compatible = c => !isIndia() || (c.ipType === 'Singapore Direct' && !c.hasSLIP);
+  const serverLabel = () => isIndia() ? 'Indian Server' : 'Singapore Server';
+  const ipLabel = c => isIndia() ? 'India Direct' : c.ipType;
+  region.value = new URLSearchParams(location.search).get('region') === 'india' ? 'india' : 'singapore';
 
   carrier.replaceChildren(...unique(configs.map(c => c.network)).map(optionFor));
   usage.replaceChildren(...plans.map(p => new Option(p.note || p.label, p.id)));
@@ -78,19 +85,20 @@
     const choice = choices.find(item => item.input.checked);
     if (!c || !choice) return;
     // Same Sri Lankan IP rate as the configuration dialog in vpn.js.
-    const extra = window.Vexora.vpnSurcharge(c);
+    if (!compatible(c)) return;
+    const extra = isIndia() ? 0 : window.Vexora.vpnSurcharge(c);
     for (const item of choices) item.price.textContent = money(item.plan.price + extra);
     const plan = choice.plan;
     el('#finder-plan').textContent = plan.label;
     el('#finder-price').textContent = money(plan.price + extra);
     const hint = plan.id === usage.value ? 'Suggested plan' : 'Your choice';
-    el('#finder-rate').textContent = hint + ' · ' + c.ipType + (extra ? ' (includes ' + money(extra) + ' extra)' : '');
+    el('#finder-rate').textContent = hint + ' · ' + serverLabel() + ' · ' + ipLabel(c) + (extra ? ' (includes ' + money(extra) + ' extra)' : '');
     el('#finder-package').textContent = c.name;
-    link.href = '/vpn?' + new URLSearchParams({ carrier: c.network, plan: plan.id, config: c.id }) + '#vpn-config-section';
+    link.href = '/vpn?' + new URLSearchParams({ carrier: c.network, region: isIndia() ? 'india' : 'singapore', plan: plan.id, config: c.id }) + '#vpn-config-section';
   }
 
   function refreshPackages() {
-    const matches = configs.filter(c => c.network === carrier.value && c.ipType === ip.value);
+    const matches = configs.filter(c => compatible(c) && c.network === carrier.value && c.ipType === ip.value);
     // Retain the package on an IP switch when exactly one catalogue entry shares its base name.
     const previous = configs.find(c => c.id === config.value);
     const samePackage = previous ? matches.filter(c => c.name.split(' (')[0] === previous.name.split(' (')[0]) : [];
@@ -101,8 +109,8 @@
 
   function refreshServers() {
     const previous = ip.value;
-    const types = unique(configs.filter(c => c.network === carrier.value).map(c => c.ipType));
-    ip.replaceChildren(...types.map(optionFor));
+    const types = unique(configs.filter(c => compatible(c) && c.network === carrier.value).map(c => c.ipType));
+    ip.replaceChildren(...types.map(type => new Option(isIndia() ? 'India Direct' : type, type)));
     if (types.includes(previous)) ip.value = previous;
     refreshPackages();
   }
@@ -113,6 +121,7 @@
   }
 
   carrier.addEventListener('change', refreshServers);
+  region.addEventListener('change', refreshServers);
   ip.addEventListener('change', refreshPackages);
   config.addEventListener('change', showPrices);
   usage.addEventListener('change', matchUsage);

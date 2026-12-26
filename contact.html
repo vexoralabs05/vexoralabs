@@ -48,7 +48,7 @@ html,body{overflow-x:clip;max-width:100%}:root{color-scheme:dark}.contact-main-v
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Contact Vexora Labs | Customer Support & WhatsApp","description":"Get in touch with Vexora Labs. Direct WhatsApp line (+94 72 739 7294), bank payment details, and instant setup support.","url":"https://vexoralabs.com.lk/contact","isPartOf":{"@type":"WebSite","name":"VEXORA LABS","url":"https://vexoralabs.com.lk/"}}</script>
   <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=pnx-20261226">
+<link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=payments-20261226">
 <link rel="stylesheet" href="/assets/css/mobile-nav.css?v=store-20261225">
 <link rel="stylesheet" href="/assets/css/whatsapp-fab.css?v=20261224">
 <link rel="preload" href="/assets/fonts/vexora-wordmark.ttf" as="font" type="font/ttf" crossorigin>
@@ -265,6 +265,7 @@ html,body{overflow-x:clip;max-width:100%}:root{color-scheme:dark}.contact-main-v
                             <i class="fa-brands fa-whatsapp text-emerald-400"></i>
                             <span class="text-white font-mono">+94 72 739 7294</span>
                         </li>
+                        <li><a href="mailto:vexora05@gmail.com">vexora05@gmail.com</a></li>
                         <li class="flex items-center gap-2 text-gray-400">
                             <i class="fa-solid fa-headset text-brand-400"></i>
                             <span>WhatsApp Customer Support</span>
@@ -282,6 +283,13 @@ html,body{overflow-x:clip;max-width:100%}:root{color-scheme:dark}.contact-main-v
 
             </div>
 
+
+            <div class="vx-footer-payment">
+                <span>We accept</span>
+                <div class="vx-footer-methods" aria-label="We accept">
+                    <span>Commercial Bank</span><span>DFCC Bank</span><span>PayPal</span>
+                </div>
+            </div>
             <div class="vx-footer-bottom border-t border-[#141420] pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
                 <p>&copy; <span data-year>2026</span> Vexora Labs. All rights reserved.</p>
                 <div class="flex gap-4">
@@ -289,6 +297,11 @@ html,body{overflow-x:clip;max-width:100%}:root{color-scheme:dark}.contact-main-v
                     <a href="/contact" class="hover:text-gray-300">Support</a>
                     <a href="/pricing" class="hover:text-gray-300">Pricing</a>
                 </div>
+
+                <a href="/status" class="vx-footer-status is-unknown" data-vx-footer-status data-normal="All systems normal" data-degraded="Service degradation" data-outage="Service disruption" data-stale="Monitoring data is outdated" title="Monitoring data is outdated">
+                    <span class="vx-footer-status-icon"><img src="/assets/images/vex-nav.webp" alt="" width="22" height="22" loading="lazy" decoding="async"></span>
+                    <span class="vx-footer-status-dot" aria-hidden="true"></span><span data-vx-status-label>System status</span>
+                </a>
             </div>
         </div>
     </footer>
@@ -300,5 +313,6 @@ html,body{overflow-x:clip;max-width:100%}:root{color-scheme:dark}.contact-main-v
 <script>function handleContactSubmit(event){event.preventDefault();var form=event.currentTarget;if(!form.reportValidity())return;var get=function(id){return(document.getElementById(id).value||'').trim()};var device=form.querySelector('input[name="device_platform"]:checked');var message=['Hello Vexora Labs! I would like some assistance.','Name: '+get('contact-name'),'Network: '+get('contact-carrier'),'Interest: '+get('contact-interest'),'Device: '+(device?device.value:'Not specified')];var notes=get('contact-notes');if(notes)message.push('Message: '+notes);var url='https://wa.me/94727397294?text='+encodeURIComponent(message.join('\n'));window.location.assign(url);}</script>
 <script src="/assets/js/mobile-nav.js?v=store-20261225" defer></script>
 <a class="vx-floating-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" aria-label="Chat with Vexora Labs on WhatsApp" title="WhatsApp support"><img src="/assets/images/footer-whatsapp.webp" width="39" height="39" alt="" decoding="async"></a>
+<script src="/assets/js/footer-status.js?v=20261226" defer></script>
 </body>
 </html>

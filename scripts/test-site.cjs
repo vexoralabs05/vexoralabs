@@ -123,3 +123,58 @@ assert.equal(catalog.querySelector('#vpn-quota').value,'vpn-250');
 configPage.close();
 finder.close();
 console.log('PASS: service links, stock substitution, plan deep links and finder through configuration.');
+
+/* Server location is independent from IP type; India uses the confirmed direct base rates.
+ * Capture the draft locally instead of opening WhatsApp or contacting anyone. */
+const india = catalogPage('vpn.html','/vpn',['vpn']);
+const ind = india.document;
+assert.equal(ind.querySelectorAll('#vpn-grid article').length,24);
+assert.equal(ind.querySelectorAll('.config-status').length,24);
+assert.equal(ind.querySelector('#vpn-grid .config-region').textContent,'SG SERVER');
+ind.querySelector('[data-region=india]').click();
+assert.equal(ind.querySelectorAll('#vpn-grid article').length,12);
+assert(ind.querySelector('[data-server=sri]').hidden && ind.querySelector('[data-server=sri]').disabled);
+assert.equal(ind.querySelector('[data-server=singapore]').textContent,'India Direct');
+assert([...ind.querySelectorAll('#vpn-grid article')].every(a=>a.textContent.includes('INDIA SERVER')&&a.textContent.includes('India Direct')&&!a.textContent.includes('Sri Lankan IP')));
+ind.querySelector('[data-carrier=Dialog]').click();
+assert.equal(ind.querySelectorAll('#vpn-grid article').length,4);
+ind.querySelector('#vpn-quota').value='vpn-250';
+ind.querySelector('#vpn-quota').dispatchEvent(new india.Event('change'));
+assert.equal(ind.querySelector('#vpn-grid .config-rate strong').textContent,'LKR 300');
+ind.querySelector('#vpn-grid [data-config]').click();
+assert(ind.querySelector('#modal-summary').textContent.includes('250 GB - LKR 300 · 30 days · Indian Server · India Direct'));
+let draft='';
+india.Vexora.openWhatsApp=text=>{draft=text};
+india.vpnCheckout();
+assert(draft.includes('Indian Server')&&draft.includes('India Direct')&&draft.includes('250 GB - LKR 300'));
+ind.querySelector('[data-region=singapore]').click();
+assert.equal(ind.querySelectorAll('#vpn-grid article').length,8);
+ind.querySelector('[data-server=sri]').click();
+assert.equal(ind.querySelectorAll('#vpn-grid article').length,4);
+assert.equal(ind.querySelector('#vpn-grid .config-rate strong').textContent,'LKR 450');
+ind.querySelector('#vpn-clear-filters').click();
+assert.equal(ind.querySelectorAll('#vpn-grid article').length,24);
+assert.equal(ind.querySelector('#vpn-quota').value,'vpn-250');
+india.close();
+const badIndia=catalogPage('vpn.html','/vpn?region=india&carrier=Dialog&config=dialog-8&plan=vpn-250',['vpn']);
+assert.equal(badIndia.document.querySelectorAll('#vpn-grid article').length,4);
+assert(!badIndia.location.search.includes('dialog-8'));badIndia.close();
+const badRegion=catalogPage('vpn.html','/vpn?region=invalid&carrier=Dialog&config=dialog-8&plan=vpn-250',['vpn']);
+assert.equal(badRegion.document.querySelectorAll('#vpn-grid article').length,1);
+assert.equal(badRegion.document.querySelector('#vpn-grid .config-rate strong').textContent,'LKR 450');
+assert(!badRegion.location.search.includes('region'));badRegion.close();
+const finderIndia=catalogPage('free-tools.html','/free-tools',['plan-finder']);
+for(const [id,value] of Object.entries({carrier:'Dialog',region:'india',config:'dialog-7',usage:'vpn-250'})){
+ const el=finderIndia.document.querySelector('#finder-'+id);
+ el.value=value;el.dispatchEvent(new finderIndia.Event('change'));
+}
+assert.equal(finderIndia.document.querySelector('#finder-price').textContent,'LKR 300');
+assert.equal(finderIndia.document.querySelector('#finder-ip').options.length,1);
+assert.equal(finderIndia.document.querySelector('#finder-ip').selectedOptions[0].textContent,'India Direct');
+const targetIndia=finderIndia.document.querySelector('#finder-link').getAttribute('href');
+assert(targetIndia.includes('region=india')&&targetIndia.includes('config=dialog-7')&&targetIndia.includes('plan=vpn-250'));
+const handoffIndia=catalogPage('vpn.html',targetIndia,['vpn']);
+assert.equal(handoffIndia.document.querySelectorAll('#vpn-grid article').length,1);
+assert.equal(handoffIndia.document.querySelector('#vpn-grid .config-rate strong').textContent,'LKR 300');
+handoffIndia.close();finderIndia.close();
+console.log('PASS: Singapore 24 / India 12; independent region/IP, base prices, surcharge, rejected invalid deep links, modal and stubbed order draft, finder and reset.');

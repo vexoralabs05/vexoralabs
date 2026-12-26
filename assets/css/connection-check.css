@@ -10,3 +10,33 @@
 .sample-values output { display: block; font-size: clamp(1.4rem,5vw,3rem); font-weight: 700; color: white; overflow-wrap: anywhere; }
 .connection-box button { margin-top: 1.5rem; background: #cd222c; padding: .9rem 1.4rem; border-radius: .75rem; color: white; font-weight: 700; }
 .connection-box button:hover { background: #b21a24; }
+
+/* Original Vexora tool panels. No endpoint is made a link or network target. */
+.connection-box + .connection-box { margin-top: 1.15rem; }
+.connection-box h2 { margin: .8rem 0 .45rem; color: #faf6fa; font-size: clamp(1.3rem,3.5vw,1.85rem); font-weight: 750; line-height:1.25; }
+.config-kicker { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem; font-size:.7rem; font-weight:700; color:#f3a2a6; letter-spacing:.12em; }
+.config-kicker > span { padding:.25rem .45rem; border-radius:.4rem; border:1px solid #ea59635c; font-variant-numeric: tabular-nums; background:#e22b361f; }
+.config-box label { display:block; margin:1.35rem 0 .45rem; font-size:.9rem; font-weight:650; color:#f6edf4; }
+.config-box input { display:block; width:100%; min-height:48px; min-width:0; padding:.85rem 1rem; border:1px solid #ffffff25; border-radius:.75rem; color:#faf8fb; background:#08080c; font-size:16px; box-sizing:border-box; }
+.config-box input::placeholder { color:#aaa4b1; }
+.config-box input:focus-visible, .connection-box button:focus-visible, .config-help:focus-visible { outline:2px solid #ff9da2; outline-offset:3px; }
+.config-box .config-privacy { display:flex; gap:.55rem; font-size:.83rem; color:#cbc6d0; }
+.config-box .config-privacy i { color:#f3a2a6; margin-top:.35rem; }
+.config-actions { display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; margin-top:1.15rem; }
+.connection-box .config-actions button { margin:0; min-height:46px; }
+.connection-box .config-secondary { background:#25212a; border:1px solid #ffffff25; color:#e8e2ea; }
+.connection-box .config-secondary:hover { background:#37303d; }
+.config-box #config-result { font-weight:650; padding:.8rem 1rem; border:1px solid #ffffff19; border-radius:.7rem; background:#09090c; overflow-wrap:anywhere; }
+.config-box #config-result[data-state="pass"] { color:#83e8b2; border-color:#4fd5974d; background:#123022; }
+.config-box #config-result[data-state="error"] { color:#ffc2c4; border-color:#e45d6766; background:#311921; }
+.config-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; margin:1rem 0 0; }
+.config-details[hidden], .config-warning[hidden] { display:none!important; }
+.config-details > div { padding:.8rem; border-radius:.65rem; border:1px solid #ffffff0d; background:#100f15; min-width:0; }
+.config-details dt { color:#c6c0cd; font-size:.78rem; }
+.config-details dd { margin:.25rem 0 0; color:#fff; font-weight:700; overflow-wrap:anywhere; }
+.connection-box .config-warning { color:#ffd18b; font-size:.88rem; }
+.connection-box .config-note { padding:.85rem 1rem; border-radius:.65rem; background:#ffffff08; font-size:.86rem; color:#d0cbd3; }
+.config-note strong { color:#f7e6d0; }
+.config-steps ol { display:grid; gap:.7rem; color:#cbc7d0; padding-left:1.4rem; margin:1rem 0; font-size:.95rem; line-height:1.65; list-style:decimal; }
+.config-help { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; font-weight:700; min-height:44px; color:#ff9da2; text-decoration:underline; text-underline-offset:.2em; }
+@media(max-width:400px) { .config-actions > button:first-child { flex:1; } .config-details > div { padding:.65rem; } }
