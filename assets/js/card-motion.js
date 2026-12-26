@@ -1,17 +1,54 @@
-(function(){'use strict';
-const mq=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');if(mq&&mq.matches)return;
-if(!('IntersectionObserver' in window)||!window.CSS||!CSS.supports('translate','0 10px'))return;
-const selector='main article, main .vx-card, main .glass-card, main .isp-card, main .about-glass, main .contact-way, main .contact-info-block, main .tool-card, main .status-stat, .audience-card, .story-card, .letter-card';
-const excluded='footer,header,nav,dialog,[role="dialog"],.modal-wrap,#qr-modal,#vpn-order-modal,.tree-card,#vx-site-mobile-nav';
-const observed=new WeakSet();
-const done=new WeakSet();
-let observer=new IntersectionObserver(entries=>{let seq=0;entries.forEach(entry=>{if(!entry.isIntersecting)return;const el=entry.target;observer.unobserve(el);if(done.has(el))return;done.add(el);if((mq&&mq.matches)||el.closest(excluded)||el.closest('#vpn-grid.vpn-filter-animate'))return;
-el.style.setProperty('--vx-card-delay',Math.min(seq++,3)*30+'ms');el.classList.add('vx-visible-card-lift');
-el.addEventListener('animationend',function finish(e){if(e.animationName!=='vxVisibleCardLift')return;el.classList.remove('vx-visible-card-lift');el.style.removeProperty('--vx-card-delay');el.removeEventListener('animationend',finish);});
-});},{threshold:.07,rootMargin:'0px 0px -2% 0px'});
-function consider(el){if(!el||el.nodeType!==1||observed.has(el)||el.closest(excluded))return;const parent=el.parentElement&&el.parentElement.closest(selector);if(parent&&!parent.closest(excluded))return;observed.add(el);observer.observe(el);}
-function scan(root){if(root.nodeType===1&&root.matches(selector))consider(root);if(root.querySelectorAll)root.querySelectorAll(selector).forEach(consider);}
-scan(document);
-if('MutationObserver' in window){new MutationObserver(records=>{records.forEach(rec=>rec.addedNodes.forEach(scan));}).observe(document.body,{childList:true,subtree:true});}
-if(mq&&mq.addEventListener)mq.addEventListener('change',e=>{if(e.matches){observer.disconnect();document.querySelectorAll('.vx-visible-card-lift').forEach(el=>{el.classList.remove('vx-visible-card-lift');el.style.removeProperty('--vx-card-delay');});}});
+/* Motion enhances existing, visible content. No scroll or navigation interception. */
+(() => {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduced.matches || !window.IntersectionObserver || !Element.prototype.animate) return;
+  const targets = [
+    '.service-links > a', '.store-head', '.store-section article', '.support-block > div',
+    'main article', '.contact-way', '.contact-compose', '.cl-product', '.tool-panel',
+    '.about-glass', '.status-stat', '.rate-card', '.sg-step', '.va-card', '.vx-footer-grid > div'
+  ].join(',');
+  const playing = new Set();
+  const enter = new IntersectionObserver(entries => {
+    let stagger = 0;
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      enter.unobserve(target);
+      if (reduced.matches || target.matches(':focus-within, :target')) continue;
+      const small = window.innerWidth <= 767;
+      const frame = target.animate([
+        { opacity: .55, translate: small ? '0 10px' : '0 20px' },
+        { opacity: 1, translate: '0 0' }
+      ], {
+        easing: 'cubic-bezier(.16,.8,.26,1)',
+        duration: small ? 360 : 540,
+        fill: 'backwards',
+        delay: Math.min(stagger++, 3) * (small ? 32 : 55)
+      });
+      playing.add(frame);
+      frame.onfinish = frame.oncancel = () => playing.delete(frame);
+    }
+  }, { threshold: 0, rootMargin: '0px 0px -3%' });
+
+  function observe(node) {
+    if (node.nodeType !== 1 || node.closest('dialog,[role="dialog"]')) return;
+    if (node.matches(targets)) enter.observe(node);
+    else node.querySelectorAll(targets).forEach(el => enter.observe(el));
+  }
+  observe(document.body);
+  // Watch only the result lists. Replacing a filter does not reanimate the whole page.
+  const updates = new MutationObserver(records => {
+    for (const record of records) {
+      record.removedNodes.forEach(node => { if (node.nodeType === 1) enter.unobserve(node); });
+      record.addedNodes.forEach(observe);
+    }
+  });
+  document.querySelectorAll('#vpn-grid,#softwareGrid,#toolGrid,#status-grid').forEach(grid => {
+    updates.observe(grid, {childList:true});
+  });
+  reduced.addEventListener?.('change', () => {
+    if (!reduced.matches) return;
+    updates.disconnect();
+    enter.disconnect();
+    playing.forEach(animation => animation.cancel());
+  });
 })();

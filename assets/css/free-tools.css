@@ -633,3 +633,34 @@ main:is(.tools-page,.tool-workspace) :focus-visible { outline:2px solid #ff7777;
 .tool-panel .tool-btn:not(.secondary) { background:#dc2626; border-radius:1rem; }
 .tool-panel .tool-btn:not(.secondary):hover { background:#ef4444; }
 .tool-panel,.ft-tool-card { background:radial-gradient(ellipse at top left,rgba(220,38,38,.095),transparent 65%),#111116; border:1px solid rgba(255,255,255,.12); border-radius:1.25rem; }
+/* Tools index and local photo workspaces */
+[data-scene="tools"] .ft-container { width: min(1216px,92%); }
+[data-scene="tools"] .ft-hero { text-align: left; padding: clamp(2rem,4vw,4rem) 0 1rem; }
+[data-scene="tools"] .ft-hero h1 { margin: 0 0 .85rem; font-weight: 800; }
+[data-scene="tools"] .ft-hero h1 span { color: #ff565d; }
+[data-scene="tools"] .ft-hero p { margin-inline: 0; max-width: 32rem; line-height: 1.55; }
+[data-scene="tools"] .ft-search-wrapper { margin: 1.45rem 0 0; width: min(100%,34rem); }
+[data-scene="tools"] .ft-search-wrapper input { background: #111116ec; min-height: 48px; font-size: 1rem; }
+[data-scene="tools"] .ft-tools-section { padding-bottom: 3rem; }
+[data-scene="tools"] .ft-tool-card { backdrop-filter: none; padding: 1.45rem; }
+[data-scene="tools"] .tool-link { margin-top: .7rem; min-height: 44px; font-size: .92rem; color: #ff8487; }
+[data-scene="tools"] .tool-link::after { content: ""; position: absolute; inset: 0; }
+[data-scene="tools"] .tool-link:focus-visible { outline-offset: -2px; }
+[data-scene="tools"] .utility { width: min(880px,92%); padding-block: 1.5rem 4rem; }
+.utility .back-link { min-height: 44px; align-items: center; display: inline-flex; }
+.utility .workspace-head { margin: 1rem 0 2rem; }
+[data-scene="tools"] .ft-search-icon { z-index: 1; color: #e2e2e8; font-size: 1.45rem; }
+.utility .workspace-head h1 { color: white; font-weight: 800; }
+.utility .workspace-head p { max-width: 34rem; }
+@media (min-width: 960px) {
+  [data-scene="tools"] .ft-tools-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.1rem; }
+}
+@media (max-width: 600px) {
+  [data-scene="tools"] .ft-tool-card { padding: 1.1rem 1.1rem .7rem; }
+  [data-scene="tools"] .tool-card-top { margin-bottom: .65rem; }
+  [data-scene="tools"] .tool-icon { width: 40px; height: 40px; font-size: 1.1rem; }
+  [data-scene="tools"] .ft-tools-grid { gap: .8rem; }
+  [data-scene="tools"] .tool-link { margin-top: .35rem; }
+  [data-scene="tools"] .utility { padding-top: .8rem; }
+  .utility .workspace-head { margin: .6rem auto 1.35rem; }
+}

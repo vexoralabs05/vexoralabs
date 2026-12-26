@@ -4,8 +4,8 @@ const {JSDOM} = require('jsdom');
 const read=p=>fs.readFileSync(p,'utf8');
 const base='https://vexoralabs.com.lk';
 const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-assert.equal(urls.length,20);assert.equal(new Set(urls).size,20);
-for(const route of ['/usage','/status','/ru','/free-vpn','/website-audit']) assert(urls.includes(base+route));
+assert.equal(urls.length,24);assert.equal(new Set(urls).size,24);
+for(const route of ['/image-to-pdf','/image-compressor','/background-remover','/connection-check','/usage','/status','/ru','/free-vpn','/website-audit']) assert(urls.includes(base+route));
 assert(!urls.some(u=>u.includes('testing')));
 for(const file of fs.readdirSync('.').filter(n=>n.endsWith('.html'))){
  const doc=new JSDOM(read(file)).window.document;
@@ -63,7 +63,7 @@ assert(setupDoc.querySelector('.sg-security-notice')?.textContent.includes('stop
 setup.window.close();
 console.log('PASS: Netch installer leaves endpoint protection unchanged and retains download, extraction, shortcut and launch instructions.');
 
-console.log('PASS: 20 sitemap URLs, public canonicals, noindex controls, both nav menus, static product listings, 24 single-logo VPN cards, filters, modal, rate-sheet removal.');
+console.log('PASS: 24 sitemap URLs, public canonicals, noindex controls, both nav menus, static product listings, 24 single-logo VPN cards, filters, modal, rate-sheet removal.');
 (async()=>{
  for(const p of ['usage.html','usage/index.html']){
   const dom=new JSDOM(read(p),{url:base+'/usage',runScripts:'outside-only'}),w=dom.window,d=w.document;
@@ -80,3 +80,46 @@ console.log('PASS: 20 sitemap URLs, public canonicals, noindex controls, both na
  }
  console.log('PASS usage dashboard clipboard, context menu and fallback on both URLs');
 })().catch(e=>{console.error(e);process.exitCode=1});
+// Verify the direct purchase journeys without submitting an order.
+function catalogPage(file, path, scripts) {
+  const dom = new JSDOM(read(file), {url:base+path, runScripts:'outside-only', pretendToBeVisual:true});
+  const w = dom.window;
+  w.matchMedia = () => ({matches:true});
+  for (const script of ['data','main',...scripts]) w.eval(read('assets/js/'+script+'.js'));
+  return w;
+}
+const home = catalogPage('index.html','/', ['storefront']);
+const services = home.document.querySelectorAll('#business-divisions a');
+assert.deepEqual([...services].map(a=>a.pathname), ['/vpn','/software','/clothing','/web-development']);
+const homePlans = [...home.document.querySelectorAll('#home-plans a')];
+assert.deepEqual(homePlans.map(a=>new URL(a.href).searchParams.get('plan')), ['vpn-100','vpn-250','vpn-400','vpn-unl']);
+for (const a of home.document.querySelectorAll('#home-offers a')) {
+  const product = home.Vexora.data.softwares.find(s=>s.id === new URL(a.href).searchParams.get('product'));
+  assert(product && product.inStock !== false);
+  assert(a.closest('article').textContent.includes(home.Vexora.money(product.price)));
+}
+home.Vexora.data.softwares.find(s=>s.id==='soft-canva').inStock=false;
+home.eval(read('assets/js/storefront.js'));
+assert.equal(home.document.querySelectorAll('#home-offers a').length,3);
+assert.equal(home.document.querySelector('#home-offers a[href*="canva"]'),null);
+home.close();
+const finder = catalogPage('free-tools.html','/free-tools',['plan-finder']);
+for (const [key,value] of Object.entries({carrier:'Dialog',ip:'Sri Lankan IP',config:'dialog-8',usage:'vpn-250'})) {
+  const select = finder.document.querySelector('#finder-'+key);
+  select.value = value;
+  select.dispatchEvent(new finder.Event('change'));
+}
+assert.equal(finder.document.querySelector('#finder-price').textContent,'LKR 450');
+const target = finder.document.querySelector('#finder-link').getAttribute('href');
+const configPage = catalogPage('vpn.html',target,['vpn']);
+const catalog = configPage.document;
+assert.equal(catalog.querySelectorAll('#vpn-grid article').length,1);
+catalog.querySelector('[data-config="dialog-8"]').click();
+assert.equal(catalog.querySelector('#modal-plans input:checked').value,'250 GB - LKR 450');
+configPage.closeVpnModal();
+catalog.querySelector('#vpn-clear-filters').click();
+assert.equal(catalog.querySelectorAll('#vpn-grid article').length,24);
+assert.equal(catalog.querySelector('#vpn-quota').value,'vpn-250');
+configPage.close();
+finder.close();
+console.log('PASS: service links, stock substitution, plan deep links and finder through configuration.');

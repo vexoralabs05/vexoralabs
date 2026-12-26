@@ -1,0 +1,289 @@
+/* VPN configuration and rate sheet */
+.rate-head, .config-filters, .config-card, .rate-section, #vpn-order-modal {
+  --line: rgb(255 255 255 / 12%);
+  --muted: #b5b5bf;
+  --coral: #ff6469;
+  color: #fafafa;
+}
+.rate-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-block: clamp(2rem, 4vw, 4rem) clamp(1.5rem, 3vw, 2.75rem);
+}
+.rate-kicker {
+  display: block;
+  font: 600 .75rem/1.5 "JetBrains Mono", monospace;
+  color: var(--coral);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.rate-head h1 {
+  font-size: clamp(1.8rem, 4.25vw, 3.875rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.055em;
+  margin-block: .55rem .8rem;
+}
+.rate-head p, .rate-section > p {
+  font-size: clamp(.9rem, 1.1vw, 1rem);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.quota-field { font-weight: 600; font-size: .875rem; flex-shrink: 0; }
+#vpn-quota, .config-search, .bundle-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 48px;
+  min-width: 0;
+  padding: .5rem 1rem;
+  background: #151519;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+}
+#vpn-quota {
+  margin-top: .4rem;
+  min-width: 14rem;
+  cursor: pointer;
+  font-size: 1rem;
+  color-scheme: dark;
+  border-color: rgb(255 100 105 / 60%);
+}
+.config-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  gap: .875rem;
+  padding-block: 1.25rem;
+  border-block: 1px solid var(--line);
+  align-items: center;
+}
+#carrier-filters, .server-options { display: flex; gap: .5rem; flex-wrap: wrap; }
+.config-filters button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .5rem .875rem;
+  min-height: 44px;
+  font-size: .875rem;
+  font-weight: 600;
+  color: #d2d2da;
+  border-radius: .7rem;
+  border: 1px solid var(--line);
+  background: #151519;
+}
+.config-filters button:hover { border-color: #888890; }
+.config-filters button[aria-pressed=true] {
+  background: #391b20;
+  border-color: var(--coral);
+  color: #fff;
+}
+.config-filters .server-tab { border-radius: 2rem; font-size: .82rem; }
+.carrier-tab:not([data-carrier="all"])::before {
+  content: "";
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: none;
+  border-radius: 50%;
+  background: #fff center / contain no-repeat;
+}
+.carrier-tab[data-carrier="Dialog"]::before { background-image: url("../images/dialog-logo.png"); }
+.carrier-tab[data-carrier="SLT"]::before { background-image: url("../images/slt-new-logo.webp"); }
+.carrier-tab[data-carrier="Airtel"]::before { background-image: url("../images/airtel-logo.png"); }
+.carrier-tab[data-carrier="Mobitel"]::before { background-image: url("../images/mobitel-logo.png"); }
+.carrier-tab[data-carrier="Hutch"]::before { background-image: url("../images/hutch-logo.png"); }
+.config-search { grid-column: 2; grid-row: 1; color: var(--muted); cursor: text; }
+#vpn-search { width: 100%; min-width: 0; background: transparent; color: white; font-size: 1rem; outline: none; }
+.config-search:focus-within { border-color: var(--coral); box-shadow: 0 0 0 2px var(--coral); }
+#vpn-count, #vpn-clear-filters { margin-top: .75rem; }
+#vpn-clear-filters { border: none; }
+#vpn-grid, #vpn-plan-grid { gap: 1rem; }
+.config-card, .rate-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1rem, 1.5vw, 1.5rem);
+  border-radius: 1.125rem;
+  border: 1px solid var(--line);
+  background: #141418;
+}
+.config-network, .config-rate, .rate-meta, .config-heading {
+  display: flex;
+  gap: .625rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.config-network img { background: white; border-radius: .7rem; padding: 3px; object-fit: contain; }
+.config-network strong { margin-right: auto; }
+.config-network span { font-size: .75rem; font-weight: 600; color: var(--muted); }
+.config-card h3 {
+  margin: 1.5rem 0 .625rem;
+  font-size: 1rem;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+  font-weight: 700;
+}
+.config-speed, .rate-card p { font-size: .8125rem; color: var(--muted); }
+.config-speed { margin: auto 0 1rem; }
+.config-speed i { margin-right: .25rem; }
+.config-rate { padding: 1rem 0; border-top: 1px solid var(--line); font-size: .875rem; color: var(--muted); }
+.config-rate strong { font-size: 1.125rem; color: white; letter-spacing: -.03em; }
+.config-card .open-modal, .rate-card a, .bundle-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .625rem;
+  min-height: 46px;
+  padding: .5rem;
+  color: white;
+  font-weight: 600;
+  font-size: .875rem;
+  border-radius: .7rem;
+  background: #25252c;
+}
+.bundle-link { flex-shrink: 0; padding-inline: 1rem; }
+.config-card button span, .rate-card a span, .bundle-link span { color: var(--coral); font-size: 1.15rem; }
+.config-card .open-modal:hover, .rate-card a:hover, .bundle-link:hover { background: #3e252a; }
+.config-card:focus-within, .rate-card:focus-within { border-color: var(--coral); }
+
+/* Keep the selected price and order action visible while the options scroll. */
+#vpn-order-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  padding: max(.75rem, env(safe-area-inset-top)) .75rem max(.75rem, env(safe-area-inset-bottom));
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+}
+#vpn-order-modal:not(.hidden) { display: grid; }
+#modal-backdrop { position: absolute; inset: 0; background: #000b; backdrop-filter: blur(6px); }
+#modal-content {
+  width: min(100%, 30rem);
+  position: relative;
+  background: #141418;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+  max-height: 90vh;
+  max-height: min(90dvh, 100%);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.config-heading, .config-checkout { padding: 1rem 1.25rem; }
+.config-heading { border-bottom: 1px solid var(--line); }
+#modal-config-network { font-size: .8rem; color: var(--muted); }
+#modal-config-name { font-size: 1rem; font-weight: 700; margin-top: .25rem; line-height: 1.35; }
+#modal-close { flex: none; width: 44px; height: 44px; font-size: 1.5rem; background: #29292e; border-radius: 50%; }
+#modal-plans { overflow: auto; overscroll-behavior: contain; padding: 1rem; }
+.plan-option {
+  display: grid;
+  grid-template-columns: 1.125rem 1fr auto;
+  align-items: center;
+  gap: .875rem;
+  font-weight: 600;
+  font-size: .9rem;
+  background: #0d0d11;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  padding: .625rem 1rem;
+  cursor: pointer;
+}
+.plan-option + .plan-option { margin-top: .5rem; }
+.plan-option:has(:checked) { border-color: var(--coral); background: #34191e; }
+.plan-option input { accent-color: #db313c; width: 1.125rem; height: 1.125rem; }
+.plan-option small { display: block; color: var(--muted); font-size: .75rem; font-weight: 400; }
+.config-checkout { border-top: 1px solid var(--line); text-align: center; }
+#modal-summary { margin-bottom: .625rem; font-size: .875rem; font-weight: 600; }
+#modal-checkout-btn {
+  width: 100%;
+  min-height: 48px;
+  background: #07754c;
+  border-radius: .7rem;
+  font-weight: 700;
+}
+#modal-checkout-btn:hover, .rate-table [data-order]:hover { background: #066241; }
+
+/* Plan comparison, software rates and calculator */
+.rate-section { margin-bottom: 3.5rem; }
+.rate-section h2 { font-size: clamp(1.3rem, 2vw, 1.8rem); font-weight: 700; letter-spacing: -.04em; margin-bottom: .5rem; }
+#vpn-plan-grid { padding-top: 1.5rem; }
+.rate-meta { flex-wrap: wrap; color: var(--muted); font-size: .8125rem; font-weight: 600; }
+.rate-meta span { font-size: .75rem; color: #ff898e; }
+.rate-card h3 { font-size: clamp(1.5rem, 2vw, 2rem); line-height: 1.1; font-weight: 700; letter-spacing: -.045em; margin: 1rem 0 .25rem; }
+.rate-card strong { margin-top: auto; padding: 1.25rem 0 .75rem; font-size: 1.125rem; }
+.rate-card.is-featured { border-color: #67363a; background: linear-gradient(150deg, #27171b, #141418 70%); }
+.rate-card.is-featured a { background: #b72533; }
+.rate-card.is-featured a span { color: white; }
+.rate-card.is-featured a:hover { background: #d02b3c; }
+.rate-section .overflow-x-auto { margin-top: 1.5rem; border-block: 1px solid var(--line); }
+.rate-table [data-order] { min-height: 44px; }
+.rate-table td:first-child :is(img, i), #calc-software-checkboxes :is(img, i) {
+  width: 1.75rem;
+  height: 1.75rem;
+  object-fit: contain;
+  flex: none;
+  text-align: center;
+  line-height: 1.75rem;
+  border-radius: .35rem;
+}
+.rate-table [data-order]:focus-visible { outline-offset: 0; }
+#bundle-calculator { padding: clamp(1rem, 3vw, 2.5rem); }
+#bundle-calculator > div > p { font-size: .9rem; line-height: 1.6; }
+#calc-vpn-options label:focus-within { outline: 2px solid #ff8585; outline-offset: 3px; }
+#calc-software-checkboxes input { width: 1rem; height: 1rem; flex: none; }
+#bundle-total-price { font-size: clamp(1.25rem, 2vw, 1.75rem); }
+#bundle-checkout-btn:enabled { cursor: pointer; }
+
+@media (max-width: 1040px) {
+  .config-filters { grid-template-columns: 1fr; }
+  .config-search { grid-column: auto; grid-row: auto; }
+  .rate-table, .rate-table tbody { display: block; }
+  .rate-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rate-table tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding-block: 1rem;
+    align-items: center;
+    gap: .5rem;
+  }
+  .rate-table td { padding: 0; white-space: normal; }
+  .rate-table td:first-child > span { min-width: 0; }
+  .rate-table td:nth-child(1), .rate-table td:nth-child(2), .rate-table td:nth-child(4) { grid-column: 1 / -1; }
+  .rate-table td:nth-child(3) { grid-row: 4; }
+}
+@media (max-width: 740px) {
+  .rate-head { flex-direction: column; align-items: start; gap: 1rem; }
+  .quota-field { display: flex; align-items: center; justify-content: space-between; gap: .625rem; width: 100%; }
+  #vpn-quota { margin-top: 0; min-width: 0; padding-inline: .625rem; }
+  .config-filters { padding-block: .875rem; gap: .75rem; }
+  #carrier-filters, .server-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .375rem; }
+  .config-filters button { padding: .375rem; gap: .35rem; font-size: .8rem; line-height: 1.2; }
+  .config-search { padding-inline: .75rem; }
+  #vpn-plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem; }
+  .rate-meta { display: block; min-height: 2.4rem; }
+  .rate-meta span { display: block; }
+  .rate-card { padding: .875rem; }
+  .rate-card h3 { margin-top: .625rem; }
+  .rate-card a { gap: .25rem; font-size: .8rem; }
+  .rate-sheet :is(#bundle-calculator .lg\:col-span-4, #calc-software-checkboxes label) { padding: .75rem; }
+  #calc-software-checkboxes label, #calc-software-checkboxes label > span { gap: .5rem; }
+}
+@media (max-width: 425px) {
+  .rate-card h3 { font-size: 1.3rem; }
+  #calc-software-checkboxes :is(img, i) { display: none; }
+  .rate-card { padding: .75rem; }
+  .rate-card a { padding-inline: .25rem; }
+  .rate-card a span { display: none; }
+  .config-heading, .config-checkout, #modal-plans { padding: .75rem; }
+  .plan-option { padding-inline: .625rem; gap: .625rem; }
+  .config-network { gap: .375rem; }
+  .config-network span, .config-filters button { font-size: .75rem; }
+}
+@media (max-height: 450px) {
+  #modal-content { display: block; }
+  #modal-plans { overflow: visible; }
+}

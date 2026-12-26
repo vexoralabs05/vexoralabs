@@ -9,39 +9,16 @@ footer.vx-cinematic-footer {
   max-width: none !important;
   margin-inline: auto !important;
   margin-bottom: 0 !important;
-  border: 1px solid rgba(255,255,255,.09) !important;
-  border-bottom: 0 !important;
-  border-radius: clamp(26px, 4vw, 56px) clamp(26px, 4vw, 56px) 0 0 !important;
-  background:
-    radial-gradient(ellipse 65% 70% at 50% 100%, rgba(var(--vx-footer-red),.20), transparent 74%),
-    radial-gradient(ellipse 45% 70% at 48% 0%, rgba(var(--vx-footer-red),.14), transparent 78%),
-    linear-gradient(155deg, rgba(20,17,22,.75), rgba(8,8,12,.94) 52%, rgba(26,13,18,.83)) !important;
+  border-top: 1px solid #ffffff1c;
+  background: #0e0e12;
   color: #c2bec7;
-  box-shadow: 0 -18px 65px rgba(var(--vx-footer-red),.07), inset 0 1px 0 rgba(255,255,255,.06) !important;
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  padding-block: clamp(2.25rem,4vw,4rem) 2.25rem;
 }
-footer.vx-cinematic-footer::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  left: 12%; right: 12%; bottom: -110px;
-  height: 270px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(var(--vx-footer-red),.32), rgba(134,20,45,.09) 45%, transparent 71%);
-  filter: blur(25px);
-  opacity: .76;
-}
-footer.vx-cinematic-footer::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  inset: 0 10% auto;
-  height: 1px;
-  z-index: 0;
-  background: linear-gradient(90deg, transparent, rgba(248,113,113,.16), rgba(255,139,139,.72), rgba(248,113,113,.20), transparent);
-  box-shadow: 0 0 24px 2px rgba(var(--vx-footer-red),.2);
+footer.vx-cinematic-footer ul a { display: inline-flex; align-items: center; min-height: 32px; }
+footer.vx-cinematic-footer .vx-footer-bottom a { padding-block: .7rem; }
+@media (max-width: 767px) {
+  footer.vx-cinematic-footer ul a { min-height: 44px; }
+  footer.vx-cinematic-footer ul > li { margin-top: 0; }
 }
 footer.vx-cinematic-footer > * { position: relative; z-index: 1; }
 footer.vx-cinematic-footer h2,
@@ -61,17 +38,6 @@ footer.vx-cinematic-footer a[class*="rounded-full"], footer.vx-cinematic-footer 
 @media (hover:hover) and (pointer:fine) {
   footer.vx-cinematic-footer a[class*="rounded-full"]:hover, footer.vx-cinematic-footer a[class*="rounded-lg"]:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(var(--vx-footer-red),.16); }
 }
-@keyframes vxFooterAmbientGlow {
-  0%,100% { opacity:.65; transform:translateX(-2%) scale(.98); }
-  50% { opacity:1; transform:translateX(2%) scale(1.04); }
-}
-@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
-  footer.vx-cinematic-footer::before { animation: vxFooterAmbientGlow 7s ease-in-out 2; }
-}
-@media(max-width:640px){
-  footer.vx-cinematic-footer { border-radius:28px 28px 0 0!important; -webkit-backdrop-filter:none; backdrop-filter:none; }
-  footer.vx-cinematic-footer::before { left:-25%;right:-25%;height:180px;bottom:-75px;filter:blur(16px); }
-}
 @media(prefers-reduced-motion:reduce){
   footer.vx-cinematic-footer::before { animation:none!important; }
   footer.vx-cinematic-footer a { transition:none!important;transform:none!important; }
@@ -84,18 +50,3 @@ footer.vx-cinematic-footer .vx-footer-social-link{display:inline-flex;align-item
 footer.vx-cinematic-footer .vx-footer-social-link:hover{border-color:#ef444463;background:#25171e}
 footer.vx-cinematic-footer .vx-footer-social-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;width:100%;padding:14px 8px 0;box-sizing:border-box}
 @media(prefers-reduced-motion:reduce){footer.vx-cinematic-footer .vx-footer-social-logo{transition:none!important;transform:none!important}}
-
-/* A visible, progressive-enhancement card entrance; content never depends on observer or opacity. */
-html.js .stagger-cards > *{opacity:1!important}
-html.js .stagger-cards:not(.revealed)>*{transform:none}
-html.js :is(.vx-card,.cl-product,.glass-card,.about-glass,.contact-way,.contact-info-block,.tool-card,.status-stat)[data-aos]{opacity:1!important}
-@supports selector(:has(*)){
-  html.js [data-aos]:has(:is(.vx-card,.cl-product,.glass-card,.about-glass,.contact-way,.contact-info-block,.tool-card,.status-stat)){opacity:1!important;transform:none}
-}
-@supports (translate:0 10px){
-  @keyframes vxVisibleCardLift{from{translate:0 11px}to{translate:0 0}}
-  @media(prefers-reduced-motion:no-preference){
-    .vx-visible-card-lift{animation:vxVisibleCardLift 340ms cubic-bezier(.18,.72,.28,1) var(--vx-card-delay,0ms) both}
-  }
-}
-@media(prefers-reduced-motion:reduce){.vx-visible-card-lift{animation:none!important;translate:none!important}}

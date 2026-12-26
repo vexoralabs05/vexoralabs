@@ -11,34 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace']
-                    },
-                    colors: {
-                        brand: {
-                            50: '#fef2f2',
-                            100: '#fee2e2',
-                            400: '#f87171',
-                            500: '#ef4444',
-                            600: '#dc2626',
-                            700: '#b91c1c',
-                            900: '#7f1d1d',
-                            950: '#450a0a'
-                        }
-                    }
-                }
-            }
-        };
-    </script>
-
+    <link rel="stylesheet" href="/assets/css/style.css?v=store-20261225">
     <style>
         :root {
             --bg: #09090b;
@@ -166,23 +139,25 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=motion-20261224">
-<link rel="stylesheet" href="/assets/css/mobile-nav.css?v=glass-20261224">
+<link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=store-20261225">
+<link rel="stylesheet" href="/assets/css/mobile-nav.css?v=store-20261225">
 <link rel="stylesheet" href="/assets/css/whatsapp-fab.css?v=20261224">
-<link rel="stylesheet" href="/assets/css/site-particles.css?v=20261224">
 <link rel="preload" href="/assets/fonts/vexora-wordmark.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/assets/css/navigation.css?v=responsive-20261224">
+<link rel="stylesheet" href="/assets/css/navigation.css?v=store-20261225">
 <link rel="stylesheet" href="/assets/css/brand-lockup.css?v=compact-slogan-20261224">
-<link rel="stylesheet" href="/assets/css/viewport-layout.css?v=wide-20261224">
+<link rel="stylesheet" href="/assets/css/viewport-layout.css?v=store-20261225">
 <link rel="stylesheet" href="/assets/css/ru-navigation.css?v=20261224">
+<link rel="stylesheet" href="/assets/css/cinema.css">
+<script src="/assets/js/card-motion.js?v=store-20261225" defer></script>
 </head>
-<body class="vx-has-floating-wa antialiased min-h-screen flex flex-col bg-grid overflow-x-hidden">
+<body data-scene="network" class="vx-has-floating-wa antialiased min-h-screen flex flex-col bg-grid overflow-x-hidden">
+<div class="vx-scene" aria-hidden="true"></div>
 
     <!-- ═══════════════ НАВИГАЦИЯ (HEADER) ═══════════════ -->
     <header class="site-header ru-site-header">
  <div class="site-header-inner">
   <a href="#home" class="site-brand" aria-label="Vexora Labs">
-   <img src="/assets/images/vex.jpg" alt="Vexora Labs logo" width="43" height="43" fetchpriority="high">
+   <img src="/assets/images/vex-nav.webp" alt="Vexora Labs logo" width="43" height="43" fetchpriority="high">
    <span class="site-brand-copy"><strong class="vx-wordmark">Vexora Labs</strong><small class="vx-brand-slogan">Creation where imagination meets innovation</small></span>
   </a>
   <nav class="desktop-nav" aria-label="Навигация / Navigation">
@@ -610,7 +585,7 @@
                         </div>
                         <div class="lg:col-span-4 flex flex-col items-center justify-center text-center p-6 bg-[#0d0d12] rounded-2xl border border-[#232333]">
                             <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-[#111116] border border-brand-500/25 mb-4 shadow-xl shadow-brand-900/30">
-                                <img src="assets/images/vex.jpg" alt="Vexora Labs logo" class="w-full h-full object-contain" loading="lazy">
+                                <img src="assets/images/vex-nav.webp" alt="Vexora Labs logo" class="w-full h-full object-contain" loading="lazy">
                             </div>
                             <h4 class="text-white font-bold text-lg mb-1">Vexora Labs RU</h4>
                             <p class="text-xs text-gray-400 mb-4" data-i18n="about_card_sub">Официальный провайдер VPN конфигураций</p>
@@ -797,7 +772,7 @@
                 <div class="sm:col-span-2">
                     <div class="flex items-center gap-3 mb-4">
                         <div class="w-10 h-10 rounded-xl overflow-hidden bg-[#111116] border border-brand-500/25 shadow-md shrink-0">
-                            <img src="assets/images/vex.jpg" alt="Vexora Labs logo" class="w-full h-full object-contain" loading="lazy">
+                            <img src="assets/images/vex-nav.webp" alt="Vexora Labs logo" class="w-full h-full object-contain" loading="lazy">
                         </div>
                         <span class="vx-brand-lockup"><span class="vx-wordmark">Vexora Labs</span><small class="vx-brand-slogan">Creation where imagination meets innovation</small></span>
                     </div>
@@ -1405,9 +1380,7 @@
         if (document.readyState !== 'loading') animateCustomerCounter();
 </script>
 <script src="/assets/js/data.js"></script>
-<script src="/assets/js/mobile-nav.js?v=russia-20261224" defer></script>
-<script src="/assets/js/card-motion.js?v=20261224" defer></script>
+<script src="/assets/js/mobile-nav.js?v=store-20261225" defer></script>
 <a class="vx-floating-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" aria-label="Chat with Vexora Labs on WhatsApp" title="WhatsApp support"><img src="/assets/images/footer-whatsapp.webp" width="39" height="39" alt="" decoding="async"></a>
-<script src="/assets/js/site-particles.js?v=20261224" defer></script>
 </body>
 </html>
