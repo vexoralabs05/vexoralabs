@@ -150,9 +150,9 @@ body[data-scene] > :is(.site-header,.glass-header)::after {
 .studio-copy p:nth-child(3) { max-width: 28em; margin-inline: 0; color: #bcbcc6; }
 .studio-copy > div { justify-content: start; }
 .studio-hero img {
-  width: 108%;
-  max-width: none;
-  margin-left: -5%;
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
   mix-blend-mode: screen;
   mask-image: radial-gradient(ellipse,#000 62%,transparent 80%);
 }
@@ -227,7 +227,7 @@ html.js body[data-scene] :is([data-aos], .stagger-cards > *) { opacity: 1; trans
   to { opacity: 1; translate: 0 0; }
 }
 @keyframes vxLight {
-  from { transform: scale(1.115) translateX(1.3%); opacity: .35; }
+  from { transform: scale(1.035) translateX(.4%); opacity: .35; }
 }
 @keyframes vxOrbit {
   from { rotate: -14deg; opacity: .2; scale: .93; }
@@ -298,4 +298,18 @@ html.js body[data-scene] :is([data-aos], .stagger-cards > *) { opacity: 1; trans
     scroll-behavior: auto !important;
   }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Keep cinematic art close to native dimensions on desktop rather than
+   enlarging a shallow raster to fill a tall/wide hero. The dark scene color
+   and scrim fill spare space, so the artwork retains its intended framing. */
+@media (min-width: 1101px) {
+  [data-scene] .vx-scene::before {
+    background-size: 100% 100%, min(100%, 1760px) auto;
+    background-repeat: no-repeat;
+  }
+  [data-scene="network"] .vx-scene::before,
+  [data-scene="campaign"] .vx-scene::before {
+    background-size: 100% 100%, min(100%, 1920px) auto;
+  }
 }

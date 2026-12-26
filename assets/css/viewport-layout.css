@@ -131,3 +131,109 @@ body:has(.catalog, .contact-main-v2, .rate-head, .about-main, .clothing, .web-st
   html.scroll-smooth { scroll-behavior: auto; }
   .site-header *, .storefront *, .catalog *, .contact-main-v2 *, .web-studio * { transition: none !important; animation: none !important; }
 }
+
+
+/* Content rails: generous on wide displays, with readable copy and safe gutters. */
+@media (min-width:1101px) {
+  :root { --vx-desktop-width: min(94vw,1680px); --vx-desktop-gutter: clamp(24px,2vw,40px); }
+  body[data-scene] :is(.store-wrap,.about-shell,.contact-wrap,.ft-container) {
+    width: var(--vx-desktop-width);
+    max-width: calc(100% - 40px);
+    margin-inline: auto;
+  }
+  body[data-scene] .cl-wrap {
+    width: var(--vx-desktop-width);
+    max-width: calc(100% - 40px);
+    padding-inline: 0;
+  }
+  body[data-scene] .studio-hero {
+    grid-template-columns: minmax(0,46fr) minmax(0,54fr);
+  }
+  body[data-scene] .studio-hero img { width: 100%; margin-inline: 0; }
+  body[data-scene] .contact-compose { max-width: 68rem; }
+}
+@media (min-width:1500px) {
+  .clothing .cl-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(20px,1.5vw,28px); }
+  .clothing .cl-hero { gap: clamp(40px,4vw,72px); }
+  .clothing .cl-hero-art { height: clamp(520px,33vw,640px); }
+  body[data-scene] .intro h1 { font-size: clamp(4.5rem,4.6vw,5.6rem); }
+}
+
+/* Intrinsic grid/flex sizing: prevent a long label or button pushing its neighbour. */
+.clothing :is(.cl-hero,.cl-story-grid) > *,
+.clothing :is(.cl-section-head,.cl-product-bottom,.cl-cta,.cl-dialog-top,.cl-fields) > *,
+.storefront :is(.intro-layout,.store-head,.offer,.offer-foot,.support-block) > *,
+main :is(.ft-tool-card,.config-card,.rate-card,.contact-way,.contact-compose-body) {
+  min-width: 0;
+}
+.clothing :is(.cl-section-head p,.cl-product h3,.cl-product p,.cl-step p,.cl-faq p,.cl-cta p),
+.storefront :is(.service-links span,.service-links strong,.offer-copy,.plan p) {
+  overflow-wrap: anywhere;
+}
+.clothing .cl-wrap.cl-section { padding-inline: clamp(18px,2.3vw,28px); box-sizing: border-box; }
+.clothing .cl-hero { grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); }
+.clothing .cl-story-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.clothing .cl-dialog { box-sizing: border-box; max-width: calc(100% - 24px); max-height: calc(100dvh - 24px); }
+.clothing .cl-dialog .cl-fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.clothing .cl-dialog :is(input,select) { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.clothing .cl-art-label { max-width: calc(100% - 24px); overflow-wrap: anywhere; }
+
+@media (min-width:901px) and (max-width:1200px) {
+  .clothing .cl-hero h1 { font-size: clamp(3.3rem,6.8vw,6rem); }
+}
+@media (max-width:900px) {
+  .clothing .cl-hero { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+  .clothing .cl-hero h1 { font-size: clamp(2.75rem,9.4vw,5rem); line-height: .98; }
+  .clothing .cl-hero-art { height: clamp(300px,56vw,410px); min-height: 0; }
+}
+@media (max-width:767px) {
+  .storefront :is(.store-head,.offer-foot) { flex-wrap: wrap; }
+  .storefront .intro-actions > * { flex: 1 1 9rem; min-width: 0; }
+  .storefront .service-links a { grid-template-columns: minmax(0,1fr); }
+  .clothing .cl-wrap { width: 100%; max-width: 100%; padding-inline: clamp(14px,4vw,24px); box-sizing: border-box; }
+  .clothing .cl-wrap.cl-section { padding-inline: clamp(14px,4vw,24px); }
+  .clothing .cl-section { scroll-margin-top: 80px; }
+  .clothing .cl-section-head { align-items: start; }
+  .clothing .cl-filters button { flex: 1 1 auto; padding-inline: .8rem; }
+  .clothing .cl-actions>* { flex: 1 1 9rem; min-width: 0; text-align: center; }
+  .clothing .cl-product-bottom > * { max-width: 100%; }
+  .clothing .cl-product-bottom .cl-outline { min-height: 44px; }
+  .clothing .cl-story-grid { grid-template-columns: minmax(0,1fr); }
+  .clothing .cl-image { height: clamp(210px,60vw,280px); }
+  .clothing .cl-cta { flex-direction: column; align-items: start; padding: clamp(18px,5vw,25px); }
+  .clothing .cl-cta .cl-primary { flex-shrink: 1; max-width: 100%; text-align: center; }
+  .clothing .cl-step { padding: 16px; }
+}
+@media (max-width:580px) {
+  body[data-scene="home"] .intro-layout { grid-template-columns: minmax(0,58fr) minmax(0,42fr); column-gap: .45rem; }
+  body[data-scene="home"] .intro-heading { grid-column: 1; min-width: 0; }
+  body[data-scene="home"] .intro h1 { font-size: clamp(1.65rem,7.35vw,2.65rem); max-width: 100%; }
+  body[data-scene="home"] .intro h1 span { white-space: normal; }
+  body[data-scene="home"] .mascot { width: 100%; margin-inline: 0; }
+  body[data-scene="home"] .mascot svg { width: 106%; height: 106%; }
+  .clothing .cl-hero h1 { font-size: clamp(2.5rem,12.4vw,4rem); }
+  .clothing .cl-hero-art { height: clamp(270px,78vw,330px); }
+  .clothing .cl-product-bottom .cl-outline { flex: 1 1 8rem; }
+}
+@media (max-width:350px) {
+  .clothing .cl-actions > *, .clothing .cl-product-bottom .cl-outline { flex-basis: 100%; }
+  .clothing .cl-dialog .cl-fields { grid-template-columns: minmax(0,1fr); }
+  .storefront .service-links a { padding: .65rem; }
+  .storefront .plan a { white-space: normal; text-align: center; }
+}
+
+/* Calm, smooth motion without geometry shifts or a dependency on JS visibility. */
+@media (prefers-reduced-motion:no-preference) {
+  .clothing :is(.cl-product,.cl-step,.cl-primary,.cl-secondary,.cl-outline,.cl-filters button) {
+    transition: transform .3s cubic-bezier(.22,.75,.22,1), border-color .24s, background-color .24s, color .24s, box-shadow .3s;
+  }
+  .clothing :is(.cl-primary,.cl-secondary,.cl-outline,.cl-filters button):active { transform: scale(.98); }
+  @media (hover:hover) and (pointer:fine) {
+    .clothing .cl-step:hover { transform: translateY(-2px); border-color: #a94b53; box-shadow: 0 12px 26px #0005; }
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .clothing :is(.cl-product,.cl-step,.cl-primary,.cl-secondary,.cl-outline,.cl-filters button) {
+    animation: none !important; transition: none !important; transform: none !important;
+  }
+}

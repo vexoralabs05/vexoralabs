@@ -50,3 +50,39 @@ footer.vx-cinematic-footer .vx-footer-social-link{display:inline-flex;align-item
 footer.vx-cinematic-footer .vx-footer-social-link:hover{border-color:#ef444463;background:#25171e}
 footer.vx-cinematic-footer .vx-footer-social-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;width:100%;padding:14px 8px 0;box-sizing:border-box}
 @media(prefers-reduced-motion:reduce){footer.vx-cinematic-footer .vx-footer-social-logo{transition:none!important;transform:none!important}}
+
+/* Shared frosted footer. The colored rim remains subdued; retain all
+   existing footer contents, social links and responsive tap targets. */
+body footer.vx-cinematic-footer,
+body[data-scene] footer.vx-cinematic-footer {
+  background: radial-gradient(ellipse 75% 105% at 75% 110%,#a3323f32,transparent 75%),
+    linear-gradient(155deg,#25222bbe,#100f14c7 50%,#110d13cc);
+  border-image: none;
+  border-top:1px solid #ffffff26;
+  box-shadow: inset 0 1px #ffffff0c, 0 -8px 38px #0003;
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  backdrop-filter: blur(22px) saturate(135%);
+  color:#e0dce5;
+}
+body footer.vx-cinematic-footer :is(.text-gray-500,.text-gray-600,.text-zinc-500) {
+  color:#dedbe4;
+}
+body footer.vx-cinematic-footer :is(.text-gray-400,.text-zinc-400) {
+  color:#dedbe4;
+}
+body footer.vx-cinematic-footer .vx-footer-social-link {
+  background: #ffffff0b;
+  border-color: #ffffff26;
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  body footer.vx-cinematic-footer,
+  body[data-scene] footer.vx-cinematic-footer { background:#16151b; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  body footer.vx-cinematic-footer,
+  body[data-scene] footer.vx-cinematic-footer {
+    background:#16151b;
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+}
