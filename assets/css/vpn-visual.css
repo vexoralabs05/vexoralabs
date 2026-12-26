@@ -1,123 +1,146 @@
-/* VPN visual refresh: existing router and real carrier assets, no duplicated UI or remote imagery. */
-.vpn-config-page .rate-head {
-  position: relative;
-  width: min(calc(100% - 2rem), 1891px);
-  max-width: 1891px !important;
-  margin: clamp(.8rem, 1.8vw, 1.6rem) auto 1rem;
-  padding: clamp(1.75rem, 4vw, 4rem) clamp(1rem, 3.4vw, 3.5rem);
-  min-height: clamp(250px, 23vw, 390px);
-  gap: 1.25rem;
-  align-items: flex-end;
-  isolation: isolate;
-  border: 1px solid rgb(255 255 255 / 15%);
-  border-radius: clamp(1rem, 2vw, 1.75rem);
-  background: linear-gradient(100deg, #080a12e8 2%, #080a12b5 36%, #080a120d 76%),
-    url("../images/slt-banner.webp") right center / cover no-repeat;
-  box-shadow: 0 16px 50px #0003;
-}
-.vpn-config-page .rate-head > div { min-width: 0; max-width: 44rem; }
-.vpn-config-page .rate-head p { color: #e0e3eb; text-shadow: 0 1px 4px #0009; }
-.vpn-config-page .rate-head .quota-field { flex: none; color: #fff; text-shadow: 0 1px 5px #000; }
-.vpn-config-page #vpn-quota { background-color: #101116f0; }
-.vpn-config-page .config-filters { grid-template-columns: minmax(0,1fr) minmax(15rem,22rem); }
-.vpn-config-page #carrier-filters {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(6,minmax(0,1fr));
-  gap: clamp(.45rem, .85vw, .85rem);
-}
-.vpn-config-page .config-search { grid-column: 2; grid-row: 2; }
-.vpn-config-page .server-options { grid-column: 1; grid-row: 2; min-width: 0; }
+/* Vexora VPN card artwork. One existing local router image is shared by every
+   card; no copied third-party content, product claims, offers, or URLs. */
+.vpn-config-page .rate-head > div { min-width: 0; }
+.vpn-config-page #carrier-filters { gap: .5rem; }
 .vpn-config-page .carrier-tab {
-  --carrier-light: #767787;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: .5rem;
   min-width: 0;
-  min-height: 94px;
-  padding: .75rem .35rem;
-  border: 1px solid #ffffff28;
-  border-radius: .9rem;
-  background: radial-gradient(ellipse at 50% -35%,var(--carrier-light),transparent 78%),linear-gradient(145deg,#22232c,#101116);
-  color: #fff;
-  text-align: center;
+  min-height: 44px;
+  padding: .48rem .86rem;
+  border-radius: 999px;
+  line-height: 1.2;
   overflow-wrap: anywhere;
-  box-shadow: inset 0 1px #ffffff12;
+  background: #15151b;
+  border-color: #ffffff22;
 }
-.vpn-config-page .carrier-tab:not([data-carrier="all"])::before {
-  width: 34px;
-  height: 34px;
-  border-radius: .55rem;
-  background-size: 27px 27px;
-  box-shadow: 0 3px 12px #0004;
-}
-.vpn-config-page .carrier-tab[data-carrier="all"]::before {
-  content: "";
-  width: 34px;
-  height: 34px;
-  flex: none;
-  border-radius: .55rem;
-  background: radial-gradient(circle at 26% 26%, #ff9ca0 0 9%, transparent 11%),radial-gradient(circle at 74% 26%,#fff 0 9%,transparent 11%),radial-gradient(circle at 26% 74%,#fff 0 9%,transparent 11%),radial-gradient(circle at 74% 74%,#ff9ca0 0 9%,transparent 11%),#272733;
-}
-.vpn-config-page :is(.carrier-tab[data-carrier="Dialog"],.config-network:has(img[src$="dialog-logo.png"])) { --carrier-light: #b766263f; }
-.vpn-config-page :is(.carrier-tab[data-carrier="SLT"],.config-network:has(img[src$="slt-new-logo.webp"])) { --carrier-light: #2a89b84a; }
-.vpn-config-page :is(.carrier-tab[data-carrier="Airtel"],.config-network:has(img[src$="airtel-logo.png"])) { --carrier-light: #c42f374d; }
-.vpn-config-page :is(.carrier-tab[data-carrier="Mobitel"],.config-network:has(img[src$="mobitel-logo.png"])) { --carrier-light: #39814e59; }
-.vpn-config-page :is(.carrier-tab[data-carrier="Hutch"],.config-network:has(img[src$="hutch-logo.png"])) { --carrier-light: #e6833c4d; }
 .vpn-config-page .carrier-tab[aria-pressed="true"] {
-  border-color: #ff777c;
-  background: radial-gradient(ellipse at 50% -35%,var(--carrier-light),transparent 78%),linear-gradient(145deg,#42262c,#20171d);
-  box-shadow: inset 0 0 0 1px #ff777c55,0 4px 20px #ff62631b;
+  color: #fff;
+  border-color: #ff767b;
+  background: #472127;
+  box-shadow: inset 0 0 0 1px #ff626622;
 }
-.vpn-config-page .carrier-tab:focus-visible { outline: 2px solid #ffb5b8; outline-offset: 3px; }
-.vpn-config-page .config-network {
-  --carrier-light: #76778722;
+.vpn-config-page .carrier-tab:focus-visible {
+  outline: 2px solid #ffb5b8;
+  outline-offset: 3px;
+}
+
+/* Stable responsive rails, independent of utility-grid breakpoints. */
+.vpn-config-page #vpn-grid {
+  grid-template-columns: minmax(0,1fr);
+  gap: clamp(.85rem,1.6vw,1.4rem);
+  align-items: stretch;
+}
+@media (min-width: 680px) {
+  .vpn-config-page #vpn-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (min-width: 1100px) {
+  .vpn-config-page #vpn-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+.vpn-config-page #vpn-grid .config-card {
+  --config-pad: clamp(.9rem,1.4vw,1.25rem);
+  --config-banner-height: clamp(145px,13vw,172px);
   min-width: 0;
-  flex-wrap: wrap;
-  padding: .6rem;
-  border: 1px solid #ffffff1e;
-  border-radius: .8rem;
-  background: radial-gradient(ellipse at 20% -45%,var(--carrier-light),transparent 80%),#171820;
+  position: relative;
+  padding: 0 var(--config-pad) var(--config-pad);
+  background: #111116;
+  border: 1px solid #ffffff20;
+  border-radius: 1.15rem;
+  box-shadow: 0 12px 28px #0004;
+  overflow: hidden;
 }
-.vpn-config-page .config-network img { flex: none; width: 38px; height: 38px; }
-.vpn-config-page .config-network strong { min-width: 0; overflow-wrap: anywhere; }
-.vpn-config-page .config-network span {
+.vpn-config-page #vpn-grid .config-card::before {
+  content: "";
+  display: block;
+  flex: 0 0 var(--config-banner-height);
+  min-height: var(--config-banner-height);
+  margin-inline: calc(-1 * var(--config-pad));
+  background:
+    linear-gradient(180deg,#09090c05 0%,#11111611 36%,#111116b0 74%,#111116 100%),
+    url("../images/slt-banner.webp") right 54% / cover no-repeat;
+}
+.vpn-config-page #vpn-grid .config-network {
+  position: relative;
+  z-index: 1;
+  margin-top: -2.65rem;
+  min-width: 0;
+  min-height: 48px;
+  gap: .5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.vpn-config-page #vpn-grid .config-network img {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  padding: 5px;
+  background: #f8f8fa;
+  border: 1px solid #ffffffbb;
+  border-radius: .72rem;
+  object-fit: contain;
+  box-shadow: 0 4px 14px #0008;
+}
+.vpn-config-page #vpn-grid .config-network strong {
+  color: #fff;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: .86rem;
+  text-shadow: 0 1px 5px #000;
+}
+.vpn-config-page #vpn-grid .config-network span {
   flex: none;
   max-width: 100%;
-  border-radius: 99px;
-  background: #09090d91;
-  padding: .3rem .55rem;
+  border: 1px solid #ffffff26;
+  border-radius: 999px;
+  padding: .32rem .55rem;
+  background: #101219e8;
+  color: #edeef3;
+  line-height: 1.2;
+  font-size: .72rem;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
-@media (max-width: 1040px) {
-  .vpn-config-page .config-filters { grid-template-columns: minmax(0,1fr); }
-  .vpn-config-page #carrier-filters { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .vpn-config-page .config-search,.vpn-config-page .server-options { grid-column: 1; grid-row: auto; }
+.vpn-config-page #vpn-grid .config-card h3 {
+  margin: .95rem 0 .7rem;
+  font-size: clamp(1.02rem,1.2vw,1.18rem);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.vpn-config-page #vpn-grid .config-speed { color: #c3c5ce; line-height: 1.45; }
+.vpn-config-page #vpn-grid .config-speed i { color: #ff8c90; }
+.vpn-config-page #vpn-grid .config-rate {
+  padding-top: .8rem;
+  gap: .65rem;
+  flex-wrap: wrap;
+  min-width: 0;
+  border-top: 1px solid #ffffff17;
+}
+.vpn-config-page #vpn-grid .config-rate strong { color: #fff; }
+.vpn-config-page #vpn-grid .config-card .open-modal {
+  min-height: 46px;
+  width: 100%;
+  gap: .5rem;
+  border: 1px solid #ffffff24;
+  background: linear-gradient(140deg,#351a20,#25171b);
+  color: #fff;
+}
+.vpn-config-page #vpn-grid .config-card .open-modal:hover {
+  background: #54222a;
+  border-color: #ff797c70;
+}
+.vpn-config-page #vpn-grid .config-card .open-modal:focus-visible {
+  outline: 2px solid #ffb5b8;
+  outline-offset: 2px;
 }
 @media (max-width: 740px) {
-  .vpn-config-page .rate-head {
-    align-items: stretch;
-    min-height: 0;
-    padding: clamp(11rem,43vw,15rem) 1rem 1.1rem;
-    background:
-      linear-gradient(180deg, #090b1105 0, #090b11aa 9rem, #090b11 13.5rem),
-      url("../images/slt-banner.webp") right top / auto clamp(14rem,55vw,19rem) no-repeat;
-    background-color: #090b11;
-  }
-  .vpn-config-page .rate-head .quota-field { width: 100%; }
-  .vpn-config-page #vpn-quota { max-width: 68%; }
-  .vpn-config-page .carrier-tab { min-height: 84px; font-size: .8rem; padding: .55rem .3rem; }
-  .vpn-config-page .config-network { flex-wrap: wrap; }
+  .vpn-config-page .carrier-tab { min-height: 44px; padding: .35rem .45rem; }
+  .vpn-config-page #vpn-grid .config-card { --config-banner-height: clamp(145px,38vw,175px); }
 }
 @media (max-width: 360px) {
   .vpn-config-page #carrier-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .vpn-config-page .config-network span { flex-basis: 100%; text-align: center; }
-}
-@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  .vpn-config-page .carrier-tab:hover { border-color: #ff8c90; transform: translateY(-2px); }
+  .vpn-config-page #vpn-grid .config-network img { width: 36px; height: 36px; padding: 3px; }
+  .vpn-config-page #vpn-grid .config-network { gap: .35rem; }
+  .vpn-config-page #vpn-grid .config-network span { padding: .28rem .4rem; font-size: .69rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .vpn-config-page .carrier-tab { transition: none !important; transform: none !important; }
+  .vpn-config-page :is(.carrier-tab,.config-card,.open-modal) { animation: none !important; transition: none !important; }
 }
