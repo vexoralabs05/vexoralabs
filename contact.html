@@ -309,9 +309,9 @@ html,body{overflow-x:clip;max-width:100%}:root{color-scheme:dark}.contact-main-v
     <!-- Vexora Data & Logic -->
 
     <script src="/assets/js/data.js"></script>
-    <script src="/assets/js/main.js?v=store-20261225"></script>
+    <script src="/assets/js/main.js?v=without-check-20261226"></script>
 <script>function handleContactSubmit(event){event.preventDefault();var form=event.currentTarget;if(!form.reportValidity())return;var get=function(id){return(document.getElementById(id).value||'').trim()};var device=form.querySelector('input[name="device_platform"]:checked');var message=['Hello Vexora Labs! I would like some assistance.','Name: '+get('contact-name'),'Network: '+get('contact-carrier'),'Interest: '+get('contact-interest'),'Device: '+(device?device.value:'Not specified')];var notes=get('contact-notes');if(notes)message.push('Message: '+notes);var url='https://wa.me/94727397294?text='+encodeURIComponent(message.join('\n'));window.location.assign(url);}</script>
-<script src="/assets/js/mobile-nav.js?v=store-20261225" defer></script>
+<script src="/assets/js/mobile-nav.js?v=without-check-20261226" defer></script>
 <a class="vx-floating-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" aria-label="Chat with Vexora Labs on WhatsApp" title="WhatsApp support"><img src="/assets/images/footer-whatsapp.webp" width="39" height="39" alt="" decoding="async"></a>
 <script src="/assets/js/footer-status.js?v=20261226" defer></script>
 </body>

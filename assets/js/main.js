@@ -321,7 +321,7 @@
     }
     var page = route(location.pathname);
     if (page === '/index') page = '/';
-    var inTools = ['/image-to-pdf','/image-compressor','/background-remover','/connection-check','/password-generator', '/word-counter', '/text-case-converter', '/url-encoder-decoder', '/website-audit'].includes(page);
+    var inTools = ['/image-to-pdf','/image-compressor','/background-remover','/password-generator', '/word-counter', '/text-case-converter', '/url-encoder-decoder', '/website-audit'].includes(page);
     $$('[data-nav-page]').forEach(function (a) {
       var target = route(a.pathname);
       var section = inTools && target === '/free-tools';
