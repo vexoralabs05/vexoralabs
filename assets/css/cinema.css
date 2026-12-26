@@ -313,3 +313,99 @@ html.js body[data-scene] :is([data-aos], .stagger-cards > *) { opacity: 1; trans
     background-size: 100% 100%, min(100%, 1920px) auto;
   }
 }
+
+
+/* Home artwork: its WebP is 1760 × 587 (a panoramic, almost 3:1 image).
+   Frame it at its own proportions, feather all four edges, and let the
+   underlying dark/red scene fill the remaining viewport instead of scaling
+   a rectangular raster to the height of the hero. */
+body[data-scene="home"] .vx-scene {
+  height: clamp(520px,42vw,810px);
+  background: radial-gradient(ellipse 52% 65% at 74% 25%,#5e192247,transparent 88%);
+}
+body[data-scene="home"] .vx-scene::before {
+  inset: 24px 0 auto auto;
+  width: min(100%,1760px);
+  height: auto;
+  aspect-ratio: 1760 / 587;
+  background: var(--scene) center / 100% auto no-repeat;
+  opacity: .74;
+  transform: none;
+  animation: none;
+  mask-image: linear-gradient(to right,transparent 0%,#000 24%,#000 78%,transparent 100%),
+    linear-gradient(to bottom,transparent 0%,#000 12%,#000 56%,transparent 100%);
+  mask-composite: intersect;
+}
+body[data-scene="home"] .intro {
+  background: radial-gradient(ellipse 42% 51% at 75% 32%,#76171b24,transparent 85%);
+}
+body[data-scene="home"] .mascot {
+  width: min(100%,640px);
+  margin-inline: auto;
+}
+body[data-scene="home"] .mascot svg {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 6 / 5;
+}
+body[data-scene="home"] .mascot img {
+  display: block;
+  width: min(72%,460px);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+@media (min-width:768px) {
+  body[data-scene="home"] .intro-layout {
+    grid-template-columns: minmax(0,55fr) minmax(0,45fr);
+    column-gap: 0;
+  }
+  body[data-scene="home"] .intro-heading,
+  body[data-scene="home"] .intro-body { max-width: 48rem; }
+}
+
+/* The second home image (network.webp: 1920 × 640) follows the
+   same feathered, native-aspect treatment instead of a cover crop. */
+body[data-scene="home"] .plan-section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: radial-gradient(ellipse at 85% 50%,#32192069,transparent 75%),#0e0e11;
+}
+body[data-scene="home"] .plan-section::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto auto;
+  width: min(100%,1920px);
+  aspect-ratio: 3 / 1;
+  background: url('../images/network.webp') center / 100% auto no-repeat;
+  transform: translateY(-50%);
+  z-index: -1;
+  pointer-events: none;
+  opacity: .39;
+  mask-image: linear-gradient(to right,transparent,#000 28%,#000 76%,transparent),
+    linear-gradient(to bottom,transparent,#000 26%,#000 63%,transparent);
+  mask-composite: intersect;
+}
+@media (max-width:767px) {
+  body[data-scene="home"] .vx-scene { height: 440px; }
+  body[data-scene="home"] .vx-scene::before {
+    inset: 0 -12% auto auto;
+    width: max(100%,720px);
+    opacity: .6;
+  }
+  body[data-scene="home"] .mascot img { width: 80%; }
+  body[data-scene="home"] .plan-section::before {
+    inset: 45% -10% auto auto;
+    width: max(100%,720px);
+    opacity: .25;
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes vxHomeArtworkIn { from { opacity: .25; } to { opacity: .74; } }
+  body[data-scene="home"] .vx-scene::before { animation: vxHomeArtworkIn .8s ease-out both; }
+  @media (max-width:767px) {
+    body[data-scene="home"] .vx-scene::before { animation: none; }
+  }
+}

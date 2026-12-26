@@ -86,3 +86,218 @@ body footer.vx-cinematic-footer .vx-footer-social-link {
     backdrop-filter:none;
   }
 }
+
+/* Rounded-top glass footer card, preserving the original Vexora content and
+   adaptive column grids. A broad, quiet surface rather than copied artwork. */
+body footer.vx-cinematic-footer,
+body[data-scene] footer.vx-cinematic-footer {
+  width:calc(100% - clamp(24px,3.2vw,56px));
+  box-sizing:border-box;
+  margin-inline:auto !important;
+  margin-bottom:0 !important;
+  border:1px solid #ffffff20;
+  border-bottom:0;
+  border-radius:clamp(32px,4vw,72px) clamp(32px,4vw,72px) 0 0;
+  background:radial-gradient(ellipse 92% 105% at 80% 105%,#67303b30,transparent 76%),
+    linear-gradient(155deg,#28252dc5,#15141cc9 56%,#1b1520c8);
+  padding-block:clamp(3rem,5vw,5rem) 2.5rem;
+}
+body footer.vx-cinematic-footer > :is(.max-w-6xl,.max-w-7xl) {
+  padding-inline:clamp(20px,3.5vw,64px);
+}
+body footer.vx-cinematic-footer > .py-12 {padding-block:0;}
+body footer.vx-cinematic-footer .vx-footer-grid {
+  gap:clamp(24px,3.5vw,58px);
+}
+@media(max-width:767px) {
+  body footer.vx-cinematic-footer,
+  body[data-scene] footer.vx-cinematic-footer {
+    width:calc(100% - 12px);
+    border-radius:26px 26px 0 0;
+    padding-block:2.25rem 1.75rem;
+  }
+  body footer.vx-cinematic-footer > :is(.max-w-6xl,.max-w-7xl) {padding-inline:16px;}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  body footer.vx-cinematic-footer,
+  body[data-scene] footer.vx-cinematic-footer {background:#16151b;}
+}
+@media(prefers-reduced-transparency:reduce) {
+  body footer.vx-cinematic-footer,
+  body[data-scene] footer.vx-cinematic-footer {background:#16151b;}
+}
+/* The seasonal route uses its own header markup. Keep its seasonal palette,
+   navigation and button geometry while giving it the same floating shape. */
+body[data-scene="seasonal"] > header.top {
+  width:min(1600px,calc(100% - 48px));
+  box-sizing:border-box;
+  margin:14px auto 0;
+  top:12px;
+  border:1px solid #e8d8b126;
+  border-radius:24px;
+  box-shadow:0 14px 40px #0006;
+}
+@media(max-width:767px) {
+  body[data-scene="seasonal"] > header.top {
+    width:calc(100% - 12px);
+    margin-top:6px;
+    top:6px;
+    border-radius:16px;
+  }
+}
+
+/* Match the four social controls and their visible marks, not merely the
+   padded image boxes. The actual 72x72 TikTok has a 54x54 mark, Instagram
+   has a 64x64 mark; WhatsApp and Facebook already fill their viewboxes. */
+body footer.vx-cinematic-footer :is(.vx-footer-logo-only,.vx-footer-social-link) {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 44px;
+  box-sizing:border-box;
+  width:44px;
+  height:44px;
+  min-width:44px;
+  min-height:44px;
+  max-width:44px;
+  max-height:44px;
+  padding:0;
+  border-radius:50%;
+  aspect-ratio:1;
+}
+body footer.vx-cinematic-footer :is(.vx-footer-logo-only,.vx-footer-social-link) > img.vx-footer-social-logo {
+  display:block;
+  width:26px;
+  height:26px;
+  max-width:none;
+  flex:0 0 auto;
+  aspect-ratio:1;
+  object-fit:contain;
+  object-position:center;
+}
+body footer.vx-cinematic-footer :is(.vx-footer-logo-only,.vx-footer-social-link) > img[src$="footer-tiktok.webp"] {
+  width:34px;
+  height:34px;
+}
+body footer.vx-cinematic-footer :is(.vx-footer-logo-only,.vx-footer-social-link) > img[src$="footer-instagram.webp"] {
+  width:29px;
+  height:29px;
+}
+
+/* One footer card/rail at every viewport, including legacy VPN width
+   utilities. The common three-region markup uses one brand and two columns. */
+body footer.vx-cinematic-footer,
+body[data-scene] footer.vx-cinematic-footer {
+  width:calc(100% - clamp(24px,3.2vw,56px)) !important;
+  max-width:none !important;
+}
+body footer.vx-cinematic-footer > :is(.max-w-6xl,.max-w-7xl),
+body[data-scene] footer.vx-cinematic-footer > :is(.max-w-6xl,.max-w-7xl) {
+  width:100% !important;
+  max-width:1440px !important;
+  margin-inline:auto !important;
+  box-sizing:border-box;
+}
+body footer.vx-cinematic-footer .vx-footer-grid {
+  grid-template-columns:minmax(0,1.45fr) repeat(2,minmax(0,1fr));
+  gap:clamp(24px,3vw,48px);
+  margin-bottom:clamp(24px,3vw,40px)!important;
+}
+body footer.vx-cinematic-footer .vx-footer-grid > * {
+  min-width:0;
+  grid-column:auto!important;
+}
+body footer.vx-cinematic-footer .vx-footer-grid :is(ul,a,p,span) {overflow-wrap:anywhere;}
+body footer.vx-cinematic-footer .vx-footer-grid ul a {
+  max-width:100%;
+  white-space:normal;
+}
+@media(max-width:900px) {
+  body footer.vx-cinematic-footer .vx-footer-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:clamp(14px,4vw,28px);
+    row-gap:22px;
+  }
+  body footer.vx-cinematic-footer .vx-footer-grid > :first-child {grid-column:1/-1!important;}
+  body footer.vx-cinematic-footer .vx-footer-grid h3 {margin-bottom:8px!important;}
+}
+@media(max-width:767px) {
+  body footer.vx-cinematic-footer,
+  body[data-scene] footer.vx-cinematic-footer {width:calc(100% - 12px)!important;}
+  body footer.vx-cinematic-footer .vx-footer-grid ul > li+li {margin-top:0!important;}
+  body footer.vx-cinematic-footer .vx-footer-grid ul a {
+    min-height:40px;
+    padding-block:4px;
+    line-height:1.4;
+  }
+  body footer.vx-cinematic-footer .vx-footer-grid p {line-height:1.55;}
+}
+
+/* Legacy branding used !important dimensions; deliberately supersede
+   only footer social controls. Uniform 50px circles and ~35px visible
+   artwork, with the site's existing source images and destinations. */
+body footer.vx-cinematic-footer a:is(.vx-footer-logo-only,.vx-footer-social-link) {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 50px!important;
+  box-sizing:border-box;
+  width:50px!important;
+  height:50px!important;
+  min-width:50px!important;
+  min-height:50px!important;
+  max-width:50px!important;
+  max-height:50px!important;
+  padding:0!important;
+  border:1px solid #ffffff20!important;
+  border-radius:50%!important;
+  background:#ffffff09!important;
+  box-shadow:none!important;
+  overflow:hidden;
+}
+body footer.vx-cinematic-footer a:is(.vx-footer-logo-only,.vx-footer-social-link):is(:hover,:focus-visible) {
+  background:#ffffff14!important;
+  border-color:#ffffff4a!important;
+}
+body footer.vx-cinematic-footer a:is(.vx-footer-logo-only,.vx-footer-social-link) > img.vx-footer-social-logo {
+  display:block!important;
+  width:36px!important;
+  height:36px!important;
+  max-width:none!important;
+  flex:none!important;
+  object-fit:contain!important;
+  object-position:center;
+  aspect-ratio:1;
+  border-radius:50%;
+}
+body footer.vx-cinematic-footer a:is(.vx-footer-logo-only,.vx-footer-social-link) > img.vx-footer-social-logo[src*="footer-tiktok"] {
+  width:48px!important;
+  height:48px!important;
+}
+body footer.vx-cinematic-footer a:is(.vx-footer-logo-only,.vx-footer-social-link) > img.vx-footer-social-logo[src*="footer-instagram"] {
+  width:40px!important;
+  height:40px!important;
+}
+
+/* Common site footer: equal optical logo sizes and one responsive layout. */
+body footer.vx-cinematic-footer .vx-footer-shared-grid {
+  display:grid; grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));
+  gap:clamp(20px,3vw,48px); align-items:start;
+}
+body footer.vx-cinematic-footer .vx-footer-shared-grid > * {min-width:0;grid-column:auto!important;}
+body footer.vx-cinematic-footer .vx-footer-shared-grid h3 {font-size:.8rem;line-height:1.3;letter-spacing:.08em;margin-bottom:.85rem;}
+body footer.vx-cinematic-footer .vx-footer-shared-grid ul {margin:0;padding:0;list-style:none;}
+body footer.vx-cinematic-footer .vx-wordmark {font-size:17px!important;line-height:1.25!important;white-space:normal!important;}
+body footer.vx-cinematic-footer .vx-brand-slogan {font-size:9px!important;line-height:1.35!important;white-space:normal!important;}
+body footer.vx-cinematic-footer .vx-footer-social-row {display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap;padding:0;}
+body footer.vx-cinematic-footer .vx-footer-shared-grid .vx-footer-brand > div:first-child {min-width:0;}
+@media(max-width:900px){
+  body footer.vx-cinematic-footer .vx-footer-shared-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px;}
+  body footer.vx-cinematic-footer .vx-footer-shared-grid>.vx-footer-brand,
+  body footer.vx-cinematic-footer .vx-footer-shared-grid>:last-child {grid-column:1/-1!important;}
+  body footer.vx-cinematic-footer .vx-footer-shared-grid ul a {min-height:38px;padding-block:.2rem;}
+  body footer.vx-cinematic-footer .vx-wordmark {font-size:16px!important;}
+}
+/* The Instagram mark stays square internally, clipped to the same visible
+   circle as the Facebook/WhatsApp marks; the glyph is never stretched. */
+body footer.vx-cinematic-footer a.vx-footer-logo-only > img[src$="footer-instagram.webp"] {clip-path:circle(45% at center);}
