@@ -301,3 +301,129 @@ body footer.vx-cinematic-footer .vx-footer-shared-grid .vx-footer-brand > div:fi
 /* The Instagram mark stays square internally, clipped to the same visible
    circle as the Facebook/WhatsApp marks; the glyph is never stretched. */
 body footer.vx-cinematic-footer a.vx-footer-logo-only > img[src$="footer-instagram.webp"] {clip-path:circle(45% at center);}
+
+/* Edge-to-edge site footer, with the rounded upper silhouette preserved.
+   Payment labels are plain text (not misleading payment-action controls),
+   and status uses a real link/state from the caller. */
+body footer.vx-cinematic-footer,
+body[data-scene] footer.vx-cinematic-footer {
+  width:100%!important;
+  max-width:none!important;
+  margin-inline:0!important;
+  border-inline:0;
+  border-radius:clamp(26px,4vw,72px) clamp(26px,4vw,72px) 0 0;
+}
+body footer.vx-cinematic-footer .vx-footer-shared-grid a[href^="mailto:"] {
+  color:#dedbe4;
+  text-decoration:underline;
+  text-underline-offset:.2em;
+  overflow-wrap:anywhere;
+}
+body footer.vx-cinematic-footer .vx-footer-payment {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px 20px;
+  padding-block:18px;
+  border-top:1px solid #ffffff1a;
+  color:#dfdce3;
+  font-size:.8rem;
+}
+body footer.vx-cinematic-footer .vx-footer-payment > :is(h2,h3,h4,p,span) {
+  margin:0;
+  font-size:inherit;
+  font-weight:600;
+}
+body footer.vx-cinematic-footer .vx-footer-methods {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  list-style:none;
+  gap:8px;
+  padding:0;
+  margin:0;
+}
+body footer.vx-cinematic-footer .vx-footer-methods > * {
+  display:inline-flex;
+  align-items:center;
+  min-height:30px;
+  box-sizing:border-box;
+  padding:4px 11px;
+  border:1px solid #ffffff20;
+  border-radius:999px;
+  background:#ffffff0a;
+  color:#e9e5eb;
+  font-weight:500;
+  font-size:.75rem;
+  line-height:1.4;
+}
+body footer.vx-cinematic-footer .vx-footer-bottom {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px 20px;
+}
+body footer.vx-cinematic-footer .vx-footer-status {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:40px;
+  margin-inline-start:auto;
+  padding:5px 0;
+  text-decoration:none;
+  color:#e7e2eb;
+  font-size:.8rem;
+  line-height:1.35;
+  white-space:normal;
+}
+body footer.vx-cinematic-footer .vx-footer-status :is(img,svg) {
+  display:block;
+  width:24px;
+  height:24px;
+  object-fit:contain;
+  flex:0 0 24px;
+}
+body footer.vx-cinematic-footer .vx-footer-status-dot {
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  flex:0 0 9px;
+  background:#9f98a8;
+}
+body footer.vx-cinematic-footer .vx-footer-status.is-normal .vx-footer-status-dot {background:#64d79a;}
+body footer.vx-cinematic-footer .vx-footer-status.is-degraded .vx-footer-status-dot {background:#f6bc62;}
+body footer.vx-cinematic-footer .vx-footer-status.is-outage .vx-footer-status-dot {background:#ff787e;}
+body footer.vx-cinematic-footer .vx-footer-status:hover {color:#fff;text-decoration:underline;text-underline-offset:.2em;}
+@media(max-width:767px) {
+  body footer.vx-cinematic-footer,
+  body[data-scene] footer.vx-cinematic-footer {width:100%!important;border-radius:26px 26px 0 0;}
+  body footer.vx-cinematic-footer .vx-footer-payment {justify-content:flex-start;gap:10px;padding-block:14px;}
+  body footer.vx-cinematic-footer .vx-footer-methods {gap:6px;}
+  body footer.vx-cinematic-footer .vx-footer-methods > * {padding-inline:9px;}
+  body footer.vx-cinematic-footer .vx-footer-bottom {gap:6px 14px;}
+  body footer.vx-cinematic-footer .vx-footer-status {min-height:44px;}
+}
+
+/* Existing Vexora artwork, contained in the branded status emblem. */
+body footer.vx-cinematic-footer .vx-footer-status :is(.vx-footer-status-icon,.vx-footer-status-mark) {
+  display:inline-flex;
+  width:30px;
+  height:30px;
+  min-width:30px;
+  border-radius:50%;
+  flex:0 0 30px;
+  box-sizing:border-box;
+  align-items:center;
+  justify-content:center;
+  background:#ad172638;
+  border:1px solid #fb5b6d65;
+}
+body footer.vx-cinematic-footer .vx-footer-status :is(.vx-footer-status-icon,.vx-footer-status-mark) :is(img,svg) {
+  width:22px;
+  height:22px;
+  flex:0 0 22px;
+  object-fit:contain;
+}
