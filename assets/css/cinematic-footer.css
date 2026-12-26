@@ -466,8 +466,8 @@ body footer.vx-cinematic-footer .vx-footer-bottom > div a {padding-block:.45rem;
 /* Borderless logo-only circular tap areas with matched optical sizes. */
 body footer.vx-cinematic-footer .vx-footer-social-row {gap:7px;}
 body footer.vx-cinematic-footer a:is(.vx-footer-logo-only,.vx-footer-social-link) {
-  width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important;
-  max-width:54px!important;max-height:54px!important;flex:0 0 54px!important;
+  width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
+  max-width:48px!important;max-height:48px!important;flex:0 0 48px!important;
   border:none!important;background:transparent!important;box-shadow:none!important;
   overflow:hidden!important;
 }
@@ -478,13 +478,13 @@ body footer.vx-cinematic-footer a:is(.vx-footer-logo-only,.vx-footer-social-link
   outline:2px solid #ff8d91;outline-offset:2px;
 }
 body footer.vx-cinematic-footer a:is(.vx-footer-logo-only,.vx-footer-social-link) > img.vx-footer-social-logo {
-  width:44px!important;height:44px!important;border-radius:50%!important;object-fit:contain!important;
+  width:40px!important;height:40px!important;border-radius:50%!important;object-fit:contain!important;
 }
 body footer.vx-cinematic-footer a:is(.vx-footer-logo-only,.vx-footer-social-link) > img.vx-footer-social-logo[src*="footer-tiktok"] {
-  width:53px!important;height:53px!important;
+  width:48px!important;height:48px!important;
 }
 body footer.vx-cinematic-footer a:is(.vx-footer-logo-only,.vx-footer-social-link) > img.vx-footer-social-logo[src*="footer-instagram"] {
-  width:49px!important;height:49px!important;
+  width:44px!important;height:44px!important;
 }
 @media(min-width:640px) and (max-width:900px){
   body footer.vx-cinematic-footer .vx-footer-shared-grid {
@@ -509,3 +509,33 @@ body footer.vx-cinematic-footer .vx-footer-status.is-website-active .vx-footer-s
 body footer.vx-cinematic-footer .vx-footer-status.is-website-active .vx-footer-status-icon img {
   border-radius:50%; object-fit:cover;
 }
+
+/* Official stacked PayPal acceptance mark, same visual tile height as DFCC. */
+body footer.vx-cinematic-footer .vx-payment-brand:has(img[src$="paypal-payment.jpg"]) {
+  background:#fff; padding:2px 8px; min-height:44px;
+}
+body footer.vx-cinematic-footer .vx-payment-brand img[src$="paypal-payment.jpg"] {
+  width:64px;height:40px;object-fit:contain;
+}
+
+/* Lightweight seasonal snowfall. Decorative only, never captures input. */
+.vx-seasonal-snow {position:fixed;inset:0;z-index:30;overflow:hidden;pointer-events:none!important;user-select:none;contain:strict;}
+.vx-seasonal-snow::before,.vx-seasonal-snow::after {
+ content:"";position:absolute;inset:-220px 0 0;pointer-events:none;
+ background-repeat:repeat;background-size:220px 220px;
+ will-change:transform;
+}
+.vx-seasonal-snow::before {
+ opacity:.38;
+ background-image:radial-gradient(circle at 25px 17px,#fff 0 1.35px,transparent 2.4px),radial-gradient(circle at 109px 73px,#fff 0 1px,transparent 2px),radial-gradient(circle at 185px 153px,#fff 0 1.6px,transparent 2.7px),radial-gradient(circle at 54px 189px,#fff 0 1px,transparent 2px);
+ animation:vxSeasonalFall 17s linear infinite;
+}
+.vx-seasonal-snow::after {
+ opacity:.18;
+ background-image:radial-gradient(circle at 79px 61px,#fff 0 1px,transparent 2px),radial-gradient(circle at 171px 25px,#fff 0 1.75px,transparent 3px),radial-gradient(circle at 136px 190px,#fff 0 1px,transparent 2px);
+ animation:vxSeasonalFall 26s linear infinite;
+}
+@keyframes vxSeasonalFall {0%{transform:translateY(0)}100%{transform:translateY(220px)}}
+/* Smaller screens: single sparse layer and reduced opacity. */
+@media(max-width:767px){.vx-seasonal-snow::before{opacity:.22;animation-duration:24s}.vx-seasonal-snow::after{display:none}}
+@media(prefers-reduced-motion:reduce){.vx-seasonal-snow{display:none!important}}

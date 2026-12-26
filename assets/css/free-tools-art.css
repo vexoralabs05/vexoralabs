@@ -1,0 +1,26 @@
+/* Local licensed landscape artwork, isolated to the Free Tools card grid. */
+#toolGrid article[data-tool-art="images-to-pdf"]{--tool-art:url("/assets/images/free-tools-art/images-to-pdf.webp")}
+#toolGrid article[data-tool-art="image-compressor"]{--tool-art:url("/assets/images/free-tools-art/image-compressor.webp")}
+#toolGrid article[data-tool-art="background-remover"]{--tool-art:url("/assets/images/free-tools-art/background-remover.webp")}
+#toolGrid article[data-tool-art="vpn-plan-finder"]{--tool-art:url("/assets/images/free-tools-art/vpn-plan-finder.webp")}
+#toolGrid article[data-tool-art="english-to-sinhala"]{--tool-art:url("/assets/images/free-tools-art/english-to-sinhala.webp")}
+#toolGrid article[data-tool-art="password-generator"]{--tool-art:url("/assets/images/free-tools-art/password-generator.webp")}
+#toolGrid article[data-tool-art="word-counter"]{--tool-art:url("/assets/images/free-tools-art/word-counter.webp")}
+#toolGrid article[data-tool-art="text-case-converter"]{--tool-art:url("/assets/images/free-tools-art/text-case-converter.webp")}
+#toolGrid article[data-tool-art="url-encoder-decoder"]{--tool-art:url("/assets/images/free-tools-art/url-encoder-decoder.webp")}
+#toolGrid article[data-tool-art="website-audit"]{--tool-art:url("/assets/images/free-tools-art/website-audit.webp")}
+
+#toolGrid article[data-tool-art] {isolation:isolate;overflow:hidden;}
+#toolGrid article[data-tool-art]::after {
+  content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 0 auto;
+  height:100%;background-image:linear-gradient(90deg,rgba(14,14,19,.68),rgba(14,14,19,.2)),var(--tool-art,none);
+  background-size:cover;background-position:center right;background-repeat:no-repeat;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000e 35%,#0006 72%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000e 35%,#0006 72%,transparent 100%);
+  opacity:.57;
+}
+#toolGrid article[data-tool-art] > * {position:relative;z-index:1;}
+#toolGrid article[data-tool-art] h2 {color:#fff;text-shadow:0 1px 5px #000b;}
+#toolGrid article[data-tool-art] p {color:#dedbe4;}
+#toolGrid article[data-tool-art] .tool-link {color:#ff9a9d;}
+@media(max-width:640px){#toolGrid article[data-tool-art]::after{opacity:.48;}}
