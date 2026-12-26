@@ -17,10 +17,12 @@
   var quota = V.$('#vpn-quota'), search = V.$('#vpn-search'), clear = V.$('#vpn-clear-filters');
   var lowest = D.vpnPlans.reduce(function (best, plan) { return plan.price < best.price ? plan : best; });
   var selected = findPlan(params.get('plan'));
-  var region = params.get('region') === 'india' ? 'india' : 'singapore';
+  var requestedRegion = params.get('region') === 'india' ? 'india' : 'singapore';
+  var variants = D.vpnConfigs.map(function (c) { return {config:c, region:'singapore'}; })
+    .concat(D.vpnConfigs.filter(isDirect).map(function (c) { return {config:c, region:'india'}; }));
   var requested = D.vpnConfigs.find(function (c) {
     return c.id === params.get('config') && c.network === params.get('carrier') &&
-      (region !== 'india' || isDirect(c));
+      (requestedRegion !== 'india' || isDirect(c));
   });
   var activeConfig = null, activeRegion = null, lastFocus = null;
   if (modal) document.body.appendChild(modal);
@@ -39,21 +41,23 @@
     var q = search ? search.value.toLowerCase().trim() : '';
     var carrier = V.$('.carrier-tab[aria-pressed="true"]').dataset.carrier;
     var server = V.$('.server-tab[aria-pressed="true"]').dataset.server;
-    var list = D.vpnConfigs.filter(function (c) {
+    var list = variants.filter(function (variant) {
+      var c = variant.config, region = variant.region;
+      var type = region === 'india' ? 'india' : (isDirect(c) ? 'singapore' : 'sri');
       var okCarrier = carrier === 'all' || c.network === carrier;
       var okQuery = !q || [c.name, c.network, c.speed, ipLabel(c, region), serverLabel(region)].join(' ').toLowerCase().indexOf(q) !== -1;
-      var direct = isDirect(c);
-      return (region !== 'india' || direct) && (!requested || requested.id === c.id) &&
-        okCarrier && okQuery && (server === 'all' || (server === 'singapore' ? direct : !direct));
+      return (!requested || (requested.id === c.id && requestedRegion === region)) &&
+        okCarrier && okQuery && (server === 'all' || server === type);
     });
     var count = V.$('#vpn-count');
     if (count) count.textContent = list.length + (list.length === 1 ? ' config' : ' configs');
     if (empty) empty.classList.toggle('hidden', !!list.length);
     var plan = selected || lowest;
     if (!grid) return;
-    grid.innerHTML = list.map(function (c) {
+    grid.innerHTML = list.map(function (variant) {
+      var c = variant.config, region = variant.region;
       var logo = '/assets/images/' + (logos[c.network] || 'vex.jpg');
-      return '<article class="config-card">' +
+      return '<article class="config-card" data-region="' + region + '">' +
         '<span class="config-status" title="Available configuration (catalogue listing, not live server status)">Active</span>' +
         '<div class="config-network"><img src="' + logo + '" alt="" width="40" height="40" loading="lazy" decoding="async">' +
           '<strong>' + V.esc(c.network) + '</strong></div>' +
@@ -65,10 +69,10 @@
         '</dl>' +
         '<p class="config-feature"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> No VPN speed limit</p>' +
         '<p class="config-speed">' + V.esc(c.speed ? 'Network estimate: ' + c.speed + '; actual speed varies by network and server.' : 'Actual speed varies by network and server.') + '</p>' +
-        '<p class="config-rate"><span>' + (selected ? '' : 'From ') + '<strong>LKR ' + V.money(planPrice(plan, c, region)) + '</strong></span>' +
+        '<div class="config-card-bottom"><p class="config-rate"><span>' + (selected ? '' : 'From ') + '<strong>LKR ' + V.money(planPrice(plan, c, region)) + '</strong></span>' +
           '<span>' + V.esc(plan.label) + '</span></p>' +
-        '<button type="button" data-config="' + V.esc(c.id) + '" class="open-modal" aria-haspopup="dialog" aria-label="Configure plan for ' + V.esc(c.name) + '">Configure plan <span aria-hidden="true">→</span></button>' +
-        '</article>';
+        '<button type="button" data-config="' + V.esc(c.id) + '" data-region="' + region + '" class="open-modal" aria-haspopup="dialog" aria-label="Configure plan for ' + V.esc(c.name + ' · ' + serverLabel(region)) + '">Configure plan <span aria-hidden="true">→</span></button>' +
+        '</div></article>';
     }).join('');
   }
 
@@ -88,10 +92,11 @@
     V.$('#modal-summary').textContent = picked ? picked.value + ' · 30 days · ' + serverLabel(activeRegion) + ' · ' + ipLabel(activeConfig, activeRegion) : 'Select a plan';
   }
 
-  window.openVpnModal = function (id, trigger) {
+  window.openVpnModal = function (id, trigger, cardRegion) {
     if (!modal) { V.toast('Order dialog is unavailable. Please refresh the page.', 'error'); return; }
     var cfg = D.vpnConfigs.find(function (c) { return c.id === id; });
-    if (!cfg || (region === 'india' && !isDirect(cfg))) { V.toast('This configuration is unavailable for the selected server.', 'error'); return; }
+    var region = cardRegion || (trigger && trigger.dataset.region) || (V.$('.server-tab[aria-pressed="true"]').dataset.server === 'india' ? 'india' : 'singapore');
+    if (!cfg || (region !== 'india' && region !== 'singapore') || (region === 'india' && !isDirect(cfg))) { V.toast('This configuration is unavailable for the selected server.', 'error'); return; }
     activeConfig = cfg;
     activeRegion = region;
     lastFocus = trigger || document.activeElement;
@@ -146,7 +151,7 @@
   }
   if (grid) grid.addEventListener('click', function (e) {
     var btn = e.target.closest('.open-modal');
-    if (btn) window.openVpnModal(btn.dataset.config, btn);
+    if (btn) window.openVpnModal(btn.dataset.config, btn, btn.dataset.region);
   });
 
   function setFilter(buttons, active) {
@@ -158,38 +163,21 @@
     var url = new URL(location.href);
     if (carrier !== 'all') url.searchParams.set('carrier', carrier);
     else url.searchParams.delete('carrier');
-    if (region === 'india') url.searchParams.set('region', 'india');
+    var type = V.$('.server-tab[aria-pressed="true"]').dataset.server;
+    if (type === 'india') url.searchParams.set('region', 'india');
     else url.searchParams.delete('region');
+    if (type === 'singapore' || type === 'sri') url.searchParams.set('type', type);
+    else url.searchParams.delete('type');
     if (selected) url.searchParams.set('plan', selected.id);
     else url.searchParams.delete('plan');
     if (!requested) url.searchParams.delete('config');
     history.replaceState(history.state, '', url);
   }
-  var carriers = V.$$('.carrier-tab'), servers = V.$$('.server-tab'), regions = V.$$('.region-tab');
-  var directButton = servers.find(function (b) { return b.dataset.server === 'singapore'; });
-  var allIpButton = servers.find(function (b) { return b.dataset.server === 'all'; });
-  function setRegion(value, restoreAll) {
-    region = value === 'india' ? 'india' : 'singapore';
-    setFilter(regions, regions.find(function (b) { return b.dataset.region === region; }));
-    servers.forEach(function (b) {
-      b.hidden = region === 'india' && b !== directButton;
-      b.disabled = b.hidden;
-    });
-    directButton.textContent = region === 'india' ? 'India Direct' : 'Singapore Direct';
-    if (region === 'india') setFilter(servers, directButton);
-    else if (restoreAll) setFilter(servers, allIpButton);
+  var carriers = V.$$('.carrier-tab'), servers = V.$$('.server-tab');
+  var initialType = params.get('region') === 'india' ? 'india' : params.get('type');
+  if (initialType === 'singapore' || initialType === 'sri' || initialType === 'india') {
+    setFilter(servers, servers.find(function (b) { return b.dataset.server === initialType; }));
   }
-  regions.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      if (btn.dataset.region === region) return;
-      if (requested && search) search.value = '';
-      requested = null;
-      setRegion(btn.dataset.region, true);
-      syncSelection();
-      renderCards();
-    });
-  });
-  setRegion(region, false);
   [carriers, servers].forEach(function (buttons) {
     buttons.forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -204,7 +192,7 @@
   var carrier = carriers.find(function (btn) { return btn.dataset.carrier === params.get('carrier'); });
   if (carrier) setFilter(carriers, carrier);
   if (requested) {
-    var requestedIp = isDirect(requested) ? 'singapore' : 'sri';
+    var requestedIp = requestedRegion === 'india' ? 'india' : (isDirect(requested) ? 'singapore' : 'sri');
     setFilter(servers, servers.find(function (b) { return b.dataset.server === requestedIp; }));
     if (search) search.value = requested.name;
   }
@@ -226,7 +214,7 @@
     requested = null;
     if (search) search.value = '';
     setFilter(carriers, V.$('.carrier-tab[data-carrier="all"]'));
-    setRegion('singapore', true);
+    setFilter(servers, V.$('.server-tab[data-server="all"]'));
     syncSelection();
     renderCards();
   });
