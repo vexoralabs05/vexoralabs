@@ -1,11 +1,9 @@
-/* Vexora fluid desktop layout. Keep phone layouts and all interactions unchanged. */
+/* Vexora fluid desktop layout. Constrain reading widths on widescreen displays. */
 @media(max-width:1100px){
  .site-header .site-brand img{width:40px!important;height:40px!important;min-width:40px;flex:0 0 40px}
 }
 @media(min-width:1101px){
- :root{--vx-desktop-width:min(96vw,2880px);--vx-desktop-gutter:clamp(20px,2.1vw,48px)}
- body>.site-header{max-width:var(--vx-desktop-width);width:calc(100% - 24px)}
- .site-header .site-header-inner{max-width:none}
+ :root{--vx-desktop-width:min(96vw,1280px);--vx-desktop-gutter:clamp(20px,2.1vw,48px)}
  .about-shell,.contact-wrap,.usage-main,.ft-container{width:var(--vx-desktop-width);max-width:calc(100% - 40px)}
  .cl-wrap{width:100%;max-width:var(--vx-desktop-width);padding-inline:var(--vx-desktop-gutter)}
  main.tool-workspace{width:min(92vw,1600px)}
@@ -22,22 +20,114 @@
  footer :is(.max-w-6xl,.max-w-7xl),
  footer[class*="lg:max-w-7xl"]{max-width:var(--vx-desktop-width)!important}
  footer[class*="lg:max-w-7xl"]{width:var(--vx-desktop-width);margin-inline:auto}
- /* Catalogue and feature grids can use more width without shrinking text. */
- .vx-hero-pillars,.vx-stats-grid,.ft-search-wrapper{max-width:min(100%,1220px)}
- .vx-hero-pillars{width:min(100%,1220px)}
- .vx-stats-grid{width:min(100%,880px)}
 }
-@media(min-width:1600px){
- html:has(body>.site-header){font-size:clamp(100%,.90vw,120%)}
- .site-header .site-nav-link{font-size:clamp(13px,.8vw,17px)}
- .site-header .header-whatsapp{font-size:clamp(12px,.72vw,15px)}
- .ft-tool-card p,.tool-card p,.cl-intro{font-size:clamp(15px,.85vw,18px)}
- .cl-hero-art .garment-art{max-width:clamp(440px,28vw,660px)}
+/* Shared shell. This file loads after individual pages and the custom wordmark. */
+html { scroll-padding-top: 100px; }
+body > .site-header {
+  max-width: none;
+  background: #0a0a0df7;
+  border-bottom-color: #ffffff17;
 }
-@media(min-width:2200px){
- #vpn-grid,#softwareGrid{grid-template-columns:repeat(5,minmax(0,1fr))}
- .cl-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.site-header .site-header-inner {
+  width: min(1216px, 90%);
+  padding: 0;
+  min-height: 80px;
 }
-@media(min-width:2800px){
- #vpn-grid,#softwareGrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.site-header .site-brand img { width: 42px; height: 42px; border: 0; border-radius: 10px; }
+.site-header .vx-wordmark { font-size: clamp(19px,1.6vw,22px) !important; }
+.site-header .desktop-nav { gap: clamp(14px,1.6vw,26px); }
+.site-header .site-nav-link { min-height: 44px; }
+.site-header .site-nav-link[aria-current] { color: white; }
+.site-header .nav-dropdown-menu {
+  top: calc(100% + 10px);
+  max-height: calc(100dvh - 92px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #16161b;
+}
+.site-header .header-whatsapp {
+  min-height: 44px;
+  padding-inline: 1rem;
+  background: #f3f3f5;
+  color: #111117;
+  font: 650 .85rem/1 Inter,Arial,sans-serif;
+}
+.site-header .header-whatsapp i { font-size: 1.05rem; width: auto; height: auto; }
+.site-header .header-whatsapp:hover { color: #075236; background: #d6ffed; }
+.site-header :is(.vx-top-search-trigger,.mobile-nav-toggle) {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 11px;
+  background: #151519;
+  border-color: #ffffff21;
+}
+.site-header .mobile-nav-panel { max-height: calc(100dvh - 78px); overscroll-behavior: contain; }
+.site-header .mobile-nav-submenu a { min-height: 44px; display: flex; align-items: center; font-size: .9rem; }
+.site-header .mobile-nav-link, .site-header .mobile-nav-group-toggle { min-height: 48px; }
+.site-header .nav-trigger i, .site-header .mobile-nav-group-toggle i {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border: solid currentColor;
+  border-width: 0 1.6px 1.6px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.site-header .nav-trigger i::before, .site-header .mobile-nav-group-toggle i::before { content: none; }
+.site-header .nav-trigger[aria-expanded=true] i, .site-header .mobile-nav-group-toggle[aria-expanded=true] i {
+  transform: translateY(2px) rotate(225deg);
+}
+.site-header .mobile-nav-toggle #menu-icon {
+  position: relative;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 -6px, 0 6px;
+}
+.site-header #menu-icon::before { content: ""; }
+.site-header [aria-expanded=true] #menu-icon { box-shadow: none; transform: rotate(45deg); }
+.site-header [aria-expanded=true] #menu-icon::before {
+  position: absolute;
+  inset: 0;
+  transform: rotate(90deg);
+  background: currentColor;
+}
+body:has(dialog[open]), body:has(.mobile-nav-panel:not([hidden])) { overflow: hidden; }
+body:has(.mobile-nav-panel:not([hidden])) :is(#vx-site-mobile-nav,.vx-floating-whatsapp,.back-to-top),
+body.modal-open .back-to-top { display: none; }
+main :is(input:not(.sr-only),textarea,select):focus-visible, main label:has(.sr-only:focus-visible) {
+  outline: 2px solid #ff9297;
+  outline-offset: 3px;
+}
+main :is(input:not([type=radio],[type=checkbox]),select,textarea) { min-width: 0; }
+body:has(.catalog, .contact-main-v2, .rate-head, .about-main, .clothing, .web-studio) { background: #09090c; }
+body:has(.catalog, .contact-main-v2, .rate-head, .about-main, .clothing, .web-studio) .site-bg-animation { display: none; }
+@media (max-width: 1250px) {
+  .site-header .site-header-inner { width: calc(100% - 3rem); }
+  .site-header .site-nav-link { font-size: .82rem; }
+  .site-header .site-brand { gap: .55rem; }
+}
+@media (max-width: 1100px) {
+  .site-header .site-header-inner { min-height: 68px; }
+  .site-header .site-brand-copy .vx-wordmark { font-size: clamp(16px,4.2vw,21px) !important; }
+  .site-header .header-whatsapp { display: inline-flex; }
+  body:has(.site-header:not(.ru-site-header) .header-whatsapp) .vx-floating-whatsapp { display: none; }
+  html { scroll-padding-top: 84px; }
+}
+@media (max-width: 767px) {
+  html { scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom,0px)); }
+  .site-header .site-header-inner { width: 100%; padding: 0 1rem !important; min-height: 66px; }
+  .site-header .header-whatsapp { display: none; }
+  body[data-scene]:has(.ru-site-header,.status-page) .vx-floating-whatsapp { position: static; margin: 10px auto; }
+  body[data-scene]:has(.site-header,.glass-header) .back-to-top { position: static; margin: 12px auto; }
+  body:has(main :is(input,select,textarea):focus) #vx-site-mobile-nav { display: none; }
+  body.vx-site-dock-active { padding-bottom: calc(80px + env(safe-area-inset-bottom,0px)) !important; }
+  main :is(input[type=text],input[type=search],input[type=email],select,textarea) { font-size: 16px; }
+  .site-header .mobile-nav-panel { padding: 8px .75rem 1rem; }
+}
+@media (max-width: 370px) {
+  .site-header .site-header-inner { padding-inline: .7rem !important; }
+  .site-header .site-brand-copy .vx-wordmark { font-size: 14px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.scroll-smooth { scroll-behavior: auto; }
+  .site-header *, .storefront *, .catalog *, .contact-main-v2 *, .web-studio * { transition: none !important; animation: none !important; }
 }

@@ -61,6 +61,18 @@
     );
   }
 
+  function productLogo(product) {
+    var logos = {
+      'soft-canva': 'canva.png', 'soft-capcut': 'capcut.png', 'soft-win11': 'windows11.png',
+      'soft-ms2024': 'msoffice.png', 'soft-ms2021': 'msoffice.png', 'soft-ms2019': 'msoffice.png',
+      'soft-adobe': 'adobe.png', 'soft-win10': 'windows11.png', 'soft-gemini': 'gemini.svg'
+    };
+    var file = logos[product.id];
+    return file
+      ? '<img src="/assets/images/' + file + '" alt="" width="48" height="48" decoding="async">'
+      : '<i class="fa-solid ' + esc(product.icon || 'fa-box') + '" aria-hidden="true"></i>';
+  }
+
   /* ---------- toast ---------- */
 
   var toastTimer;
@@ -251,20 +263,15 @@
       }
     });
 
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        setOpen(false);
-
-        $$('.nav-dropdown.open').forEach(function (d) {
-          d.classList.remove('open');
-
-          var b = $('.nav-trigger', d);
-
-          if (b) {
-            b.setAttribute('aria-expanded', 'false');
-          }
-        });
-      }
+    function closeOutside(event) {
+      if (!menu.hidden && !menu.contains(event.target) && !btn.contains(event.target)) setOpen(false);
+    }
+    document.addEventListener('focusin', closeOutside);
+    document.addEventListener('click', closeOutside);
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || menu.hidden) return;
+      setOpen(false);
+      btn.focus();
     });
 
     window.addEventListener('resize', function () {
@@ -277,46 +284,32 @@
   /* ---------- desktop dropdowns ---------- */
 
   function initDropdowns() {
+    function close(item) {
+      item.classList.remove('open');
+      $('.nav-trigger', item).setAttribute('aria-expanded', 'false');
+    }
+
+    function closeOutside(event) {
+      $$('.nav-dropdown.open').forEach(function (item) {
+        if (!item.contains(event.target)) close(item);
+      });
+    }
+    document.addEventListener('click', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+
     $$('.nav-trigger').forEach(function (button) {
-      button.addEventListener('click', function (event) {
-        event.stopPropagation();
-
-        var parent = button.closest('.nav-dropdown');
-
-        if (!parent) return;
-
-        var willOpen = !parent.classList.contains('open');
-
-        $$('.nav-dropdown.open').forEach(function (item) {
-          item.classList.remove('open');
-
-          var trigger = $('.nav-trigger', item);
-
-          if (trigger) {
-            trigger.setAttribute('aria-expanded', 'false');
-          }
-        });
-
-        if (willOpen) {
-          parent.classList.add('open');
-
-          button.setAttribute('aria-expanded', 'true');
+      var parent = button.closest('.nav-dropdown');
+      if (!parent) return;
+      button.addEventListener('click', function () {
+        var open = parent.classList.toggle('open');
+        button.setAttribute('aria-expanded', String(open));
+      });
+      parent.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && parent.classList.contains('open')) {
+          close(parent);
+          button.focus();
         }
       });
-    });
-
-    document.addEventListener('click', function (event) {
-      if (!event.target.closest('.nav-dropdown')) {
-        $$('.nav-dropdown.open').forEach(function (item) {
-          item.classList.remove('open');
-
-          var trigger = $('.nav-trigger', item);
-
-          if (trigger) {
-            trigger.setAttribute('aria-expanded', 'false');
-          }
-        });
-      }
     });
   }
 
@@ -328,7 +321,7 @@
     }
     var page = route(location.pathname);
     if (page === '/index') page = '/';
-    var inTools = ['/password-generator', '/word-counter', '/text-case-converter', '/url-encoder-decoder', '/website-audit'].includes(page);
+    var inTools = ['/image-to-pdf','/image-compressor','/background-remover','/connection-check','/password-generator', '/word-counter', '/text-case-converter', '/url-encoder-decoder', '/website-audit'].includes(page);
     $$('[data-nav-page]').forEach(function (a) {
       var target = route(a.pathname);
       var section = inTools && target === '/free-tools';
@@ -571,6 +564,8 @@
     data: DATA,
     esc: esc,
     money: money,
+    productLogo: productLogo,
+    vpnSurcharge: function (config) { return /sri lankan/i.test(config.ipType) ? 150 : 0; },
     whatsappUrl: whatsappUrl,
     openWhatsApp: openWhatsApp,
     toast: toast,
@@ -586,17 +581,6 @@
     initMenu();
     initDropdowns();
     initActiveNav();
-    $$('[data-product-availability]').forEach(function (badge) {
-      var product = (DATA.softwares || []).find(function (item) {
-        return item.id === badge.dataset.productAvailability;
-      });
-      if (!product || product.inStock === false) return;
-      var link = document.createElement('a');
-      link.href = '/software?category=' + encodeURIComponent(product.category);
-      link.className = badge.className + ' bg-brand-600 text-white';
-      link.textContent = 'View Details';
-      badge.replaceWith(link);
-    });
     initYear();
     initCounters();
     initParticles();

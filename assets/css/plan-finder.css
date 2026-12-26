@@ -1,0 +1,145 @@
+/* Isolated from tool-card filtering and the shared navigation. */
+#plan-finder {
+  --finder-line: rgb(255 255 255 / 14%);
+  --finder-light: #ff8585;
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  width: 100%;
+  max-width: 78rem;
+  margin: 0 auto 4rem;
+  padding: clamp(1rem, 3vw, 3rem);
+  scroll-margin-top: 6.5rem;
+  border: 1px solid var(--finder-line);
+  border-radius: 1.5rem;
+  background:
+    linear-gradient(115deg, #0e0e12 10%, #0e0e12c9 58%, #140d1199),
+    url('../images/network.webp') center / cover no-repeat #101015;
+  color: #fafafa;
+  color-scheme: dark;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+#plan-finder:empty { display: none; }
+#plan-finder :is(.finder-setup, .finder-results, label, fieldset) { min-width: 0; }
+#plan-finder h2 {
+  margin: .5rem 0 .875rem;
+  font-size: clamp(1.65rem, 3vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -.045em;
+  font-weight: 800;
+}
+#plan-finder p { color: #d4d4db; }
+#plan-finder .finder-eyebrow {
+  color: var(--finder-light);
+  font: 600 .75rem/1.6 'JetBrains Mono', monospace;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+#plan-finder [lang=si] { margin-top: .5rem; font-size: .84rem; line-height: 1.75; }
+.finder-fields {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: .875rem;
+  margin-top: 1.5rem;
+}
+.finder-fields label, .finder-results legend { font-size: .865rem; font-weight: 650; }
+.finder-fields label:nth-child(n+3) { grid-column: 1 / -1; }
+#plan-finder select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  background: #17171e;
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  margin-top: .4rem;
+  border: 1px solid #ffffff38;
+  border-radius: .75rem;
+  padding: .625rem;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.finder-results {
+  padding: clamp(1rem, 2vw, 1.75rem);
+  border: 1px solid var(--finder-line);
+  background: #101015ed;
+  border-radius: 1.15rem;
+}
+.finder-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem;
+  margin: .875rem 0 1.25rem;
+}
+.finder-options label {
+  display: grid;
+  justify-items: center;
+  position: relative;
+  gap: .125rem;
+  border: 1px solid var(--finder-line);
+  padding: .7rem .2rem;
+  border-radius: .7rem;
+  cursor: pointer;
+  background: #19191f;
+  font-weight: 700;
+  font-size: .85rem;
+}
+.finder-options small { color: #c4c4d0; font-size: .75rem; font-weight: 500; }
+.finder-options input { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.finder-options label:hover { border-color: #ffffff6e; }
+.finder-options label:has(:checked) {
+  border-color: var(--finder-light);
+  background: linear-gradient(150deg, #4a1e24, #2b191f);
+  box-shadow: inset 0 -3px var(--finder-light);
+}
+.finder-options label:has(:checked) small { color: white; }
+#plan-finder :is(a, select):focus-visible, .finder-options label:has(:focus-visible) {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.finder-selection { padding-top: 1rem; border-top: 1px solid var(--finder-line); }
+.finder-total {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem;
+  font-size: clamp(1.2rem, 1.8vw, 1.625rem);
+  letter-spacing: -.035em;
+}
+#finder-price { color: var(--finder-light); font-variant-numeric: tabular-nums; }
+#finder-rate, .finder-next { font-size: .815rem; }
+#plan-finder #finder-package { color: white; font-weight: 650; margin: .75rem 0 .35rem; overflow-wrap: anywhere; }
+#finder-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .75rem;
+  margin-top: 1rem;
+  min-height: 48px;
+  padding: .6rem;
+  background: #b32430;
+  color: white;
+  font-weight: 700;
+  border-radius: .75rem;
+}
+#finder-link:hover { background: #ca2936; }
+#finder-link span { font-size: 1.15rem; }
+@media (max-width: 970px) {
+  #plan-finder { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  #plan-finder { margin-bottom: 2.5rem; padding: 1rem; border-radius: 1rem; }
+  .finder-results { padding: 0; border: 0; background: transparent; }
+  .finder-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .finder-options label { background: #141419ed; }
+  .finder-fields { gap: .75rem; }
+}
+@media (max-width: 419px) {
+  .finder-fields { grid-template-columns: minmax(0, 1fr); }
+}
+@media (forced-colors: active) {
+  .finder-options input { position: static; opacity: 1; width: auto; height: auto; }
+}

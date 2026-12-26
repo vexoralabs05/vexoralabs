@@ -44,5 +44,17 @@ function render(data){
 }
 function load(){fetch(DATA_URL+'?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error(r.status);return r.json();}).then(render).catch(function(){$('updated-label').textContent='Unable to load status data';});}
 var menu=$('status-menu-btn'),mobile=$('status-mobile-menu');if(menu&&mobile)menu.addEventListener('click',function(){var open=mobile.classList.contains('hidden');mobile.classList.toggle('hidden',!open);menu.setAttribute('aria-expanded',String(open));});
-if($('status-year'))if($('status-year'))$('status-year').textContent=new Date().getFullYear();load();setInterval(load,60000);
+if(menu&&mobile) {
+  function closeMenu() {
+    menu.setAttribute('aria-expanded','false');
+    mobile.classList.add('hidden');
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&!mobile.classList.contains('hidden')) { closeMenu(); menu.focus(); }
+  });
+  document.addEventListener('focusin',function(e){
+    if(!mobile.contains(e.target)&&!menu.contains(e.target)) closeMenu();
+  });
+}
+if($('status-year'))$('status-year').textContent=new Date().getFullYear();load();setInterval(load,60000);
 })();

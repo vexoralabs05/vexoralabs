@@ -1,0 +1,101 @@
+#cutout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(315px, 1fr);
+  gap: clamp(16px, 3vw, 36px);
+  background: #101014f5;
+  border: 1px solid #ffffff21;
+  border-radius: 22px;
+  padding: clamp(14px, 2.4vw, 32px);
+  color: #f9f9fa;
+  text-align: left;
+  font: 500 .9rem/1.55 Inter, Arial, sans-serif;
+}
+#cutout [hidden] { display: none !important; }
+#cutout .cut-stage, #cutout .cut-settings, #cutout fieldset { min-width: 0; }
+#cutout .cut-stage { display: flex; flex-direction: column; }
+#cutout .cut-preview {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 250px;
+  border-radius: 14px;
+  background: repeating-conic-gradient(#28282e 0 25%, #38383f 0 50%) center / 24px 24px;
+  border: 1px solid #ffffff1c;
+  overflow: hidden;
+}
+#cutout .cut-preview:has(canvas:not([hidden])) { padding: 8px; }
+#cutout .cut-preview:has(canvas[hidden]) {
+  background: radial-gradient(ellipse at 50% 30%, #40192360, transparent 66%), #16161c;
+  border: 1px dashed #61545b;
+}
+#cutout #cut-empty { text-align: center; padding: 20px 12px; }
+#cutout #cut-empty svg { margin: auto auto 15px; }
+#cutout h2 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -.035em; font-weight: 750; margin: 0; }
+#cutout p { font-size: .88rem; color: #c4c4ce; margin: 10px 0 0; }
+#cutout p[lang="si"] { line-height: 1.85; }
+#cutout #cut-empty p, #cutout .cut-note { font-size: .8rem; margin-top: 8px; }
+#cutout #cut-status { font-size: .84rem; color: #f1d1d2; }
+#cutout #cut-status:empty { margin: 0; }
+#cutout canvas {
+  display: block;
+  max-height: min(60dvh, 530px);
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  cursor: crosshair;
+}
+#cutout .cut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-height: 44px;
+}
+#cutout fieldset { border: none; border-top: 1px solid #ffffff21; margin: 18px 0 0; padding: 14px 0 4px; }
+#cutout label { font-weight: 650; cursor: pointer; }
+#cutout input { cursor: pointer; accent-color: #ef424c; }
+#cutout input[type=color] { width: 58px; height: 44px; border-radius: 10px; padding: 4px; background: #25252c; border: 1px solid #ffffff32; }
+#cutout input[type=range] { display: block; height: 44px; width: 100%; margin: -8px 0 12px; }
+#cutout output { color: #ff8387; font-variant-numeric: tabular-nums; }
+#cutout button {
+  min-height: 46px;
+  border-radius: 11px;
+  border: 1px solid #ffffff28;
+  background: #24242a;
+  color: white;
+  font-size: .88rem;
+  font-weight: 700;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+#cutout button:enabled:hover { border-color: #ff8387; }
+#cutout .cut-primary { background: #ca2330; border-color: #f1444b; flex: 1; }
+#cutout .cut-primary:enabled:hover { background: #dc2634; }
+#cutout .cut-primary:disabled { background: #352329; color: #d8afb0; border-color: #613239; }
+#cutout :disabled { cursor: not-allowed; }
+#cutout :focus-visible { outline: 3px solid #ff9098; outline-offset: 3px; }
+#cutout #cut-toolbar { margin-top: 6px; }
+#cutout #cut-toolbar :is(button,label) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 3px;
+  font-size: .82rem;
+  border: 0;
+  background: transparent;
+}
+#cutout #cut-toolbar button { color: #ff9197; }
+#cutout #cut-toolbar button:hover { text-decoration: underline; }
+#cutout input[type=checkbox] { width: 17px; height: 17px; }
+@media (max-width: 800px) {
+  #cutout { grid-template-columns: minmax(0, 1fr); }
+  #cutout canvas { max-height: 42dvh; }
+  #cutout:has(canvas:not([hidden])) .cut-settings { display: flex; flex-direction: column; }
+  #cutout:has(canvas:not([hidden])) fieldset { order: -1; margin: 0 0 12px; }
+}
+@media (max-width: 410px) {
+  #cutout button { font-size: .82rem; padding-inline: 10px; }
+  #cutout #cut-toolbar label { width: 100%; order: -1; }
+}

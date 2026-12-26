@@ -14,7 +14,7 @@
     let visible = 0;
 
     cards.forEach(card => {
-      const searchableText = ((card.dataset.search || '') + ' ' + card.innerText).toLowerCase();
+      const searchableText = ((card.dataset.search || '') + ' ' + card.textContent).toLowerCase();
       const match = searchableText.includes(term);
       card.hidden = !match;
       if (match) visible++;
@@ -33,10 +33,11 @@
     }
   }
 
+  filterTools();
   search.addEventListener('input', filterTools);
 
   document.addEventListener('keydown', event => {
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+    if (!document.querySelector('dialog[open]') && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       search.focus();
     }

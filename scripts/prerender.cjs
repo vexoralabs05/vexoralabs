@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const { JSDOM } = require('jsdom');
 const pages = {
+  'index.html': ['storefront', ['home-offers', 'home-plans']],
   'vpn.html': ['vpn', ['vpn-grid']],
   'software.html': ['software', ['softwareGrid']],
   'pricing.html': ['pricing', ['vpn-plan-grid', 'software-table-body']]
