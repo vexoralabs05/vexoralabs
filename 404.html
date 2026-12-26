@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="/assets/css/style.css?v=store-20261225">
 <link rel="stylesheet" href="/assets/css/navigation.css?v=pnx-20261226">
-<link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=pnx-20261226">
+<link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=payments-20261226">
 <link rel="stylesheet" href="/assets/css/mobile-nav.css?v=store-20261225">
 <link rel="stylesheet" href="/assets/css/brand-lockup.css?v=compact-slogan-20261224">
 <link rel="stylesheet" href="/assets/css/whatsapp-fab.css?v=20261224">
@@ -171,6 +171,7 @@ body{min-height:100vh;display:flex;flex-direction:column;background:#09090b;colo
                             <i class="fa-brands fa-whatsapp text-emerald-400"></i>
                             <span class="text-white font-mono">+94 72 739 7294</span>
                         </li>
+                        <li><a href="mailto:vexora05@gmail.com">vexora05@gmail.com</a></li>
                         <li class="flex items-center gap-2 text-gray-400">
                             <i class="fa-solid fa-headset text-brand-400"></i>
                             <span>WhatsApp Customer Support</span>
@@ -188,6 +189,13 @@ body{min-height:100vh;display:flex;flex-direction:column;background:#09090b;colo
 
             </div>
 
+
+            <div class="vx-footer-payment">
+                <span>We accept</span>
+                <div class="vx-footer-methods" aria-label="We accept">
+                    <span>Commercial Bank</span><span>DFCC Bank</span><span>PayPal</span>
+                </div>
+            </div>
             <div class="vx-footer-bottom border-t border-[#141420] pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
                 <p>&copy; <span data-year>2026</span> Vexora Labs. All rights reserved.</p>
                 <div class="flex gap-4">
@@ -195,6 +203,11 @@ body{min-height:100vh;display:flex;flex-direction:column;background:#09090b;colo
                     <a href="/contact" class="hover:text-gray-300">Support</a>
                     <a href="/pricing" class="hover:text-gray-300">Pricing</a>
                 </div>
+
+                <a href="/status" class="vx-footer-status is-unknown" data-vx-footer-status data-normal="All systems normal" data-degraded="Service degradation" data-outage="Service disruption" data-stale="Monitoring data is outdated" title="Monitoring data is outdated">
+                    <span class="vx-footer-status-icon"><img src="/assets/images/vex-nav.webp" alt="" width="22" height="22" loading="lazy" decoding="async"></span>
+                    <span class="vx-footer-status-dot" aria-hidden="true"></span><span data-vx-status-label>System status</span>
+                </a>
             </div>
         </div>
     </footer>
@@ -202,5 +215,6 @@ body{min-height:100vh;display:flex;flex-direction:column;background:#09090b;colo
 <script src="/assets/js/main.js?v=store-20261225"></script>
 <script src="/assets/js/mobile-nav.js?v=store-20261225" defer></script>
 <a class="vx-floating-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" aria-label="Chat with Vexora Labs on WhatsApp"><img src="/assets/images/footer-whatsapp.webp" width="39" height="39" alt="" decoding="async"></a>
+<script src="/assets/js/footer-status.js?v=20261226" defer></script>
 </body>
 </html>
