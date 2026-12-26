@@ -220,7 +220,8 @@ assert(read('status.html').includes('assets/js/main.js?v=ui-audit-20261226'));
 assert(read('software.html').includes('windows10-mark.svg'));
 assert(read('pricing.html').includes('windows10-mark.svg'));
 assert(read('free-vpntesting.html').includes('/free-vpn')&&!read('free-vpntesting.html').includes('DEFAULT_PACKAGES'));
-assert(read('free-vpn.html').includes('function claimsUnavailable()'));
+assert(read('free-vpn.html').includes('This free VPN offer has ended.'));
+for (const f of ['free-vpn.html','free-vpntesting.html']) { const content=read(f); assert(!/(?:vless|vmess|trojan|ss):\/\//i.test(content),f); assert(!/DEFAULT_PACKAGES|goToIspSelection|triggerDownload|qr-modal/.test(content),f); }
 assert(fs.existsSync('assets/vendor/fontawesome/webfonts/fa-solid-900.woff2'));
 assert(fs.existsSync('assets/js/ru-locales.js')&&fs.existsSync('assets/js/ru-shared-locale.js'));
 console.log('PASS: identical English shared nav/footer, guarded campaign, local icon assets, RU language files');
