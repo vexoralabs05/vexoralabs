@@ -298,3 +298,6 @@
   .vpn-config-page .config-filters #region-filters { grid-column:1; }
   .vpn-config-page .config-filters:has(#region-filters) .server-options:not(#region-filters) { grid-column:2; }
 }
+
+/* Hidden incompatible IP filters must stay hidden despite button display styles. */
+.vpn-config-page #server-filters [hidden] { display: none !important; }

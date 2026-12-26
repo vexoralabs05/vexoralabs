@@ -10,7 +10,7 @@
 
     <title>VPN Setup Guides & App Downloads | VEXORA LABS</title>
 
-    <meta name="description" content="Follow step-by-step VPN setup guides for Windows, Android, iPhone and Mac, with app download information from VEXORA LABS.">
+    <meta name="description" content="Learn how V2Ray configurations work, choose an app for Windows, Android, iPhone or macOS, and follow secure Vexora VPN setup and troubleshooting steps.">
 
     <link rel="icon" type="image/jpeg" href="assets/images/vex.jpg">
 
@@ -26,7 +26,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Vexora Labs">
     <meta property="og:title" content="VPN Setup Guides & App Downloads | VEXORA LABS">
-    <meta property="og:description" content="Follow step-by-step VPN setup guides for Windows, Android, iPhone and Mac, with app download information from VEXORA LABS.">
+    <meta property="og:description" content="Learn how V2Ray configurations work, choose an app for Windows, Android, iPhone or macOS, and follow secure Vexora VPN setup and troubleshooting steps.">
 
     <script>
         if (window.location.pathname.endsWith('.html')) {
@@ -47,7 +47,7 @@
     <meta property="og:image:alt" content="VPN setup guides | Vexora Labs">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="VPN Setup Guides & App Downloads | VEXORA LABS">
-    <meta name="twitter:description" content="Follow step-by-step VPN setup guides for Windows, Android, iPhone and Mac, with app download information from VEXORA LABS.">
+    <meta name="twitter:description" content="Learn how V2Ray configurations work, choose an app for Windows, Android, iPhone or macOS, and follow secure Vexora VPN setup and troubleshooting steps.">
     <meta name="twitter:image" content="https://vexoralabs.com.lk/assets/images/social/setup-guide.jpg">
     <meta name="twitter:image:alt" content="VPN setup guides | Vexora Labs">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Setup Guide & App Downloads | Vexora Labs","description":"Step-by-step setup guides and verified download links for NetMod HTTP, Netch, NetMod Syna, NPV Tunnel and Fair VPN.","url":"https://vexoralabs.com.lk/setup-guide","isPartOf":{"@type":"WebSite","name":"VEXORA LABS","url":"https://vexoralabs.com.lk/"}}</script>
@@ -101,6 +101,26 @@
 .sg-advanced-content{padding:18px;border-top:1px solid #ffffff15}
 .sg-security-notice{display:flex;align-items:flex-start;gap:10px;background:#eab30812;color:#fde68a;border:1px solid #eab3083c;border-radius:10px;padding:12px;margin-bottom:18px}.sg-security-notice p{font-size:13px;line-height:1.55}
 .sg-carrier,.sg-support{border-radius:20px;min-width:0}
+.sg-essentials{margin-bottom:clamp(34px,5vw,64px)}
+.sg-info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sg-info-card{border:1px solid var(--sg-border);background:linear-gradient(145deg,#1c1921,#111117);border-radius:18px;padding:clamp(18px,2.3vw,28px);min-width:0}
+.sg-info-card i{font-size:22px;color:#fca5a5}
+.sg-info-card h3{font-size:18px;line-height:1.3;color:#fff;font-weight:800;margin:12px 0 8px}
+.sg-info-card p,.sg-info-card li{font-size:14px;line-height:1.65;color:var(--sg-muted);overflow-wrap:anywhere}
+.sg-info-card a,.sg-faq a{color:#fca5a5;text-decoration:underline;text-underline-offset:3px}
+.sg-quicklinks{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0}
+.sg-quicklinks a{min-height:44px}
+.sg-faq{margin:0 0 clamp(34px,5vw,62px)}
+.sg-faq-list{display:grid;gap:10px}
+.sg-faq details{border:1px solid var(--sg-border);background:#15141a;border-radius:12px;overflow:hidden}
+.sg-faq summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;font-size:15px;font-weight:750;color:#fff;padding:18px}
+.sg-faq summary::-webkit-details-marker{display:none}
+.sg-faq summary i{color:#fca5a5;flex:none}
+.sg-faq details[open] summary i{transform:rotate(180deg)}
+.sg-faq details p{color:var(--sg-muted);font-size:14px;line-height:1.7;padding:0 18px 18px;margin:0;max-width:92ch}
+@media(max-width:900px){.sg-info-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.sg-quicklinks a{flex:1 1 100%}.sg-faq summary{padding:14px}.sg-faq details p{padding:0 14px 14px}}
+
 .vx-guide :is(a,button,summary):focus-visible{outline:2px solid #fca5a5;outline-offset:3px}
 @media(max-width:900px){.sg-hero{grid-template-columns:1fr}.sg-device-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.vx-guide{padding-top:22px}.sg-hero{padding:22px 17px;border-radius:20px;gap:20px}.sg-hero h1{font-size:clamp(33px,8vw,46px)}.sg-progress{padding:16px}.sg-hero-actions a,.sg-app-actions a{width:100%}.sg-section-heading{align-items:flex-start;flex-direction:column;gap:4px}.sg-device-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sg-device{padding:14px;min-height:96px}.sg-device strong{font-size:14px}.sg-app{padding:18px!important}.sg-app .grid{gap:20px}.sg-app p{font-size:14px}.sg-quick{padding:17px!important}.sg-advanced-content{padding:12px}.sg-carrier,.sg-support{padding:18px!important}.sg-carrier>div:first-child{flex-wrap:wrap}.sg-support a{width:100%;white-space:normal;justify-content:center}}
@@ -202,20 +222,29 @@
             <section class="sg-hero" aria-labelledby="guide-title">
                 <div class="sg-hero-copy"><span class="sg-eyebrow"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> VEXORA VPN · SETUP GUIDE</span>
                 <h1 id="guide-title">Get connected.<br><span>In four easy steps.</span></h1>
-                <p>Choose your device, download the right VPN client, and follow the setup steps. All application downloads and video tutorials are in one place.</p>
-                <div class="sg-hero-actions"><a class="sg-primary" href="#guide-devices"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> Choose your device</a><a class="sg-secondary" href="/vpn"><i class="fa-solid fa-shield" aria-hidden="true"></i> Explore VPN plans</a></div></div>
+                <p>New to V2Ray? Find the right app, understand your configuration, and connect with confidence. Existing customers can jump directly to their device guide.</p>
+                <div class="sg-hero-actions"><a class="sg-primary" href="#guide-devices"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> Choose your device</a><a class="sg-secondary" href="/vpn"><i class="fa-solid fa-shield" aria-hidden="true"></i> Explore VPN plans</a><a class="sg-secondary" href="#guide-basics"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Learn the basics</a></div></div>
                 <div class="sg-progress" aria-label="Setup overview">
                   <span class="sg-eyebrow">YOUR CONNECTION JOURNEY</span>
                   <ol>
                     <li><span class="sg-number">01</span><div><strong>Download</strong><small>Install the client for your device.</small></div></li>
                     <li><span class="sg-number">02</span><div><strong>Order configuration</strong><small>Choose your plan and carrier.</small></div></li>
                     <li><span class="sg-number">03</span><div><strong>Import</strong><small>Add the configuration we send you.</small></div></li>
-                    <li><span class="sg-number">04</span><div><strong>Connect</strong><small>Select the appropriate connection mode.</small></div></li>
+                    <li><span class="sg-number">04</span><div><strong>Connect</strong><small>Follow the client instructions and check your connection.</small></div></li>
                   </ol>
                 </div>
             </section>
+            <section class="sg-essentials" id="guide-basics" aria-labelledby="guide-basics-title">
+              <div class="sg-section-heading"><div><span class="sg-eyebrow">BEFORE YOU START</span><h2 id="guide-basics-title">Understand your connection</h2><p>Three things to know before importing a Vexora configuration.</p></div></div>
+              <div class="sg-info-grid">
+                <article class="sg-info-card"><i class="fa-solid fa-route" aria-hidden="true"></i><h3>What is V2Ray?</h3><p>V2Ray is a software platform for routing network traffic through configured proxy connections. Unlike an all-in-one service with its own sign-in, a compatible client needs connection details from an authorized server or provider. <a href="https://www.v2fly.org/en_US/" target="_blank" rel="noopener noreferrer">Official project documentation.</a></p></article>
+                <article class="sg-info-card"><i class="fa-solid fa-file-shield" aria-hidden="true"></i><h3>What do I need?</h3><p>An active configuration, a compatible client and a working internet connection. Import the supplied file or private link using the method your client supports. Keep links, QR codes and subscription credentials private.</p></article>
+                <article class="sg-info-card"><i class="fa-solid fa-globe" aria-hidden="true"></i><h3>Choose region and IP type</h3><p>Singapore plans offer direct connections or the Sri Lankan IP option. Indian plans use India Direct. Select the region, IP type, carrier and data allowance on the <a href="/vpn">Vexora VPN catalogue</a> before ordering. Availability and speeds depend on your network.</p></article>
+              </div>
+              <div class="sg-quicklinks"><a class="sg-secondary" href="/pricing"><i class="fa-solid fa-tags" aria-hidden="true"></i> Compare plans</a><a class="sg-secondary" href="/usage"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Check data usage</a><a class="sg-secondary" href="#guide-faq"><i class="fa-solid fa-circle-question" aria-hidden="true"></i> Common questions</a></div>
+            </section>
             <section class="sg-device-section" id="guide-devices" aria-labelledby="device-title">
-              <div class="sg-section-heading"><div><span class="sg-eyebrow">STEP 01 · DEVICE</span><h2 id="device-title">Choose your device</h2><p>Jump straight to the instructions that apply to you.</p></div><a class="sg-text-link" href="#mobitel-guide">Mobitel IP guide <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a></div>
+              <div class="sg-section-heading"><div><span class="sg-eyebrow">STEP 01 · DEVICE</span><h2 id="device-title">Choose your device</h2><p>Jump straight to the instructions that apply to you.</p></div><a class="sg-text-link" href="#mobitel-guide">Connection help <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a></div>
               <nav class="sg-device-grid" aria-label="Filter VPN setup guides">
                 <a class="sg-device" href="#guide-apps" data-guide-filter="all" aria-current="true"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><strong>All devices</strong><small>5 applications</small></a>
                 <a class="sg-device" href="#windows" data-guide-filter="windows"><i class="fa-brands fa-windows" aria-hidden="true"></i><strong>Windows</strong><small>NetMod &amp; Netch</small></a>
@@ -717,54 +746,26 @@ if ($exeFile) {
 
             </div>
 
-            <!-- MOBITEL IP HUNTING GUIDE -->
-
-            <section id="mobitel-guide" class="sg-carrier vx-card p-8 md:p-10 mb-16 border-emerald-500/30 bg-gradient-to-r from-[#141d18] to-[#121217]">
-
-                <div class="flex items-center gap-3 mb-4">
-
-                    <span class="px-3 py-1 rounded-md text-xs font-bold uppercase bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
-                        Carrier Special
-                    </span>
-
-                    <h3 class="text-2xl font-bold text-white">
-                        Mobitel IP Hunting Guide
-                    </h3>
-
-                </div>
-
-                <p class="text-gray-300 text-sm leading-relaxed mb-6">
-                    Some Mobitel configurations may require a specific IP range. Follow the IP requirements provided with your configuration.
-                </p>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
-
-                    <div class="bg-[#0e0e14] p-5 rounded-xl border border-[#242433]">
-                        <span class="text-brand-500 font-bold text-xs uppercase block mb-1">Step 1</span>
-                        <h4 class="text-white font-bold mb-2">Check Your Current IP</h4>
-                        <p class="text-xs text-gray-400">
-                            Open NetMod Syna on Android and check the displayed IP address.
-                        </p>
-                    </div>
-
-                    <div class="bg-[#0e0e14] p-5 rounded-xl border border-[#242433]">
-                        <span class="text-brand-500 font-bold text-xs uppercase block mb-1">Step 2</span>
-                        <h4 class="text-white font-bold mb-2">Reconnect Mobile Network</h4>
-                        <p class="text-xs text-gray-400">
-                            Toggle Airplane Mode briefly to request a new mobile network IP.
-                        </p>
-                    </div>
-
-                    <div class="bg-[#0e0e14] p-5 rounded-xl border border-[#242433]">
-                        <span class="text-brand-500 font-bold text-xs uppercase block mb-1">Step 3</span>
-                        <h4 class="text-white font-bold mb-2">Connect</h4>
-                        <p class="text-xs text-gray-400">
-                            Check whether your IP matches the range specified in your configuration, then connect.
-                        </p>
-                    </div>
-
-                </div>
-
+            <section id="mobitel-guide" class="sg-carrier sg-essentials vx-card p-8 md:p-10 mb-16 border-emerald-500/30 bg-gradient-to-r from-[#141d18] to-[#121217]" aria-labelledby="connection-help-title">
+              <div class="sg-section-heading"><div><span class="sg-eyebrow">CONNECTION HELP</span><h2 id="connection-help-title">Connected but not working?</h2><p>Try these general checks first on any supported carrier. Your mobile provider's data allowances and terms still apply.</p></div></div>
+              <div class="sg-info-grid">
+                <article class="sg-info-card"><i class="fa-solid fa-wifi" aria-hidden="true"></i><h3>Check your internet</h3><p>Disconnect the VPN temporarily and check that an ordinary website loads. If it doesn't, resolve the underlying connection issue first.</p></article>
+                <article class="sg-info-card"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><h3>Check your active plan</h3><p>Confirm that your subscription is current, your data allowance is available, and you selected the correct configuration for your device and carrier.</p></article>
+                <article class="sg-info-card"><i class="fa-solid fa-headset" aria-hidden="true"></i><h3>Report the error safely</h3><p>Update the app from its official source. If you still cannot connect, share the error message, device, client and carrier with support, but redact your configuration link, QR code, credentials and personal information.</p></article>
+              </div>
+              <div class="sg-quicklinks"><a href="/connection-check" class="sg-secondary"><i class="fa-solid fa-wifi" aria-hidden="true"></i> Check connection</a><a href="/status" class="sg-secondary"><i class="fa-solid fa-signal" aria-hidden="true"></i> Service status</a></div>
+            </section>
+            <section class="sg-faq" id="guide-faq" aria-labelledby="guide-faq-title">
+              <div class="sg-section-heading"><div><span class="sg-eyebrow">YOUR QUESTIONS</span><h2 id="guide-faq-title">Frequently asked questions</h2><p>Practical answers for new and existing Vexora customers.</p></div></div>
+              <div class="sg-faq-list">
+                <details><summary>Do I need technical knowledge?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><p>No specialist setup is required for most supported clients. Choose your device above and follow its import steps. Button names can differ by version.</p></details>
+                <details><summary>Does the app include a VPN plan?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><p>These applications are clients. A compatible and active server configuration is still needed. Compare available Vexora configurations on the <a href="/vpn">VPN page</a>.</p></details>
+                <details><summary>Does a VPN replace my mobile data plan?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><p>No. You still need internet service, and your carrier's data charges, fair-use limits and terms continue to apply. VPN allowance and carrier data are separate.</p></details>
+                <details><summary>Can I use a Sri Lankan IP with the India server?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><p>No. India uses India Direct; the Sri Lankan IP variant is offered with Singapore plans. See current choices on the <a href="/vpn">VPN catalogue</a>.</p></details>
+                <details><summary>Where can I check remaining VPN data?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><p>Use the <a href="/usage">Vexora usage page</a> with your own authorized subscription details.</p></details>
+                <details><summary>What if my plan expires or I have a new device?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><p>Contact Vexora support for renewal or device compatibility before reusing a configuration. Do not publicly share your configuration file, link or QR code.</p></details>
+                <details><summary>Should I disable my device's security software?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><p>No. Download clients from their official sources and keep operating system protection enabled. If a security alert appears, stop and confirm the download with the official developer or Vexora support.</p></details>
+              </div>
             </section>
 
             <!-- SUPPORT -->
@@ -776,7 +777,7 @@ if ($exeFile) {
                 </h3>
 
                 <p class="text-gray-400 text-sm max-w-xl mx-auto mb-6">
-                    Our technical support team is available on WhatsApp. Send us a screenshot of your connection screen and we will guide you step-by-step.
+                    Our technical support team is available on WhatsApp. Send the error message or a screenshot with passwords, private configuration links, QR codes and account details hidden.
                 </p>
 
                 <a href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-all shadow-lg">
