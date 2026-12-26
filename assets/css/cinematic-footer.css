@@ -498,3 +498,14 @@ body footer.vx-cinematic-footer a:is(.vx-footer-logo-only,.vx-footer-social-link
   body footer.vx-cinematic-footer .vx-footer-shared-grid ul a {min-height:38px;padding-block:.14rem;}
   body footer.vx-cinematic-footer .vx-footer-bottom > div a {padding-block:.65rem;}
 }
+
+/* Website-active badge is a label, not an external link or VPN health claim. */
+body footer.vx-cinematic-footer .vx-footer-status.is-website-active {
+  cursor:default; text-decoration:none!important; color:#e7e2eb;
+}
+body footer.vx-cinematic-footer .vx-footer-status.is-website-active .vx-footer-status-dot {
+  background:#42d58b;box-shadow:0 0 8px #42d58b68;
+}
+body footer.vx-cinematic-footer .vx-footer-status.is-website-active .vx-footer-status-icon img {
+  border-radius:50%; object-fit:cover;
+}
