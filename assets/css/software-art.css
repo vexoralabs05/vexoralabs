@@ -1,0 +1,30 @@
+/* Software cards only. The catalogue's existing static and dynamic IDs are the
+ * source of truth. Each artwork is decorative, locally served and independent
+ * of the foreground icon, descriptions, stock or order controls. */
+#softwareGrid #soft-canva{--software-art:url('/assets/images/software-art/soft-canva.webp')}
+#softwareGrid #soft-capcut{--software-art:url('/assets/images/software-art/soft-capcut.webp')}
+#softwareGrid #soft-gemini{--software-art:url('/assets/images/software-art/soft-gemini.webp')}
+#softwareGrid #soft-adobe{--software-art:url('/assets/images/software-art/soft-adobe.webp')}
+#softwareGrid #soft-ms2024{--software-art:url('/assets/images/software-art/soft-ms2024.webp')}
+#softwareGrid #soft-ms2021{--software-art:url('/assets/images/software-art/soft-ms2021.webp')}
+#softwareGrid #soft-ms2019{--software-art:url('/assets/images/software-art/soft-ms2019.webp')}
+#softwareGrid #soft-win11{--software-art:url('/assets/images/software-art/soft-win11.webp')}
+#softwareGrid #soft-win10{--software-art:url('/assets/images/software-art/soft-win10.webp')}
+.catalog #softwareGrid article{position:relative;isolation:isolate;overflow:hidden}
+.catalog #softwareGrid .product-info{position:relative;isolation:isolate}
+.catalog #softwareGrid .product-info::before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 0 auto auto;
+ width:100%;height:clamp(180px,17vw,250px);border-radius:inherit;
+ background-image:linear-gradient(90deg,rgba(16,15,20,.54),rgba(16,15,20,.16)),var(--software-art,none);
+ background-repeat:no-repeat;background-position:center,center right;background-size:cover,cover;
+ mask-image:linear-gradient(180deg,#000 0%,#000e 34%,#0008 68%,transparent 100%);
+ opacity:.64;
+}
+.catalog #softwareGrid .product-top .offer-logo{position:relative;z-index:1}
+.catalog #softwareGrid .product-info h3{color:#fff;text-shadow:0 1px 4px #000a}
+.catalog #softwareGrid .product-info p,.catalog #softwareGrid .product-info li{color:#c6c3cb}
+.catalog #softwareGrid .price-tag{position:relative;background:#0c0c0f}
+@media(max-width:639px){
+ .catalog #softwareGrid .product-info::before{height:190px;opacity:.5;mask-image:linear-gradient(180deg,#000 0%,#000b 39%,transparent 100%)}
+}
+

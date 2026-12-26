@@ -195,3 +195,16 @@ assert.equal(handoffIndia.document.querySelectorAll('#vpn-grid article').length,
 assert.equal(handoffIndia.document.querySelector('#vpn-grid .config-rate strong').textContent,'LKR 300');
 handoffIndia.close();finderIndia.close();
 console.log('PASS: All Types 36 / each type 12; per-card region, base prices, surcharge, rejected invalid deep links, modal and stubbed order draft, finder and reset.');
+
+const brands = ['soft-canva','soft-capcut','soft-ms2024','soft-win11','soft-adobe','soft-ms2021','soft-ms2019','soft-win10','soft-gemini'];
+for(const id of brands) {
+ assert(fs.existsSync('assets/images/software-art/'+id+'.webp'),id);
+ assert(read('assets/css/software-art.css').includes('/assets/images/software-art/'+id+'.webp'),id);
+}
+for(const f of fs.readdirSync('.').filter(n=>n.endsWith('.html'))){
+ const d=new JSDOM(read(f)).window.document;
+ const status=d.querySelector('.vx-footer-status.is-website-active');
+ if(status){assert.equal(status.tagName,'SPAN',f);assert.match(status.textContent,/System Active/);assert(!status.hasAttribute('href'),f);}
+}
+assert(!fs.existsSync('assets/js/footer-status.js'));
+console.log('PASS: nine software art assets; website-active footer badge is not linked.');

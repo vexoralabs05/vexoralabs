@@ -1,0 +1,194 @@
+[
+  {
+    "id": "soft-canva",
+    "source": "https://www.pexels.com/photo/creative-design-workspace-with-color-swatches-38840594/",
+    "creator": "Tanha Tamanna Syed",
+    "asset": "https://images.pexels.com/photos/38840594/pexels-photo-38840594/free-photo-of-creative-design-workspace-with-color-swatches.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_sha256": "869f5db7bdf46cd19180a4d55b84f679e8edc3cff08061baf948cbc264e631c9",
+    "source_size": [
+      500,
+      750
+    ],
+    "output": "soft-canva.webp",
+    "output_sha256": "68e691a943ede0cb9772e2aff7202588a26088683f63382c30e0067881c69c08",
+    "output_dimensions": [
+      960,
+      540
+    ],
+    "modifications": "Center crop 16:9, downsample and optimize WebP; no product UI claims. Additional centered aspect-preserving crop to remove incidental third-party branding; no logo retouch.",
+    "final_crop_from_960x540": [
+      150,
+      0,
+      960,
+      456
+    ]
+  },
+  {
+    "id": "soft-capcut",
+    "source": "https://www.pexels.com/photo/a-grayscale-of-a-clapperboard-beside-camera-lens-5627838/",
+    "creator": "Gioele Fazzeri",
+    "asset": "https://images.pexels.com/photos/5627838/pexels-photo-5627838.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_sha256": "cc699bfd5aecf37703a7ab78adb6a4af89a72ecaab263f4c141836f3bffc49a2",
+    "source_size": [
+      1125,
+      750
+    ],
+    "output": "soft-capcut.webp",
+    "output_sha256": "8928449640e24cca4ebac9326c438b3cf8029ef8466c23a21f2bfbff32ecc2ac",
+    "output_dimensions": [
+      960,
+      540
+    ],
+    "modifications": "Center crop 16:9, downsample and optimize WebP; no product UI claims."
+  },
+  {
+    "id": "soft-ms2024",
+    "source": "https://www.pexels.com/photo/office-desktop-home-accounting-equipment-16213402/",
+    "creator": "Jakub Zerdzicki",
+    "asset": "https://images.pexels.com/photos/16213402/pexels-photo-16213402/free-photo-of-office-desktop-home-accounting-equipment.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_sha256": "e1de280833f43694c3d76d9c4c7612a719e23e8bf13bad2a60c9533c7c23bba0",
+    "source_size": [
+      1078,
+      750
+    ],
+    "output": "soft-ms2024.webp",
+    "output_sha256": "ea8afb9271cee6a5f3f22c2308998c3c7bc664a1ed99d42f39f9641c0e8596ac",
+    "output_dimensions": [
+      960,
+      540
+    ],
+    "modifications": "Center crop 16:9, downsample and optimize WebP; no product UI claims. Additional centered aspect-preserving crop to remove incidental third-party branding; no logo retouch.",
+    "final_crop_from_960x540": [
+      58,
+      95,
+      848,
+      540
+    ]
+  },
+  {
+    "id": "soft-win11",
+    "source": "https://www.pexels.com/photo/a-3d-graphics-illustration-13055969/",
+    "creator": "Steve A Johnson",
+    "asset": "https://images.pexels.com/photos/13055969/pexels-photo-13055969.jpeg?cs=srgb&dl=pexels-steve-13055969.jpg&fm=jpg",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_sha256": "2e3795b4a0bf4489f1777503d2edddde062adfe7843c8bed31278b09088004a7",
+    "source_size": [
+      4800,
+      2700
+    ],
+    "output": "soft-win11.webp",
+    "output_sha256": "7077d48f00118ab436c3c810d1cbacd80a51977689e9b7dea885f95d6e5108ec",
+    "output_dimensions": [
+      960,
+      540
+    ],
+    "modifications": "Center crop 16:9, downsample and optimize WebP; no product UI claims."
+  },
+  {
+    "id": "soft-adobe",
+    "source": "https://www.pexels.com/photo/colorful-abstract-wave-of-vibrant-paper-36435041/",
+    "creator": "Valentin Ivantsov",
+    "asset": "https://images.pexels.com/photos/36435041/pexels-photo-36435041/free-photo-of-colorful-abstract-wave-of-vibrant-paper.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_sha256": "e39fe2516545ee1d27ee3be001def9bedd2adf59d9b0a77c63abc498f9321040",
+    "source_size": [
+      500,
+      750
+    ],
+    "output": "soft-adobe.webp",
+    "output_sha256": "be6d6dd7dffe36651dfba0cd5a60fc5fd49bb1211b83543ebe0ebd953335a931",
+    "output_dimensions": [
+      960,
+      540
+    ],
+    "modifications": "Center crop 16:9, downsample and optimize WebP; no product UI claims."
+  },
+  {
+    "id": "soft-ms2021",
+    "source": "https://www.pexels.com/photo/a-calculator-and-documents-on-the-table-8296948/",
+    "creator": "Mikhail Nilov",
+    "asset": "https://images.pexels.com/photos/8296948/pexels-photo-8296948.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_sha256": "b90079e8d2f95f6bde935a77bd312872d6ad168e5b15dedbcc0510079b8e2aa8",
+    "source_size": [
+      500,
+      750
+    ],
+    "output": "soft-ms2021.webp",
+    "output_sha256": "f6d1b2b99d0a66798ad01def9592dfe71a6c02498107a6b8c01bdc10e03d03b1",
+    "output_dimensions": [
+      960,
+      540
+    ],
+    "modifications": "Center crop 16:9, downsample and optimize WebP; no product UI claims."
+  },
+  {
+    "id": "soft-ms2019",
+    "source": "https://www.pexels.com/photo/office-supplies-and-notebook-on-desk-6368842/",
+    "creator": "Skylar Kang",
+    "asset": "https://images.pexels.com/photos/6368842/pexels-photo-6368842.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_sha256": "c89365a65cdfb66178cc15059f2a5b1ed96643afb39df8e5d9c89df538fcf03e",
+    "source_size": [
+      1133,
+      750
+    ],
+    "output": "soft-ms2019.webp",
+    "output_sha256": "bdd9ed90492f9e0858ef30d9145c7a7821f8f419fa9fd9b7fa1ed1b4a9992204",
+    "output_dimensions": [
+      960,
+      540
+    ],
+    "modifications": "Center crop 16:9, downsample and optimize WebP; no product UI claims."
+  },
+  {
+    "id": "soft-win10",
+    "source": "https://www.pexels.com/photo/blue-digital-shape-14990059/",
+    "creator": "Mahdi Bafande",
+    "asset": "https://images.pexels.com/photos/14990059/pexels-photo-14990059/free-photo-of-blue-digital-shape.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_sha256": "7b3583887d9c408a0c31a845fe1c5e5aef0e9eeae8461991ea2434bf6c363d20",
+    "source_size": [
+      1125,
+      750
+    ],
+    "output": "soft-win10.webp",
+    "output_sha256": "d35375f1316f20fcbd42569200bb09e0d411f91f9cb91e437368e66b3ad482f7",
+    "output_dimensions": [
+      960,
+      540
+    ],
+    "modifications": "Center crop 16:9, downsample and optimize WebP; no product UI claims."
+  },
+  {
+    "id": "soft-gemini",
+    "source": "https://www.pexels.com/photo/an-artist-s-illustration-of-artificial-intelligence-ai-this-image-depicts-how-ai-could-adapt-to-an-infinite-amount-of-uses-it-was-created-by-nidia-dias-as-part-of-the-visualising-ai-pr-17485658/",
+    "creator": "Nidia Dias / Google DeepMind",
+    "asset": "https://images.pexels.com/photos/17485658/pexels-photo-17485658/free-photo-of-an-artist-s-illustration-of-artificial-intelligence-ai-this-image-depicts-how-ai-could-adapt-to-an-infinite-amount-of-uses-it-was-created-by-nidia-dias-as-part-of-the-visualising-ai-pr.png?auto=compress&dpr=1&h=750&w=1260",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source_sha256": "5a815cbc3d7b51239a867544f0df62a9f363e6083b0a4d17b90fb6f1816cbc58",
+    "source_size": [
+      1260,
+      709
+    ],
+    "output": "soft-gemini.webp",
+    "output_sha256": "580e09ea316f2765d5de631cf2493e5ebfba851840413fc89fea6b4ed9f652e8",
+    "output_dimensions": [
+      960,
+      540
+    ],
+    "modifications": "Center crop 16:9, downsample and optimize WebP; no product UI claims."
+  }
+]
