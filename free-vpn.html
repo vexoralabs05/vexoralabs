@@ -950,21 +950,14 @@ function applySettingsToUI() {
 
 
   document.getElementById('community-wa-group').href = waGroupUrl;
-  document.getElementById('footer-wa-group').href = waGroupUrl;
   document.getElementById('qr-wa-group-btn').href = waGroupUrl;
 
 
 
   document.getElementById('community-fb-btn').href = fbUrl;
-  document.getElementById('footer-fb-link').href = fbUrl;
 
   document.getElementById('community-wa-support').href = waDirect;
   document.getElementById('community-wa-support').textContent = `Direct WhatsApp (+${s.whatsapp})`;
-  document.getElementById('footer-wa-link').href = waDirect;
-  document.getElementById('footer-wa-link').textContent = `+${s.whatsapp}`;
-
-
-  document.getElementById('footer-main-site').href = s.website;
 
   document.getElementById('promo-notice-banner').innerHTML =
     `<strong class="text-white">Note:</strong> ${escapeHtml(s.notice)} Need help? <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener" class="text-red-400 font-semibold underline">WhatsApp Support</a> or join our <a href="${escapeHtml(waGroupUrl)}" target="_blank" rel="noopener" class="text-emerald-400 font-semibold underline">Announcement Group</a>.`;
