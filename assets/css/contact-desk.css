@@ -1,0 +1,72 @@
+/* Contact page */
+.desk {
+  width: min(1120px, 91%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 4fr 5fr;
+  gap: 3rem 7%;
+  padding: clamp(2rem, 5vw, 5rem) 0;
+  color: #fafafa;
+  line-height: 1.55;
+}
+.desk > * { min-width: 0; }
+.desk-intro { padding-top: 2rem; }
+.desk p { color: #c7c6ce; text-wrap: pretty; }
+.desk .desk-label { color: #ff8584; font: 600 .78rem/1.5 monospace; letter-spacing: .12em; text-transform: uppercase; }
+.desk h1 { font-size: clamp(3.2rem, 6.3vw, 6rem); letter-spacing: -.06em; line-height: 1; font-weight: 800; margin: 1rem 0 2rem; }
+.desk h1 span { color: #ff565c; }
+.desk-chat { display: flex; align-items: center; gap: 1rem; width: fit-content; max-width: 100%; margin-bottom: 1.3rem; font-weight: 700; font-size: 1.12rem; }
+.desk-chat small { display: block; font-size: .92rem; color: #b6bac3; font-weight: 500; }
+.desk-chat img { width: 2.4rem; height: 2.4rem; }
+.desk-chat span:last-child { color: #6aedaa; }
+.desk-guide, .desk-more a { display: inline-flex; gap: .55rem; align-items: center; min-height: 44px; font-weight: 600; }
+.desk-guide { margin-top: .65rem; }
+.desk a:hover { color: #ff9a99; }
+.desk-chat:hover { color: #6aedaa; }
+.desk-form {
+  padding: clamp(1.1rem, 3vw, 2.3rem);
+  border-radius: 1.5rem;
+  border: 1px solid #ffffff24;
+  background: linear-gradient(150deg, #211c20fa, #101015 70%);
+  box-shadow: 0 20px 50px #0003;
+  scroll-margin-top: 100px;
+  color-scheme: dark;
+}
+.desk-form h2 { margin-bottom: .3rem; font-size: clamp(1.55rem, 3vw, 2rem); font-weight: 750; letter-spacing: -.04em; line-height: 1.15; }
+.desk-form p, .desk-more { font-size: .91rem; }
+.desk-form label, .desk-form legend { display: block; margin: 1.1rem 0 .38rem; font-size: .9rem; font-weight: 600; }
+.desk-form :is(input:not([type=radio]),select,textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  font-size: 1rem;
+  background: #0c0c10;
+  color: white;
+  padding: .72rem .85rem;
+  border: 1px solid #ffffff38;
+  border-radius: .75rem;
+  text-overflow: ellipsis;
+}
+.desk-form textarea { resize: vertical; min-height: 6rem; }
+.desk-form summary { cursor: pointer; padding-block: .8rem; font-size: .9rem; color: #ff9b99; font-weight: 600; }
+.desk-form details + label, .desk-form details > label { margin-top: 0; }
+.desk-form fieldset { padding-block: .5rem; margin: 1rem 0; min-width: 0; }
+.desk-form fieldset label { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; cursor: pointer; margin: 0 1rem 0 0; }
+.desk-form input[type=radio] { accent-color: #ed343e; width: 1rem; height: 1rem; }
+.desk-form #contact-notes-hint { margin-top: .45rem; font-size: .83rem; }
+.desk-form button { margin-top: 1.25rem; background: #ce202b; border-radius: .75rem; width: 100%; padding: .85rem .5rem; font-weight: 700; }
+.desk-form button:hover { background: #b31b26; }
+.desk :focus-visible { outline: 3px solid #ffaaa9; outline-offset: 3px; }
+.desk-more { grid-column: 1/-1; border-top: 1px solid #ffffff25; padding-top: 1.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.desk-more p { max-width: 52ch; }
+.desk-more nav { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
+@media (max-width: 800px) {
+  .desk { grid-template-columns: minmax(0,1fr); max-width: 570px; gap: 1.45rem; }
+  .desk-intro { padding-top: 0; }
+  .desk h1 { margin: .65rem 0 1.4rem; font-size: clamp(2.45rem, 9vw, 3.35rem); }
+  .desk h1 br { display: none; }
+  .desk-chat { margin-bottom: .85rem; }
+  .desk-guide { margin-top: .2rem; }
+  .desk-more { display: block; }
+  .desk-more nav { margin-top: .8rem; }
+}
