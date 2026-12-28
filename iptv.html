@@ -49,7 +49,7 @@
 <link rel="preload" href="/assets/fonts/vexora-wordmark.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/assets/css/brand-lockup.css?v=compact-slogan-20261224">
 <link rel="stylesheet" href="/assets/css/viewport-layout.css?v=glass-20261226">
-<link rel="stylesheet" href="/assets/css/cinema.css?v=glass-20261226">
+<link rel="stylesheet" href="/assets/css/cinema.css?v=wide-20261228">
 <script src="/assets/js/card-motion.js?v=store-20261225" defer></script>
 
 <style id="iptv-package-styles">
@@ -112,6 +112,29 @@
 @media(max-width:850px){#iptv-page .iptv-hero-grid{grid-template-columns:1fr}#iptv-page .iptv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#iptv-page .iptv-plan.best{grid-column:1/-1}#iptv-page .iptv-setup{grid-template-columns:1fr}}
 @media(max-width:540px){#iptv-page .iptv-grid{grid-template-columns:1fr}#iptv-page .iptv-plan.best{grid-column:auto}#iptv-page .iptv-actions{flex-direction:column;align-items:stretch}#iptv-page .iptv-wrap{width:calc(100% - 1.5rem)}#iptv-page .iptv-screen{min-height:180px}}
 @media(prefers-reduced-motion:reduce){#iptv-page .iptv-btn{transition:none}#iptv-page .iptv-btn:hover:not(:disabled){transform:none}}
+/* Original streaming graphic, faded into the existing Vexora card theme. */
+#iptv-page .iptv-panel{position:relative;isolation:isolate;overflow:hidden}
+#iptv-page .iptv-panel::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('/assets/images/iptv-signal.svg') right center/auto 115% no-repeat;opacity:.22;filter:blur(.7px);mask-image:linear-gradient(90deg,transparent 5%,#000 85%);transition:opacity .35s,transform .55s cubic-bezier(.22,.75,.22,1)}
+#iptv-page .iptv-panel-visual::before{opacity:.58;filter:blur(1px);background-size:cover}
+#iptv-page .iptv-screen{position:relative;background:linear-gradient(120deg,#09090ce8,#11111a95),url('/assets/images/iptv-signal.svg') right center/cover no-repeat;border-color:#ffffff35}
+#iptv-page .iptv-brand-mark{display:inline-flex;align-items:center;gap:.65rem;margin-bottom:.75rem;color:#ddd;font-size:.78rem;font-weight:650}
+#iptv-page .iptv-brand-mark img{width:82px;height:50px;padding:2px 8px;box-sizing:content-box;object-fit:contain;border-radius:10px;background:#fff;box-shadow:0 5px 20px #0004}
+#iptv-page .iptv-feature:first-child .iptv-brand-mark{margin:0 0 .7rem}
+#iptv-page .iptv-feature:first-child .iptv-brand-mark img{width:62px;height:38px}
+#iptv-page .iptv-panel.best::before{opacity:.36}
+#iptv-page .iptv-panel{transition:transform .3s cubic-bezier(.22,.75,.22,1),border-color .3s,box-shadow .3s}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #iptv-page .iptv-panel:hover,#iptv-page .iptv-panel:focus-within{transform:translateY(-4px);border-color:#ff7077a0;box-shadow:0 20px 44px #0006,inset 0 1px #ffffff15}
+ #iptv-page .iptv-panel:hover::before{opacity:.4;transform:scale(1.045)}
+ #iptv-page .iptv-panel-visual:hover::before{opacity:.65}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes iptvRise{from{opacity:.72;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+ #iptv-page .iptv-hero-grid>div,#iptv-page .iptv-panel{animation:iptvRise .65s cubic-bezier(.22,.75,.22,1) both}
+ #iptv-page .iptv-grid .iptv-panel:nth-child(2){animation-delay:.07s}
+ #iptv-page .iptv-grid .iptv-panel:nth-child(3){animation-delay:.14s}
+}
+@media(prefers-reduced-motion:reduce){#iptv-page .iptv-panel,#iptv-page .iptv-panel::before{animation:none!important;transition:none!important;transform:none!important}}
 </style>
 </head>
 <body data-scene="media" class="vx-has-floating-wa bg-[#09090b] text-gray-200 font-sans antialiased min-h-screen flex flex-col bg-grid">
@@ -211,6 +234,7 @@
         </div>
       </div>
       <div class="iptv-panel iptv-panel-visual" aria-label="IPTV package overview">
+        <div class="iptv-brand-mark"><img src="/assets/images/dialog-logo.png" alt="Dialog" width="98" height="54" decoding="async"><span>Channel lineup</span></div>
         <div class="iptv-screen">
           <div class="iptv-screen-top"><span>VEXORA IPTV</span><span class="iptv-live">LIVE TV</span></div>
           <div><strong class="iptv-count">139</strong><span class="iptv-screen-caption">TV channels · Up to 72-hour catch-up</span></div>
@@ -224,7 +248,7 @@
     <div class="iptv-wrap">
       <div class="iptv-section-head"><span class="iptv-eyebrow">Everything in one package</span><h2 id="iptv-features-title">Watch on your Android devices</h2><p>Watch live channels and catch up on programmes you missed.</p></div>
       <div class="iptv-grid">
-        <article class="iptv-panel iptv-feature"><i class="fa-solid fa-tv" aria-hidden="true"></i><h3>139 TV channels</h3><p>Access the Dialog TV channel lineup included with this package. Channel availability can change.</p></article>
+        <article class="iptv-panel iptv-feature"><div class="iptv-brand-mark"><img src="/assets/images/dialog-logo.png" alt="Dialog" width="78" height="42" loading="lazy" decoding="async"></div><h3>139 TV channels</h3><p>Access the Dialog TV channel lineup included with this package. Channel availability can change.</p></article>
         <article class="iptv-panel iptv-feature"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><h3>3-day catch-up</h3><p>Go back up to 72 hours on channels that support catch-up. Not every programme or channel may be available.</p></article>
         <article class="iptv-panel iptv-feature"><i class="fa-brands fa-android" aria-hidden="true"></i><h3>Android only</h3><p>Android phones and tablets, Android TV, Android TV boxes and compatible Android car systems (while parked). Not supported on iOS, Windows or non-Android TVs.</p></article>
       </div>

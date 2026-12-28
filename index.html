@@ -44,9 +44,9 @@
 <link rel="stylesheet" href="/assets/css/brand-lockup.css?v=compact-slogan-20261224">
 <link rel="stylesheet" href="/assets/css/viewport-layout.css?v=glass-20261226">
 <link rel="stylesheet" href="/assets/css/storefront.css">
-<link rel="stylesheet" href="/assets/css/cinema.css?v=pnx-home-20261226">
+<link rel="stylesheet" href="/assets/css/cinema.css?v=wide-20261228">
 <script src="/assets/js/card-motion.js?v=store-20261225" defer></script>
-<link rel="stylesheet" href="/assets/css/home-motion.css?v=20261226">
+<link rel="stylesheet" href="/assets/css/home-motion.css?v=stats-20261228">
 </head>
 <body data-scene="home" class="antialiased min-h-screen flex flex-col">
 <div class="vx-scene" aria-hidden="true"></div>
@@ -168,6 +168,47 @@
         </div>
       </section>
 
+      <section class="store-wrap vx-home-stats" aria-label="Vexora Labs in numbers">
+        <article class="vx-home-stat">
+          <span class="vx-home-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+          <div><span class="sr-only">1,750 plus happy customers</span><strong aria-hidden="true" data-count-to="1750" data-count-suffix="+">1,750+</strong><p aria-hidden="true">Happy Customers</p></div>
+        </article>
+        <article class="vx-home-stat">
+          <span class="vx-home-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10"/><path d="m7 4.8 9 5.2"/></svg></span>
+          <div><span class="sr-only">6,500 products sold</span><strong aria-hidden="true" data-count-to="6500">6,500</strong><p aria-hidden="true">Products Sold</p></div>
+        </article>
+      </section>
+
+      <section class="store-section store-wrap vx-hot-sale" aria-labelledby="hot-sale-title">
+        <div class="store-head vx-sale-heading">
+          <div><p class="store-kicker">Popular picks</p><h2 id="hot-sale-title">Hot Sale <span class="vx-sale-flame" aria-hidden="true">🔥</span></h2></div>
+          <div class="vx-sale-controls" hidden role="group" aria-label="Hot Sale carousel controls">
+            <button type="button" class="vx-sale-control" data-sale-prev aria-label="Previous offer">‹</button>
+            <button type="button" class="vx-sale-control vx-sale-play" data-sale-pause aria-label="Pause automatic sliding"><span aria-hidden="true">Ⅱ</span></button>
+            <button type="button" class="vx-sale-control" data-sale-next aria-label="Next offer">›</button>
+          </div>
+        </div>
+        <div class="vx-sale-track" tabindex="0" role="region" aria-label="Swipe or scroll horizontally to browse three popular offers">
+          <a class="vx-sale-card" href="/software?product=soft-canva#soft-canva" data-sale-card>
+            <img class="vx-sale-art" src="/assets/images/software-art/soft-canva.webp" alt="" width="680" height="380" loading="lazy" decoding="async">
+            <div class="vx-sale-copy"><span class="vx-sale-kicker">Digital Store</span><img class="vx-sale-logo" src="/assets/images/canva.png" alt="" width="44" height="44" loading="lazy" decoding="async"><h3>Canva Pro</h3><p>Explore creative tools and available plans.</p><span class="vx-sale-link">View product →</span></div>
+          </a>
+          <a class="vx-sale-card" href="/vpn" data-sale-card>
+            <img class="vx-sale-art" src="/assets/images/network.webp" alt="" width="680" height="380" loading="lazy" decoding="async">
+            <div class="vx-sale-copy"><span class="vx-sale-kicker">Vexora VPN</span><span class="vx-sale-badge">VPN</span><h3>High-speed VPN</h3><p>Compare data plans for your network.</p><span class="vx-sale-link">Explore VPN →</span></div>
+          </a>
+          <a class="vx-sale-card" href="/iptv" data-sale-card>
+            <img class="vx-sale-art" src="/assets/images/iptv-signal.svg" alt="" width="680" height="380" loading="lazy" decoding="async">
+            <div class="vx-sale-copy"><span class="vx-sale-kicker">Entertainment</span><span class="vx-sale-badge">IPTV</span><h3>Android IPTV</h3><p>139 channels · Up to 3-day catch-up.</p><span class="vx-sale-link">View IPTV plans →</span></div>
+          </a>
+        </div>
+        <div class="vx-sale-indicators" hidden aria-label="Choose an offer">
+          <button type="button" data-sale-dot="0" aria-label="Show Canva offer" aria-current="true"></button>
+          <button type="button" data-sale-dot="1" aria-label="Show VPN offer"></button>
+          <button type="button" data-sale-dot="2" aria-label="Show IPTV offer"></button>
+        </div>
+      </section>
+
       <section class="store-section store-wrap" aria-labelledby="offers-title">
         <div class="store-head">
           <div><p class="store-kicker">Digital store</p><h2 id="offers-title">Featured offers</h2></div>
@@ -198,7 +239,7 @@
 
       <section class="store-section store-wrap support-block" aria-labelledby="help-title">
         <div>
-          <p class="store-kicker">112+ satisfied clients</p>
+          <p class="store-kicker">Customer support</p>
           <h2 id="help-title">Need help choosing?</h2>
           <p>Choose a product or plan, then confirm your order on WhatsApp. Our team offers 24/7 support with orders and setup.</p>
         </div>
@@ -311,6 +352,6 @@
 
 <script src="/assets/js/mobile-nav.js?v=without-check-20261226" defer></script>
 
-<script src="/assets/js/home-motion.js?v=20261226" defer></script>
+<script src="/assets/js/home-motion.js?v=stats-20261228" defer></script>
 </body>
 </html>
