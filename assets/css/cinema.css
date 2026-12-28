@@ -149,12 +149,31 @@ body[data-scene] > :is(.site-header,.glass-header)::after {
 .studio-copy p:first-child { letter-spacing: .12em; }
 .studio-copy p:nth-child(3) { max-width: 28em; margin-inline: 0; color: #bcbcc6; }
 .studio-copy > div { justify-content: start; }
-.studio-hero img {
+.studio-visual {
+  position: relative;
+  min-width: 0;
+}
+.studio-visual img {
+  display: block;
+  height: auto;
   width: 100%;
   max-width: 1200px;
   margin-inline: auto;
   mix-blend-mode: screen;
-  mask-image: radial-gradient(ellipse,#000 62%,transparent 80%);
+  /* Feather the studio lighting while preserving the screen and keyboard. */
+  mask-image: linear-gradient(to right, transparent, #000 25%, #000 78%, transparent),
+              linear-gradient(to bottom, transparent, #000 23%, #000 76%, transparent);
+  mask-composite: intersect;
+  filter: contrast(1.06) brightness(1.06);
+}
+/* Only the physical device remains opaque over the blended lighting layer. */
+.studio-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('../images/studio.webp') center / 100% 100% no-repeat;
+  clip-path: polygon(28.4% 9%, 29% 7.2%, 85.2% 4.5%, 86.7% 6%, 83.7% 67%, 83% 70%, 72% 88%, 70% 88.7%, 5.4% 80.2%, 5.3% 78%, 25% 63%);
+  pointer-events: none;
 }
 [data-scene] .web-studio article { padding: clamp(1.35rem,2.25vw,2rem); }
 [data-scene] .web-studio article i { color: var(--vx-rim); }
@@ -192,7 +211,7 @@ body[data-scene] > :is(.site-header,.glass-header)::after {
   .studio-copy p:nth-child(3) { font-size: .98rem; line-height: 1.6; margin-top: 1rem; }
   .studio-copy > div { margin-top: 1.4rem; flex-direction: row; gap: .6rem; }
   .studio-copy a { padding-inline: .76rem; font-size: clamp(.79rem,3.55vw,.94rem); }
-  .studio-hero img { margin: auto; width: 100%; max-width: 440px; }
+  .studio-visual { margin: auto; width: 100%; max-width: 440px; }
   [data-scene] .web-studio section.grid { padding-inline: 1.15rem; row-gap: .9rem; }
   [data-scene] .ru-site-header .site-header-inner { width: 100%; }
   [data-scene] .ru-site-header .site-brand-copy .vx-wordmark { font-size: clamp(14px,4vw,20px) !important; }
@@ -255,7 +274,7 @@ html.js body[data-scene] :is([data-aos], .stagger-cards > *) { opacity: 1; trans
   ::view-transition { pointer-events: none; }
   .vx-scene::before { animation: vxLight 1.9s var(--vx-ease) both; }
   .mascot svg { animation: vxOrbit 1.35s var(--vx-ease) both; }
-  .mascot img, .studio-hero img, .cl-hero-art { animation: vxArt .96s var(--vx-ease) both; }
+  .mascot img, .studio-visual, .cl-hero-art { animation: vxArt .96s var(--vx-ease) both; }
   [data-scene] h1 { animation: vxTitle .68s var(--vx-ease) both; }
   [data-scene] :is(.intro-body,.rate-head p,.catalog-intro p:last-child,.studio-copy p:nth-child(3),.workspace-head p) {
     animation: vxTitle .64s .08s var(--vx-ease) backwards;
@@ -287,7 +306,7 @@ html.js body[data-scene] :is([data-aos], .stagger-cards > *) { opacity: 1; trans
   }
   @media (max-width: 767px) {
     .vx-scene::before { animation-duration: .95s; }
-    .mascot img, .studio-hero img, [data-scene] h1 { animation-duration: .52s; }
+    .mascot img, .studio-visual, [data-scene] h1 { animation-duration: .52s; }
   }
 }
 @media (prefers-reduced-motion: reduce) {
