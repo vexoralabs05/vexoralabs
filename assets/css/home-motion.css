@@ -98,25 +98,25 @@ body[data-scene="home"] .service-links a:focus-visible{outline:2px solid #fda4af
 body[data-scene="home"] .store-section:not(.plan-section){padding-block:clamp(2.4rem,4.4vw,4.4rem)}
 body[data-scene="home"] .vx-hot-sale{padding-top:clamp(.8rem,1.75vw,1.8rem)!important}
 .vx-sale-accent{color:#ff6e73}
-.vx-sale-heading{align-items:center;gap:.75rem}
+.vx-sale-heading{align-items:center;gap:.75rem;width:min(100%,1120px);margin-inline:auto}
 .vx-sale-controls{display:flex;align-items:center;gap:.45rem;flex:none}
 .vx-sale-control{width:44px;height:44px;border:0;background:none;color:#fff;display:grid;place-items:center;cursor:pointer;border-radius:50%;font-weight:750}
 .vx-sale-control:hover,.vx-sale-control:focus-visible{background:#ffffff10;outline:1px solid #ffffff45}
 .vx-sale-control svg{width:24px;height:24px}
 .vx-sale-play{font-size:1rem;color:#fda4af}
-.vx-sale-track{position:relative;display:flex;gap:.85rem;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0;min-width:0;border-radius:20px}
-.vx-sale-card{position:relative;isolation:isolate;display:flex;align-items:center;flex:0 0 100%;min-height:clamp(310px,33vw,490px);overflow:hidden;scroll-snap-align:start;color:white;text-decoration:none;background:#141217;border-radius:20px}
+.vx-sale-track{position:relative;display:flex;gap:.85rem;width:min(100%,1120px);margin-inline:auto;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0;min-width:0;border-radius:20px}
+.vx-sale-card{position:relative;isolation:isolate;display:flex;align-items:center;flex:0 0 100%;min-height:clamp(225px,24vw,295px);overflow:hidden;scroll-snap-align:start;color:white;text-decoration:none;background:#141217;border-radius:20px}
 .vx-sale-card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#08090ff5 1%,#111019ca 35%,#14101b33 79%),linear-gradient(0deg,#09090c70,transparent 65%)}
 .vx-sale-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2;opacity:.98}
 .vx-sale-card[data-offer="canva"] .vx-sale-art{object-position:65% center}
 .vx-sale-card[data-offer="iptv"] .vx-sale-art{object-fit:contain;object-position:right center;background:radial-gradient(ellipse at 82% center,#6e1f30,#140c15 50%,#131218 78%)}
-.vx-sale-copy{padding:clamp(1.4rem,4.5vw,4.5rem);max-width:min(65%,720px);min-width:0}
-.vx-sale-kicker{display:block;color:#ff9da0;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.9rem}
-.vx-sale-logo{width:54px;height:54px;object-fit:contain;border-radius:11px;background:#fff}
+.vx-sale-copy{padding:clamp(1.1rem,2.6vw,2.2rem);max-width:min(70%,580px);min-width:0}
+.vx-sale-kicker{display:block;color:#ff9da0;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
+.vx-sale-logo{width:38px;height:38px;object-fit:contain;border-radius:11px;background:#fff}
 .vx-sale-badge{display:inline-block;padding:5px 8px;background:#fb718521;color:#ffb3b6;border-left:2px solid #ff6f76;font-size:.78rem;font-weight:800;letter-spacing:.05em}
-.vx-sale-copy h3{font-size:clamp(2.3rem,5vw,5rem);font-weight:850;line-height:1.03;letter-spacing:-.055em;margin:.8rem 0 .7rem;text-wrap:balance}
-.vx-sale-copy p{color:#e1dce6;font-size:clamp(.94rem,1.75vw,1.22rem);line-height:1.5;max-width:31ch}
-.vx-sale-link{display:inline-flex;align-items:center;min-height:44px;margin-top:1.1rem;color:#ff9a9e;font-weight:800;font-size:1rem}
+.vx-sale-copy h3{font-size:clamp(1.85rem,3.25vw,3rem);font-weight:850;line-height:1.05;letter-spacing:-.045em;margin:.5rem 0 .4rem;text-wrap:balance}
+.vx-sale-copy p{color:#e1dce6;font-size:clamp(.88rem,1.35vw,1rem);line-height:1.45;max-width:31ch}
+.vx-sale-link{display:inline-flex;align-items:center;min-height:44px;margin-top:.45rem;color:#ff9a9e;font-weight:800;font-size:1rem}
 .vx-sale-card:focus-visible,.vx-sale-track:focus-visible{outline:2px solid #fda4af;outline-offset:-3px}
 .vx-sale-indicators{display:flex;justify-content:center;gap:1px;margin-top:.45rem}
 .vx-sale-indicators button{width:34px;height:44px;display:grid;place-items:center;cursor:pointer}
@@ -125,7 +125,7 @@ body[data-scene="home"] .vx-hot-sale{padding-top:clamp(.8rem,1.75vw,1.8rem)!impo
 .vx-sale-controls[hidden],.vx-sale-indicators[hidden],.vx-sale-play[hidden]{display:none!important}
 /* With JS enabled, only one slide is visible and interactive. A genuine
    rotating media transition runs within an isolated clipping stage. */
-.vx-sale-track[data-enhanced]{display:grid;overflow:hidden;scroll-snap-type:none;touch-action:pan-y;min-height:clamp(310px,33vw,490px)}
+.vx-sale-track[data-enhanced]{display:grid;overflow:hidden;scroll-snap-type:none;touch-action:pan-y;min-height:clamp(225px,24vw,295px)}
 .vx-sale-track[data-enhanced] .vx-sale-card{grid-area:1/1;position:relative;width:100%;visibility:hidden;opacity:0;pointer-events:none;transform-origin:50% 130%;will-change:transform,opacity}
 .vx-sale-track[data-enhanced] .vx-sale-card.is-current{visibility:visible;opacity:1;pointer-events:auto;z-index:2}
 .vx-sale-track[data-enhanced] .vx-sale-card.is-outgoing{visibility:visible;opacity:1;z-index:1}
@@ -167,14 +167,14 @@ body[data-scene="home"] .support-block{border-top:1px solid var(--vx-home-line)}
  body[data-scene="home"] .service-links a span{font-size:.75rem}
  body[data-scene="home"] .service-links a::after{display:block;top:12px;right:12px;width:8px;height:8px}
  .vx-sale-track,.vx-sale-card{border-radius:16px}
- .vx-sale-card,.vx-sale-track[data-enhanced]{min-height:290px}
- .vx-sale-copy{padding:1.25rem;max-width:92%}
- .vx-sale-copy h3{font-size:2.25rem}
+ .vx-sale-card,.vx-sale-track[data-enhanced]{min-height:210px}
+ .vx-sale-copy{padding:.85rem 1rem;max-width:90%}
+ .vx-sale-copy h3{font-size:clamp(1.65rem,5.8vw,2rem)}
  .vx-sale-card::before{background:linear-gradient(90deg,#09090ce8 0%,#121013ad 58%,#09090c38),linear-gradient(0deg,#09090c72,transparent)}
- .vx-sale-logo{width:44px;height:44px}
+ .vx-sale-logo{width:32px;height:32px}
  .vx-sale-heading{flex-wrap:nowrap!important}
  .vx-sale-control{width:44px;height:44px}
- .vx-sale-copy p{font-size:.9rem}
+ .vx-sale-copy p{font-size:.82rem}
  body[data-scene="home"] #home-offers .offer{grid-template-columns:44px minmax(0,1fr);gap:.8rem;padding:.85rem .1rem;min-height:0}
  body[data-scene="home"] #home-offers .offer-logo{width:42px;height:42px;border-radius:9px}
  body[data-scene="home"] #home-offers .offer-foot{grid-column:2;justify-content:space-between}
