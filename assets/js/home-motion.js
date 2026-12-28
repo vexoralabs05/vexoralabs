@@ -58,3 +58,54 @@
   refresh();
 })();
 
+
+/* Animate owner-provided totals once, while keeping the final text available
+   for reduced motion, no JavaScript and assistive technology. */
+(function(){
+  'use strict';
+  const section=document.querySelector('.vx-home-stats');
+  if(!section||!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const counters=[...section.querySelectorAll('[data-count-to]')],format=new Intl.NumberFormat('en-US');
+  const observer=new IntersectionObserver(entries=>{
+    if(!entries.some(entry=>entry.isIntersecting))return;
+    observer.disconnect();
+    const start=performance.now(),duration=1100;
+    function frame(now){
+      const t=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-t,3);
+      counters.forEach(node=>{const target=Number(node.dataset.countTo);node.textContent=format.format(Math.round(target*ease))+(node.dataset.countSuffix||'');});
+      if(t<1)requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  },{threshold:.2});
+  observer.observe(section);
+})();
+
+/* Hot Sale: manual controls on all sizes, optional slow automatic movement only
+   on phones. No autoplay offscreen or while the visitor is interacting. */
+(function(){
+  'use strict';
+  const sale=document.querySelector('.vx-hot-sale');
+  if(!sale)return;
+  const track=sale.querySelector('.vx-sale-track'),cards=[...sale.querySelectorAll('[data-sale-card]')],dots=[...sale.querySelectorAll('[data-sale-dot]')],pause=sale.querySelector('[data-sale-pause]'),phone=matchMedia('(max-width:767px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  sale.querySelector('.vx-sale-controls').hidden=false;sale.querySelector('.vx-sale-indicators').hidden=false;
+  let index=0,visible=false,paused=false,focusInside=false,userDragging=false,timer=0;
+  const position=i=>Math.min(track.scrollWidth-track.clientWidth,cards[i].offsetLeft-cards[0].offsetLeft);
+  function render(){dots.forEach((d,i)=>d.setAttribute('aria-current',i===index?'true':'false'));pause.setAttribute('aria-label',paused?'Resume automatic sliding':'Pause automatic sliding');pause.querySelector('span').textContent=paused?'▶':'Ⅱ';}
+  function go(i){index=(i+cards.length)%cards.length;track.scrollTo({left:position(index),behavior:reduced.matches?'instant':'smooth'});render();}
+  function stop(){clearInterval(timer);timer=0;}
+  function schedule(){stop();if(phone.matches&&!reduced.matches&&!paused&&visible&&!focusInside&&!userDragging&&!document.hidden)timer=setInterval(()=>go(index+1),5200);}
+  function pauseForUser(){paused=true;render();schedule();}
+  sale.querySelector('[data-sale-prev]').addEventListener('click',()=>{pauseForUser();go(index-1);});
+  sale.querySelector('[data-sale-next]').addEventListener('click',()=>{pauseForUser();go(index+1);});
+  dots.forEach((d,i)=>d.addEventListener('click',()=>{pauseForUser();go(i);}));
+  pause.addEventListener('click',()=>{paused=!paused;render();schedule();});
+  track.addEventListener('pointerdown',()=>{userDragging=true;pauseForUser();},{passive:true});
+  window.addEventListener('pointerup',()=>{userDragging=false;schedule();},{passive:true});
+  window.addEventListener('pointercancel',()=>{userDragging=false;schedule();},{passive:true});
+  sale.addEventListener('focusin',()=>{focusInside=true;schedule();});sale.addEventListener('focusout',e=>{if(!sale.contains(e.relatedTarget)){focusInside=false;schedule();}});
+  let scrollTimer=0;track.addEventListener('scroll',()=>{clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{if(track.scrollLeft>=track.scrollWidth-track.clientWidth-3)index=cards.length-1;else index=cards.reduce((best,_,i)=>Math.abs(position(i)-track.scrollLeft)<Math.abs(position(best)-track.scrollLeft)?i:best,0);render();},110);},{passive:true});
+  function mode(){pause.hidden=!phone.matches||reduced.matches;render();schedule();}
+  phone.addEventListener?.('change',mode);reduced.addEventListener?.('change',mode);document.addEventListener('visibilitychange',schedule);
+  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.3);schedule();},{threshold:.3}).observe(sale);
+  mode();
+})();
