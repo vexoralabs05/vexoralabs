@@ -74,39 +74,114 @@
   reduced.addEventListener?.('change',()=>{cancel();nodes.forEach(n=>value(n,1));});
 })();
 
-/* One full-width offer at a time, windmill rotation on desktop and mobile.
-   Native scroll without JS; explicit pause, arrows, dots, touch and keyboard. */
-(function(){
+/* Use native scroll snapping until carousel controls are available. */
+(function () {
   'use strict';
-  const sale=document.querySelector('.vx-hot-sale');if(!sale)return;
-  const track=sale.querySelector('.vx-sale-track'),cards=[...sale.querySelectorAll('[data-sale-card]')],dots=[...sale.querySelectorAll('[data-sale-dot]')],pause=sale.querySelector('[data-sale-pause]'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
-  sale.querySelector('.vx-sale-controls').hidden=false;sale.querySelector('.vx-sale-indicators').hidden=false;
-  track.dataset.enhanced='true';
-  let index=0,visible=false,paused=false,focusInside=false,hover=false,timer=0,cleanup=0,turning=false;
-  function show(){cards.forEach((card,i)=>{const current=i===index;card.classList.toggle('is-current',current);card.inert=!current;card.setAttribute('aria-hidden',String(!current));});dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===index)));pause.setAttribute('aria-label',paused?'Resume automatic sliding':'Pause automatic sliding');pause.querySelector('span').textContent=paused?'▶':'Ⅱ';}
-  function settle(){clearTimeout(cleanup);track.classList.remove('is-turning','is-reverse');cards.forEach(c=>c.classList.remove('is-outgoing'));turning=false;show();}
-  function go(n,dir=1){const next=(n+cards.length)%cards.length;if(next===index)return;settle();const prev=index;index=next;show();
-    if(!reduced.matches){cards[prev].classList.add('is-outgoing');track.classList.toggle('is-reverse',dir<0);track.classList.add('is-turning');turning=true;cleanup=setTimeout(settle,760);}
+  const sale = document.querySelector('.vx-hot-sale');
+  if (!sale) return;
+  const track = sale.querySelector('.vx-sale-track');
+  const cards = [...sale.querySelectorAll('[data-sale-card]')];
+  const dots = [...sale.querySelectorAll('[data-sale-dot]')];
+  const pause = sale.querySelector('[data-sale-pause]');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const interval = 3000;
+  let index = 0;
+  let visible = !('IntersectionObserver' in window);
+  let paused = false;
+  let timer;
+  let touch;
+  let suppressClick = false;
+
+  function schedule() {
+    clearTimeout(timer);
+    if (paused || reduced.matches || !visible || document.hidden || touch ||
+        track.contains(document.activeElement)) return;
+    timer = setTimeout(() => move(index + 1, 1), interval);
   }
-  function stop(){clearInterval(timer);timer=0;}
-  function schedule(){stop();if(!reduced.matches&&!paused&&visible&&!focusInside&&!hover&&!document.hidden)timer=setInterval(()=>go(index+1,1),5100);}
-  function manual(i,d){paused=true;go(i,d);show();schedule();}
-  sale.querySelector('[data-sale-prev]').addEventListener('click',()=>manual(index-1,-1));
-  sale.querySelector('[data-sale-next]').addEventListener('click',()=>manual(index+1,1));
-  dots.forEach((dot,i)=>dot.addEventListener('click',()=>manual(i,i>=index?1:-1)));
-  pause.addEventListener('click',()=>{paused=!paused;show();schedule();});
-  sale.addEventListener('focusin',()=>{focusInside=true;schedule();});
-  sale.addEventListener('focusout',e=>{if(!sale.contains(e.relatedTarget)){focusInside=false;schedule();}});
-  sale.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;schedule();}});
-  sale.addEventListener('pointerleave',()=>{hover=false;schedule();});
-  let touch=null,suppressClick=false;
-  track.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.pointerType==='pen')touch={x:e.clientX,y:e.clientY};},{passive:true});
-  track.addEventListener('pointerup',e=>{if(!touch)return;const dx=e.clientX-touch.x,dy=e.clientY-touch.y;touch=null;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.4){suppressClick=true;manual(index+(dx<0?1:-1),dx<0?1:-1);setTimeout(()=>{suppressClick=false;},350);}});
-  track.addEventListener('pointercancel',()=>{touch=null;});
-  track.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopPropagation();suppressClick=false;}},true);
-  track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();manual(index+(e.key==='ArrowRight'?1:-1),e.key==='ArrowRight'?1:-1);}});
-  document.addEventListener('visibilitychange',schedule);
-  reduced.addEventListener?.('change',()=>{settle();pause.hidden=reduced.matches;schedule();});
-  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.3);schedule();},{threshold:.3}).observe(sale);
-  pause.hidden=reduced.matches;show();schedule();
+
+  function render() {
+    cards.forEach((card, i) => {
+      const current = i === index;
+      card.classList.toggle('is-current', current);
+      card.inert = !current;
+      card.setAttribute('aria-hidden', String(!current));
+    });
+    dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
+    pause.hidden = reduced.matches;
+    pause.setAttribute('aria-label', paused ? 'Resume automatic sliding' : 'Pause automatic sliding');
+    pause.querySelector('span').textContent = paused ? '▶' : 'Ⅱ';
+    schedule();
+  }
+
+  function move(target, direction) {
+    const next = (target + cards.length) % cards.length;
+    if (next === index) return schedule();
+    const previous = cards[index];
+    const transferFocus = previous.contains(document.activeElement);
+    cards.forEach(card => card.classList.remove('is-outgoing'));
+    track.classList.toggle('is-reverse', direction < 0);
+    index = next;
+    if (!reduced.matches) previous.classList.add('is-outgoing');
+    render();
+    if (transferFocus) cards[index].focus({preventScroll: true});
+  }
+
+  track.addEventListener('animationend', event => {
+    if (event.animationName === 'vxOfferExit') event.target.classList.remove('is-outgoing');
+  });
+  sale.querySelector('[data-sale-prev]').addEventListener('click', () => move(index - 1, -1));
+  sale.querySelector('[data-sale-next]').addEventListener('click', () => move(index + 1, 1));
+  dots.forEach((dot, i) => dot.addEventListener('click', () => move(i, i >= index ? 1 : -1)));
+  pause.addEventListener('click', () => {
+    paused = !paused;
+    render();
+  });
+  track.addEventListener('focusin', schedule);
+  track.addEventListener('focusout', () => queueMicrotask(schedule));
+  sale.addEventListener('keydown', event => {
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    event.preventDefault();
+    const direction = event.key === 'ArrowRight' ? 1 : -1;
+    move(index + direction, direction);
+  });
+  track.addEventListener('pointerdown', event => {
+    if (!event.isPrimary) return;
+    suppressClick = false;
+    touch = {x: event.clientX, y: event.clientY, id: event.pointerId};
+    clearTimeout(timer);
+  });
+  function finishTouch(event) {
+    if (!touch || event.pointerId !== touch.id) return;
+    const dx = event.clientX - touch.x;
+    const dy = event.clientY - touch.y;
+    touch = null;
+    if (event.type === 'pointerup' && event.pointerType !== 'mouse' &&
+        Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      suppressClick = true;
+      const direction = dx < 0 ? 1 : -1;
+      move(index + direction, direction);
+    } else schedule();
+  }
+  window.addEventListener('pointerup', finishTouch);
+  window.addEventListener('pointercancel', finishTouch);
+  track.addEventListener('click', event => {
+    if (suppressClick && event.detail) event.preventDefault();
+    suppressClick = false;
+  }, true);
+  document.addEventListener('visibilitychange', schedule);
+  reduced.addEventListener?.('change', () => {
+    cards.forEach(card => card.classList.remove('is-outgoing'));
+    render();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= .25;
+      schedule();
+    }, {threshold: .25}).observe(track);
+  }
+  sale.querySelector('.vx-sale-controls').hidden = false;
+  sale.querySelector('.vx-sale-indicators').hidden = false;
+  track.dataset.enhanced = 'true';
+  render();
 })();
