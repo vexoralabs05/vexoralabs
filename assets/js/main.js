@@ -65,7 +65,7 @@
     var logos = {
       'soft-canva': 'canva.png', 'soft-capcut': 'capcut.png', 'soft-win11': 'windows11.png',
       'soft-ms2024': 'msoffice.png', 'soft-ms2021': 'msoffice.png', 'soft-ms2019': 'msoffice.png',
-      'soft-adobe': 'adobe.png', 'soft-win10': 'windows11.png', 'soft-gemini': 'gemini.svg'
+      'soft-adobe': 'adobe.png', 'soft-win10': 'windows10-mark.svg', 'soft-gemini': 'gemini.svg'
     };
     var file = logos[product.id];
     return file
