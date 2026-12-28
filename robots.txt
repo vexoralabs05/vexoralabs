@@ -21,5 +21,6 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-# XML sitemap
+# Canonical public URLs are listed in the XML sitemap.
+# Non-indexable maintenance and testing pages are excluded from the sitemap.
 Sitemap: https://vexoralabs.com.lk/sitemap.xml
