@@ -119,3 +119,328 @@ body[data-scene] :is(a,button,input,select,textarea,summary):focus-visible{outli
  .vx-stage-top,.vx-stage-bottom{font-size:.59rem}
 }
 @media(prefers-reduced-motion:reduce){body[data-scene="home"] .vx-editorial-stage .mascot img{animation:none!important;transition:none!important;transform:none}}
+
+/* Carbon and red. Shared navigation, reading surfaces and action hierarchy. */
+:root {
+  --vx-canvas: #090909;
+  --vx-surface: #171717;
+  --vx-accent: #cb202b;
+  --vx-accent-hover: #ae1420;
+  --vx-accent-text: #ff7479;
+  --vx-text: #fafafa;
+  --vx-muted: #c0c0c0;
+  --vx-rule: #ffffff24;
+  --vx-border: #ffffff24;
+  --vx-rim: #ff575e;
+  --vx-rail: min(90%, 1312px);
+}
+body[data-scene]:not([data-scene="seasonal"]) {
+  background: var(--vx-canvas);
+  color: var(--vx-text);
+  font-family: Inter, system-ui, sans-serif;
+  color-scheme: dark;
+}
+body[data-scene]:not([data-scene="home"]) .vx-scene {
+  opacity: .45;
+  mask-image: linear-gradient(black, transparent 82%);
+  filter: grayscale(.62);
+}
+body[data-scene] .site-header {
+  background: #090909f5 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--vx-rule) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 auto !important;
+  top: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+body[data-scene] .site-header .site-header-inner {
+  width: min(92%, 1360px) !important;
+  padding-inline: 0 !important;
+}
+body[data-scene] :is(.site-brand-copy, .vx-brand-lockup) .vx-wordmark {
+  font-family: Inter, Arial, sans-serif !important;
+  text-transform: none !important;
+  letter-spacing: -.055em !important;
+  font-size: clamp(1.03rem, 1.6vw, 1.44rem) !important;
+  font-weight: 800 !important;
+}
+body[data-scene] .site-header :is(.vx-top-search-trigger,.mobile-nav-toggle) {
+  background: #171717 !important;
+  color: white !important;
+  border-color: #ffffff26 !important;
+  border-radius: 50px !important;
+}
+body[data-scene] .site-header .mobile-nav-toggle::before,
+body[data-scene] .site-header .mobile-nav-toggle::after { background-color: white !important; }
+body[data-scene] .site-header :is(.header-whatsapp,.mobile-whatsapp),
+body[data-scene] .profile-cta {
+  background: #fafafa !important;
+  color: #111 !important;
+  border-radius: 40px !important;
+  border: none !important;
+}
+body[data-scene] :is(.nav-dropdown-menu,.mobile-nav-panel,#vx-site-search-dialog,#vx-site-nav-sheet,#modal-content) {
+  background: #131313 !important;
+  border-color: var(--vx-border) !important;
+}
+body[data-scene] :is(a,button,input,select,textarea,summary):focus-visible {
+  outline: 2px solid #ff8186 !important;
+  outline-offset: 3px;
+}
+body[data-scene] .vx-footer.vx-cinematic-footer {
+  width: 100% !important;
+  margin: 0 auto !important;
+  border: none !important;
+  border-top: 1px solid var(--vx-rule) !important;
+  border-radius: 0 !important;
+  background: #101010 !important;
+}
+body[data-scene] :is(.vx-footer-status,.vx-floating-whatsapp,.desk-chat img,.desk-chat span:last-child,.status-dot,.mobile-whatsapp img,.vx-footer-socials,.vx-footer-status-dot) {
+  filter: grayscale(1);
+}
+body[data-scene] .vx-floating-whatsapp {
+  background: #171717;
+  box-shadow: 0 5px 14px #0006;
+}
+body[data-scene] :is(.vx-footer-status,.desk-chat:hover) { color: #fff !important; }
+body[data-scene] main :is(.profile-location,.rate-kicker,.store-kicker,.desk-label,.cl-kicker,.ft-eyebrow,.tool-tag) {
+  color: #ff8186 !important;
+  letter-spacing: .12em;
+  font-weight: 700;
+}
+body[data-scene]:not([data-scene="home"]) main h1 {
+  color: #fff;
+  letter-spacing: -.055em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+body[data-scene]:not([data-scene="home"]) main h1 span {
+  background: none !important;
+  color: #ff6569 !important;
+  -webkit-text-fill-color: currentColor;
+  font: italic 500 1.04em/1 Georgia,serif;
+  letter-spacing: -.045em;
+}
+body[data-scene] main :is(.tool-panel,.config-card,.rate-card,.desk-form,.iptv-plan,.cl-product,.im-panel,.va-card,.panel,.status-stat,.sg-step) {
+  background: #151515;
+  border: 1px solid var(--vx-rule);
+  border-radius: 16px;
+  box-shadow: none;
+}
+body[data-scene] :is(main,#vx-site-search-dialog) :is(input:not([type=range],[type=checkbox],[type=radio],[type=file],[type=color]),select,textarea) {
+  border-color: #ffffff38 !important;
+  background-color: #101010 !important;
+  color: white;
+  font-size: 1rem;
+  border-radius: 10px;
+}
+body[data-scene] main :is(.desk-form button[type=submit],.studio-copy a:first-child,.cl-btn-primary,.bg-brand-600,.bg-red-600,.im-primary) {
+  background: var(--vx-accent) !important;
+  color: #fff !important;
+  border: 0;
+  box-shadow: none;
+  border-radius: 10px;
+  min-height: 46px;
+}
+body[data-scene] main :is(.studio-copy a,.desk-guide) { line-height: 1.25; text-align: center; }
+body[data-scene] main :is(.profile-list li,.vx-studio-capabilities article,.sg-step) {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--vx-rule);
+  border-radius: 0;
+}
+body[data-scene] main .vx-studio-capabilities article {padding: 18px 0;}
+body[data-scene] main .vx-studio-capabilities article i { color: var(--vx-accent-text); }
+body[data-scene] main #toolGrid .ft-tool-card:not([hidden]) {
+  padding-block: 18px;
+  background: transparent;
+  border-radius: 0;
+  border-bottom: 1px solid var(--vx-rule);
+}
+body[data-scene] #toolGrid .ft-tool-card::after,
+body[data-scene] #toolGrid .tool-tag { display: none; }
+body[data-scene] #toolGrid .ft-tool-icon { background: #282828; color: #ff777c; border: 0; }
+body[data-scene] #toolGrid .ft-tool-card .tool-card-top { margin: 0; }
+body[data-scene] #toolGrid .ft-tool-card p { margin: 0; }
+body[data-scene] #toolGrid .ft-tool-link { min-height: 44px; }
+
+/* Network selection and the catalogue share the same filter treatment. */
+body[data-scene] main.vpn-config-page .rate-head {
+  padding-block: clamp(1.25rem, 3vw, 2.75rem) .5rem;
+}
+body[data-scene] .vpn-help-links { margin: 0 auto; padding-block: 0; }
+body[data-scene] .vpn-help-links a {
+  min-height: 44px;
+  background: transparent;
+  border: none;
+  color: var(--vx-accent-text);
+}
+body[data-scene] .config-filters { gap: 12px; padding-block: 12px; }
+body[data-scene] .server-choice {
+  grid-column: 1/-1;
+  width: min(100%, 700px);
+  margin: auto;
+}
+.server-choice summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  gap: 8px;
+  padding: 8px 12px;
+  border-block: 1px solid var(--vx-rule);
+  cursor: pointer;
+  font-size: .88rem;
+  font-weight: 600;
+}
+.server-choice summary::-webkit-details-marker { display: none; }
+#server-label { margin-left: auto; color: #ff8589; text-align: right; }
+.server-choice summary::after { content: "+"; font-size: 1.2rem; }
+.server-choice[open] summary::after { content: "−"; }
+.server-choice p { color: #ccc; line-height: 1.55; font-size: .92rem; margin-block: .8rem; }
+body[data-scene] main :is(.config-filters button,#filterTabs button) {
+  color: #eee;
+  background: #1a1a1a !important;
+  border: 1px solid #ffffff1c !important;
+  border-radius: 10px;
+  min-height: 44px;
+}
+body[data-scene] main :is(.config-filters button,#filterTabs button)[aria-pressed="true"] {
+  background: #fafafa !important;
+  color: #101010 !important;
+  border-color: #fafafa !important;
+}
+body[data-scene] :is(#carrier-filters,#server-filters) { background: none !important; border: 0 !important; }
+body[data-scene] main .vpn-search-controls { grid-column: 1/-1; }
+body[data-scene] main :is(.config-card,.rate-card) :is(.open-modal,.bundle-link) { background: #252525; }
+body[data-scene] main .config-card h3 { line-height: 1.35; }
+body[data-scene] main .config-card .config-network span { color: white; }
+body[data-scene] .catalog #softwareGrid article { background-color: #171717; }
+body[data-scene] .catalog #softwareGrid .order-btn { background: #fff !important; color: #111 !important; }
+body[data-scene] main :is(.config-network img,.carrier-tab img,.order-btn i) { filter: grayscale(1); }
+@media (max-width: 767px) {
+  body[data-scene] .site-header .site-header-inner { min-height: 60px; width: calc(100% - 28px) !important; }
+  body[data-scene] .site-header .site-brand-copy .vx-wordmark { font-size: clamp(16px,5vw,21px) !important; }
+  body[data-scene].vx-site-dock-active { padding-bottom: env(safe-area-inset-bottom,0px) !important; }
+  body[data-scene] #vx-site-mobile-nav {
+    position: static;
+    transform: none;
+    background: #161616;
+    margin: 22px auto;
+    width: min(96%, 460px);
+    box-shadow: none;
+    border-radius: 14px;
+  }
+  body[data-scene] #vx-site-nav-sheet { bottom: max(12px,env(safe-area-inset-bottom)); }
+  body[data-scene] .vx-floating-whatsapp { display: none !important; }
+  body[data-scene] :is(#back-to-top,.back-to-top) { bottom: 12px !important; }
+  html:has(#vx-site-mobile-nav) { scroll-padding-block: 76px 12px; }
+  body[data-scene] main :is(.rate-head,.catalog-intro,.workspace-head,.ft-hero,.studio-hero,.sg-hero) {
+    padding-block: 1.6rem 1rem;
+  }
+  body[data-scene] main.vpn-config-page .config-filters { display: flex; flex-direction: column; gap: 6px; }
+  body[data-scene] main.vpn-config-page .config-filters > * { width: 100%; }
+  body[data-scene] main.vpn-config-page #carrier-filters {
+    display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; padding: 0;
+  }
+  body[data-scene] main.vpn-config-page #carrier-filters button {
+    flex-direction: row; padding: 4px; font-size: .78rem;
+  }
+  body[data-scene] #carrier-filters img { width: 16px; height: 16px; }
+  body[data-scene] main #filterTabs {
+    display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 6px; margin-bottom: 10px;
+  }
+  body[data-scene] main #filterTabs button { grid-column: span 2; padding-inline: 2px; font-size: .79rem; }
+  body[data-scene] main #filterTabs button:nth-last-child(-n+2) { grid-column: span 3; }
+  body[data-scene] main #filterTabs i { display: none; }
+  body[data-scene] .studio-copy > div { flex-wrap: wrap; }
+  body[data-scene] .studio-copy a { display: inline-flex; align-items: center; justify-content: center; flex: 1 1 124px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body[data-scene] main :is(.config-card,.offer,.rate-card,.service-links a,.ft-tool-card,.profile-list a,.cl-product,#softwareGrid article,.iptv-plan,.vx-studio-capabilities article) {
+    transition: translate .26s ease, scale .18s ease, background-color .24s ease, border-color .22s ease;
+  }
+  body[data-scene] main :is(.service-links a,.offer,.config-card,.profile-list a,.ft-tool-card,#softwareGrid article):active { scale: .985; }
+  @media (hover:hover) {
+    body[data-scene] main :is(.config-card,.rate-card,.offer,#softwareGrid article,.iptv-plan):hover {
+      translate: 0 -3px;
+      border-color: #ff686d99;
+    }
+    body[data-scene] main :is(.profile-list a,.ft-tool-card,.vx-studio-capabilities article):hover { translate: 4px 0; }
+  }
+}
+/* Keep the menu recognizable when motion and shadows are disabled. */
+@media (max-width:1100px) {
+  body[data-scene] .site-header .mobile-nav-toggle:not([aria-expanded="true"])::before {
+    height: 16px !important;
+    width: 20px !important;
+    border-radius: 0;
+    background: linear-gradient(white 0 2px, transparent 2px 7px, white 7px 9px, transparent 9px 14px, white 14px) !important;
+    box-shadow: none !important;
+  }
+}
+body[data-scene] .site-header .site-brand-copy .vx-wordmark {
+  font-weight: 700 !important;
+  letter-spacing: -.035em !important;
+}
+body[data-scene] #carrier-filters .carrier-tab img { display: none; }
+body[data-scene] :is(.state-up,.status-dot,.uptime-up,[class*="emerald-"],[class*="green-"],.vx-footer-status,.online-dot,.vx-footer-status-dot) {
+  filter: grayscale(1);
+}
+body[data-scene] #overall-card[data-state="up"] :is(.overall-icon,#overall-pill) {
+  background: #ffffff12;
+  color: #fff;
+  filter: grayscale(1);
+}
+body[data-scene] .uptime-up { background: #eee; }
+body[data-scene] main .vx-studio-capabilities article {
+  background: none !important;
+  box-shadow: none !important;
+}
+body[data-scene] .catalog-intro a { background: transparent !important; }
+body[data-scene] .config-filters .server-choice .server-options {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 6px;
+  width: 100%;
+  padding: 0;
+}
+@media (min-width:768px) {
+  body[data-scene] .config-filters .server-choice .server-options {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+  }
+}
+
+/* Keep comparison details in view without repeating the router photo. */
+body[data-scene] .vpn-config-page #vpn-grid .config-card {
+  --config-banner-height: 0px;
+  padding: var(--config-pad) var(--config-pad) 0;
+  border-radius: 14px;
+  background: #141414 !important;
+}
+body[data-scene] #vpn-grid .config-card::before,
+body[data-scene] #vpn-grid .config-card .config-status { display: none; }
+body[data-scene] .vpn-config-page #vpn-grid .config-network {
+  flex-direction: row;
+  align-items: center;
+  margin: 0;
+  min-height: 0;
+}
+body[data-scene] .vpn-config-page #vpn-grid .config-network img {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  padding: 3px;
+}
+body[data-scene] .vpn-config-page #vpn-grid .config-card .config-feature i { color: #ddd; }
+body[data-scene] .vpn-config-page #vpn-grid .config-card .config-details > div { padding-block: .42rem; }
+body[data-scene] .vpn-config-page #vpn-grid .config-card .open-modal {
+  background: #fff;
+  color: #111;
+  border-radius: 10px;
+}
+body[data-scene] .vpn-config-page #vpn-grid .config-card .open-modal span { color: #a81120; }
