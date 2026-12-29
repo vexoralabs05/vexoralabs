@@ -10,7 +10,7 @@
     
     <!-- Google Fonts & Tailwind CSS -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css?v=6.4.0">
     <link rel="stylesheet" href="/assets/css/style.css?v=store-20261225">
 <link rel="stylesheet" href="/assets/css/navigation.css?v=pnx-20261226">
     <meta name="theme-color" content="#09090b">
@@ -55,6 +55,7 @@
 <link rel="stylesheet" href="/assets/css/cinema.css?v=contrast-20261228">
 <script src="/assets/js/card-motion.js?v=store-20261225" defer></script>
 <link rel="stylesheet" href="/assets/css/contact-desk.css">
+<link rel="stylesheet" href="/assets/css/design-system.css?v=report-20261229">
 </head>
 <body data-scene="support" class="antialiased min-h-screen flex flex-col bg-grid">
 <div class="vx-scene" aria-hidden="true"></div>
@@ -150,11 +151,11 @@
         <a class="desk-guide" href="/setup-guide">VPN setup guide <span aria-hidden="true">→</span></a>
       </section>
 
-      <form class="desk-form" id="contact-form" onsubmit="handleContactSubmit(event)" aria-labelledby="inquiry-title">
+      <form class="desk-form" id="contact-form" aria-labelledby="inquiry-title">
         <h2 id="inquiry-title">Write an inquiry</h2>
         <p>You can review your message in WhatsApp before sending.</p>
         <label for="contact-name">Your name (required)</label>
-        <input id="contact-name" name="name" required pattern=".*\S.*" autocomplete="name" placeholder="Full name">
+        <input id="contact-name" required pattern=".*\S.*" autocomplete="name" placeholder="Full name">
         <label for="contact-interest">What do you need help with?</label>
         <select id="contact-interest">
           <option value="Other Inquiry">General inquiry</option>
@@ -185,9 +186,9 @@
           </fieldset>
         </details>
         <label for="contact-notes">Message (optional)</label>
-        <textarea id="contact-notes" name="notes" rows="3" aria-describedby="contact-notes-hint" placeholder="How can we help?"></textarea>
+        <textarea id="contact-notes" rows="3" aria-describedby="contact-notes-hint" placeholder="How can we help?"></textarea>
         <p id="contact-notes-hint">Leave out passwords, verification codes and card details.</p>
-        <button type="submit">Review on WhatsApp <span aria-hidden="true">→</span></button>
+        <button type="submit" disabled>Review on WhatsApp <span aria-hidden="true">→</span></button>
       </form>
 
       <section class="desk-more" aria-label="Additional support and social links">
@@ -327,15 +328,18 @@
     const carrier = document.getElementById('contact-carrier').value;
     const message = [
       'Hello Vexora Labs! I would like some assistance.',
-      'Name: ' + data.get('name').trim(),
+      'Name: ' + document.getElementById('contact-name').value.trim(),
       'Interest: ' + topic.value
     ];
     if (carrier) message.push('Network: ' + carrier);
     if (data.get('device_platform')) message.push('Device: ' + data.get('device_platform'));
-    const notes = data.get('notes').trim();
+    const notes = document.getElementById('contact-notes').value.trim();
     if (notes) message.push('Message: ' + notes);
     window.location.assign('https://wa.me/94727397294?text=' + encodeURIComponent(message.join('\n')));
   }
+  const inquiryForm=document.getElementById('contact-form');
+  inquiryForm.addEventListener('submit', handleContactSubmit);
+  inquiryForm.querySelector('button[type=submit]').disabled=false;
 </script>
 <script src="/assets/js/mobile-nav.js?v=without-check-20261226" defer></script>
 

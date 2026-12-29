@@ -1,0 +1,86 @@
+/* Vexora — December 28 design playbook. Existing layouts and product data stay intact. */
+:root {
+  --vx-canvas:#0a0b10; --vx-surface:#161922; --vx-accent:#c92b46;
+  --vx-accent-hover:#a82038; --vx-accent-text:#ff889d;
+  --vx-text:#e9edf4; --vx-muted:#aab3c4; --vx-border:#ffffff20;
+  --vx-rail:min(100% - 2 * clamp(16px,3.25vw,48px),1600px);
+  --vx-fast:220ms; --vx-section:clamp(32px,5vw,64px);
+}
+body[data-scene]:not([data-scene="seasonal"]) {
+  background-color:var(--vx-canvas); color:var(--vx-text);
+}
+body[data-scene]:not([data-scene="seasonal"]) .vx-scene {
+  opacity:.54; mask-image:linear-gradient(black 12%,transparent 90%);
+}
+body[data-scene] :is(.storefront,.catalog){--accent:var(--vx-accent-text);--muted:var(--vx-muted);--panel:var(--vx-surface);--rule:var(--vx-border)}
+body[data-scene] :is(.site-header,.glass-header) {background-color:#11131bea;border-color:var(--vx-border)}
+body[data-scene] .site-header .site-header-inner{width:var(--vx-rail);max-width:1600px}
+body[data-scene] .site-header .nav-dropdown-menu {background:#161922;border-color:var(--vx-border)}
+body[data-scene] .site-header .site-brand img{object-fit:contain}
+body[data-scene] .vx-footer{background-color:#101219; border-color:var(--vx-border);}
+body[data-scene] .vx-footer :is(.vx-footer-logo-only img,.vx-footer-status-icon img,.vx-footer-methods img){object-fit:contain}
+body[data-scene] .vx-footer .vx-footer-shared-grid{gap:clamp(20px,3vw,42px)}
+body[data-scene] :is(.store-wrap,.profile-wrap,.desk-wrap){width:var(--vx-rail);max-width:1600px}
+body[data-scene] :is(.intro h1,.catalog-intro h1,.rate-head h1,.iptv-hero h1,.studio-copy h1){letter-spacing:-.045em;text-wrap:balance}
+body[data-scene] .intro h1{font-size:clamp(2.25rem,5vw,4rem);line-height:1.11;margin-block:16px}
+body[data-scene] .intro h1 span{color:var(--vx-accent-text)}
+body[data-scene] .intro-layout{padding-block:clamp(32px,5vw,64px)}
+body[data-scene] .intro-body p{max-width:60ch;font-size:1rem;line-height:1.65;color:var(--vx-muted)}
+body[data-scene] .storefront .store-section{padding-block:var(--vx-section);margin-block:0}
+body[data-scene] .storefront .store-kicker{color:var(--vx-accent-text)}
+body[data-scene] .storefront .service-links a{background:linear-gradient(145deg,#1d202a,#161922);border-color:var(--vx-border);border-radius:16px}
+body[data-scene] .storefront .service-links svg{color:var(--vx-accent-text)}
+body[data-scene] .storefront .service-links strong{color:var(--vx-text)}
+body[data-scene] .storefront .vx-home-stats{background:transparent;box-shadow:none}
+body[data-scene] .storefront .store-button.primary{background:var(--vx-accent);color:#fff;border-color:var(--vx-accent)}
+body[data-scene] .storefront .store-button.primary:hover{background:var(--vx-accent-hover)}
+body[data-scene] .storefront .store-button{min-height:44px;border-radius:10px}
+body[data-scene] .storefront .offer{border-color:var(--vx-border)}
+body[data-scene] .storefront .offer-copy p{color:var(--vx-muted)}
+body[data-scene] .storefront .offer-foot a{min-height:44px;display:inline-flex;align-items:center}
+body[data-scene] .vx-sale-control{min-width:44px;min-height:44px}
+body[data-scene] .vx-sale-indicators button{min-width:44px;min-height:44px}
+body[data-scene] .vx-sale-indicators button::after{background:var(--vx-muted)}
+body[data-scene] .vx-sale-indicators button[aria-current="true"]::after{background:var(--vx-accent-text)}
+body[data-scene] .vx-sale-indicators button{background:transparent!important}
+body[data-scene] :is(.config-card,.catalog #softwareGrid article,.iptv-plan,.tool-panel,.usage-main .panel){border-color:var(--vx-border);background-color:var(--vx-surface)}
+body[data-scene] :is(.config-card,.catalog #softwareGrid article) img:not(.vx-sale-art){object-fit:contain}
+body[data-scene] :is(.catalog-intro,.rate-head) p{max-width:68ch;color:var(--vx-muted)}
+body[data-scene] :is(.faq-toggle,.sg-faq summary,.iptv-faq summary,.desk-form summary,.cl-faq summary){min-height:44px}
+body[data-scene] :is(.site-header button,.storefront button,.catalog button,.vpn-config-page button,.tools-page .tool-link,.usage-main button,.desk-form button,.iptv-section button){transition-duration:var(--vx-fast)}
+body[data-scene] :is(a,button,input,select,textarea,summary):focus-visible {outline:2px solid #ff9aad!important;outline-offset:3px}
+body[data-scene] [hidden]{display:none!important}
+#toolGrid.ft-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,48px)}
+#toolGrid article.ft-tool-card:not([hidden]){border:0;border-bottom:1px solid var(--vx-border);border-radius:0;background:transparent;box-shadow:none;min-height:0;padding:20px 12px 20px 68px;transform:none;position:relative}
+#toolGrid article.ft-tool-card::before{display:none}
+#toolGrid article[data-tool-art]::after{width:46%;height:100%;opacity:.28;inset:0 0 0 auto;mask-image:linear-gradient(90deg,transparent,#000)}
+#toolGrid article.ft-tool-card .tool-card-top{position:static;margin:0 0 8px}
+#toolGrid article.ft-tool-card .ft-tool-icon{position:absolute;left:12px;top:22px;width:40px;height:40px;border-radius:10px;transform:none}
+#toolGrid .ft-tool-card h2{margin:0 0 6px;font-size:1.05rem;line-height:1.4}
+#toolGrid .ft-tool-card p{margin:0 0 6px;max-width:58ch;font-size:.91rem;line-height:1.5;color:var(--vx-muted)}
+#toolGrid .ft-tool-link{min-height:44px;display:inline-flex;align-items:center;color:var(--vx-accent-text)}
+#toolGrid .ft-tool-card:is(:hover,:focus-within){background-color:#161922;transform:none}
+.usage-main .donut[data-quota-state="uncapped"],.usage-main .donut[data-quota-state="unknown"]{background:#202531!important;box-shadow:none}
+.usage-main .donut[data-quota-state="uncapped"]::before,.usage-main .donut[data-quota-state="unknown"]::before{background:var(--vx-surface)!important}
+.usage-main .donut[data-quota-state]:not([data-quota-state="capped"]) .donut-content strong{font-size:clamp(1.25rem,4vw,2.1rem);color:var(--vx-text);background:none}
+.usage-main .quota-bar[hidden],.usage-main .legend[hidden]{display:none!important}
+.desk-form button:disabled{opacity:.6;cursor:not-allowed}
+.web-studio .vx-studio-capabilities article{background:transparent;border:0;border-bottom:1px solid var(--vx-border);border-radius:0;padding:24px 8px;box-shadow:none}
+@media(min-width:1101px){
+ :root{--vx-desktop-width:var(--vx-rail)}
+ body[data-scene] .store-wrap{width:var(--vx-rail)}
+ body[data-scene] :is(.usage-main,.ft-container,.cl-wrap){max-width:1600px}
+}
+@media(max-width:680px){
+ body[data-scene] .intro-layout{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:8px}
+ body[data-scene] .intro h1{font-size:clamp(1.8rem,7.6vw,2.5rem);line-height:1.1;margin-block:8px}
+ body[data-scene] .intro-body p{font-size:.96rem}
+ body[data-scene] .service-links a{padding:14px 10px;min-height:112px}
+ body[data-scene] .vx-footer .vx-footer-shared-grid{gap:24px}
+ #toolGrid.ft-tools-grid{grid-template-columns:minmax(0,1fr)}
+ #toolGrid article.ft-tool-card:not([hidden]){padding:16px 8px 16px 58px}
+ #toolGrid article.ft-tool-card .ft-tool-icon{left:8px;top:16px;width:36px;height:36px}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-scene] :is(.vx-sale-card,.mascot img,.intro-actions .store-button,.ft-tool-card){animation:none!important;transition:none!important}
+}

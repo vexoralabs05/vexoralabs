@@ -88,14 +88,15 @@
   let index = 0;
   let visible = !('IntersectionObserver' in window);
   let paused = false;
+  let hovered = false;
+  let pointerIntent = false;
   let timer;
   let touch;
   let suppressClick = false;
 
   function schedule() {
     clearTimeout(timer);
-    if (paused || reduced.matches || !visible || document.hidden || touch ||
-        track.contains(document.activeElement)) return;
+    if (paused || hovered || reduced.matches || !visible || document.hidden || touch) return;
     timer = setTimeout(() => move(index + 1, 1), interval);
   }
 
@@ -136,8 +137,16 @@
     paused = !paused;
     render();
   });
-  track.addEventListener('focusin', schedule);
-  track.addEventListener('focusout', () => queueMicrotask(schedule));
+  sale.addEventListener('pointerenter', event => {if(event.pointerType==='mouse'){hovered=true;schedule();}});
+  sale.addEventListener('pointerleave', event => {if(event.pointerType==='mouse'){hovered=false;schedule();}});
+  sale.addEventListener('pointerdown',()=>{pointerIntent=true;},true);
+  window.addEventListener('pointerup',()=>{pointerIntent=false;});
+  window.addEventListener('pointercancel',()=>{pointerIntent=false;});
+  sale.addEventListener('focusin', () => {
+    // Keyboard focus stops auto rotation until explicit resume; pointer clicks do not.
+    if(!pointerIntent){paused=true;render();}
+    else schedule();
+  });
   sale.addEventListener('keydown', event => {
     if (event.altKey || event.metaKey || event.ctrlKey) return;
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;

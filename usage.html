@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css?v=6.4.0">
 
 <link rel="stylesheet" href="/assets/css/style.css?v=store-20261225">
 <link rel="stylesheet" href="/assets/css/navigation.css?v=pnx-20261226">
@@ -644,6 +644,7 @@ html, body { overflow-x: clip; max-width: 100%; }
 <link rel="stylesheet" href="/assets/css/viewport-layout.css?v=glass-20261226">
 <link rel="stylesheet" href="/assets/css/cinema.css?v=contrast-20261228">
 <script src="/assets/js/card-motion.js?v=store-20261225" defer></script>
+<link rel="stylesheet" href="/assets/css/design-system.css?v=report-20261229">
 </head>
 
 <body data-scene="network" class="vx-has-floating-wa antialiased min-h-screen flex flex-col">
@@ -929,7 +930,7 @@ html, body { overflow-x: clip; max-width: 100%; }
 
               <strong id="usagePercent">0%</strong>
 
-              <span>USED</span>
+              <span id="quotaCaption">USED</span>
 
             </div>
 
@@ -937,7 +938,7 @@ html, body { overflow-x: clip; max-width: 100%; }
 
         </div>
 
-        <div class="legend">
+        <div class="legend" id="quotaLegend">
           <span><i class="used-dot"></i> Used</span>
           <span><i class="remaining-dot"></i> Remaining</span>
         </div>
@@ -986,7 +987,7 @@ html, body { overflow-x: clip; max-width: 100%; }
             <strong id="trafficPercent">0%</strong>
           </div>
 
-          <div class="bar">
+          <div class="bar quota-bar" id="quotaBar">
             <div id="trafficBar" class="bar-fill download-fill"></div>
           </div>
 
@@ -1178,6 +1179,8 @@ function displayUsage(data) {
   const download = Math.max(0, Number(usage.downloadGB) || 0);
 
   const unlimited = usage.unlimited === true;
+  const knownQuota = !unlimited && total > 0;
+  const quotaLabel=unlimited ? "Unlimited" : "Not available";
 
   const percent = unlimited || total <= 0
     ? 0
@@ -1210,7 +1213,7 @@ function displayUsage(data) {
 
   setText(
     "totalGB",
-    unlimited ? "Unlimited" : gb(total)
+    knownQuota ? gb(total) : quotaLabel
   );
 
   /* USED DATA */
@@ -1221,7 +1224,7 @@ function displayUsage(data) {
 
   setText(
     "remainingGB",
-    unlimited ? "Unlimited" : gb(remaining)
+    knownQuota ? gb(remaining) : quotaLabel
   );
 
   /* UPLOAD / DOWNLOAD */
@@ -1233,12 +1236,12 @@ function displayUsage(data) {
 
   setText(
     "usagePercent",
-    unlimited ? "∞" : percent.toFixed(1) + "%"
+    knownQuota ? percent.toFixed(1) + "%" : gb(used)
   );
 
   setText(
     "trafficPercent",
-    unlimited ? "Unlimited" : percent.toFixed(1) + "%"
+    knownQuota ? percent.toFixed(1) + "%" : quotaLabel
   );
 
   /* DONUT CHART */
@@ -1248,6 +1251,11 @@ function displayUsage(data) {
   donut.style.background = unlimited
     ? "conic-gradient(#22c55e 0deg, #22c55e 360deg)"
     : `conic-gradient(#ef4444 ${percent}%, #414151 ${percent}% 100%)`;
+
+  donut.dataset.quotaState = knownQuota ? "capped" : unlimited ? "uncapped" : "unknown";
+  setText("quotaCaption",knownQuota ? "USED" : "DATA USED");
+  document.getElementById("quotaLegend").hidden=!knownQuota;
+  document.getElementById("quotaBar").hidden=!knownQuota;
 
   /* TRAFFIC BARS */
 
