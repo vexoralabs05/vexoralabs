@@ -145,16 +145,41 @@ body[data-scene]:not([data-scene="home"]) .vx-scene {
   mask-image: linear-gradient(black, transparent 82%);
   filter: grayscale(.62);
 }
-body[data-scene] .site-header {
-  background: #090909f5 !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--vx-rule) !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  margin: 0 auto !important;
-  top: 0 !important;
-  width: 100% !important;
-  max-width: none !important;
+/* The navigation and footer use the same inset, tint and edge lighting. */
+:root {
+  --frame-gap: clamp(7px, 1.35vw, 22px);
+  --frame-radius: clamp(16px, 1.6vw, 24px);
+  --glass-edge: 1px solid #ffffff29;
+  --glass-glint: inset 0 1px 0 #ffffff12, 0 10px 34px #0003;
+  --glass-fill: linear-gradient(118deg, #292929, #131313 58%, #26191b);
+  --glass-panel: linear-gradient(125deg, #ffffff10, #ffffff03 62%), #121212f2;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass-fill: linear-gradient(116deg, #282828cc, #101010c9 54%, #28181ad6);
+    --glass-panel: linear-gradient(125deg, #ffffff12, #ffffff04 62%), #101010c9;
+  }
+}
+body[data-scene] > header.site-header,
+body[data-scene] footer.vx-footer.vx-cinematic-footer {
+  box-sizing: border-box;
+  width: calc(100% - 2 * var(--frame-gap)) !important;
+  max-width: 1600px !important;
+  margin-inline: auto !important;
+  background: var(--glass-fill) !important;
+  border: var(--glass-edge) !important;
+  border-radius: var(--frame-radius) !important;
+  box-shadow: var(--glass-glint) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  backdrop-filter: blur(22px) saturate(135%);
+}
+body[data-scene] > header.site-header {
+  margin-block: min(var(--frame-gap), 14px) 0 !important;
+  top: min(var(--frame-gap), 14px) !important;
+}
+body[data-scene] footer.vx-footer.vx-cinematic-footer {
+  margin-block: var(--frame-gap) calc(var(--frame-gap) + env(safe-area-inset-bottom, 0px)) !important;
+  overflow: clip;
 }
 body[data-scene] .site-header .site-header-inner {
   width: min(92%, 1360px) !important;
@@ -168,7 +193,7 @@ body[data-scene] :is(.site-brand-copy, .vx-brand-lockup) .vx-wordmark {
   font-weight: 800 !important;
 }
 body[data-scene] .site-header :is(.vx-top-search-trigger,.mobile-nav-toggle) {
-  background: #171717 !important;
+  background: #ffffff0b !important;
   color: white !important;
   border-color: #ffffff26 !important;
   border-radius: 50px !important;
@@ -183,20 +208,14 @@ body[data-scene] .profile-cta {
   border: none !important;
 }
 body[data-scene] :is(.nav-dropdown-menu,.mobile-nav-panel,#vx-site-search-dialog,#vx-site-nav-sheet,#modal-content) {
-  background: #131313 !important;
+  background: var(--glass-panel) !important;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
   border-color: var(--vx-border) !important;
 }
 body[data-scene] :is(a,button,input,select,textarea,summary):focus-visible {
   outline: 2px solid #ff8186 !important;
   outline-offset: 3px;
-}
-body[data-scene] .vx-footer.vx-cinematic-footer {
-  width: 100% !important;
-  margin: 0 auto !important;
-  border: none !important;
-  border-top: 1px solid var(--vx-rule) !important;
-  border-radius: 0 !important;
-  background: #101010 !important;
 }
 body[data-scene] :is(.vx-footer-status,.vx-floating-whatsapp,.desk-chat img,.desk-chat span:last-child,.status-dot,.mobile-whatsapp img,.vx-footer-socials,.vx-footer-status-dot) {
   filter: grayscale(1);
@@ -444,3 +463,31 @@ body[data-scene] .vpn-config-page #vpn-grid .config-card .open-modal {
   border-radius: 10px;
 }
 body[data-scene] .vpn-config-page #vpn-grid .config-card .open-modal span { color: #a81120; }
+
+/* Use frosted surfaces at interactive boundaries and keep text lists open. */
+body[data-scene] main :is(.desk-form, .tool-panel, .usage-main .panel, .im-panel, .va-card),
+body[data-scene] #vx-site-mobile-nav {
+  background: var(--glass-panel) !important;
+  border: var(--glass-edge);
+  box-shadow: var(--glass-glint);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+body[data-scene] .vpn-config-page #vpn-grid .config-card,
+body[data-scene] main :is(.rate-card, .iptv-plan, .status-stat, .cl-product) {
+  background: linear-gradient(142deg,#ffffff0e,transparent 65%), #141414da !important;
+  box-shadow: inset 0 1px #ffffff0d;
+}
+body[data-scene] main :is(.config-filters button, #filterTabs button):not([aria-pressed=true]) {
+  background: linear-gradient(#ffffff0b,transparent), #151515bc !important;
+  border-color: #ffffff25 !important;
+}
+body[data-scene] > header.site-header :is(#mobile-menu, #status-mobile-menu, .mobile-nav-panel, .nav-dropdown-menu) {
+  background: linear-gradient(120deg, #202020fc, #111111fc 68%, #1f1617fc) !important;
+  border-radius: 14px;
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass-fill: #181818; --glass-panel: #161616; }
+}
