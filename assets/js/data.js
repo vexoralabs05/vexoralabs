@@ -140,8 +140,8 @@
       {
         id: "soft-win10", name: "Windows 10 Pro Retail Key", category: "windows", price: 900, originalPrice: 3200,
         badge: "Official Key 💻", badgeColor: "bg-cyan-500/20 text-cyan-400 border-cyan-500/40", icon: "fa-laptop",
-        description: "Genuine retail product key for Windows 10 Professional (32-bit & 64-bit). Removes watermark and unlocks full security features.",
-        features: ["Lifetime Retail Activation Key", "Unlocks Windows Defender Advanced Threat Protection", "Remote Desktop (RDP) Host enabled", "Official Microsoft download & upgrade link provided", "100% money-back activation guarantee"],
+        description: "Genuine retail product key for Windows 10 Professional (32-bit & 64-bit). Activates Windows 10 Pro. Regular support ended 14 October 2025; security-update eligibility is separate.",
+        features: ["Lifetime Retail Activation Key", "Windows 10 regular support ended 14 October 2025; ESU not included", "Remote Desktop (RDP) Host enabled", "Official Microsoft download & upgrade link provided", "100% money-back activation guarantee"],
         bestFor: "Gamers & office computers running Windows 10", highlight: "Permanent removal of 'Activate Windows'"
       }
     ],

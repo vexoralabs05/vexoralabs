@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css?v=6.4.0">
 
 <link rel="stylesheet" href="/assets/css/style.css?v=store-20261225">
 <link rel="stylesheet" href="/assets/css/navigation.css?v=pnx-20261226">
@@ -680,6 +680,7 @@ html, body { overflow-x: clip; max-width: 100%; }
 <link rel="stylesheet" href="/assets/css/viewport-layout.css?v=glass-20261226">
 <link rel="stylesheet" href="/assets/css/cinema.css?v=contrast-20261228">
 <script src="/assets/js/card-motion.js?v=store-20261225" defer></script>
+<link rel="stylesheet" href="/assets/css/design-system.css?v=report-20261229">
 </head>
 
 <body data-scene="network" class="vx-has-floating-wa antialiased min-h-screen flex flex-col">
@@ -965,7 +966,7 @@ html, body { overflow-x: clip; max-width: 100%; }
 
               <strong id="usagePercent">0%</strong>
 
-              <span>USED</span>
+              <span id="quotaCaption">USED</span>
 
             </div>
 
@@ -973,7 +974,7 @@ html, body { overflow-x: clip; max-width: 100%; }
 
         </div>
 
-        <div class="legend">
+        <div class="legend" id="quotaLegend">
           <span><i class="used-dot"></i> Used</span>
           <span><i class="remaining-dot"></i> Remaining</span>
         </div>
@@ -1022,7 +1023,7 @@ html, body { overflow-x: clip; max-width: 100%; }
             <strong id="trafficPercent">0%</strong>
           </div>
 
-          <div class="bar">
+          <div class="bar quota-bar" id="quotaBar">
             <div id="trafficBar" class="bar-fill download-fill"></div>
           </div>
 
@@ -1256,6 +1257,8 @@ function displayUsage(data) {
   const download = Math.max(0, Number(usage.downloadGB) || 0);
 
   const unlimited = usage.unlimited === true;
+  const knownQuota = !unlimited && total > 0;
+  const quotaLabel=unlimited ? "Unlimited" : "Not available";
 
   const percent = unlimited || total <= 0
     ? 0
@@ -1286,7 +1289,7 @@ function displayUsage(data) {
 
   /* TOTAL DATA */
 
-  if (unlimited) setText("totalGB", "Unlimited");
+  if (!knownQuota) setText("totalGB", quotaLabel);
   else animateValue("totalGB", total);
 
   /* USED DATA */
@@ -1295,7 +1298,7 @@ function displayUsage(data) {
 
   /* REMAINING DATA */
 
-  if (unlimited) setText("remainingGB", "Unlimited");
+  if (!knownQuota) setText("remainingGB", quotaLabel);
   else animateValue("remainingGB", remaining);
 
   /* UPLOAD / DOWNLOAD */
@@ -1307,23 +1310,28 @@ function displayUsage(data) {
 
   setText(
     "usagePercent",
-    unlimited ? "∞" : percent.toFixed(1) + "%"
+    knownQuota ? percent.toFixed(1) + "%" : gb(used)
   );
 
-  if (unlimited) setText("trafficPercent", "Unlimited");
+  if (!knownQuota) setText("trafficPercent", quotaLabel);
   else animatePercent("trafficPercent", percent);
 
   /* DONUT CHART */
 
   const donut = document.getElementById("donut");
 
-  if (unlimited) {
-    donut.style.setProperty("--usage-angle", "360deg");
+  if (!knownQuota) {
+    donut.style.setProperty("--usage-angle", "0deg");
     donut.style.background = "conic-gradient(#22c55e 360deg, rgba(255,255,255,.09) 0)";
   } else {
     donut.style.background = "";
     animateRing(percent, false);
   }
+
+  donut.dataset.quotaState = knownQuota ? "capped" : unlimited ? "uncapped" : "unknown";
+  setText("quotaCaption",knownQuota ? "USED" : "DATA USED");
+  document.getElementById("quotaLegend").hidden=!knownQuota;
+  document.getElementById("quotaBar").hidden=!knownQuota;
 
   /* TRAFFIC BARS */
 
@@ -1335,7 +1343,7 @@ function displayUsage(data) {
   requestAnimationFrame(() => {
     document.getElementById("uploadBar").style.width = (upload / maxTraffic * 100) + "%";
     document.getElementById("downloadBar").style.width = (download / maxTraffic * 100) + "%";
-    document.getElementById("trafficBar").style.width = (unlimited ? 100 : percent) + "%";
+    document.getElementById("trafficBar").style.width = (knownQuota ? percent : 0) + "%";
   });
 
   /* PACKAGE NAME */
