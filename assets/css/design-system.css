@@ -54,8 +54,8 @@ body[data-scene] [hidden]{display:none!important}
 #toolGrid article.ft-tool-card:not([hidden]){border:0;border-bottom:1px solid var(--vx-border);border-radius:0;background:transparent;box-shadow:none;min-height:0;padding:20px 12px 20px 68px;transform:none;position:relative}
 #toolGrid article.ft-tool-card::before{display:none}
 #toolGrid article[data-tool-art]::after{width:46%;height:100%;opacity:.28;inset:0 0 0 auto;mask-image:linear-gradient(90deg,transparent,#000)}
-#toolGrid .tool-card-top{position:static;margin:0 0 8px}
-#toolGrid .ft-tool-icon{position:absolute;left:12px;top:22px;width:40px;height:40px;border-radius:10px;transform:none}
+#toolGrid article.ft-tool-card .tool-card-top{position:static;margin:0 0 8px}
+#toolGrid article.ft-tool-card .ft-tool-icon{position:absolute;left:12px;top:22px;width:40px;height:40px;border-radius:10px;transform:none}
 #toolGrid .ft-tool-card h2{margin:0 0 6px;font-size:1.05rem;line-height:1.4}
 #toolGrid .ft-tool-card p{margin:0 0 6px;max-width:58ch;font-size:.91rem;line-height:1.5;color:var(--vx-muted)}
 #toolGrid .ft-tool-link{min-height:44px;display:inline-flex;align-items:center;color:var(--vx-accent-text)}
@@ -79,7 +79,7 @@ body[data-scene] [hidden]{display:none!important}
  body[data-scene] .vx-footer .vx-footer-shared-grid{gap:24px}
  #toolGrid.ft-tools-grid{grid-template-columns:minmax(0,1fr)}
  #toolGrid article.ft-tool-card:not([hidden]){padding:16px 8px 16px 58px}
- #toolGrid .ft-tool-icon{left:8px;top:16px;width:36px;height:36px}
+ #toolGrid article.ft-tool-card .ft-tool-icon{left:8px;top:16px;width:36px;height:36px}
 }
 @media(prefers-reduced-motion:reduce){
  body[data-scene] :is(.vx-sale-card,.mascot img,.intro-actions .store-button,.ft-tool-card){animation:none!important;transition:none!important}
