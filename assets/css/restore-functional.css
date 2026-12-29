@@ -1,0 +1,5 @@
+/* Retain the quota and privacy fixes without changing the original site design. */
+.usage-main .donut[data-quota-state="uncapped"],.usage-main .donut[data-quota-state="unknown"]{background:#252530!important;box-shadow:none}
+.usage-main .donut[data-quota-state]:not([data-quota-state="capped"]) .donut-content strong{font-size:clamp(1.25rem,4vw,2.1rem);color:#f4f4f5;background:none}
+.usage-main .quota-bar[hidden],.usage-main .legend[hidden]{display:none!important}
+.desk-form button:disabled{opacity:.6;cursor:not-allowed}

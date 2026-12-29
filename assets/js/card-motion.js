@@ -5,7 +5,7 @@
   const targets = [
     '.service-links > a', '.store-head', '.store-section article', '.support-block > div',
     'main article', '.contact-way', '.contact-compose', '.cl-product', '.tool-panel',
-    '.profile-list li', '.desk-form', '.about-glass', '.status-stat', '.rate-card', '.sg-step', '.va-card', '.vx-footer-grid > div'
+    '.about-glass', '.status-stat', '.rate-card', '.sg-step', '.va-card', '.vx-footer-grid > div'
   ].join(',');
   const playing = new Set();
   const enter = new IntersectionObserver(entries => {
@@ -16,8 +16,8 @@
       if (reduced.matches || target.matches(':focus-within, :target')) continue;
       const small = window.innerWidth <= 767;
       const frame = target.animate([
-        { opacity: .68, translate: small ? '0 8px' : '0 14px', scale: '.986' },
-        { opacity: 1, translate: '0 0', scale: '1' }
+        { opacity: .55, translate: small ? '0 10px' : '0 20px' },
+        { opacity: 1, translate: '0 0' }
       ], {
         easing: 'cubic-bezier(.16,.8,.26,1)',
         duration: small ? 360 : 540,

@@ -53,9 +53,7 @@
 <link rel="stylesheet" href="/assets/css/configure.css">
 <link rel="stylesheet" href="/assets/css/cinema.css?v=contrast-20261228">
 <link rel="stylesheet" href="/assets/css/vpn-visual.css?v=fade-layout-20261226">
-<script src="/assets/js/card-motion.js?v=store-20261225" defer></script>
-<link rel="stylesheet" href="/assets/css/design-system.css?v=report-20261229">
-<link rel="stylesheet" href="/assets/css/editorial.css?v=visual-20261229">
+<script src="/assets/js/card-motion.js?v=restore-20261229" defer></script>
 </head>
 
 <body data-scene="network" class="vx-has-floating-wa bg-[#09090b] text-gray-200 font-sans antialiased">
@@ -146,13 +144,13 @@
             <div>
                 <span class="rate-kicker">Vexora VPN · 30 days</span>
                 <h1>VPN configurations</h1>
-                <p>Choose your network to see compatible plans.</p>
+                <p>Choose your network, server region and IP type. Singapore supports Direct and Sri Lankan IP (+ LKR 150); Indian servers use India Direct at the base plan price.</p>
             </div>
 
         </section>
 
         <nav class="vpn-help-links" aria-label="VPN help">
-            <a href="/setup-guide"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>VPN setup guide</span><span aria-hidden="true">→</span></a>
+            <a href="/setup-guide"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>New to V2Ray? Learn how it works</span><span aria-hidden="true">→</span></a>
 
         </nav>
 
@@ -166,16 +164,12 @@
                     <button type="button" data-carrier="Hutch" aria-pressed="false" class="carrier-tab"><img src="/assets/images/hutch-logo.png" alt="" width="22" height="22"> Hutch</button>
                     <button type="button" data-carrier="Mobitel" aria-pressed="false" class="carrier-tab"><img src="/assets/images/mobitel-logo.png" alt="" width="22" height="22"> Mobitel</button>
                 </div>
-                <details class="server-choice">
-                  <summary>Server location <span id="server-label">All locations</span></summary>
-                  <p>Singapore and India use the base price. Choose Sri Lankan IP for a local address through Singapore (+ LKR 150).</p>
                 <div id="server-filters" class="server-options" role="group" aria-label="VPN type">
                     <button type="button" data-server="all" aria-pressed="true" class="server-tab">All Types</button>
                     <button type="button" data-server="singapore" aria-pressed="false" class="server-tab">Singapore Direct</button>
                     <button type="button" data-server="sri" aria-pressed="false" class="server-tab">Sri Lankan IP</button>
-                    <button type="button" data-server="india" aria-pressed="false" class="server-tab">India Direct</button>
+                    <button type="button" data-server="india" aria-pressed="false" class="server-tab">Indian Servers</button>
                 </div>
-                </details>
                 <div class="vpn-search-controls">
                     <label class="quota-field" for="vpn-quota">
                 Data plan
@@ -514,9 +508,9 @@
     <!-- ===== SCRIPTS ===== -->
     <script src="assets/js/data.js"></script>
     <script src="assets/js/main.js?v=without-check-20261226"></script>
-    <script src="assets/js/vpn.js?v=unified-types-20261226"></script>
+    <script src="assets/js/vpn.js?v=restore-20261229"></script>
 
-<script src="/assets/js/mobile-nav.js?v=without-check-20261226" defer></script>
+<script src="/assets/js/mobile-nav.js?v=restore-20261229" defer></script>
 <a class="vx-floating-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" aria-label="Chat with Vexora Labs on WhatsApp" title="WhatsApp support"><img src="/assets/images/footer-whatsapp.webp" width="39" height="39" alt="" decoding="async"></a>
 
 </body>

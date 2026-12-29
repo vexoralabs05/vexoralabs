@@ -4,7 +4,8 @@ const routes=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[
 const htmlPath=u=>new URL(u).pathname==='/'?'index.html':new URL(u).pathname.slice(1)+'.html';
 for(const u of routes){
  const f=htmlPath(u), d=new JSDOM(read(f),{url:u}).window.document;
- assert(d.querySelector('link[href*="design-system.css"]'),f);
+ assert(!d.querySelector('link[href*="editorial.css"],link[href*="home-studio.css"],link[href*="design-system.css"]'),f);
+ assert(d.querySelector('link[href*="cinematic-footer.css"]'),f);
  assert(!read(f).includes('cdnjs.cloudflare.com/ajax/libs/font-awesome'),f);
  assert(d.querySelector('link[rel=canonical]').href===u,f);
  assert(d.querySelectorAll('h1').length===1,f);
@@ -64,4 +65,4 @@ carousel.querySelector('[data-sale-next]').focus();
 assert.equal(pause.getAttribute('aria-label'),'Resume automatic sliding');
 pause.click();assert.equal(pause.getAttribute('aria-label'),'Pause automatic sliding');
 home.window.close();
-console.log('PASS: shared stylesheet and canonical/H1 checks for 23 routes; no native personal fields; common Status nav; product claims; capped/unlimited/unknown usage on both routes; four locales; keyboard pause/resume.');
+console.log('PASS: restored shared styles and canonical/H1 checks for 23 routes; no native personal fields; common Status nav; product claims; capped/unlimited/unknown usage on both routes; four locales; keyboard pause/resume.');

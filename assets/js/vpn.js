@@ -16,19 +16,6 @@
   var grid = V.$('#vpn-grid'), empty = V.$('#no-results'), modal = V.$('#vpn-order-modal');
   var quota = V.$('#vpn-quota'), search = V.$('#vpn-search'), clear = V.$('#vpn-clear-filters');
   var lowest = D.vpnPlans.reduce(function (best, plan) { return plan.price < best.price ? plan : best; });
-  const serverGroup = document.getElementById('server-filters');
-  const selectedServerLabel = document.getElementById('server-label');
-  if (serverGroup && selectedServerLabel) {
-    function describeServer() {
-      const active = serverGroup.querySelector('[aria-pressed="true"]');
-      selectedServerLabel.textContent = active && active.dataset.server !== 'all'
-        ? active.textContent.trim() : 'All locations';
-    }
-    describeServer();
-    new MutationObserver(describeServer).observe(serverGroup, {
-      subtree: true, attributes: true, attributeFilter: ['aria-pressed']
-    });
-  }
   var selected = findPlan(params.get('plan'));
   var requestedRegion = params.get('region') === 'india' ? 'india' : 'singapore';
   var variants = D.vpnConfigs.map(function (c) { return {config:c, region:'singapore'}; })
