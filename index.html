@@ -48,6 +48,7 @@
 <script src="/assets/js/card-motion.js?v=store-20261225" defer></script>
 <link rel="stylesheet" href="/assets/css/home-motion.css?v=offers-3s-1">
 <link rel="stylesheet" href="/assets/css/design-system.css?v=report-20261229">
+<link rel="stylesheet" href="/assets/css/editorial.css?v=visual-20261229">
 </head>
 <body data-scene="home" class="antialiased min-h-screen flex flex-col">
 <div class="vx-scene" aria-hidden="true"></div>
@@ -123,11 +124,24 @@
 <main id="main" class="storefront">
       <section class="intro" aria-labelledby="home-title">
         <div class="store-wrap">
-          <div class="intro-layout">
-            <div class="intro-heading">
-              <p class="store-kicker">Sri Lanka</p>
-              <h1 id="home-title">Your digital world.<br><span>One platform.</span></h1>
+          <div class="intro-layout vx-editorial-hero">
+            <div class="vx-editorial-copy">
+              <div class="intro-heading">
+                <p class="vx-editorial-eyebrow"><span aria-hidden="true"></span> VEXORA LABS <b>·</b> SRI LANKA</p>
+                <h1 id="home-title">Your digital world.<br><span>One platform.</span></h1>
+              </div>
+              <div class="intro-body">
+                <p>From VPN access and digital products to web development. Find the right service, all in one place.</p>
+                <div class="intro-actions">
+                  <a class="store-button primary" href="#business-divisions">Explore services <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+                  <a class="store-button" href="/contact">Contact us <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                </div>
+              </div>
+              <p class="vx-editorial-slogan">Creation where imagination meets innovation.</p>
             </div>
+            <div class="vx-editorial-stage" aria-hidden="true">
+              <div class="vx-stage-top"><span>VEXORA / DIGITAL</span><span>01 — LABS</span></div>
+              <div class="vx-stage-grid"></div>
             <div class="mascot" aria-hidden="true">
               <svg viewBox="0 0 600 500" fill="none">
                 <g stroke="currentColor">
@@ -140,30 +154,26 @@
               </svg>
               <img src="/assets/images/vexora-mascot.webp" width="960" height="960" fetchpriority="high" alt="">
             </div>
-            <div class="intro-body">
-              <p>Choose a VPN, find software or build a website with our Sri Lankan team.</p>
-              <div class="intro-actions">
-                <a class="store-button primary" href="#business-divisions">Explore services <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
-                <a class="store-button" href="/contact">Contact us <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-              </div>
+              <div class="vx-stage-bottom"><span>Connect <i></i> Create <i></i> Explore</span><span class="vx-stage-mark">VX.</span></div>
             </div>
           </div>
+          <div class="vx-service-head"><div><p class="vx-section-kicker">DISCOVER VEXORA</p><h2>Choose your service</h2></div><a class="vx-inline-link" href="/contact">Need help? <span aria-hidden="true">↗</span></a></div>
           <nav class="service-links" id="business-divisions" aria-label="Explore our services">
             <a href="/vpn">
               <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28 7v8q0 9-12 15Q4 24 4 15V7Z"/><path d="m11 15 4 4 7-8"/></svg>
-              <strong>VPN</strong><span>Plans &amp; setup</span>
+              <div class="vx-service-copy"><strong>VPN</strong><span>Plans &amp; setup</span></div>
             </a>
             <a href="/software">
               <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28 9v14l-12 7-12-7V9Z M4 9l12 7 12-7m-12 7v14M10 5.5l12 7v5"/></svg>
-              <strong>Digital</strong><span>Apps &amp; licenses</span>
+              <div class="vx-service-copy"><strong>Digital</strong><span>Apps &amp; licenses</span></div>
             </a>
             <a href="/clothing">
               <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 4a5 5 0 0 0 10 0l9 5-4 7-4-2v14H10V14l-4 2-4-7Z"/></svg>
-              <strong>Clothing</strong><span>Collection preview</span>
+              <div class="vx-service-copy"><strong>Clothing</strong><span>Collection preview</span></div>
             </a>
             <a href="/web-development">
               <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m9 9-7 7 7 7m14-14 7 7-7 7M19 5l-6 22"/></svg>
-              <strong>Web</strong><span>Design &amp; development</span>
+              <div class="vx-service-copy"><strong>Web</strong><span>Design &amp; development</span></div>
             </a>
           </nav>
         </div>
@@ -180,7 +190,7 @@
 
       <section class="store-section store-wrap vx-hot-sale" aria-labelledby="hot-sale-title">
         <div class="store-head vx-sale-heading">
-          <div><h2 id="hot-sale-title">Hot Sale<span class="vx-sale-accent">.</span></h2></div>
+          <div><p class="vx-section-kicker">POPULAR PICKS</p><h2 id="hot-sale-title">Hot Sale<span class="vx-sale-accent">.</span></h2></div>
           <div class="vx-sale-controls" hidden role="group" aria-label="Hot Sale carousel controls">
             <button type="button" class="vx-sale-control" data-sale-prev aria-label="Previous offer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
             <button type="button" class="vx-sale-control vx-sale-play" data-sale-pause aria-label="Pause automatic sliding"><span aria-hidden="true">Ⅱ</span></button>
@@ -210,7 +220,7 @@
 
       <section class="store-section store-wrap featured-products" aria-labelledby="offers-title">
         <div class="store-head">
-          <div><h2 id="offers-title">Featured offers</h2></div>
+          <div><p class="vx-section-kicker">DIGITAL STORE</p><h2 id="offers-title">Featured offers</h2></div>
           <a class="store-more" href="/software">All products <span aria-hidden="true">→</span></a>
         </div>
         <div class="offer-list" id="home-offers">
