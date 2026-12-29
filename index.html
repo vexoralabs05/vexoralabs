@@ -49,6 +49,7 @@
 <link rel="stylesheet" href="/assets/css/home-motion.css?v=offers-3s-1">
 <link rel="stylesheet" href="/assets/css/design-system.css?v=report-20261229">
 <link rel="stylesheet" href="/assets/css/editorial.css?v=visual-20261229">
+<link rel="stylesheet" href="/assets/css/home-studio.css?v=1">
 </head>
 <body data-scene="home" class="antialiased min-h-screen flex flex-col">
 <div class="vx-scene" aria-hidden="true"></div>
@@ -125,23 +126,45 @@
       <section class="intro" aria-labelledby="home-title">
         <div class="store-wrap">
           <div class="intro-layout vx-editorial-hero">
+            <svg class="hero-wave" viewBox="0 0 1200 410" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="tide">
+                  <stop stop-color="#ff6569" stop-opacity="0"/>
+                  <stop offset=".47" stop-color="#ff6569"/>
+                  <stop offset=".85" stop-color="#eeeeee"/>
+                  <stop offset="1" stop-color="#ff6569" stop-opacity="0"/>
+                </linearGradient>
+                <path id="crest" d="M0 360C310 360 330 58 625 209S983 295 1200 31"/>
+                <g id="curves">
+                  <use href="#crest"/>
+                  <use href="#crest" y="10"/>
+                  <use href="#crest" y="20"/>
+                  <use href="#crest" y="30"/>
+                  <use href="#crest" y="40"/>
+                </g>
+              </defs>
+              <g stroke="url(#tide)" fill="none">
+                <use href="#curves"/>
+                <use href="#curves" transform="translate(0 50) skewY(-1)"/>
+                <use href="#curves" transform="translate(0 100) skewY(-2)"/>
+                <use href="#curves" transform="translate(0 150) skewY(-3)"/>
+              </g>
+            </svg>
             <div class="vx-editorial-copy">
               <div class="intro-heading">
-                <p class="vx-editorial-eyebrow"><span aria-hidden="true"></span> VEXORA LABS <b>·</b> SRI LANKA</p>
-                <h1 id="home-title">Your digital world.<br><span>One platform.</span></h1>
+                <p class="vx-editorial-eyebrow"><span aria-hidden="true"></span> Based in Sri Lanka</p>
+                <h1 id="home-title">Your digital<br><span>world.</span></h1>
               </div>
               <div class="intro-body">
-                <p>From VPN access and digital products to web development. Find the right service, all in one place.</p>
+                <p>Get connected with a VPN, find software or build a website with us.</p>
                 <div class="intro-actions">
                   <a class="store-button primary" href="#business-divisions">Explore services <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
                   <a class="store-button" href="/contact">Contact us <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
                 </div>
               </div>
-              <p class="vx-editorial-slogan">Creation where imagination meets innovation.</p>
             </div>
             <div class="vx-editorial-stage" aria-hidden="true">
-              <div class="vx-stage-top"><span>VEXORA / DIGITAL</span><span>01 — LABS</span></div>
-              <div class="vx-stage-grid"></div>
+
             <div class="mascot" aria-hidden="true">
               <svg viewBox="0 0 600 500" fill="none">
                 <g stroke="currentColor">
@@ -154,10 +177,9 @@
               </svg>
               <img src="/assets/images/vexora-mascot.webp" width="960" height="960" fetchpriority="high" alt="">
             </div>
-              <div class="vx-stage-bottom"><span>Connect <i></i> Create <i></i> Explore</span><span class="vx-stage-mark">VX.</span></div>
             </div>
           </div>
-          <div class="vx-service-head"><div><p class="vx-section-kicker">DISCOVER VEXORA</p><h2>Choose your service</h2></div><a class="vx-inline-link" href="/contact">Need help? <span aria-hidden="true">↗</span></a></div>
+          <div class="vx-service-head"><div><h2>Our services</h2></div></div>
           <nav class="service-links" id="business-divisions" aria-label="Explore our services">
             <a href="/vpn">
               <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28 7v8q0 9-12 15Q4 24 4 15V7Z"/><path d="m11 15 4 4 7-8"/></svg>
@@ -165,32 +187,23 @@
             </a>
             <a href="/software">
               <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28 9v14l-12 7-12-7V9Z M4 9l12 7 12-7m-12 7v14M10 5.5l12 7v5"/></svg>
-              <div class="vx-service-copy"><strong>Digital</strong><span>Apps &amp; licenses</span></div>
+              <div class="vx-service-copy"><strong>Software</strong><span>Apps &amp; licenses</span></div>
             </a>
             <a href="/clothing">
               <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 4a5 5 0 0 0 10 0l9 5-4 7-4-2v14H10V14l-4 2-4-7Z"/></svg>
-              <div class="vx-service-copy"><strong>Clothing</strong><span>Collection preview</span></div>
+              <div class="vx-service-copy"><strong>Clothing</strong><span>Preview</span></div>
             </a>
             <a href="/web-development">
               <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m9 9-7 7 7 7m14-14 7 7-7 7M19 5l-6 22"/></svg>
-              <div class="vx-service-copy"><strong>Web</strong><span>Design &amp; development</span></div>
+              <div class="vx-service-copy"><strong>Web</strong><span>Design &amp; build</span></div>
             </a>
           </nav>
         </div>
       </section>
 
-      <section class="store-wrap vx-home-stats" aria-label="Vexora Labs in numbers">
-        <article class="vx-home-stat">
-          <div><span class="sr-only">1,750 plus happy customers</span><strong aria-hidden="true" data-count-to="1750" data-count-suffix="+">1,750+</strong><p aria-hidden="true">Happy Customers</p></div>
-        </article>
-        <article class="vx-home-stat">
-          <div><span class="sr-only">6,500 products sold</span><strong aria-hidden="true" data-count-to="6500">6,500</strong><p aria-hidden="true">Products Sold</p></div>
-        </article>
-      </section>
-
       <section class="store-section store-wrap vx-hot-sale" aria-labelledby="hot-sale-title">
         <div class="store-head vx-sale-heading">
-          <div><p class="vx-section-kicker">POPULAR PICKS</p><h2 id="hot-sale-title">Hot Sale<span class="vx-sale-accent">.</span></h2></div>
+          <div><h2 id="hot-sale-title">Hot Sale<span class="vx-sale-accent">.</span></h2></div>
           <div class="vx-sale-controls" hidden role="group" aria-label="Hot Sale carousel controls">
             <button type="button" class="vx-sale-control" data-sale-prev aria-label="Previous offer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
             <button type="button" class="vx-sale-control vx-sale-play" data-sale-pause aria-label="Pause automatic sliding"><span aria-hidden="true">Ⅱ</span></button>
@@ -220,7 +233,7 @@
 
       <section class="store-section store-wrap featured-products" aria-labelledby="offers-title">
         <div class="store-head">
-          <div><p class="vx-section-kicker">DIGITAL STORE</p><h2 id="offers-title">Featured offers</h2></div>
+          <div><h2 id="offers-title">Featured offers</h2></div>
           <a class="store-more" href="/software">All products <span aria-hidden="true">→</span></a>
         </div>
         <div class="offer-list" id="home-offers">
@@ -228,7 +241,7 @@
 <article class="offer"><div class="offer-logo"><img src="/assets/images/canva.png" alt="" width="48" height="48" decoding="async"></div><div class="offer-copy"><h3>Canva Pro Account</h3><p>Magic AI Studio &amp; Background Remover</p></div><div class="offer-foot"><strong>LKR 300</strong><a href="/software?product=soft-canva#soft-canva" aria-label="View Canva Pro Account">View details <span aria-hidden="true">→</span></a></div></article><article class="offer"><div class="offer-logo"><img src="/assets/images/capcut.png" alt="" width="48" height="48" decoding="async"></div><div class="offer-copy"><h3>CapCut Pro</h3><p>All Pro AI Effects, Filters &amp; Transitions</p></div><div class="offer-foot"><strong>LKR 800</strong><a href="/software?product=soft-capcut#soft-capcut" aria-label="View CapCut Pro">View details <span aria-hidden="true">→</span></a></div></article><article class="offer"><div class="offer-logo"><img src="/assets/images/windows11.png" alt="" width="48" height="48" decoding="async"></div><div class="offer-copy"><h3>Windows 11 Pro Retail Key</h3><p>Official Retail License Key (Not temporary volume MAK)</p></div><div class="offer-foot"><strong>LKR 900</strong><a href="/software?product=soft-win11#soft-win11" aria-label="View Windows 11 Pro Retail Key">View details <span aria-hidden="true">→</span></a></div></article>
 <!-- VEXORA_STATIC_END:home-offers -->
 </div>
-        <p class="store-note">Check availability and activation terms on each product page.</p>
+        <p class="store-note">Check activation terms before ordering.</p>
       </section>
 
       <section class="store-section plan-section" aria-labelledby="plans-title">
@@ -246,11 +259,20 @@
         </div>
       </section>
 
+      <section class="store-wrap vx-home-stats" aria-label="Vexora Labs in numbers">
+        <article class="vx-home-stat">
+          <div><span class="sr-only">1,750 plus happy customers</span><strong aria-hidden="true" data-count-to="1750" data-count-suffix="+">1,750+</strong><p aria-hidden="true">Happy Customers</p></div>
+        </article>
+        <article class="vx-home-stat">
+          <div><span class="sr-only">6,500 products sold</span><strong aria-hidden="true" data-count-to="6500">6,500</strong><p aria-hidden="true">Products Sold</p></div>
+        </article>
+      </section>
+
       <section class="store-section store-wrap support-block" aria-labelledby="help-title">
         <div>
           <p class="store-kicker">Customer support</p>
           <h2 id="help-title">Need help choosing?</h2>
-          <p>Choose a product or plan, then confirm your order on WhatsApp. Our team offers 24/7 support with orders and setup.</p>
+          <p>Choose a product or plan, then confirm your order on WhatsApp. Technical support is available daily from 8 AM to 11:30 PM, Sri Lanka time.</p>
         </div>
         <div class="intro-actions">
           <a class="store-button primary" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span aria-hidden="true">↗</span></a>
