@@ -55,7 +55,7 @@
   margin-inline: calc(-1 * var(--config-pad));
   background:
     linear-gradient(180deg,#09090c05 0%,#11111611 36%,#111116b0 74%,#111116 100%),
-    url("../images/slt-banner.webp") right 54% / cover no-repeat;
+    url("../signal/server.webp") right 54% / cover no-repeat;
 }
 .vpn-config-page #vpn-grid .config-network {
   position: relative;
@@ -309,7 +309,7 @@
 /* Use a real alpha mask rather than an opaque colour overlay: no hard image seam
    even if the theme or card background changes. */
 .vpn-config-page #vpn-grid .config-card::before {
-  background:url("../images/slt-banner.webp") right 52% / cover no-repeat;
+  background:url("../signal/server.webp") right 52% / cover no-repeat;
   -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 35%,#000c 54%,#0006 72%,transparent 100%);
   mask-image:linear-gradient(to bottom,#000 0%,#000 35%,#000c 54%,#0006 72%,transparent 100%);
 }

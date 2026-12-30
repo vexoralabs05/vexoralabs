@@ -10,8 +10,8 @@
     return;
   }
 
-  var logos = { Dialog: 'dialog-logo.png', SLT: 'slt-new-logo.webp', Airtel: 'airtel-logo.png',
-    Mobitel: 'mobitel-logo.png', Hutch: 'hutch-logo.png' };
+  var logos = { Dialog: 'dialog-logo.svg', SLT: 'slt-new-logo.svg', Airtel: 'airtel-logo.svg',
+    Mobitel: 'mobitel-logo.svg', Hutch: 'hutch-logo.svg' };
   var params = new URLSearchParams(location.search);
   var grid = V.$('#vpn-grid'), empty = V.$('#no-results'), modal = V.$('#vpn-order-modal');
   var quota = V.$('#vpn-quota'), search = V.$('#vpn-search'), clear = V.$('#vpn-clear-filters');
@@ -56,7 +56,7 @@
     if (!grid) return;
     grid.innerHTML = list.map(function (variant) {
       var c = variant.config, region = variant.region;
-      var logo = '/assets/images/' + (logos[c.network] || 'vex.jpg');
+      var logo = '/assets/signal/' + (logos[c.network] || 'mark.svg');
       return '<article class="config-card" data-region="' + region + '">' +
         '<span class="config-status" title="Available configuration (catalogue listing, not live server status)">Active</span>' +
         '<div class="config-network"><img src="' + logo + '" alt="" width="40" height="40" loading="lazy" decoding="async">' +

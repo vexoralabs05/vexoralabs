@@ -15,7 +15,7 @@
   border-radius: 1.5rem;
   background:
     linear-gradient(115deg, #0e0e12 10%, #0e0e12c9 58%, #140d1199),
-    url('../images/network.webp') center / cover no-repeat #101015;
+    url('../signal/shield.webp') center / cover no-repeat #101015;
   color: #fafafa;
   color-scheme: dark;
   font-size: .9rem;
