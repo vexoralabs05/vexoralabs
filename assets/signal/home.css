@@ -53,12 +53,12 @@
     #main .home-services a:nth-child(n+3) {border-top:1px solid var(--edge)}
   }
   @media(max-width:800px) {
-    #main.storefront .intro-layout {text-align:center;gap:12px;padding:34px 0 22px}
+    #main.storefront .intro-layout {text-align:center;gap:12px;padding:22px 0 22px!important}
     #main.storefront #home-title {font-size:clamp(30px,10vw,56px)!important;margin:14px 0 0}
     #main .intro-heading,#main .intro-body,#main .intro-body p {margin-inline:auto}
     #main .intro .store-kicker,#main .intro-actions {justify-content:center;margin-inline:auto}
-    #main.storefront .intro-layout .reactor {width:min(78vw,340px)}
-    #main.storefront .vx-home-stats {margin:0 auto}
+    #main.storefront .intro-layout .reactor {width:min(74vw,30svh,340px)!important}
+    #main.storefront .vx-home-stats {margin:0 auto!important}
     #main .home-services {margin-bottom:14px}
   }
   @media(max-width:550px) {
