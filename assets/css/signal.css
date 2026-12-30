@@ -266,6 +266,6 @@ background:#351414!important;border-color:var(--ember)!important}
 }
 
 @layer signal {
-body[data-scene=home] main.storefront .intro-layout .vx-home-stats .vx-home-stat{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:0 16px!important}
-body[data-scene=home] main.storefront .intro-layout .vx-home-stats .vx-home-stat+.vx-home-stat{border-left:1px solid #424242!important}
+body[data-scene=home] #main.storefront .intro-layout .vx-home-stats .vx-home-stat{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:0 16px!important}
+body[data-scene=home] #main.storefront .intro-layout .vx-home-stats .vx-home-stat+.vx-home-stat{border-left:1px solid #424242!important}
 }
