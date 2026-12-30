@@ -214,7 +214,7 @@
   @media(max-width:800px) {
     body[data-vx-layout="editorial"] #main.vpn-config-page .rate-head.vx-editorial-masthead {min-height:0!important;padding:23px 14px!important}
     body[data-vx-layout="editorial"] #main.vpn-config-page .rate-head.vx-editorial-masthead>div{max-width:100%!important}
-    body[data-vx-layout="editorial"] #main.vpn-config-page .rate-head.vx-editorial-masthead::after {inset:0 0 0 35%!important;height:auto!important;width:auto!important;opacity:.21!important}
+    body[data-vx-layout="editorial"] #main.vpn-config-page .rate-head.vx-editorial-masthead::after {inset:0 0 0 35%!important;height:auto!important;width:auto!important;opacity:.12!important}
     body[data-vx-layout="editorial"] #main.vpn-config-page .config-filters {padding:10px!important}
   }
 }

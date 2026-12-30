@@ -246,7 +246,7 @@
     body[data-vx-layout="editorial"] #main.storefront .home-cyber-hero #home-title {font-size:clamp(29px,8vw,48px)!important}
     body[data-vx-layout="editorial"] #main.storefront .vx-proof-inner {grid-template-columns:1fr;gap:12px!important;padding-block:18px}
     body[data-vx-layout="editorial"] #main.storefront .vx-proof-label {display:none}
-    body[data-vx-layout="editorial"] #main.storefront .vx-proof-link {text-align:center;font-size:12px!important}
+    body[data-vx-layout="editorial"] #main.storefront .vx-proof-link {text-align:center;font-size:12px!important;grid-row:2!important}
     body[data-vx-layout="editorial"] #main.storefront .vx-proof-stats .vx-home-stat strong {font-size:24px!important}
     body[data-vx-layout="editorial"] #main.storefront .home-services .vx-bento-service {min-height:180px!important;padding:15px!important}
     body[data-vx-layout="editorial"] #main.storefront .home-services .home-service-copy>strong {font-size:22px!important}
