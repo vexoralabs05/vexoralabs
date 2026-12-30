@@ -775,3 +775,134 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
   }
   footer.vx-footer .vx-payment-brand img[alt="PayPal"] {width:48px!important}
 }
+
+/* Vexora Cyber Matrix — one industrial, cinematic tech system across public routes.
+   Inspired by the reference's graphite surfaces, sharp technical panels and red accents.
+   Existing content, image masks, semantic state colors, filters and routes remain intact. */
+:root {
+  --obs:#0b0b0b;
+  --graph:#101113;
+  --smoke:#1a1c20;
+  --signal:#c9101f;
+  --ember:#ff505b;
+  --wine:#65090d;
+  --ink:#f5f6f7;
+  --ash:#c0c3c8;
+  --edge:#dce0e827;
+  --glass:linear-gradient(145deg,#ffffff06,transparent 60%),#111214;
+  --matrix-radius:12px;
+  --matrix-control:8px;
+  --matrix-accent:#ff505b;
+}
+@layer signal {
+  /* Graphite rail, clear navigation, and no page-wide accent line. */
+  body[data-view]::before {
+    background:radial-gradient(ellipse at 82% 15%,#8e132222,transparent 50%),
+      linear-gradient(#d3d9e507 1px,transparent 1px),
+      linear-gradient(90deg,#d3d9e507 1px,transparent 1px);
+    background-size:auto,64px 64px,64px 64px;
+    mask-image:linear-gradient(#000 0%,#0008 55%,transparent 100%);
+  }
+  .site-header {
+    background:#0b0b0bef!important;backdrop-filter:blur(16px)!important;
+    border-bottom:1px solid #ffffff18!important;box-shadow:none!important;
+  }
+  .site-header .desktop-nav {
+    border-radius:var(--matrix-radius)!important;border-color:transparent!important;
+    background:transparent!important;box-shadow:none!important;
+    gap:3px!important;
+  }
+  .site-header .site-nav-link {
+    border-radius:6px!important;letter-spacing:.015em!important;color:#c7c9ce!important;
+    background:transparent!important;box-shadow:none!important;
+  }
+  .site-header .site-nav-link:is(:hover,[aria-current]),.site-header .nav-dropdown:has([aria-current])>.nav-trigger,.site-header .nav-trigger[aria-expanded=true] {
+    color:#fff!important;background:#ffffff0c!important;
+    box-shadow:inset 0 -2px var(--matrix-accent)!important;
+  }
+  .site-header :is(.nav-dropdown-menu,.mobile-nav-panel,.mobile-nav-submenu) {
+    border-radius:var(--matrix-radius)!important;border-color:#ffffff29!important;background:#101113!important;
+  }
+  .site-header :is(.mobile-nav-toggle,.mobile-nav-group-toggle,.mobile-nav-link,.header-whatsapp,.mobile-whatsapp),
+  .site-header button[aria-label*="Search" i] {
+    border-radius:var(--matrix-control)!important;
+  }
+  .site-header .mobile-nav-toggle {color:#fff!important}
+  .site-header .mobile-nav-toggle :is(i,svg) {color:#fff!important;stroke:currentColor}
+  .site-header .site-brand-copy>.vx-wordmark {letter-spacing:-.035em!important}
+
+  /* Editorial hierarchy: the same sci-fi headline treatment as Home, with readable
+     body type and the original accent spans. Do not uppercase form content. */
+  body[data-view]:not([data-view="christmas"]) main h1 {
+    text-transform:uppercase!important;letter-spacing:-.043em!important;
+    line-height:1.08!important;font-weight:700!important;
+    overflow-wrap:normal!important;text-wrap:balance;
+  }
+  body[data-view]:not([data-view="christmas"]) main :is(.store-head h2,.ft-section-title,.sg-section-title,.cl-section-title,.profile-section h2,.va-section h2) {
+    text-transform:uppercase;letter-spacing:-.025em!important;line-height:1.18!important;
+  }
+  body[data-view] main :is(.store-kicker,.rate-kicker,.desk-label,.profile-location,.cl-kicker,.vx-sale-kicker,.sg-kicker,.status-kicker,.va-kicker) {
+    letter-spacing:.14em!important;line-height:1.4!important;font-weight:700!important;
+  }
+  /* Technical seams below hero regions; the existing faded artwork remains above. */
+  #main:not(.storefront):not(.vpn-config-page) :is(.rate-head,.catalog-intro,.ft-hero,.workspace-head,.desk-intro,.studio-hero,.profile-intro,.cl-hero,.iptv-hero,.va-hero) {
+    border-bottom:1px solid var(--edge)!important;
+    padding-bottom:clamp(24px,3vw,44px)!important;
+  }
+  #main.vpn-config-page .vpn-title-strip {border-color:var(--edge)!important}
+
+  /* Quiet, low-glare industrial cards. Keep per-product background artwork, badges
+     and grid sizing; no pseudo-layer covering real photos or interactive controls. */
+  body[data-view] main :is(.vx-card,.glass-card,.rate-card,.cl-product,.sg-hero,.sg-app,.desk-form,.va-card,.iptv-panel,.metric,.tool-panel,.stat,.status-card,.ft-tool-card,.offer,.plan,.support-block,.vx-sale-card,.home-service-card) {
+    border-radius:var(--matrix-radius)!important;
+    border-color:var(--edge)!important;
+    box-shadow:inset 0 1px #ffffff09!important;
+  }
+  #main.vpn-config-page #vpn-grid .config-card {
+    border-radius:var(--matrix-radius)!important;
+    border-color:#ffffff27!important;
+    box-shadow:inset 0 1px #ffffff08!important;
+  }
+  #main :is(.vx-card,.rate-card,.cl-product,.ft-tool-card,.offer,.plan,.home-service-card,.config-card):is(:hover,:focus-within) {
+    border-color:#ff505b80!important;box-shadow:inset 0 1px #ffffff0d,0 10px 28px #0003!important;
+  }
+  #main :is(.plan.featured,.rate-card.is-featured) {border-color:#ff505b80!important}
+  body[data-view] main :is(.store-button,.bundle-link,.cl-secondary,.filter-tab,.server-tab,.carrier-tab,.iptv-btn,.cl-filters button,.sg-secondary,.profile-cta,.cl-primary,.sg-primary,.open-modal,.btn-primary,.ft-tool-link,.tool-link,.order-btn,.tool-btn,.primary-btn) {
+    border-radius:var(--matrix-control)!important;
+    box-shadow:none!important;
+  }
+  body[data-view] main button[type="submit"] {border-radius:var(--matrix-control)!important}
+  body[data-view] main :is(input:not([type="range"],[type="color"],[type="checkbox"],[type="radio"],[type="file"]),textarea,select) {
+    border-radius:var(--matrix-control)!important;
+  }
+  body[data-view] main :is(input,textarea,select):focus-visible {outline-color:#ff6874!important}
+  body[data-view] main :is(.store-button,.open-modal,.order-btn,.sg-primary,.ft-tool-link,.tool-btn,.iptv-btn):focus-visible {
+    outline:2px solid #ff6874!important;outline-offset:3px!important;
+  }
+
+  /* Same original payment/social artwork, full-width footer with top-only corners. */
+  footer.vx-footer {
+    background:linear-gradient(150deg,#16171b,transparent 55%),#101113!important;
+    border-color:#ffffff20!important;border-radius:24px 24px 0 0!important;
+  }
+  footer.vx-footer h3 {font-size:14px!important;letter-spacing:.055em!important;text-transform:uppercase!important}
+  footer.vx-footer .vx-footer-status {border-radius:var(--matrix-control)!important}
+  @media(max-width:800px) {
+    body[data-view]:not([data-view="christmas"]) main h1 {letter-spacing:-.037em!important;overflow-wrap:anywhere!important}
+    #main:not(.storefront):not(.vpn-config-page) :is(.rate-head,.catalog-intro,.ft-hero,.workspace-head,.desk-intro,.studio-hero,.profile-intro,.cl-hero,.iptv-hero,.va-hero) {
+      padding-bottom:22px!important;
+    }
+    footer.vx-footer {border-radius:20px 20px 0 0!important}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    body[data-view] main :is(.vx-card,.rate-card,.ft-tool-card,.offer,.plan,.home-service-card,.config-card) {transition:none!important}
+  }
+}
+
+/* Keep long translated headings readable, especially Russian compound words. */
+@layer signal {
+  body[data-view="ru"]:not([data-view="christmas"]) main h1 {
+    text-transform:none!important;overflow-wrap:anywhere!important;
+    font-size:clamp(32px,3.9vw,57px)!important;line-height:1.12!important;
+  }
+}
