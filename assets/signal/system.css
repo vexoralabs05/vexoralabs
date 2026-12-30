@@ -425,7 +425,7 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
     }
     [data-view=free-vpn] #main{width:var(--vx-desktop-width)!important;max-width:var(--vx-desktop-width)!important}
     .vx-footer .vx-footer-grid,.vx-footer .vx-footer-payment,.vx-footer .vx-footer-bottom{
-      width:var(--vx-desktop-width)!important;max-width:var(--vx-desktop-width)!important;margin-inline:auto!important;
+      width:100%!important;max-width:100%!important;margin-inline:auto!important;
     }
   }
   @media(min-width:1101px) and (max-width:1280px){
@@ -559,5 +559,50 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
     #main .workspace-head > p {max-width:100%!important}
     #main .va-hero {padding-right:0!important}
     #main .va-hero::after {display:none!important}
+  }
+}
+
+@layer signal {
+  /* Allow space for the garment rotation and hover motion inside each frame. */
+  #main .cl-hero-art img.garment-art {
+    width:min(78%, 360px)!important;
+    height:auto!important;
+    max-height:72%!important;
+    align-self:center;
+  }
+  #main .cl-image img.garment-art {
+    width:82%!important;
+    height:80%!important;
+    max-width:210px!important;
+    padding:0!important;
+  }
+  #main .offer-logo img, #main .config-network img, #main .carrier-tab img,
+  #main img[src*="/assets/images/windows10.svg"] {
+    object-fit:contain!important;
+    max-width:100%;
+  }
+  .vx-footer .vx-footer-grid > *, .site-header .site-brand-copy {min-width:0}
+  .vx-footer .vx-footer-grid a {overflow-wrap:anywhere}
+  .vx-footer .vx-footer-grid a:hover, .vx-footer .vx-footer-bottom a:hover,
+  .site-header .site-nav-link:hover {color:#ff7777!important}
+  #main a:focus-visible, #main button:focus-visible, .site-header a:focus-visible {
+    outline:2px solid #ff7777!important;
+    outline-offset:3px!important;
+  }
+  @media(max-width:480px) {
+    #main.storefront .intro-actions, #main .cl-hero .cl-actions {
+      display:grid!important;
+      grid-template-columns:minmax(0,1fr)!important;
+      gap:12px!important;
+    }
+    #main.storefront .intro-actions .store-button, #main .cl-hero .cl-actions a {
+      width:100%!important;
+      justify-content:center!important;
+      min-height:48px!important;
+    }
+    .site-header .site-brand-copy .vx-brand-slogan {
+      font-size:9px!important;line-height:1.25!important;white-space:normal!important;
+      color:var(--ash)!important;
+    }
   }
 }
