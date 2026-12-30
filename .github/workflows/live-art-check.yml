@@ -17,7 +17,7 @@ jobs:
             const browser=await chromium.launch({channel:'chrome'});
             const page=await browser.newPage();
             let failed=0;
-            for(const path of ['','about','clothing','web-development','software','pricing','vpn','free-vpn','free-tools','contact','usage','status','website-audit','iptv','ru','password-generator']){
+            for(const path of ["404.html","about","background-remover","clothing","contact","free-tools","free-vpn","image-compressor","image-to-pdf","","iptv","password-generator","pricing","ru","setup-guide","software","status","text-case-converter","url-encoder-decoder","usage","usage/","vpn","web-development","website-audit","word-counter"]){
               await page.goto('https://vexoralabs.com.lk/'+path+'?check=art15204',{waitUntil:'load'});
               for(const width of [1440,375]){
                 await page.setViewportSize({width,height:850});
@@ -25,7 +25,18 @@ jobs:
                   const logos=[...document.querySelectorAll('.vx-payment-brand img')];
                   await Promise.all(logos.map(i=>{i.loading='eager';return i.decode().catch(()=>{})}));
                   const root=document.documentElement;
-                  return [root.scrollWidth<=root.clientWidth,logos.length===2 && logos.every(i=>i.naturalWidth>0&&i.width>0&&i.getBoundingClientRect().right<=innerWidth),logos.map(i=>i.src.split('/').pop()),document.querySelector('link[href*="system.css"]').href.includes('art15204')];
+                  const art=[];
+                  for(const el of document.querySelectorAll('main img[src$=".webp"],.catalog-intro,.rate-head,.desk-intro,.workspace-head,.hero,.ft-hero,.va-hero,.iptv-panel-visual,.config-card,.offer,.product-info,article[data-tool-art],.status-hero>div.relative')){
+                    if(!el.offsetWidth) continue;
+                    for(const pseudo of el.tagName==='IMG'?[null]:[null,'::after','::before']){
+                      const style=getComputedStyle(el,pseudo);
+                      if(style.display==='none'||(pseudo&&style.content==='none'))continue;
+                      if(el.tagName==='IMG'&&!el.src.includes('/signal/'))continue;
+                      if(el.tagName!=='IMG'&&!style.backgroundImage.includes('.webp'))continue;
+                      art.push([el.tagName==='IMG'?el.src.split('/').pop():el.classList[0],style.mixBlendMode,style.backgroundBlendMode,style.maskImage!=='none']);
+                    }
+                  }
+                  return [root.scrollWidth<=root.clientWidth,logos.length===2 && logos.every(i=>i.naturalWidth>0&&i.width>0&&i.getBoundingClientRect().right<=innerWidth),logos.map(i=>i.src.split('/').pop()),document.querySelector('link[href*="system.css"]').href.includes('art15204'),[...new Set(art.map(a=>a.join('/')))].slice(0,5)];
                 });
                 console.log(path,width,JSON.stringify(status));
                 if(!status[0]||!status[1]||!status[3])failed++;
