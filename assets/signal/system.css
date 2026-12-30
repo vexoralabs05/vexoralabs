@@ -775,253 +775,243 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
   }
   footer.vx-footer .vx-payment-brand img[alt="PayPal"] {width:48px!important}
 }
-
-/* Vexora Cyber Matrix — one industrial, cinematic tech system across public routes.
-   Inspired by the reference's graphite surfaces, sharp technical panels and red accents.
-   Existing content, image masks, semantic state colors, filters and routes remain intact. */
-:root {
-  --obs:#0b0b0b;
-  --graph:#101113;
-  --smoke:#1a1c20;
-  --signal:#c9101f;
-  --ember:#ff505b;
-  --wine:#65090d;
-  --ink:#f5f6f7;
-  --ash:#c0c3c8;
-  --edge:#dce0e827;
-  --glass:linear-gradient(145deg,#ffffff06,transparent 60%),#111214;
-  --matrix-radius:12px;
-  --matrix-control:8px;
-  --matrix-accent:#ff505b;
-}
+/* Owner-selected Crimson Core navigation — matched to the original preview.
+   Keep Vexora's real logo, search and menu functionality, and all page content. */
 @layer signal {
-  /* Graphite rail, clear navigation, and no page-wide accent line. */
-  body[data-view]::before {
-    background:radial-gradient(ellipse at 82% 15%,#8e132222,transparent 50%),
-      linear-gradient(#d3d9e507 1px,transparent 1px),
-      linear-gradient(90deg,#d3d9e507 1px,transparent 1px);
-    background-size:auto,64px 64px,64px 64px;
-    mask-image:linear-gradient(#000 0%,#0008 55%,transparent 100%);
+  body[data-view] .site-header {
+    width:100%!important;max-width:none!important;margin:0!important;padding:0!important;
+    position:sticky!important;top:0!important;z-index:60!important;border:0!important;border-radius:0!important;
+    background:#0b090ad9!important;backdrop-filter:blur(22px)!important;box-shadow:none!important;
   }
-  .site-header {
-    background:#0b0b0bef!important;backdrop-filter:blur(16px)!important;
-    border-bottom:1px solid #ffffff18!important;box-shadow:none!important;
+  body[data-view] .site-header .site-header-inner {
+    width:min(92%,1280px)!important;max-width:none!important;min-height:88px!important;height:88px!important;
+    margin:0 auto!important;padding:0!important;display:flex!important;align-items:center!important;
+    justify-content:space-between!important;gap:12px!important;
+    background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;
   }
-  .site-header .desktop-nav {
-    border-radius:var(--matrix-radius)!important;border-color:transparent!important;
-    background:transparent!important;box-shadow:none!important;
-    gap:3px!important;
+  body[data-view] .site-header .site-brand {gap:10px!important}
+  body[data-view] .site-header .site-brand img {
+    width:43px!important;height:43px!important;min-width:43px!important;flex:0 0 43px!important;
+    object-fit:contain!important;border-radius:9px!important;
   }
-  .site-header .site-nav-link {
-    border-radius:6px!important;letter-spacing:.015em!important;color:#c7c9ce!important;
-    background:transparent!important;box-shadow:none!important;
+  body[data-view] .site-header .site-brand-copy {gap:3px!important}
+  body[data-view] .site-header .site-brand-copy>.vx-wordmark {
+    font:700 23px/1.03 Signal,Inter,Arial,sans-serif!important;color:#f3edee!important;letter-spacing:-.045em!important;text-transform:none!important;
   }
-  .site-header .site-nav-link:is(:hover,[aria-current]),.site-header .nav-dropdown:has([aria-current])>.nav-trigger,.site-header .nav-trigger[aria-expanded=true] {
-    color:#fff!important;background:#ffffff0c!important;
-    box-shadow:inset 0 -2px var(--matrix-accent)!important;
+  body[data-view] .site-header .site-brand-copy>.vx-brand-slogan {
+    font:400 8px/1.3 Inter,Arial,sans-serif!important;color:#b4a6a9!important;letter-spacing:0!important;
   }
-  .site-header :is(.nav-dropdown-menu,.mobile-nav-panel,.mobile-nav-submenu) {
-    border-radius:var(--matrix-radius)!important;border-color:#ffffff29!important;background:#101113!important;
+  body[data-view] .site-header .desktop-nav {
+    gap:0!important;border-radius:999px!important;padding:5px!important;
+    border:1px solid #f3edee21!important;background:linear-gradient(140deg,#ffffff0c,transparent 72%),#171215df!important;box-shadow:none!important;
   }
-  .site-header :is(.mobile-nav-toggle,.mobile-nav-group-toggle,.mobile-nav-link,.header-whatsapp,.mobile-whatsapp),
-  .site-header button[aria-label*="Search" i] {
-    border-radius:var(--matrix-control)!important;
+  body[data-view] .site-header .site-nav-link {
+    color:#b4a6a9!important;font:600 13px/1.3 Inter,Arial,sans-serif!important;
+    padding:11px clamp(9px,1vw,17px)!important;min-height:0!important;border-radius:40px!important;
+    background:transparent!important;box-shadow:none!important;letter-spacing:0!important;
   }
-  .site-header .mobile-nav-toggle {color:#fff!important}
-  .site-header .mobile-nav-toggle :is(i,svg) {color:#fff!important;stroke:currentColor}
-  .site-header .site-brand-copy>.vx-wordmark {letter-spacing:-.035em!important}
-
-  /* Editorial hierarchy: the same sci-fi headline treatment as Home, with readable
-     body type and the original accent spans. Do not uppercase form content. */
-  body[data-view]:not([data-view="christmas"]) main h1 {
-    text-transform:uppercase!important;letter-spacing:-.043em!important;
-    line-height:1.08!important;font-weight:700!important;
-    overflow-wrap:normal!important;text-wrap:balance;
+  body[data-view] .site-header .site-nav-link:after {display:none!important}
+  body[data-view] .site-header .site-nav-link:is(:hover,[aria-current]),
+  body[data-view] .site-header .nav-dropdown:has([aria-current])>.nav-trigger,
+  body[data-view] .site-header .nav-trigger[aria-expanded=true]{
+    color:#f3edee!important;background:#ffffff0d!important;box-shadow:inset 0 1px #ff4d63a8!important;
   }
-  body[data-view]:not([data-view="christmas"]) main :is(.store-head h2,.ft-section-title,.sg-section-title,.cl-section-title,.profile-section h2,.va-section h2) {
-    text-transform:uppercase;letter-spacing:-.025em!important;line-height:1.18!important;
+  body[data-view] .site-header :is(.nav-dropdown-menu,.mobile-nav-panel,.mobile-nav-submenu,.mobile-nav-toggle,.mobile-nav-group-toggle,.mobile-nav-link) {
+    background:#141012!important;color:#f3edee!important;border-color:#f3edee21!important;
   }
-  body[data-view] main :is(.store-kicker,.rate-kicker,.desk-label,.profile-location,.cl-kicker,.vx-sale-kicker,.sg-kicker,.status-kicker,.va-kicker) {
-    letter-spacing:.14em!important;line-height:1.4!important;font-weight:700!important;
+  body[data-view] .site-header .nav-dropdown-menu {border-radius:22px!important;padding:12px!important}
+  body[data-view] .site-header .mobile-nav-panel {border-radius:0 0 18px 18px!important}
+  body[data-view] .site-header :is(.header-whatsapp,.mobile-whatsapp) {
+    background:#1e171a!important;color:#f3edee!important;border:1px solid #ff4d635e!important;
+    box-shadow:none!important;border-radius:999px!important;
   }
-  /* Technical seams below hero regions; the existing faded artwork remains above. */
-  #main:not(.storefront):not(.vpn-config-page) :is(.rate-head,.catalog-intro,.ft-hero,.workspace-head,.desk-intro,.studio-hero,.profile-intro,.cl-hero,.iptv-hero,.va-hero) {
-    border-bottom:1px solid var(--edge)!important;
-    padding-bottom:clamp(24px,3vw,44px)!important;
+  body[data-view] .site-header :is(.header-whatsapp,.mobile-whatsapp) i {color:#ff4d63!important}
+  body[data-view] .site-header :is(.mobile-nav-toggle,button[aria-label*="Search" i]) {
+    border-radius:13px!important;background:#141012!important;border:1px solid #f3edee21!important;color:#f3edee!important;
+    min-width:44px!important;min-height:44px!important;flex:0 0 auto!important;
   }
-  #main.vpn-config-page .vpn-title-strip {border-color:var(--edge)!important}
-
-  /* Quiet, low-glare industrial cards. Keep per-product background artwork, badges
-     and grid sizing; no pseudo-layer covering real photos or interactive controls. */
-  body[data-view] main :is(.vx-card,.glass-card,.rate-card,.cl-product,.sg-hero,.sg-app,.desk-form,.va-card,.iptv-panel,.metric,.tool-panel,.stat,.status-card,.ft-tool-card,.offer,.plan,.support-block,.vx-sale-card,.home-service-card) {
-    border-radius:var(--matrix-radius)!important;
-    border-color:var(--edge)!important;
-    box-shadow:inset 0 1px #ffffff09!important;
+  body[data-view] .site-header .mobile-nav-toggle :is(i,svg) {color:#fff!important;stroke:currentColor}
+  body[data-view] .site-header .site-header-actions {gap:8px!important}
+  @media(min-width:1101px) and (max-width:1280px){
+    body[data-view] .site-header .site-header-inner {width:96%!important;gap:7px!important}
+    body[data-view] .site-header .site-nav-link {padding-inline:8px!important;font-size:12px!important}
   }
-  #main.vpn-config-page #vpn-grid .config-card {
-    border-radius:var(--matrix-radius)!important;
-    border-color:#ffffff27!important;
-    box-shadow:inset 0 1px #ffffff08!important;
+  @media(max-width:1100px){
+    body[data-view] .site-header .site-header-inner {width:calc(100% - 24px)!important;height:68px!important;min-height:68px!important;gap:6px!important}
+    body[data-view] .site-header .site-brand img {width:35px!important;height:35px!important;min-width:35px!important;flex-basis:35px!important}
+    body[data-view] .site-header .site-brand-copy>.vx-wordmark {font-size:20px!important}
+    body[data-view] .site-header .site-brand-copy>.vx-brand-slogan {font-size:7px!important;white-space:normal!important;max-width:160px!important}
+    body[data-view] .site-header .site-header-actions {gap:6px!important}
   }
-  #main :is(.vx-card,.rate-card,.cl-product,.ft-tool-card,.offer,.plan,.home-service-card,.config-card):is(:hover,:focus-within) {
-    border-color:#ff505b80!important;box-shadow:inset 0 1px #ffffff0d,0 10px 28px #0003!important;
-  }
-  #main :is(.plan.featured,.rate-card.is-featured) {border-color:#ff505b80!important}
-  body[data-view] main :is(.store-button,.bundle-link,.cl-secondary,.filter-tab,.server-tab,.carrier-tab,.iptv-btn,.cl-filters button,.sg-secondary,.profile-cta,.cl-primary,.sg-primary,.open-modal,.btn-primary,.ft-tool-link,.tool-link,.order-btn,.tool-btn,.primary-btn) {
-    border-radius:var(--matrix-control)!important;
-    box-shadow:none!important;
-  }
-  body[data-view] main button[type="submit"] {border-radius:var(--matrix-control)!important}
-  body[data-view] main :is(input:not([type="range"],[type="color"],[type="checkbox"],[type="radio"],[type="file"]),textarea,select) {
-    border-radius:var(--matrix-control)!important;
-  }
-  body[data-view] main :is(input,textarea,select):focus-visible {outline-color:#ff6874!important}
-  body[data-view] main :is(.store-button,.open-modal,.order-btn,.sg-primary,.ft-tool-link,.tool-btn,.iptv-btn):focus-visible {
-    outline:2px solid #ff6874!important;outline-offset:3px!important;
-  }
-
-  /* Same original payment/social artwork, full-width footer with top-only corners. */
-  footer.vx-footer {
-    background:linear-gradient(150deg,#16171b,transparent 55%),#101113!important;
-    border-color:#ffffff20!important;border-radius:24px 24px 0 0!important;
-  }
-  footer.vx-footer h3 {font-size:14px!important;letter-spacing:.055em!important;text-transform:uppercase!important}
-  footer.vx-footer .vx-footer-status {border-radius:var(--matrix-control)!important}
-  @media(max-width:800px) {
-    body[data-view]:not([data-view="christmas"]) main h1 {letter-spacing:-.037em!important;overflow-wrap:anywhere!important}
-    #main:not(.storefront):not(.vpn-config-page) :is(.rate-head,.catalog-intro,.ft-hero,.workspace-head,.desk-intro,.studio-hero,.profile-intro,.cl-hero,.iptv-hero,.va-hero) {
-      padding-bottom:22px!important;
-    }
-    footer.vx-footer {border-radius:20px 20px 0 0!important}
-  }
-  @media(prefers-reduced-motion:reduce) {
-    body[data-view] main :is(.vx-card,.rate-card,.ft-tool-card,.offer,.plan,.home-service-card,.config-card) {transition:none!important}
+  @media(max-width:390px){
+    body[data-view] .site-header .site-brand img {width:32px!important;height:32px!important;min-width:32px!important;flex-basis:32px!important}
+    body[data-view] .site-header .site-brand-copy>.vx-wordmark {font-size:18px!important}
+    body[data-view] .site-header .site-brand-copy>.vx-brand-slogan {font-size:7px!important;max-width:125px!important}
+    body[data-view] .site-header .site-brand {gap:6px!important}
+    body[data-view] .site-header .site-header-inner {width:calc(100% - 16px)!important;gap:5px!important}
   }
 }
 
-/* Keep long translated headings readable, especially Russian compound words. */
-@layer signal {
-  body[data-view="ru"]:not([data-view="christmas"]) main h1 {
-    text-transform:none!important;overflow-wrap:anywhere!important;
-    font-size:clamp(32px,3.9vw,57px)!important;line-height:1.12!important;
-  }
-}
 
-/* Matrix editorial layout v2
-   A new information architecture rather than a palette-only refresh:
-   floating navigation, route directory, framed artwork mastheads and denser tools. */
+/* Cinematic motion layer — intentionally applied to the earlier clean theme.
+   Real content remains visible with JS off and reduced-motion preferences. */
 @layer signal {
-  body[data-vx-layout="editorial"] .site-header {
-    background:transparent!important;backdrop-filter:none!important;border:0!important;
-    padding:10px 0 4px!important;box-shadow:none!important;
+  .vx-cinematic-stage {position:relative!important;isolation:isolate!important}
+  .vx-scene-word {
+    position:absolute!important;inset:clamp(9px,2vw,35px) 0 auto!important;
+    display:block!important;max-width:100%!important;width:100%!important;
+    margin:0!important;padding:0!important;pointer-events:none!important;z-index:-1!important;
+    overflow:hidden;white-space:nowrap;text-align:center!important;
+    color:#ffffff08!important;font:700 clamp(70px,13.2vw,220px)/.88 Signal,Inter,sans-serif!important;
+    letter-spacing:-.07em!important;user-select:none;
   }
-  body[data-vx-layout="editorial"] .site-header .site-header-inner {
-    width:min(96%,1720px)!important;height:72px!important;min-height:72px!important;
-    box-sizing:border-box!important;padding:0 clamp(12px,1.6vw,28px)!important;
-    background:#101113ed!important;backdrop-filter:blur(22px)!important;
-    border:1px solid #ffffff24!important;border-radius:15px!important;
-    box-shadow:0 14px 38px #0005!important;
+  #main.storefront .home-cyber-hero>.vx-scene-word {
+    z-index:0!important;color:#e9d2d010!important;top:clamp(10px,4vw,56px)!important;
+    font-size:clamp(82px,18vw,270px)!important;letter-spacing:.04em!important;
+    mix-blend-mode:screen!important;
   }
-  body[data-vx-layout="editorial"] .site-header .desktop-nav {
-    border:0!important;background:transparent!important;gap:2px!important;
+  #main.storefront .home-cyber-hero .signal-copy {z-index:2!important}
+  #main.vpn-config-page .vx-scene-word {color:#ffffff10!important}
+  #main :is(.catalog-intro,.rate-head,.ft-hero,.workspace-head,.desk-intro,.profile-intro,.studio-hero,.status-hero,.va-hero,.sg-hero,.hero).vx-cinematic-stage {
+    position:relative!important;isolation:isolate!important;
   }
-  body[data-vx-layout="editorial"] .site-header .site-nav-link {
-    padding-inline:clamp(8px,.8vw,16px)!important;
+  /* Product and tool photography remain clean with a restrained image-only hover. */
+  #main :is(.offer,.plan,.ft-tool-card,.cl-product,.config-card,.rate-card,#softwareGrid article) {
+    transition:border-color .28s ease,box-shadow .28s ease!important;
   }
-  body[data-vx-layout="editorial"] .site-header .site-nav-link:is(:hover,[aria-current]),
-  body[data-vx-layout="editorial"] .site-header .nav-dropdown:has([aria-current])>.nav-trigger {
-    background:#1b1b1f!important;box-shadow:inset 0 -2px #ff505b!important;
+  #main :is(.offer,.plan,.ft-tool-card,.cl-product,.config-card,.rate-card,#softwareGrid article):is(:hover,:focus-within) {
+    border-color:#ff45456b!important;box-shadow:inset 0 1px #ffffff0a,0 8px 28px #0003!important;
   }
-  body[data-vx-layout="editorial"] .site-header .mobile-nav-panel {border:1px solid var(--edge)!important}
-  body[data-vx-layout="editorial"] .site-header .site-header-actions {flex-shrink:0!important}
-  .vx-route-rail {
-    width:min(92%,1720px);box-sizing:border-box;display:flex;justify-content:space-between;
-    align-items:center;gap:18px;margin:12px auto 20px;padding:12px 0;
-    border-block:1px solid #ffffff1f;color:#c1c1c6;
-    font:600 12px/1.4 Inter,Arial,sans-serif;letter-spacing:.025em;
+
+  /* Clothing-specific runway composition. Centered floating garment, large
+     ghosted lettering, editorial copy and restrained crimson accents. */
+  #main.clothing .cl-runway {
+    position:relative!important;isolation:isolate!important;overflow:hidden!important;
+    display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-end!important;
+    min-height:clamp(520px,68vh,730px)!important;padding:clamp(28px,4vw,64px)!important;
+    background:radial-gradient(ellipse at 56% 39%,#4a121b55,transparent 62%),#0e0e10!important;
+    border:1px solid #ffffff18!important;border-radius:22px!important;margin-top:14px!important;
   }
-  .vx-route-crumb {display:flex;align-items:center;gap:11px;min-width:0}
-  .vx-route-crumb a {color:#bdbdc6;text-decoration:none;white-space:nowrap}
-  .vx-route-crumb a:hover {color:#ff505b}
-  .vx-route-crumb [aria-current=page] {color:#fff;font-weight:700;overflow-wrap:anywhere}
-  .vx-route-domain {display:flex;align-items:center;gap:9px;flex-shrink:0;color:#aaaab1;font:600 10px/1.3 monospace;letter-spacing:.14em;white-space:nowrap}
-  .vx-route-domain span[aria-hidden=true]:not(.vx-route-indicator){color:#ff505b}
-  .vx-route-indicator {display:inline-block;width:7px;height:7px;background:#ff4955;border-radius:2px;box-shadow:0 0 14px #ff49554d;flex-shrink:0}
-  /* Large, deliberate editorial headers with the relevant native page artwork,
-     and actual hero copy/controls left intact. */
-  body[data-vx-layout="editorial"] #main .vx-editorial-masthead {
-    position:relative!important;border:1px solid #ffffff25!important;border-radius:0!important;
-    background:linear-gradient(116deg,#141418,#0e0e10 57%,#1e1013)!important;
-    box-shadow:inset 3px 0 #df2433!important;margin-bottom:clamp(20px,3vw,40px)!important;
-    padding:clamp(22px,3.3vw,52px)!important;
+  #main.clothing .cl-runway::before {
+    display:block!important;content:"";position:absolute!important;inset:0!important;z-index:-1!important;
+    background:linear-gradient(145deg,#d61c3522,transparent 48%,#0005)!important;pointer-events:none!important;
   }
-  body[data-vx-layout="editorial"] #main :is(.catalog-intro,.rate-head,.ft-hero,.workspace-head,.desk-intro,.usage-main .hero,.va-hero).vx-editorial-masthead {
-    min-height:clamp(220px,22vw,320px)!important;isolation:isolate!important;
+  #main.clothing .cl-runway-word {
+    font:700 clamp(98px,19vw,285px)/.88 Signal,Inter,sans-serif!important;
+    letter-spacing:-.065em!important;color:#f5eeee18!important;
+    position:absolute;left:0;right:0;top:8%;text-align:center;white-space:nowrap;
+    pointer-events:none;overflow:hidden;z-index:0;user-select:none;
   }
-  body[data-vx-layout="editorial"] #main :is(.catalog-intro,.rate-head,.ft-hero,.workspace-head,.desk-intro,.hero,.va-hero).vx-editorial-masthead::after {
-    position:absolute!important;inset:0 0 0 58%!important;height:auto!important;width:auto!important;
-    display:block!important;opacity:.74!important;z-index:-1!important;pointer-events:none!important;
-    mask-image:linear-gradient(90deg,transparent,#0008 24%,#000 75%,#000a)!important;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#0008 24%,#000 75%,#000a)!important;
-    background-size:contain!important;margin:0!important;
+  #main.clothing .cl-runway .cl-runway-copy {
+    z-index:4;position:relative;width:min(47%,570px);max-width:100%;
+    text-shadow:0 6px 15px #000b;margin:0!important;
   }
-  body[data-vx-layout="editorial"] #main .vx-editorial-masthead h1 {
-    font-size:clamp(34px,4vw,64px)!important;letter-spacing:-.04em!important;line-height:1.04!important;
+  #main.clothing .cl-runway .cl-runway-copy .cl-kicker {
+    border:0!important;padding:0!important;background:none!important;color:#f2c4c8!important;
+    letter-spacing:.14em!important;font-weight:700!important;
   }
-  body[data-vx-layout="editorial"] #main :is(.profile-intro,.studio-hero,.cl-hero,.iptv-hero).vx-editorial-masthead {
-    padding-block:clamp(24px,4vw,58px)!important;
+  #main.clothing .cl-runway .cl-runway-copy h1 {
+    font-size:clamp(43px,5.3vw,84px)!important;line-height:.94!important;
+    letter-spacing:-.065em!important;font-weight:700!important;
+    margin:14px 0 18px!important;text-align:left!important;
   }
-  body[data-vx-layout="editorial"] #main .status-hero.vx-editorial-masthead {
-    padding:0!important;border-inline:0!important;box-shadow:none!important;
+  #main.clothing .cl-runway .cl-runway-copy h1 span {
+    color:#ff4854!important;font-style:italic!important;background:none!important;
+    -webkit-text-fill-color:#ff4854!important;letter-spacing:-.055em!important;
   }
-  body[data-vx-layout="editorial"] #main .sg-hero.vx-editorial-masthead {padding:clamp(20px,3vw,40px)!important}
-  /* Catalog headings and filters read as a continuous directory instead of
-     isolated round boxes. Existing search and product markup are unchanged. */
-  body[data-vx-layout="editorial"] #main.catalog .catalog-controls {
-    border-block:1px solid #ffffff23!important;padding-block:16px!important;
-    background:#0e0e10!important;
+  #main.clothing .cl-runway .cl-runway-copy p {color:#dedade!important;max-width:43ch!important;font-size:clamp(14px,1.15vw,17px)!important}
+  #main.clothing .cl-runway .cl-runway-copy .cl-note {font-size:11px!important;color:#c2b9bb!important}
+  #main.clothing .cl-runway .cl-actions {gap:10px!important;margin-block:18px!important;flex-wrap:wrap}
+  #main.clothing .cl-runway .cl-actions>a {min-height:45px!important;border-radius:9px!important}
+  #main.clothing .cl-runway .cl-runway-art {
+    position:absolute!important;width:70%!important;height:99%!important;min-height:0!important;
+    inset:0 0 auto auto!important;display:block!important;border:none!important;border-radius:0!important;
+    box-shadow:none!important;background:transparent!important;transform:none!important;
+    isolation:auto!important;overflow:visible!important;z-index:2!important;pointer-events:none;
   }
-  body[data-vx-layout="editorial"] #main.catalog #softwareGrid article {
-    border-radius:5px!important;background:linear-gradient(150deg,#1c1c20,#111114 63%)!important;
+  #main.clothing .cl-runway .cl-runway-art::before,#main.clothing .cl-runway .cl-runway-art::after {display:none!important}
+  #main.clothing .cl-runway .cl-runway-art .garment-art {
+    position:absolute!important;width:min(95%,590px)!important;max-width:none!important;height:auto!important;
+    max-height:96%!important;object-fit:contain!important;top:4%!important;right:4%!important;left:auto!important;
+    transform:rotate(-6deg)!important;mix-blend-mode:screen!important;
+    filter:drop-shadow(0 18px 28px #0008)!important;
+    mask-image:radial-gradient(ellipse,#000 0%,#000 62%,#0009 78%,transparent 99%)!important;
+    -webkit-mask-image:radial-gradient(ellipse,#000 0%,#000 62%,#0009 78%,transparent 99%)!important;
+    z-index:1!important;animation:none!important;
   }
-  body[data-vx-layout="editorial"] #main.free-tools-page #toolGrid article {
-    border-radius:5px!important;border-color:#ffffff26!important;
-  }
-  body[data-vx-layout="editorial"] #main :is(.tool-panel,.va-card,.desk-form) {
-    border-radius:6px!important;box-shadow:inset 0 2px #ffffff08!important;
-  }
-  body[data-vx-layout="editorial"] footer.vx-footer {
-    border-radius:24px 24px 0 0!important;border-top:1px solid #ffffff25!important;
-    background:linear-gradient(180deg,#17171c,#101114 38%)!important;
-  }
-  @media(max-width:1100px) {
-    body[data-vx-layout="editorial"] .site-header {padding:6px 0 3px!important}
-    body[data-vx-layout="editorial"] .site-header .site-header-inner {height:64px!important;min-height:64px!important;padding:0 11px!important}
-  }
-  @media(max-width:800px) {
-    body[data-vx-layout="editorial"] .site-header .site-header-inner {width:calc(100% - 16px)!important;padding:0 9px!important;border-radius:13px!important}
-    .vx-route-rail {width:calc(100% - 32px);margin:8px auto 12px;padding:10px 0}
-    .vx-route-domain {font-size:9px;letter-spacing:.07em;gap:5px}
-    body[data-vx-layout="editorial"] #main .vx-editorial-masthead {
-      padding:20px 14px!important;margin-bottom:20px!important;
+  #main.clothing .cl-runway .cl-art-index {position:absolute!important;right:24px!important;top:22px!important;z-index:3!important}
+  #main.clothing .cl-runway .cl-art-label {position:absolute!important;right:24px!important;bottom:24px!important;left:auto!important;z-index:3!important;font-size:11px!important}
+  #main.clothing .cl-section .cl-section-head h2 {font-weight:700!important;letter-spacing:-.055em!important}
+  #main.clothing .cl-product .cl-image {border-radius:16px 16px 0 0!important;overflow:hidden!important}
+  #main.clothing .cl-product {border-radius:18px!important}
+  #main.clothing .cl-product .garment-art {transition:scale .48s cubic-bezier(.22,.61,.36,1)!important}
+  #main.clothing .cl-product:is(:hover,:focus-within) .garment-art {scale:1.06}
+  @media(max-width:900px){
+    #main.clothing .cl-runway {display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;min-height:0!important;padding:26px 16px 13px!important}
+    #main.clothing .cl-runway .cl-runway-copy {width:100%!important;max-width:540px!important;text-align:center!important}
+    #main.clothing .cl-runway .cl-runway-copy h1 {font-size:clamp(38px,9vw,58px)!important;text-align:center!important;margin:12px auto!important}
+    #main.clothing .cl-runway .cl-runway-copy p {margin-inline:auto!important}
+    #main.clothing .cl-runway .cl-actions {justify-content:center!important;margin-block:15px!important;gap:8px!important}
+    #main.clothing .cl-runway-word {font-size:clamp(70px,19vw,170px)!important;top:auto!important;bottom:23%!important}
+    #main.clothing .cl-runway .cl-runway-art {
+      position:relative!important;inset:auto!important;width:100%!important;height:clamp(230px,52vw,390px)!important;
+      margin-top:0!important;overflow:visible!important;
     }
-    body[data-vx-layout="editorial"] #main :is(.catalog-intro,.rate-head,.ft-hero,.workspace-head,.desk-intro,.hero,.va-hero).vx-editorial-masthead::after {
-      inset:4px 3px auto auto!important;width:90px!important;height:90px!important;opacity:.36!important;
+    #main.clothing .cl-runway .cl-runway-art .garment-art {
+      position:absolute!important;top:0!important;right:50%!important;width:min(92%,370px)!important;
+      max-height:100%!important;transform:translateX(50%) rotate(-5deg)!important;
     }
-    body[data-vx-layout="editorial"] #main :is(.catalog-intro,.rate-head,.ft-hero,.workspace-head,.desk-intro,.hero,.va-hero).vx-editorial-masthead {
-      min-height:0!important;
-    }
-    body[data-vx-layout="editorial"] #main .vx-editorial-masthead h1 {
-      font-size:clamp(28px,7.9vw,47px)!important;overflow-wrap:anywhere!important;
-    }
-    body[data-vx-layout="editorial"] #main .status-hero.vx-editorial-masthead {padding:0!important}
+    #main.clothing .cl-runway .cl-art-index {top:0!important;right:4px!important;font-size:10px!important}
+    #main.clothing .cl-runway .cl-art-label {right:4px!important;bottom:0!important;font-size:9px!important}
   }
-  @media(max-width:480px) {
-    .vx-route-domain {display:none}
-    body[data-vx-layout="editorial"] .site-header .site-header-inner {padding-inline:7px!important}
+  @media(max-width:540px){
+    .vx-scene-word {font-size:clamp(55px,18vw,95px)!important;opacity:.70!important}
+    #main.storefront .home-cyber-hero>.vx-scene-word {font-size:clamp(65px,20vw,112px)!important;top:45%!important;opacity:.6!important}
+    #main.clothing .cl-runway {margin-top:8px!important;border-radius:14px!important}
+    #main.clothing .cl-runway .cl-actions {display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important}
+    #main.clothing .cl-runway .cl-actions>a {padding:8px 6px!important;font-size:12px!important;min-width:0!important;text-align:center!important;white-space:normal!important}
+    #main.clothing .cl-runway .cl-runway-copy .cl-note {font-size:10px!important}
   }
 }
 @media(prefers-reduced-motion:no-preference) {
-  .vx-route-rail {animation:vxEditorialReveal .35s ease-out both}
+  .vx-cinematic-stage h1 {animation:vxTextReveal .65s cubic-bezier(.2,.7,.2,1) both}
+  .vx-cinematic-stage .vx-scene-word,.cl-runway-word {animation:vxWordReveal .95s cubic-bezier(.2,.7,.2,1) both}
+  .vx-cinematic-stage:is(.catalog-intro,.rate-head,.ft-hero,.workspace-head,.hero,.desk-intro,.va-hero)::after,
+  .vx-cinematic-stage .profile-portrait img,
+  .vx-cinematic-stage .studio-visual img {
+    animation:vxArtworkFloat 6s ease-in-out infinite alternate paused!important;
+  }
+  .vx-cinematic-stage.vx-onstage:is(.catalog-intro,.rate-head,.ft-hero,.workspace-head,.hero,.desk-intro,.va-hero)::after,
+  .vx-cinematic-stage.vx-onstage .profile-portrait img,
+  .vx-cinematic-stage.vx-onstage .studio-visual img {animation-play-state:running!important}
+  #main.clothing .cl-runway.vx-onstage .cl-runway-art .garment-art {animation:vxRunwayFloat 5.5s ease-in-out infinite alternate!important}
+  .signal-enter {animation:vxSectionReveal .55s cubic-bezier(.2,.7,.2,1) backwards!important}
 }
-@keyframes vxEditorialReveal {from{opacity:.5;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes vxTextReveal {from{opacity:.58;translate:0 10px}to{opacity:1;translate:0 0}}
+@keyframes vxWordReveal {from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+@keyframes vxArtworkFloat {from{translate:0 -3px}to{translate:0 5px}}
+@keyframes vxRunwayFloat {from{translate:0 -7px}to{translate:0 9px}}
+@keyframes vxSectionReveal {from{opacity:.55;translate:0 18px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce) {
+  .vx-cinematic-stage,.vx-cinematic-stage h1,.vx-scene-word,.cl-runway-word,
+  .cl-runway .garment-art,.vx-cinematic-stage::after,.signal-enter {animation:none!important;transition:none!important}
+}
+
+/* Blend the complete composited garment stage so no tilted black image rectangle remains. */
+@layer signal {
+  #main.clothing .cl-runway .cl-runway-art {mix-blend-mode:screen!important;isolation:auto!important}
+  #main.clothing .cl-runway .cl-runway-art .garment-art {filter:none!important;right:12%!important;mask-image:none!important;-webkit-mask-image:none!important}
+  @media(max-width:900px){#main.clothing .cl-runway .cl-runway-art .garment-art {right:50%!important}}
+}
+@layer signal {
+  #main.clothing .cl-runway-word {mask-image:radial-gradient(ellipse 25% 110% at 72% 50%,transparent 0%,transparent 78%,#000 100%)}
+  @media(max-width:900px){#main.clothing .cl-runway-word {mask-image:radial-gradient(ellipse 30% 145% at 50% 50%,transparent 0%,transparent 75%,#000 100%)}}
+}
+@layer signal {
+  @media(prefers-reduced-motion:no-preference){
+    #main.clothing .cl-runway.vx-onstage .cl-runway-art .garment-art {animation:vxRunwayFloat 5.5s ease-in-out infinite alternate!important}
+    #main .vx-cinematic-stage.vx-onstage:is(.catalog-intro,.ft-hero,.workspace-head,.hero,.desk-intro,.va-hero)::after {animation:vxArtworkFloat 6s ease-in-out infinite alternate!important}
+    #main .vx-cinematic-stage:not(.vx-onstage):is(.catalog-intro,.ft-hero,.workspace-head,.hero,.desk-intro,.va-hero)::after {animation-play-state:paused!important}
+  }
+  @media(prefers-reduced-motion:reduce){#main.clothing .cl-runway .cl-runway-art .garment-art,#main .vx-cinematic-stage::after {animation:none!important}}
+}

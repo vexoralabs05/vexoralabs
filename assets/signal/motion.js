@@ -46,3 +46,16 @@
   })
  },{passive:true});
 })();
+
+/* Pause purely decorative art motion as soon as it is off-screen. */
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  const stages = document.querySelectorAll('.vx-cinematic-stage');
+  if (!stages.length) return;
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      target.classList.toggle('vx-onstage', isIntersecting);
+    }
+  }, {rootMargin:'0px', threshold:0.08});
+  for (const stage of stages) observer.observe(stage);
+})();
