@@ -164,3 +164,24 @@
   @media(max-width:360px){body[data-view=contact] #main.desk .desk-channels{grid-template-columns:1fr}}
   @media(prefers-reduced-motion:reduce){body[data-view=contact] #main.desk .desk-channel{transition:none!important}}
 }
+
+/* Home's black, red and white visual system; no blue/purple ambient wash. */
+@layer signal {
+  body[data-view=contact]{background:#0b0b0b!important;background-image:none!important}
+  body[data-view=contact]::before {
+    background:radial-gradient(ellipse at 74% 14%,#a7101d20,transparent 58%)!important;
+    mask-image:linear-gradient(#000,transparent)!important;
+  }
+  body[data-view=contact]::after{background:none!important}
+  body[data-view=contact] #main.desk .desk-channel{
+    background:radial-gradient(ellipse at 100% 100%,#bc192925,transparent 70%),#101011!important;
+    border-color:#ffffff1b!important;border-radius:12px!important;
+  }
+  body[data-view=contact] #main.desk .desk-form{background:#101011!important;border-radius:12px!important}
+  body[data-view=contact] #main.desk .desk-form button[type=submit]{border-radius:8px!important;background:#c8101d!important}
+  body[data-view=contact] #main.desk .desk-more{color:#bcbcbc}
+}
+
+@layer signal {
+  body[data-view=contact] .site-bg-animation {display:none!important}
+}
