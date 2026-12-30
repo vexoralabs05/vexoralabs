@@ -9,7 +9,7 @@
       hero.classList.toggle('in-view', entry.isIntersecting);
     }).observe(hero);
   }
-  // Scroll lighting and reveals use one observer, with no scroll-event layout loop.
+  // One visibility observer and one frame per scroll update. Only visible card lighting is recalculated.
   // Content is always visible by default, including with scripts disabled.
   const cards = [
     '.home-service-card','.offer','.plan','.config-card','.rate-card',
@@ -30,6 +30,29 @@
     if (!el.matches('.vx-cinematic-stage,.vx-hot-sale') && !el.querySelector(cards+', h2')) elements.add(el);
   }
   const states = new WeakMap();
+  const litCards = new Set();
+  let lightingFrame = 0;
+  const clamp = n => Math.max(0, Math.min(1,n));
+  function paintLighting() {
+    lightingFrame = 0;
+    if (!motion.matches) return;
+    const vh = innerHeight;
+    // Read all visible card rectangles before writing CSS variables.
+    const updates = [...litCards].map(el => {
+      const r = el.getBoundingClientRect();
+      const p = clamp((vh-r.top)/(vh+r.height));
+      return [el, p, Math.pow(Math.sin(Math.PI*p),1.25)];
+    });
+    for (const [el,p,glow] of updates) {
+      el.style.setProperty('--vx-light-position', ((p*200)-100).toFixed(1)+'%');
+      el.style.setProperty('--vx-light-intensity', glow.toFixed(3));
+    }
+  }
+  function queueLighting() {
+    if (motion.matches && !lightingFrame) lightingFrame=requestAnimationFrame(paintLighting);
+  }
+  window.addEventListener('scroll',queueLighting,{passive:true});
+  window.addEventListener('resize',queueLighting,{passive:true});
   const reveal = new IntersectionObserver(entries => {
     const entering = entries.filter(entry => entry.isIntersecting)
       .sort((a,b) => a.boundingClientRect.top-b.boundingClientRect.top || a.boundingClientRect.left-b.boundingClientRect.left);
@@ -37,10 +60,20 @@
       if (entry.isIntersecting) continue;
       const el = entry.target;
       states.set(el, true);
+      if (el.hasAttribute('data-vx-scroll-card')) {
+        litCards.delete(el);
+        el.style.setProperty('--vx-light-intensity','0');
+        continue;
+      }
       if (el.classList.contains('vx-scroll-in')) el.classList.add('vx-scroll-settled');
       el.classList.remove('vx-scroll-in');
     }
     entering.forEach(({target, boundingClientRect}, index) => {
+      if (target.hasAttribute('data-vx-scroll-card')) {
+        litCards.add(target);
+        queueLighting();
+        return;
+      }
       if (!states.get(target) || !motion.matches || target.matches(':focus-within, :target')) return;
       target.style.setProperty('--vx-reveal-delay', Math.min(index % 4 * 65,195)+'ms');
       target.style.setProperty('--vx-reveal-y', boundingClientRect.top < 0 ? '-15px' : '23px');
@@ -63,6 +96,7 @@
     states.set(el, rect.top >= innerHeight || rect.bottom <= 0);
     // Illuminate decorative surfaces, never inputs or entire form panels.
     if (el.matches(cards) && !el.matches('.tool-panel,.desk-form,.metric') && !el.querySelector('input,select,textarea')) {
+      el.setAttribute('data-vx-scroll-card','');
       if (getComputedStyle(el).position === 'static') el.setAttribute('data-vx-scroll-position','');
       const light = document.createElement('span');
       light.className = 'vx-scroll-light';
@@ -73,7 +107,11 @@
   }
   // Honor an OS preference change immediately, including if a reveal is underway.
   motion.addEventListener?.('change', () => {
-    for (const el of elements) el.classList.remove('vx-scroll-in');
+    for (const el of elements) {
+      el.classList.remove('vx-scroll-in');
+      if (!motion.matches) el.style.setProperty('--vx-light-intensity','0');
+    }
+    queueLighting();
   });
 })();
 /* Limit pointer feedback to the current card and one update per frame. */
