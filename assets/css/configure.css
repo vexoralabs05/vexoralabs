@@ -90,11 +90,11 @@
   border-radius: 50%;
   background: #fff center / contain no-repeat;
 }
-.carrier-tab[data-carrier="Dialog"]::before { background-image: url("../images/dialog-logo.png"); }
-.carrier-tab[data-carrier="SLT"]::before { background-image: url("../images/slt-new-logo.webp"); }
-.carrier-tab[data-carrier="Airtel"]::before { background-image: url("../images/airtel-logo.png"); }
-.carrier-tab[data-carrier="Mobitel"]::before { background-image: url("../images/mobitel-logo.png"); }
-.carrier-tab[data-carrier="Hutch"]::before { background-image: url("../images/hutch-logo.png"); }
+.carrier-tab[data-carrier="Dialog"]::before { background-image: url("../signal/dialog-logo.svg"); }
+.carrier-tab[data-carrier="SLT"]::before { background-image: url("../signal/slt-new-logo.svg"); }
+.carrier-tab[data-carrier="Airtel"]::before { background-image: url("../signal/airtel-logo.svg"); }
+.carrier-tab[data-carrier="Mobitel"]::before { background-image: url("../signal/mobitel-logo.svg"); }
+.carrier-tab[data-carrier="Hutch"]::before { background-image: url("../signal/hutch-logo.svg"); }
 .config-search { grid-column: 2; grid-row: 1; color: var(--muted); cursor: text; }
 #vpn-search { width: 100%; min-width: 0; background: transparent; color: white; font-size: 1rem; outline: none; }
 .config-search:focus-within { border-color: var(--coral); box-shadow: 0 0 0 2px var(--coral); }

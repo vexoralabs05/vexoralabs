@@ -198,8 +198,9 @@ console.log('PASS: All Types 36 / each type 12; per-card region, base prices, su
 
 const brands = ['soft-canva','soft-capcut','soft-ms2024','soft-win11','soft-adobe','soft-ms2021','soft-ms2019','soft-win10','soft-gemini'];
 for(const id of brands) {
- assert(fs.existsSync('assets/images/software-art/'+id+'.webp'),id);
- assert(read('assets/css/software-art.css').includes('/assets/images/software-art/'+id+'.webp'),id);
+ const item=new JSDOM(read('software.html')).window.document.getElementById(id);
+ const icon=item.querySelector('.offer-logo img').getAttribute('src');
+ assert(icon.startsWith('/assets/signal/') && fs.existsSync(icon.slice(1)),id);
 }
 for(const f of fs.readdirSync('.').filter(n=>n.endsWith('.html'))){
  const d=new JSDOM(read(f)).window.document;

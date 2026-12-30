@@ -3,7 +3,7 @@
 <html lang="en" class="scroll-smooth">
 
 <head>
-    <link rel="preload" href="/assets/images/vex-nav.webp" as="image" fetchpriority="high">
+    <link rel="preload" href="/assets/signal/mark.svg" as="image" fetchpriority="high">
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,16 +12,16 @@
 
     <meta name="description" content="Learn how V2Ray configurations work, choose an app for Windows, Android, iPhone or macOS, and follow secure Vexora VPN setup and troubleshooting steps.">
 
-    <link rel="icon" type="image/jpeg" href="assets/images/vex.jpg">
+    <link rel="icon" type="image/svg+xml" href="assets/signal/mark.svg">
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    
 
     <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css?v=6.4.0">
 
     <link rel="stylesheet" href="assets/css/style.css?v=store-20261225">
     <link rel="stylesheet" href="assets/css/navigation.css?v=pnx-20261226">
 
-    <meta name="theme-color" content="#09090b">
+    <meta name="theme-color" content="#0B090A">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Vexora Labs">
@@ -56,8 +56,8 @@
 <link rel="stylesheet" href="/assets/css/cinematic-footer.css?v=no-seasonal-overlay-20261226">
 <link rel="stylesheet" href="/assets/css/mobile-nav.css?v=store-20261225">
 <link rel="stylesheet" href="/assets/css/whatsapp-fab.css?v=20261224">
-<link rel="preload" href="/assets/fonts/vexora-wordmark.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/assets/css/brand-lockup.css?v=compact-slogan-20261224">
+<link rel="preload" href="/assets/signal/SpaceGrotesk_700Bold.ttf" as="font" type="font/ttf" crossorigin>
+
 <link rel="stylesheet" href="/assets/css/viewport-layout.css?v=glass-20261226">
 <style>
 /* Setup Guide only: responsive single-page device chooser. */
@@ -133,13 +133,12 @@
 @media(max-width:640px){.vx-guide{padding-top:22px}.sg-hero{padding:22px 17px;border-radius:20px;gap:20px}.sg-hero h1{font-size:clamp(33px,8vw,46px)}.sg-progress{padding:16px}.sg-hero-actions a,.sg-app-actions a{width:100%}.sg-section-heading{align-items:flex-start;flex-direction:column;gap:4px}.sg-device-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sg-device{padding:14px;min-height:96px}.sg-device strong{font-size:14px}.sg-app{padding:18px!important}.sg-app .grid{gap:20px}.sg-app p{font-size:14px}.sg-quick{padding:17px!important}.sg-advanced-content{padding:12px}.sg-carrier,.sg-support{padding:18px!important}.sg-carrier>div:first-child{flex-wrap:wrap}.sg-support a{width:100%;white-space:normal;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.sg-device{transition:none}}
 </style>
-<link rel="stylesheet" href="/assets/css/cinema.css?v=contrast-20261228">
-<script src="/assets/js/card-motion.js?v=restore-20261229" defer></script>
-<link rel="stylesheet" href="/assets/css/signal.css?v=clean-20261230">
-<script defer src="/assets/js/signal.js?v=clean-20261230"></script>
+
+
+<link rel="stylesheet" href="/assets/signal/system.css"><script src="/assets/signal/motion.js" defer></script>
 </head>
 
-<body data-scene="network" class="vx-has-floating-wa antialiased min-h-screen flex flex-col bg-grid">
+<body data-view="setup-guide" data-scene="network" class="vx-has-floating-wa antialiased min-h-screen flex flex-col bg-grid">
 <div class="vx-scene" aria-hidden="true"></div>
 
     <a href="#main" class="skip-link">Skip to content</a>
@@ -159,7 +158,7 @@
     <header class="site-header sticky top-0 z-50">
       <div class="site-header-inner">
         <a href="/" class="site-brand" aria-label="Vexora Labs home">
-          <img src="assets/images/vex-nav.webp" alt="Vexora Labs" width="43" height="43" fetchpriority="high" decoding="sync">
+          <img src="assets/signal/mark.svg" alt="Vexora Labs" width="43" height="43" fetchpriority="high" decoding="sync">
           <span class="site-brand-copy"><strong class="vx-wordmark">Vexora Labs</strong><small class="vx-brand-slogan">Creation where imagination meets innovation</small></span>
         </a>
         <nav class="desktop-nav" aria-label="Main navigation">
@@ -271,7 +270,7 @@
 
                 <div id="windows" data-guide-device="windows" class="sg-app vx-card p-8 md:p-10 border-blue-500/30">
                     <!-- NetMod official project logo from SourceForge -->
-                    <img src="/assets/images/guide-netmod.webp" class="sg-app-watermark" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
+                    <img src="/assets/signal/guide-netmod.svg" class="sg-app-watermark" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
 
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -283,7 +282,7 @@
                                 <span class="text-xs text-gray-400">Windows 10 / 11</span>
                             </div>
 
-                            <h2 class="sg-app-title text-2xl sm:text-3xl font-extrabold text-white mb-3"><img src="/assets/images/guide-netmod.webp" alt="" class="sg-app-logo" width="52" height="52" loading="lazy" decoding="async"><span>
+                            <h2 class="sg-app-title text-2xl sm:text-3xl font-extrabold text-white mb-3"><img src="/assets/signal/guide-netmod.svg" alt="" class="sg-app-logo" width="52" height="52" loading="lazy" decoding="async"><span>
                                 NetMod HTTP for Windows
                             </span></h2>
 
@@ -338,7 +337,7 @@
 
                 <div id="netch" data-guide-device="windows" class="sg-app vx-card p-8 md:p-10 border-red-500/30">
                     <!-- Netch project logo from official GitHub repository -->
-                    <img src="/assets/images/guide-netch.png" class="sg-app-watermark" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
+                    <img src="/assets/signal/guide-netch.svg" class="sg-app-watermark" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
 
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -357,7 +356,7 @@
 
                             </div>
 
-                            <h2 class="sg-app-title text-2xl sm:text-3xl font-extrabold text-white mb-3"><img src="/assets/images/guide-netch.png" alt="" class="sg-app-logo" width="52" height="52" loading="lazy" decoding="async"><span>
+                            <h2 class="sg-app-title text-2xl sm:text-3xl font-extrabold text-white mb-3"><img src="/assets/signal/guide-netch.svg" alt="" class="sg-app-logo" width="52" height="52" loading="lazy" decoding="async"><span>
                                 Netch for Windows
                             </span></h2>
 
@@ -571,7 +570,7 @@ if ($exeFile) {
 
                 <div id="android" data-guide-device="android" class="sg-app vx-card p-8 md:p-10 border-emerald-500/30">
                     <!-- NetMod official brand logo from SourceForge; Android store image retrieval unavailable -->
-                    <img src="/assets/images/guide-netmod.webp" class="sg-app-watermark" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
+                    <img src="/assets/signal/guide-netmod.svg" class="sg-app-watermark" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
 
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -583,7 +582,7 @@ if ($exeFile) {
                                 <span class="text-xs text-gray-400">Android 8.0+</span>
                             </div>
 
-                            <h2 class="sg-app-title text-2xl sm:text-3xl font-extrabold text-white mb-3"><img src="/assets/images/guide-netmod.webp" alt="" class="sg-app-logo" width="52" height="52" loading="lazy" decoding="async"><span>
+                            <h2 class="sg-app-title text-2xl sm:text-3xl font-extrabold text-white mb-3"><img src="/assets/signal/guide-netmod.svg" alt="" class="sg-app-logo" width="52" height="52" loading="lazy" decoding="async"><span>
                                 NetMod for Android
                             </span></h2>
 
@@ -638,7 +637,7 @@ if ($exeFile) {
 
                 <div id="ios" data-guide-device="ios" class="sg-app vx-card p-8 md:p-10 border-purple-500/30">
                     <!-- Npv Tunnel official App Store icon -->
-                    <img src="/assets/images/guide-npv-tunnel.webp" class="sg-app-watermark" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
+                    <img src="/assets/signal/guide-npv-tunnel.svg" class="sg-app-watermark" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
 
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -650,7 +649,7 @@ if ($exeFile) {
                                 <span class="text-xs text-gray-400">iOS 14.0+</span>
                             </div>
 
-                            <h2 class="sg-app-title text-2xl sm:text-3xl font-extrabold text-white mb-3"><img src="/assets/images/guide-npv-tunnel.webp" alt="" class="sg-app-logo" width="52" height="52" loading="lazy" decoding="async"><span>
+                            <h2 class="sg-app-title text-2xl sm:text-3xl font-extrabold text-white mb-3"><img src="/assets/signal/guide-npv-tunnel.svg" alt="" class="sg-app-logo" width="52" height="52" loading="lazy" decoding="async"><span>
                                 NPV Tunnel for iPhone & iPad
                             </span></h2>
 
@@ -705,7 +704,7 @@ if ($exeFile) {
 
                 <div id="macos" data-guide-device="macos" class="sg-app vx-card p-8 md:p-10 border-indigo-500/30">
                     <!-- Fair VPN official App Store icon -->
-                    <img src="/assets/images/guide-fair-vpn.webp" class="sg-app-watermark" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
+                    <img src="/assets/signal/guide-fair-vpn.svg" class="sg-app-watermark" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
 
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -717,7 +716,7 @@ if ($exeFile) {
                                 <span class="text-xs text-gray-400">Apple Silicon & Intel Macs</span>
                             </div>
 
-                            <h2 class="sg-app-title text-2xl sm:text-3xl font-extrabold text-white mb-3"><img src="/assets/images/guide-fair-vpn.webp" alt="" class="sg-app-logo" width="52" height="52" loading="lazy" decoding="async"><span>
+                            <h2 class="sg-app-title text-2xl sm:text-3xl font-extrabold text-white mb-3"><img src="/assets/signal/guide-fair-vpn.svg" alt="" class="sg-app-logo" width="52" height="52" loading="lazy" decoding="async"><span>
                                 Fair VPN for Mac
                             </span></h2>
 
@@ -826,7 +825,7 @@ if ($exeFile) {
                 <!-- Brand -->
                 <div class="vx-footer-brand">
                     <div class="flex items-center gap-3 mb-4">
-                        <img src="/assets/images/vex-nav.webp" alt="Vexora Labs" class="w-10 h-10 rounded-xl object-cover shadow-md"
+                        <img src="/assets/signal/mark.svg" alt="Vexora Labs" class="w-10 h-10 rounded-xl object-cover shadow-md"
                              onerror="this.outerHTML=`<div class='w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-900 flex items-center justify-center text-white font-black text-xl shadow-md'>V</div>`">
                         <span class="vx-brand-lockup"><span class="vx-wordmark">Vexora Labs</span><small class="vx-brand-slogan">Creation where imagination meets innovation</small></span>
                     </div>
@@ -834,10 +833,10 @@ if ($exeFile) {
                         A growing business ecosystem bringing together connectivity solutions, digital products, web development, and fashion &amp; lifestyle services.
                     </p>
                     <div class="vx-footer-social-row flex flex-wrap items-center gap-3">
-                        <a href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" class="vx-footer-logo-only w-10 h-10 rounded-full bg-[#111118] border border-[#1e1e2a] flex items-center justify-center hover:bg-emerald-600 hover:border-transparent transition-all" title="WhatsApp" aria-label="WhatsApp"><img class="vx-footer-social-logo" src="/assets/images/footer-whatsapp.webp" alt="" width="26" height="26" loading="lazy" decoding="async"></a>
-                        <a href="https://www.tiktok.com/@vexora_lab" target="_blank" rel="noopener noreferrer" class="vx-footer-logo-only w-10 h-10 rounded-full bg-[#111118] border border-[#1e1e2a] flex items-center justify-center hover:bg-brand-600 hover:border-transparent transition-all" title="TikTok" aria-label="TikTok"><img class="vx-footer-social-logo" src="/assets/images/footer-tiktok.webp" alt="" width="26" height="26" loading="lazy" decoding="async"></a>
-                        <a href="https://www.facebook.com/share/1K8uKt8cj8/" target="_blank" rel="noopener noreferrer" class="vx-footer-logo-only w-10 h-10 rounded-full bg-[#111118] border border-[#1e1e2a] flex items-center justify-center text-gray-400 hover:bg-blue-600 hover:text-white hover:border-transparent transition-all" title="Facebook" aria-label="Facebook"><img class="vx-footer-social-logo" src="/assets/images/footer-facebook.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></a>
-                        <a href="https://instagram.com/vexora_labss" target="_blank" rel="noopener noreferrer" class="vx-footer-logo-only w-10 h-10 rounded-full bg-[#111118] border border-[#1e1e2a] flex items-center justify-center hover:bg-pink-600 hover:border-transparent transition-all" title="Instagram" aria-label="Instagram"><img class="vx-footer-social-logo" src="/assets/images/footer-instagram.webp" alt="" width="26" height="26" loading="lazy" decoding="async"></a>
+                        <a href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" class="vx-footer-logo-only w-10 h-10 rounded-full bg-[#111118] border border-[#1e1e2a] flex items-center justify-center hover:bg-emerald-600 hover:border-transparent transition-all" title="WhatsApp" aria-label="WhatsApp"><img class="vx-footer-social-logo" src="/assets/signal/footer-whatsapp.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></a>
+                        <a href="https://www.tiktok.com/@vexora_lab" target="_blank" rel="noopener noreferrer" class="vx-footer-logo-only w-10 h-10 rounded-full bg-[#111118] border border-[#1e1e2a] flex items-center justify-center hover:bg-brand-600 hover:border-transparent transition-all" title="TikTok" aria-label="TikTok"><img class="vx-footer-social-logo" src="/assets/signal/footer-tiktok.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></a>
+                        <a href="https://www.facebook.com/share/1K8uKt8cj8/" target="_blank" rel="noopener noreferrer" class="vx-footer-logo-only w-10 h-10 rounded-full bg-[#111118] border border-[#1e1e2a] flex items-center justify-center text-gray-400 hover:bg-blue-600 hover:text-white hover:border-transparent transition-all" title="Facebook" aria-label="Facebook"><img class="vx-footer-social-logo" src="/assets/signal/footer-facebook.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></a>
+                        <a href="https://instagram.com/vexora_labss" target="_blank" rel="noopener noreferrer" class="vx-footer-logo-only w-10 h-10 rounded-full bg-[#111118] border border-[#1e1e2a] flex items-center justify-center hover:bg-pink-600 hover:border-transparent transition-all" title="Instagram" aria-label="Instagram"><img class="vx-footer-social-logo" src="/assets/signal/footer-instagram.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></a>
                     </div>
                 </div>
 
@@ -893,7 +892,7 @@ if ($exeFile) {
             <div class="vx-footer-payment">
                 <span>We accept</span>
                 <div class="vx-footer-methods" aria-label="We accept">
-                    <span class="vx-payment-brand"><img src="/assets/images/dfcc-payment.webp" alt="DFCC Bank" width="96" height="25" loading="lazy" decoding="async"></span><span class="vx-payment-brand"><img src="/assets/images/paypal-payment.jpg" alt="PayPal" width="64" height="40" loading="lazy" decoding="async"></span>
+                    <span class="vx-payment-brand"><img src="/assets/signal/dfcc-payment.svg" alt="DFCC Bank" width="96" height="25" loading="lazy" decoding="async"></span><span class="vx-payment-brand"><img src="/assets/signal/paypal-payment.svg" alt="PayPal" width="64" height="40" loading="lazy" decoding="async"></span>
                 </div>
             </div>
             <div class="vx-footer-bottom border-t border-[#141420] pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
@@ -905,7 +904,7 @@ if ($exeFile) {
                 </div>
 
                 <span class="vx-footer-status is-website-active" title="Website interface active; VPN service availability is not measured by this indicator.">
-                    <span class="vx-footer-status-icon"><img src="/assets/images/vex-nav.webp" alt="" width="22" height="22" loading="lazy" decoding="async"></span>
+                    <span class="vx-footer-status-icon"><img src="/assets/signal/mark.svg" alt="" width="22" height="22" loading="lazy" decoding="async"></span>
                     <span class="vx-footer-status-dot" aria-hidden="true"></span><span>System Active</span>
                 </span>
             </div>
@@ -918,7 +917,7 @@ if ($exeFile) {
     <script src="assets/js/main.js?v=without-check-20261226"></script>
 
 <script src="/assets/js/mobile-nav.js?v=restore-20261229" defer></script>
-<a class="vx-floating-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" aria-label="Chat with Vexora Labs on WhatsApp" title="WhatsApp support"><img src="/assets/images/footer-whatsapp.webp" width="39" height="39" alt="" decoding="async"></a>
+<a class="vx-floating-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" aria-label="Chat with Vexora Labs on WhatsApp" title="WhatsApp support"><img src="/assets/signal/footer-whatsapp.svg" width="39" height="39" alt="" decoding="async"></a>
 <script>
 (function(){
  const filters=[...document.querySelectorAll('[data-guide-filter]')];
