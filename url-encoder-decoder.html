@@ -29,8 +29,8 @@
 <link rel="stylesheet" href="/assets/css/viewport-layout.css?v=glass-20261226">
 
 
-<link rel="stylesheet" href="/assets/signal/system.css?v=cyber-matrix-20261230"><script src="/assets/signal/motion.js?v=orbit-42c6b5" defer></script>
-</head><body data-view="url-encoder-decoder" data-scene="tools" class="vx-has-floating-wa antialiased min-h-screen flex flex-col">
+<link rel="stylesheet" href="/assets/signal/system.css?v=matrix-layout-20261230"><script src="/assets/signal/motion.js?v=orbit-42c6b5" defer></script>
+</head><body data-vx-layout="editorial" data-view="url-encoder-decoder" data-scene="tools" class="vx-has-floating-wa antialiased min-h-screen flex flex-col">
 <div class="vx-scene" aria-hidden="true"></div>
     <a href="#main" class="skip-link">Skip to content</a>
 
@@ -101,7 +101,11 @@
       </div>
     </header>
 
-    <main id="main" class="flex-grow tool-workspace"><a class="back-link" href="free-tools">← All free tools</a><header class="workspace-head text-center"><span class="vx-badge inline-flex items-center px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-semibold">DEVELOPER TOOL</span><h1 class="vx-hero-title text-gradient-hero">URL Encoder / Decoder</h1><p>Encode or decode a URL component for development and troubleshooting.</p></header><section class="vx-card tool-panel"><label for="urlInput">Input</label><textarea id="urlInput" placeholder="Enter text or an encoded URL component..."></textarea><div class="tool-actions"><button class="tool-btn" id="encodeUrl">Encode</button><button class="tool-btn secondary" id="decodeUrl">Decode</button><button class="tool-btn secondary" id="clearUrl">Clear</button></div><label for="urlOutput">Result</label><textarea id="urlOutput" readonly placeholder="Result appears here..."></textarea><div class="tool-actions"><button class="tool-btn secondary" data-copy-target="urlOutput" data-label="Copy">Copy result</button></div><p class="notice" id="urlMessage" aria-live="polite"></p></section></main>
+    <nav class="vx-route-rail" aria-label="Breadcrumb">
+      <div class="vx-route-crumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">URL encoder / decoder</span></div>
+      <span class="vx-route-domain"><span aria-hidden="true" class="vx-route-indicator"></span>TOOLS <span aria-hidden="true">//</span> VEXORA LABS</span>
+    </nav>
+<main id="main" class="flex-grow tool-workspace"><a class="back-link" href="free-tools">← All free tools</a><header class="workspace-head text-center vx-editorial-masthead"><span class="vx-badge inline-flex items-center px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-semibold">DEVELOPER TOOL</span><h1 class="vx-hero-title text-gradient-hero">URL Encoder / Decoder</h1><p>Encode or decode a URL component for development and troubleshooting.</p></header><section class="vx-card tool-panel"><label for="urlInput">Input</label><textarea id="urlInput" placeholder="Enter text or an encoded URL component..."></textarea><div class="tool-actions"><button class="tool-btn" id="encodeUrl">Encode</button><button class="tool-btn secondary" id="decodeUrl">Decode</button><button class="tool-btn secondary" id="clearUrl">Clear</button></div><label for="urlOutput">Result</label><textarea id="urlOutput" readonly placeholder="Result appears here..."></textarea><div class="tool-actions"><button class="tool-btn secondary" data-copy-target="urlOutput" data-label="Copy">Copy result</button></div><p class="notice" id="urlMessage" aria-live="polite"></p></section></main>
     <footer class="vx-cinematic-footer vx-footer bg-[#07070a] border-t border-[#1a1a26] pt-16 pb-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="vx-footer-grid vx-footer-shared-grid grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
