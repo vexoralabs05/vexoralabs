@@ -1,0 +1,37 @@
+name: Check live Vexora artwork
+on:
+  push:
+    branches: [check/visual-15204f2]
+permissions: {}
+jobs:
+  responsive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Test live desktop and mobile
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund playwright-core@1.51.1
+          node <<'JS'
+          const {chromium}=require('playwright-core');
+          (async()=>{
+            const browser=await chromium.launch({channel:'chrome'});
+            const page=await browser.newPage();
+            let failed=0;
+            for(const path of ['','about','clothing','web-development','software','pricing','vpn','free-vpn','free-tools','contact','usage','status','website-audit','iptv','ru','password-generator']){
+              await page.goto('https://vexoralabs.com.lk/'+path+'?check=art15204',{waitUntil:'load'});
+              for(const width of [1440,375]){
+                await page.setViewportSize({width,height:850});
+                const status=await page.evaluate(async()=>{
+                  const logos=[...document.querySelectorAll('.vx-payment-brand img')];
+                  await Promise.all(logos.map(i=>{i.loading='eager';return i.decode().catch(()=>{})}));
+                  const root=document.documentElement;
+                  return [root.scrollWidth<=root.clientWidth,logos.length===2 && logos.every(i=>i.naturalWidth>0&&i.width>0&&i.getBoundingClientRect().right<=innerWidth),logos.map(i=>i.src.split('/').pop()),document.querySelector('link[href*="system.css"]').href.includes('art15204')];
+                });
+                console.log(path,width,JSON.stringify(status));
+                if(!status[0]||!status[1]||!status[3])failed++;
+              }
+            }
+            await browser.close();
+            process.exitCode=failed?1:0;
+          })();
+          JS
