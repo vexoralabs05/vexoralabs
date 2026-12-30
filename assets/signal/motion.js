@@ -9,25 +9,72 @@
       hero.classList.toggle('in-view', entry.isIntersecting);
     }).observe(hero);
   }
-  const reveal = new IntersectionObserver(entries => {
-    for (const {target, isIntersecting, boundingClientRect} of entries) {
-      if (!isIntersecting) continue;
-      reveal.unobserve(target);
-      if (motion.matches && boundingClientRect.top > 80 && !target.matches(':focus-within, :target')) {
-        target.classList.add('signal-enter');
-        target.addEventListener('animationend', () => target.classList.remove('signal-enter'), {once:true});
-      }
+  // Scroll lighting and reveals use one observer, with no scroll-event layout loop.
+  // Content is always visible by default, including with scripts disabled.
+  const cards = [
+    '.home-service-card','.offer','.plan','.config-card','.rate-card',
+    '#softwareGrid article','.ft-tool-card','.cl-product','.sg-app','.sg-info-card',
+    '.about-division','.about-value-grid > li','.about-steps > li','.about-reasons li',
+    '.iptv-panel','.iptv-card','.status-card','.metric','.desk-channel',
+    '.web-studio article','.va-card','.tool-panel','.desk-form','.profile-list li'
+  ].join(',');
+  const headings = 'main h2, main .store-head, main .home-services-heading, main .about-heading, main .profile-heading';
+  const elements = new Set(document.querySelectorAll(cards));
+  for (const el of document.querySelectorAll(headings)) {
+    if (!el.closest(cards) && !el.parentElement.closest('main .store-head, main .home-services-heading, main .about-heading, main .profile-heading')) {
+      elements.add(el);
     }
-  }, {rootMargin:'0px 0px -3%'});
-
-  const blocks = 'main section, main article, main .tool-panel, .ft-tool-card, .profile-directory, .sg-info-card, .vx-footer-grid';
-  for (const el of document.querySelectorAll(blocks)) {
+  }
+  for (const el of document.querySelectorAll('main section, .vx-footer-grid')) {
+    // Generic pages still get a section reveal, but never double-animate nested content.
+    if (!el.matches('.vx-cinematic-stage,.vx-hot-sale') && !el.querySelector(cards+', h2')) elements.add(el);
+  }
+  const states = new WeakMap();
+  const reveal = new IntersectionObserver(entries => {
+    const entering = entries.filter(entry => entry.isIntersecting)
+      .sort((a,b) => a.boundingClientRect.top-b.boundingClientRect.top || a.boundingClientRect.left-b.boundingClientRect.left);
+    for (const entry of entries) {
+      if (entry.isIntersecting) continue;
+      const el = entry.target;
+      states.set(el, true);
+      if (el.classList.contains('vx-scroll-in')) el.classList.add('vx-scroll-settled');
+      el.classList.remove('vx-scroll-in');
+    }
+    entering.forEach(({target, boundingClientRect}, index) => {
+      if (!states.get(target) || !motion.matches || target.matches(':focus-within, :target')) return;
+      target.style.setProperty('--vx-reveal-delay', Math.min(index % 4 * 65,195)+'ms');
+      target.style.setProperty('--vx-reveal-y', boundingClientRect.top < 0 ? '-15px' : '23px');
+      target.classList.remove('vx-scroll-settled');
+      target.classList.add('vx-scroll-in');
+    });
+  }, {rootMargin:'0px 0px -7% 0px',threshold:0.08});
+  for (const el of elements) {
+    if (el.closest('dialog,[role="dialog"],[hidden],.vx-sale-track,.site-header,.mobile-nav-panel') || el.querySelector('dialog[open]')) continue;
     const rect = el.getBoundingClientRect();
-    if (rect.top < innerHeight || !rect.height || el.closest('dialog, [role="dialog"], [hidden]')) continue;
-    if (rect.height > innerHeight * 1.4 || el.parentElement.closest('[data-vx-reveal]')) continue;
-    el.setAttribute('data-vx-reveal','');
+    if (!rect.height || rect.height > innerHeight * 1.6) continue;
+    el.setAttribute('data-vx-scroll','');
+    el.addEventListener('animationend', event => {
+      if (event.target === el && event.animationName === 'vxScrollArrival') {
+        el.classList.add('vx-scroll-settled');
+        el.classList.remove('vx-scroll-in');
+      }
+    });
+    // The first viewport is already readable; only animate content entering later.
+    states.set(el, rect.top >= innerHeight || rect.bottom <= 0);
+    // Illuminate decorative surfaces, never inputs or entire form panels.
+    if (el.matches(cards) && !el.matches('.tool-panel,.desk-form,.metric') && !el.querySelector('input,select,textarea')) {
+      if (getComputedStyle(el).position === 'static') el.setAttribute('data-vx-scroll-position','');
+      const light = document.createElement('span');
+      light.className = 'vx-scroll-light';
+      light.setAttribute('aria-hidden','true');
+      el.append(light);
+    }
     reveal.observe(el);
   }
+  // Honor an OS preference change immediately, including if a reveal is underway.
+  motion.addEventListener?.('change', () => {
+    for (const el of elements) el.classList.remove('vx-scroll-in');
+  });
 })();
 /* Limit pointer feedback to the current card and one update per frame. */
 (()=>{
