@@ -898,3 +898,11 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
     body[data-view] main :is(.vx-card,.rate-card,.ft-tool-card,.offer,.plan,.home-service-card,.config-card) {transition:none!important}
   }
 }
+
+/* Keep long translated headings readable, especially Russian compound words. */
+@layer signal {
+  body[data-view="ru"] main h1 {
+    text-transform:none!important;overflow-wrap:anywhere!important;
+    font-size:clamp(32px,3.9vw,57px)!important;line-height:1.12!important;
+  }
+}
