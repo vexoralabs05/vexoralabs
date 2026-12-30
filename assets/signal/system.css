@@ -1147,98 +1147,6 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
 }
 @keyframes vxHomeTypeIn {from{opacity:.58;translate:0 12px}to{opacity:1;translate:0 0}}
 
-/* Cinematic illumination, independently built from the reference's luminous
-   lower rim and in-view panel entrance. No horizontal card sweep remains. */
-@layer signal {
-  [data-vx-scroll-position] {position:relative}
-  .vx-cinema-lamp {
-    display:block!important;position:absolute!important;inset:0!important;pointer-events:none!important;
-    border-radius:inherit!important;overflow:hidden!important;z-index:2!important;
-    opacity:0;isolation:isolate;
-  }
-  .vx-cinema-lamp::before {
-    content:"";position:absolute;inset:0;
-    background:radial-gradient(ellipse 86% 62% at 50% var(--vx-cinema-rise,100%),#ff3c514f 0%,#e90b2838 23%,#b007191c 42%,transparent 72%);
-    box-shadow:inset 0 -14px 30px #eb102c55,inset 0 0 0 1px #ff52638c;
-    border-radius:inherit;
-  }
-  .vx-cinema-lamp::after {
-    content:"";position:absolute;bottom:0;left:9%;right:9%;height:2px;
-    background:linear-gradient(90deg,transparent,#ff2b45 21%,#ffd8d5 50%,#ff2b45 79%,transparent);
-    box-shadow:0 -5px 23px 3px #ff244a8c;
-  }
-  .vx-cinema-ambient {
-    position:fixed!important;inset:0!important;pointer-events:none!important;z-index:1!important;
-    opacity:0;mix-blend-mode:screen;
-    background:radial-gradient(ellipse 53% 41% at var(--vx-stage-x,50%) 61%,#b70a292a,#54000a13 52%,transparent 83%);
-  }
-  .vx-cinema-pointer {
-    position:fixed!important;top:0;left:0;z-index:18!important;pointer-events:none!important;
-    width:1px;height:1px;opacity:0;mix-blend-mode:screen;
-    transition:opacity .18s linear;
-  }
-  .vx-cinema-pointer::after {
-    content:"";position:absolute;left:-105px;top:-105px;width:210px;height:210px;border-radius:50%;
-    background:radial-gradient(circle,#ff36522b,#ec143b16 26%,transparent 70%);
-    pointer-events:none;
-  }
-  .vx-cinema-pointer.is-visible{opacity:1}
-  @media(prefers-reduced-motion:no-preference){
-    .vx-cinema-ambient{opacity:var(--vx-stage-alpha,0);transition:opacity .2s ease}
-    main [data-vx-cinema-card] > .vx-cinema-lamp {
-      opacity:var(--vx-cinema-focus,0);
-      transition:opacity .18s ease;
-    }
-    main [data-vx-cinema-card].vx-scroll-in:not(:focus-within) {
-      animation:vxCinemaArrival .88s cubic-bezier(.16,1,.3,1) both!important;
-      animation-delay:var(--vx-reveal-delay,0ms)!important;
-    }
-    main [data-vx-scroll]:not([data-vx-cinema-card]).vx-scroll-in:not(:focus-within), .vx-footer-grid[data-vx-scroll].vx-scroll-in:not(:focus-within) {
-      animation:vxScrollArrival .62s cubic-bezier(.18,.76,.23,1) both!important;
-      animation-delay:var(--vx-reveal-delay,0ms)!important;
-    }
-  }
-  @media(prefers-reduced-motion:reduce){
-    [data-vx-scroll],.vx-cinema-lamp,.vx-cinema-ambient,.vx-cinema-pointer {
-      animation:none!important;transition:none!important;
-    }
-    .vx-cinema-lamp,.vx-cinema-ambient,.vx-cinema-pointer{display:none!important}
-  }
-}
-@keyframes vxCinemaArrival {from{opacity:.76;translate:0 18px;scale:.94}to{opacity:1;translate:0 0;scale:1}}
-@keyframes vxScrollArrival {from{opacity:.75;translate:0 16px}to{opacity:1;translate:0 0}}
-
-/* Preserve the Home hero's original image and text entrance, refining its
-   easing and related text/CTA timing without adding a blocking loader. */
-@layer signal {
-  @media(prefers-reduced-motion:no-preference){
-    #main.storefront .home-cyber-hero .home-cyber-art img{
-      animation:vxCyberReveal 1.05s cubic-bezier(.16,1,.3,1) both!important;
-    }
-    #main.storefront .home-cyber-hero #home-title{
-      animation:vxTextReveal .88s cubic-bezier(.16,1,.3,1) .06s both!important;
-    }
-    #main.storefront .home-cyber-hero .home-eyebrow{
-      animation:vxHomeLoadDetail .65s cubic-bezier(.16,1,.3,1) both!important;
-    }
-    #main.storefront .home-cyber-hero .intro-body p{
-      animation:vxHomeLoadDetail .78s cubic-bezier(.16,1,.3,1) .12s both!important;
-    }
-    #main.storefront .home-cyber-hero .intro-actions{
-      animation:vxHomeLoadDetail .78s cubic-bezier(.16,1,.3,1) .20s both!important;
-    }
-    #main.storefront .home-cyber-hero .intro-actions:focus-within{animation:none!important}
-  }
-  @media(prefers-reduced-motion:reduce){
-    #main.storefront .home-cyber-hero :is(.home-cyber-art img,#home-title,.home-eyebrow,.intro-body p,.intro-actions){animation:none!important}
-  }
-}
-@keyframes vxHomeLoadDetail {from{opacity:.6;translate:0 10px}to{opacity:1;translate:0 0}}
-
-@layer signal {
-  main [data-vx-scroll].vx-scroll-settled:not(.vx-scroll-in),.vx-footer-grid[data-vx-scroll].vx-scroll-settled:not(.vx-scroll-in) {animation:none!important}
-}
-
 /* Owner-requested hero, status and button refinements. */
 @layer signal {
   /* Keep the robot higher and fade the oversized lettering before the helmet silhouette. */
@@ -1373,3 +1281,93 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
     background:linear-gradient(var(--ember),var(--ember)) center/100% 3px no-repeat!important;
   }
 }
+
+
+/* Stealth SaaS motion. Keep existing component geometry, content and colors.
+   Only transform/opacity are animated; the glow itself is a static gradient. */
+@layer signal {
+  :root { --vx-saas-ease:cubic-bezier(.22,1,.36,1) }
+  .vx-saas-orb {
+    position:absolute!important;inset:auto 0 0 auto!important;
+    width:min(560px,72%);height:min(420px,85%);border-radius:50%;
+    background:radial-gradient(ellipse at center,#dc143c24 0%,#c8101d14 35%,transparent 72%);
+    opacity:.55;pointer-events:none!important;z-index:-1!important;
+  }
+  .vx-saas-stage {isolation:isolate}
+  [data-vx-saas-hero] {animation:none!important}
+  body[data-view] main [data-vx-saas-reveal] {animation:none!important}
+  body[data-view] main [data-vx-saas-card] {
+    transition:transform .36s var(--vx-saas-ease),translate .36s var(--vx-saas-ease)!important;
+  }
+  .vx-saas-stage .vx-saas-orb {animation:vxSaasOrb 11s ease-in-out infinite alternate paused}
+  html.vx-motion-background .vx-saas-orb {animation-play-state:paused!important}
+  @media(prefers-reduced-motion:no-preference) {
+    html {scroll-behavior:smooth}
+    body[data-view] main [data-vx-saas-reveal].vx-saas-enter:not(:focus-within),.vx-footer-grid.vx-saas-enter:not(:focus-within) {
+      animation:vxSaasArrival .72s var(--vx-saas-ease) var(--vx-saas-delay,0ms) both!important;
+    }
+    body[data-view] main .vx-cinematic-stage.vx-onstage [data-vx-saas-hero],
+    body[data-view] main [data-vx-saas-hero] {animation:none!important}
+    body[data-view]:not([data-view=index]) main .vx-cinematic-stage.vx-onstage h1[data-vx-saas-hero],
+    body[data-view=ru] main>section#home.vx-onstage h1[data-vx-saas-hero],
+    body[data-view] #main.storefront .home-cyber-hero :is(#home-title,.home-cyber-art img,.home-eyebrow,.intro-body p,.intro-actions)[data-vx-saas-hero] {animation:none!important}
+    body[data-view] main [data-vx-saas-hero].vx-saas-hero-enter:not(:focus-within),
+    body[data-view]:not([data-view=index]) main .vx-cinematic-stage.vx-onstage h1[data-vx-saas-hero].vx-saas-hero-enter,
+    body[data-view=ru] main>section#home.vx-onstage h1[data-vx-saas-hero].vx-saas-hero-enter,
+    body[data-view] #main.storefront .home-cyber-hero :is(#home-title,.home-cyber-art img,.home-eyebrow,.intro-body p,.intro-actions).vx-saas-hero-enter:not(:focus-within) {
+      animation:vxSaasHero .83s var(--vx-saas-ease) var(--vx-saas-delay,0ms) both!important;
+    }
+    .vx-saas-stage.vx-onstage .vx-saas-orb {animation-play-state:running}
+    @media(hover:hover) and (pointer:fine) {
+      body[data-view] main [data-vx-saas-card]:hover {
+        transform:translateY(-4px)!important;
+        border-color:#ff454572!important;
+        box-shadow:0 14px 32px #0005,0 0 22px #c8101d14,inset 0 0 0 1px #ff45451c!important;
+      }
+      body[data-view] main :is(a.store-button,a.iptv-btn,a.sg-primary,a.sg-secondary,a.cl-primary,a.cl-secondary,a.profile-cta,a.about-secondary,a.bundle-link,a.ft-tool-link,a.tool-link,a.va-secondary,a.btn-crimson,.open-modal,.order-btn,.primary-btn,.va-primary,button[type=submit]):not(:disabled) {
+        transition:transform .28s var(--vx-saas-ease),opacity .28s var(--vx-saas-ease)!important;
+      }
+      body[data-view] main :is(a.store-button,a.iptv-btn,a.sg-primary,a.sg-secondary,a.cl-primary,a.cl-secondary,a.profile-cta,a.about-secondary,a.bundle-link,a.ft-tool-link,a.tool-link,a.va-secondary,a.btn-crimson,.open-modal,.order-btn,.primary-btn,.va-primary,button[type=submit]):not(:disabled):hover {
+        transform:translateY(-3px)!important;
+      }
+      body[data-view] main [data-vx-saas-card] :is(svg,.fa-solid,.fa-brands):first-child {transition:transform .4s var(--vx-saas-ease)!important}
+      body[data-view] main [data-vx-saas-card]:hover :is(svg,.fa-solid,.fa-brands):first-child {transform:translateY(-2px) scale(1.05)!important}
+    }
+  }
+  /* Focused users immediately see the control rather than waiting for a reveal. */
+  body[data-view] main :is([data-vx-saas-reveal],[data-vx-saas-hero]):focus-within {animation:none!important}
+  @media(prefers-reduced-motion:reduce){
+    .vx-saas-orb {display:none!important}
+    body[data-view] main :is([data-vx-saas-hero],[data-vx-saas-reveal]) {animation:none!important;transition:none!important;opacity:1!important}
+  }
+}
+@keyframes vxSaasArrival {from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
+@keyframes vxSaasHero {from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+@keyframes vxSaasOrb {from{transform:translate3d(-8%,3%,0) scale(.92);opacity:.42}to{transform:translate3d(4%,-7%,0) scale(1.06);opacity:.75}}
+
+@layer signal {
+  [data-vx-saas-position]{position:relative}
+  .vx-saas-rim {position:absolute!important;inset:0!important;border-radius:inherit!important;pointer-events:none!important;z-index:2!important;opacity:0;
+    box-shadow:inset 0 0 0 1px #ff455b77,inset 0 -14px 25px #c8101d16;
+    background:radial-gradient(ellipse 65% 38% at 50% 100%,#c8101d24,transparent 85%);
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .vx-saas-rim{transition:opacity .42s var(--vx-saas-ease)!important}
+    @media(hover:hover) and (pointer:fine){
+      [data-vx-saas-card]:is(:hover,:focus-within)>.vx-saas-rim {opacity:1}
+      body[data-view] main :is(.home-service-card,.offer,.plan) {backdrop-filter:blur(8px)}
+    }
+  }
+  @media(prefers-reduced-motion:reduce){.vx-saas-rim{display:none!important}}
+}
+
+@layer signal {
+  @media(prefers-reduced-motion:no-preference){
+    .iptv-panel-visual.vx-saas-hero-enter .iptv-signal span {
+      transform-origin:bottom center;animation:vxSaasBars .7s var(--vx-saas-ease) both!important;
+    }
+    .iptv-panel-visual.vx-saas-hero-enter .iptv-signal span:nth-child(2n){animation-delay:.12s!important}
+    .iptv-panel-visual.vx-saas-hero-enter .iptv-signal span:nth-child(3n){animation-delay:.24s!important}
+  }
+}
+@keyframes vxSaasBars {from{transform:scaleY(.12);opacity:.3}to{transform:scaleY(1);opacity:1}}
