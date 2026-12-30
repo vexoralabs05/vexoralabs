@@ -50,7 +50,7 @@
 /* Pause purely decorative art motion as soon as it is off-screen. */
 (() => {
   if (!('IntersectionObserver' in window)) return;
-  const stages = document.querySelectorAll('.vx-cinematic-stage');
+  const stages = document.querySelectorAll('.vx-cinematic-stage, body[data-view=ru] main > section#home');
   if (!stages.length) return;
   const observer = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
