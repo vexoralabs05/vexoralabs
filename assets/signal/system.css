@@ -901,7 +901,7 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
 
 /* Keep long translated headings readable, especially Russian compound words. */
 @layer signal {
-  body[data-view="ru"] main h1 {
+  body[data-view="ru"]:not([data-view="christmas"]) main h1 {
     text-transform:none!important;overflow-wrap:anywhere!important;
     font-size:clamp(32px,3.9vw,57px)!important;line-height:1.12!important;
   }
