@@ -70,3 +70,97 @@
   .desk-more { display: block; }
   .desk-more nav { margin-top: .8rem; }
 }
+
+/* Centered contact flow, adapted to the Vexora shared dark/red design.
+   Original navigation, footer, form options and WhatsApp draft behavior stay intact. */
+@layer signal {
+  body[data-view=contact] #main.desk {
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    width:min(100% - 32px,760px)!important;max-width:760px!important;
+    margin:0 auto!important;padding:clamp(42px,6vw,92px) 0 44px!important;
+    gap:16px!important;
+  }
+  body[data-view=contact] #main.desk .desk-intro.vx-cinematic-stage {
+    background:none!important;padding:0 0 clamp(12px,2vw,24px)!important;
+    text-align:center!important;margin:0!important;
+  }
+  body[data-view=contact] #main.desk .desk-intro::before,
+  body[data-view=contact] #main.desk .desk-intro::after {
+    content:none!important;display:none!important;background:none!important;animation:none!important;
+  }
+  body[data-view=contact] #main.desk .desk-intro .desk-label {
+    display:inline-flex!important;align-items:center;gap:8px;
+    background:#ffffff06!important;padding:7px 12px!important;
+    border:1px solid #ffffff20!important;border-radius:8px!important;
+    font:650 12px/1.4 Inter,Arial,sans-serif!important;letter-spacing:.07em!important;
+    color:#e5d9d9!important;
+  }
+  body[data-view=contact] #main.desk .desk-intro .desk-label::before{
+    content:"";width:6px;height:6px;background:#ff4545;border-radius:50%;
+  }
+  body[data-view=contact] #main.desk .desk-intro h1{
+    font-size:clamp(36px,4.9vw,64px)!important;line-height:1.08!important;
+    letter-spacing:-.05em!important;margin:18px auto 11px!important;text-wrap:balance;
+  }
+  body[data-view=contact] #main.desk .desk-intro p:not(.desk-label){
+    max-width:48ch!important;margin:0 auto!important;font-size:15px!important;line-height:1.65!important;
+  }
+  body[data-view=contact] #main.desk .desk-channels{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+  }
+  body[data-view=contact] #main.desk .desk-channel{
+    position:relative;min-width:0;display:flex;flex-direction:column;
+    justify-content:center;align-items:flex-start;gap:8px;
+    padding:17px 19px;background:radial-gradient(ellipse at 100% 100%,#bf1a2e25,transparent 70%),#111112;
+    border:1px solid #ffffff1b;border-radius:10px;min-height:94px;
+    text-decoration:none;transition:border-color .25s,background-color .25s;
+  }
+  body[data-view=contact] #main.desk .desk-channel:is(:hover,:focus-visible){
+    border-color:#ff454584;background-color:#1a1113;
+  }
+  body[data-view=contact] #main.desk .desk-channel-title{
+    display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700;color:#fff;
+  }
+  body[data-view=contact] #main.desk .desk-channel-title i{color:#ff545a;font-size:16px}
+  body[data-view=contact] #main.desk .desk-channel-value{
+    font-size:14px;color:#c7c6ce;overflow-wrap:anywhere;
+  }
+  body[data-view=contact] #main.desk .desk-form {
+    padding:clamp(16px,3vw,26px)!important;
+    background:#111112!important;border:1px solid #ffffff1c!important;
+    border-radius:12px!important;box-shadow:none!important;
+  }
+  body[data-view=contact] #main.desk .desk-form h2{font-size:21px!important;line-height:1.2!important}
+  body[data-view=contact] #main.desk .desk-form .desk-fields{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
+  }
+  body[data-view=contact] #main.desk .desk-form .desk-field{min-width:0}
+  body[data-view=contact] #main.desk .desk-form :is(input:not([type=radio]),select,textarea){
+    border-radius:6px!important;background:#0d0d0e!important;
+    border-color:#ffffff23!important;min-height:46px;
+  }
+  body[data-view=contact] #main.desk .desk-form textarea{min-height:112px}
+  body[data-view=contact] #main.desk .desk-form details{margin-top:14px;border-bottom:1px solid #ffffff15;padding-bottom:7px}
+  body[data-view=contact] #main.desk .desk-form details+label{margin-top:13px}
+  body[data-view=contact] #main.desk .desk-form button[type=submit]{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    border-radius:6px!important;min-height:48px!important;margin-top:16px;
+  }
+  body[data-view=contact] #main.desk .desk-form button[disabled] {opacity:.55;cursor:not-allowed}
+  body[data-view=contact] #main.desk .desk-more {
+    display:block!important;border-top:1px solid #ffffff1b;margin-top:10px;
+    padding-top:16px;text-align:center;
+  }
+  body[data-view=contact] #main.desk .desk-more p{max-width:none;margin:0 auto 7px}
+  body[data-view=contact] #main.desk .desk-more .desk-guide{display:inline-flex;margin:0 0 0 4px;color:#ff7777;min-height:0}
+  body[data-view=contact] #main.desk .desk-more nav{justify-content:center;margin-top:7px}
+  @media(max-width:540px){
+    body[data-view=contact] #main.desk {padding:34px 0 28px!important;gap:12px!important}
+    body[data-view=contact] #main.desk .desk-intro h1{font-size:clamp(31px,8.8vw,42px)!important;line-height:1.1!important}
+    body[data-view=contact] #main.desk .desk-channel{padding:13px 12px;min-height:88px;gap:7px}
+    body[data-view=contact] #main.desk .desk-channel-title,body[data-view=contact] #main.desk .desk-channel-value{font-size:12px}
+    body[data-view=contact] #main.desk .desk-form .desk-fields{grid-template-columns:1fr;gap:0}
+  }
+  @media(max-width:360px){body[data-view=contact] #main.desk .desk-channels{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){body[data-view=contact] #main.desk .desk-channel{transition:none!important}}
+}
