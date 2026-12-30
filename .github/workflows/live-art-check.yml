@@ -10,39 +10,74 @@ jobs:
     steps:
       - name: Test live desktop and mobile
         run: |
-          npm install --ignore-scripts --no-audit --no-fund playwright-core@1.51.1
+          npm install --ignore-scripts --no-audit --no-fund playwright-core@1.51.1 sharp@0.33.5
           node <<'JS'
-          const {chromium}=require('playwright-core');
+          const {chromium}=require('playwright-core'),sharp=require('sharp'),fs=require('fs');
           (async()=>{
-            const browser=await chromium.launch({channel:'chrome'});
-            const page=await browser.newPage();
-            let failed=0;
-            for(const path of ["404.html","about","background-remover","clothing","contact","free-tools","free-vpn","image-compressor","image-to-pdf","","iptv","password-generator","pricing","ru","setup-guide","software","status","text-case-converter","url-encoder-decoder","usage","usage/","vpn","web-development","website-audit","word-counter"]){
-              await page.goto('https://vexoralabs.com.lk/'+path+'?check=art15204',{waitUntil:'load'});
-              for(const width of [1440,375]){
-                await page.setViewportSize({width,height:850});
-                const status=await page.evaluate(async()=>{
-                  const logos=[...document.querySelectorAll('.vx-payment-brand img')];
-                  await Promise.all(logos.map(i=>{i.loading='eager';return i.decode().catch(()=>{})}));
-                  const root=document.documentElement;
-                  const art=[];
-                  for(const el of document.querySelectorAll('main img[src$=".webp"],.catalog-intro,.rate-head,.desk-intro,.workspace-head,.hero,.ft-hero,.va-hero,.iptv-panel-visual,.config-card,.offer,.product-info,article[data-tool-art],.status-hero>div.relative')){
-                    if(!el.offsetWidth) continue;
-                    for(const pseudo of el.tagName==='IMG'?[null]:[null,'::after','::before']){
-                      const style=getComputedStyle(el,pseudo);
-                      if(style.display==='none'||(pseudo&&style.content==='none'))continue;
-                      if(el.tagName==='IMG'&&!el.src.includes('/signal/'))continue;
-                      if(el.tagName!=='IMG'&&!style.backgroundImage.includes('.webp'))continue;
-                      art.push([el.tagName==='IMG'?el.src.split('/').pop():el.classList[0],style.mixBlendMode,style.backgroundBlendMode,style.maskImage!=='none']);
-                    }
-                  }
-                  return [root.scrollWidth<=root.clientWidth,logos.length===2 && logos.every(i=>i.naturalWidth>0&&i.width>0&&i.getBoundingClientRect().right<=innerWidth),logos.map(i=>i.src.split('/').pop()),document.querySelector('link[href*="system.css"]').href.includes('art15204'),[...new Set(art.map(a=>a.join('/')))].slice(0,5)];
-                });
-                console.log(path,width,JSON.stringify(status));
-                if(!status[0]||!status[1]||!status[3])failed++;
+           const b=await chromium.launch({channel:'chrome'});
+           fs.mkdirSync('captures');
+           let fail=0;
+           async function show(id,buf){
+             let s=buf.toString('base64');
+             for(let chunk of s.match(/.{1,5000}/g))console.log('PIC'+id+'='+chunk);
+           }
+           for(const width of [1440,375]){
+             let routes=["404.html","about","background-remover","clothing","contact","free-tools","free-vpn","image-compressor","image-to-pdf","","iptv","password-generator","pricing","ru","setup-guide","software","status","text-case-converter","url-encoder-decoder","usage","usage/","vpn","web-development","website-audit","word-counter","Christmas/","working_on_it.html","backend-public/","free-vpntesting.html"],tiles=[],i=0;
+             const ctx=await b.newContext({viewport:{width,height:width===375?812:900}, reducedMotion:'reduce'});
+             async function worker(){
+              const p=await ctx.newPage();
+              p.setDefaultTimeout(16000);
+              while(i<routes.length){
+               let n=i++,path=routes[n];
+               try{
+                 let missing=[];
+                 p.removeAllListeners('response');
+                 p.on('response',r=>{if(r.status()>=400&&['image','stylesheet'].includes(r.request().resourceType()))missing.push(r.url())});
+                 let res=await p.goto('https://vexoralabs.com.lk/'+path+'?check=orbit1',{waitUntil:'domcontentloaded'});
+                 await p.evaluate(async()=>{
+                  await Promise.all([...document.images].map(a=>{a.loading='eager';return a.decode().catch(()=>{})}));
+                  await document.fonts.ready;
+                  for(let y=0;y<document.body.scrollHeight&&y<25000;y+=700){scrollTo({top:y,behavior:'instant'});await new Promise(r=>requestAnimationFrame(r))}
+                  scrollTo({top:0,behavior:'instant'});
+                 });
+                 await p.waitForTimeout(350);
+                 let st=await p.evaluate(()=>{
+                   let logos=[...document.querySelectorAll('.vx-payment-brand img')];
+                   let ok=logos.every(a=>{let r=a.getBoundingClientRect();return a.naturalWidth&&r.width>5&&r.height>5&&r.left>=0&&r.right<=innerWidth&&a.checkVisibility({opacityProperty:true,visibilityProperty:true})});
+                   let broken=[...document.images].filter(a=>a.src&&!a.naturalWidth).map(a=>a.src);
+                   let art=[...new Set([...document.querySelectorAll('main img[src*="/signal/"]')].map(a=>getComputedStyle(a).mixBlendMode))];
+                   return [document.documentElement.scrollWidth-innerWidth,ok,logos.map(a=>a.src.split('/').pop()),broken,art,!!document.querySelector('.home-services')];
+                 });
+                 let err=st[0]||!st[1]||n<25&&st[2].length!==2||st[3].length||!path&&!st[5]||missing.length||res.status()>=400&&n!==0;
+                 if(err)fail++;
+                 console.log('RESULT',width,n,path,res.status(),JSON.stringify(st),JSON.stringify(missing),err?'FAIL':'OK');
+                 let file='captures/'+width+'-'+n+'-'+(path||'home').replace('/','-')+'.jpg';
+                 let shot=await p.screenshot({path:file,fullPage:true,type:'jpeg',quality:82,animations:'disabled',timeout:18000});
+                 let W=width===375?126:210,H=width===375?275:140;
+                 let top=await sharp(shot).resize(W,H,{position:'top'}).toBuffer();
+                 tiles.push({input:top,left:n%5*W,top:Math.floor(n/5)*(H+36)});
+                 if(st[2].length===2){
+                  let pay=await p.locator('.vx-payment-brand img').first().evaluate(a=>{let r=a.getBoundingClientRect(),s=document.querySelectorAll('.vx-payment-brand img')[1].getBoundingClientRect();return {left:Math.floor(Math.min(r.x,s.x)),top:Math.floor(Math.min(r.y,s.y)),width:Math.ceil(Math.max(r.right,s.right)-Math.min(r.x,s.x)),height:Math.ceil(Math.max(r.bottom,s.bottom)-Math.min(r.y,s.y))}});
+                  let tile=await sharp(shot).extract(pay).resize(W,32,{fit:'contain',background:'#222'}).toBuffer();
+                  tiles.push({input:tile,left:n%5*W,top:Math.floor(n/5)*(H+36)+H});
+                 }
+                 if(!path)await show(width,await sharp(shot).extract({left:0,top:0,width,height:width===375?950:900}).resize(Math.min(width,820)).jpeg({quality:77}).toBuffer());
+               }catch(e){fail++;console.log('ERROR',width,n,String(e).slice(0,300))}
               }
-            }
-            await browser.close();
-            process.exitCode=failed?1:0;
-          })();
+             }
+             await Promise.all([worker(),worker(),worker()]);
+             await ctx.close();
+             let sheet=await sharp({create:{width:width===375?630:1050,height:6*(width===375?311:176),channels:3,background:'#181818'}}).composite(tiles).jpeg({quality:65}).toBuffer();
+             fs.writeFileSync('captures/overview-'+width+'.jpg',sheet);
+             await show('s'+width,sheet);
+           }
+           await b.close();
+           process.exitCode=fail?1:0;
+          })()
           JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Vexora-PC-Mobile
+          path: captures/
+          retention-days: 14
