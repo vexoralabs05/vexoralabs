@@ -59,10 +59,12 @@ const home=new JSDOM(read('index.html'),{url:base,runScripts:'outside-only',pret
 const hw=home.window,hd=hw.document;
 hw.matchMedia=()=>({matches:false,addEventListener(){}});
 hw.eval(read('assets/js/home-motion.js'));
-const carousel=hd.querySelector('.vx-hot-sale'),pause=carousel.querySelector('[data-sale-pause]');
-assert.equal(pause.getAttribute('aria-label'),'Pause automatic sliding');
-carousel.querySelector('[data-sale-next]').focus();
-assert.equal(pause.getAttribute('aria-label'),'Resume automatic sliding');
-pause.click();assert.equal(pause.getAttribute('aria-label'),'Pause automatic sliding');
+const carousel=hd.querySelector('.vx-hot-sale');
+assert(!carousel.querySelector('[data-sale-pause]'));
+assert.equal(carousel.querySelector('[data-sale-card].is-current').dataset.offer,'canva');
+carousel.querySelector('[data-sale-next]').click();
+assert.equal(carousel.querySelector('[data-sale-card].is-current').dataset.offer,'vpn');
+carousel.querySelector('[data-sale-prev]').click();
+assert.equal(carousel.querySelector('[data-sale-card].is-current').dataset.offer,'canva');
 home.window.close();
-console.log('PASS: restored shared styles and canonical/H1 checks for 23 routes; no native personal fields; common Status nav; product claims; capped/unlimited/unknown usage on both routes; four locales; keyboard pause/resume.');
+console.log('PASS: restored shared styles and canonical/H1 checks for 23 routes; no native personal fields; common Status nav; product claims; capped/unlimited/unknown usage on both routes; four locales; accessible carousel navigation.');

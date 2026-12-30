@@ -1,70 +1,99 @@
+/* Home-only: original Vexora artwork, a calm storefront hierarchy and lightweight motion. */
 @layer signal {
-  #main.storefront .store-wrap:not(.vx-home-stats) {
-    width:min(90%,1240px)!important;
-    margin-inline:auto!important;
-  }
-  #main.storefront .intro-layout {
-    padding-block:clamp(28px,5vh,58px);
-    min-height:0!important;
-  }
-  #main.storefront .intro-layout .reactor {max-width:min(58svh,560px)}
-  #main.storefront #home-title {
-    font-size:clamp(36px,4.85vw,68px)!important;
-    letter-spacing:-.055em;
-    line-height:1.08!important;
-    margin:18px 0;
-    white-space:normal!important;
-  }
-  #main.storefront .intro-body p {font-size:clamp(16px,1.2vw,18px);max-width:41ch}
-  #main.storefront .vx-home-stats {gap:24px;width:auto;margin:32px 0 0}
-  #main .vx-home-stat {border-top:0!important;padding:0!important;min-width:0;width:auto}
+  #main.storefront .store-wrap:not(.vx-home-stats) {width:min(90%,1440px)!important;max-width:none!important;margin-inline:auto!important}
+  #main.storefront .intro {position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 76% 43%,#d8253312,transparent 58%)}
+  #main.storefront .intro-layout {min-height:0!important;padding-block:clamp(38px,6vw,84px)!important;gap:clamp(22px,4vw,70px)!important;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;align-items:center!important}
+  #main.storefront #home-title {font-size:clamp(40px,4.65vw,76px)!important;letter-spacing:-.055em;line-height:1.06!important;margin:24px 0 18px!important;white-space:normal!important;text-wrap:balance}
+  #main.storefront .home-eyebrow {display:inline-flex!important;align-items:center;gap:8px;border:1px solid #fff2;border-radius:999px;padding:7px 12px;background:#ffffff08;font:600 12px/1.25 Inter,Arial,sans-serif!important;letter-spacing:.01em!important;text-transform:none!important;color:#e9e7e7!important}
+  #main.storefront .home-eyebrow span {color:#ff4a52}
+  #main.storefront .intro-body p {font-size:clamp(16px,1.25vw,20px);line-height:1.65;max-width:46ch}
+  #main.storefront .intro-body .intro-actions {margin-top:26px!important}
+  #main.storefront .vx-home-stats {display:flex!important;gap:24px!important;width:auto!important;margin:36px 0 0!important;justify-content:flex-start}
+  #main .vx-home-stat {border-top:0!important;padding:0!important;min-width:0;width:auto!important}
   #main .vx-home-stat + .vx-home-stat {padding-left:24px!important;border-left:1px solid var(--edge)}
   #main .vx-home-stat:before {display:none}
-  #main .vx-home-stat strong {font-size:24px!important;font-variant-numeric:tabular-nums}
+  #main .vx-home-stat strong {font-size:26px!important;font-variant-numeric:tabular-nums}
   #main .vx-home-stat p {margin:2px 0 0;font-size:12px}
-  #main .home-services {
-    display:grid;
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    border:1px solid var(--edge);
-    border-radius:20px;
-    background:linear-gradient(120deg,#ffffff0c,#ffffff04);
-    overflow:hidden;
-    scroll-margin-top:110px;
-    margin-bottom:32px;
-  }
-  #main .home-services a {
-    display:grid;
-    grid-template-columns:auto 1fr;
-    gap:3px 14px;
-    padding:24px clamp(12px,2vw,32px);
-    align-content:center;
-    color:#fafafa;
-    transition:background-color .2s,color .2s;
-  }
-  #main .home-services a+a {border-left:1px solid var(--edge)}
-  #main .home-services a:is(:hover,:focus-visible) {color:#ff7178;background:#fe303010;outline-offset:-4px}
-  #main .home-services svg {grid-row:1/3;align-self:center;width:30px;height:30px;color:#ff5963}
-  #main .home-services strong {font:650 17px/1.25 var(--display)}
-  #main .home-services span {font-size:13px;color:var(--ash);line-height:1.4}
-  #main.storefront .store-section {margin-bottom:clamp(48px,6vw,80px)}
-  @media(max-width:1000px) {
-    #main .home-services {grid-template-columns:1fr 1fr}
-    #main .home-services a:nth-child(odd) {border-left:0}
-    #main .home-services a:nth-child(n+3) {border-top:1px solid var(--edge)}
-  }
+  #main.storefront .intro-layout .reactor {width:100%!important;max-width:min(550px,62svh)!important;aspect-ratio:1;overflow:visible!important;margin-inline:auto!important}
+  #main.storefront .home-orbit-marks {position:absolute;inset:0;pointer-events:none;z-index:3}
+  #main.storefront .home-orbit {position:absolute;width:clamp(34px,4vw,52px);height:clamp(34px,4vw,52px);object-fit:contain;border-radius:12px;background:#111e;box-shadow:0 7px 26px #0008;animation:vxHomeFloat 5s ease-in-out infinite alternate paused}
+  #main.storefront .reactor.in-view .home-orbit {animation-play-state:running}
+  #main.storefront .home-orbit-canva {top:10%;right:8%;animation-delay:-1s}
+  #main.storefront .home-orbit-capcut {top:67%;right:5%;animation-delay:-3s}
+  #main.storefront .home-orbit-windows {top:18%;left:7%;animation-delay:-2s}
+  #main.storefront .home-orbit-vexora {top:74%;left:11%;animation-delay:-4s}
+  /* Use a single slim service ribbon, not an extra row of cards. */
+  #main.storefront .home-service-ribbon {width:100%;overflow:hidden;border-block:1px solid #ff33332c;background:#ff373708;padding-block:13px;color:#e2dede}
+  #main.storefront .home-service-ribbon>div {display:flex;width:max-content;animation:vxHomeRibbon 32s linear infinite}
+  #main.storefront .home-service-ribbon:hover>div {animation-play-state:paused}
+  #main.storefront .home-ribbon-set {display:flex;align-items:center;gap:30px;padding-inline:15px;white-space:nowrap;font:650 12px/1.2 Inter,Arial,sans-serif;text-transform:uppercase;letter-spacing:.09em}
+  #main.storefront .home-ribbon-set b {font-size:10px;color:#ff4a55}
+  #main.storefront .home-service-section {margin-top:clamp(42px,7vw,96px)!important;scroll-margin-top:115px}
+  #main.storefront .home-services-heading {margin-bottom:24px!important}
+  #main.storefront .home-services-heading h2 {font-size:clamp(28px,3.1vw,44px)!important;line-height:1.17;margin:6px 0!important}
+  #main.storefront .home-services-heading h2 span {color:#ff5056}
+  #main.storefront .home-services-heading p:not(.store-kicker) {color:var(--ash);margin-top:8px}
+  #main.storefront .home-services {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;border:0!important;background:none!important;overflow:visible!important;margin:0!important}
+  #main.storefront .home-services .home-service-card {position:relative;display:flex!important;isolation:isolate;min-width:0;min-height:220px;overflow:hidden;text-align:left;border:1px solid #ffffff17!important;border-radius:18px;background:linear-gradient(135deg,#ffffff06,#ffffff02)!important;padding:clamp(20px,2.2vw,34px)!important;transition:border-color .28s,background-color .28s,box-shadow .28s}
+  #main.storefront .home-service-card .home-service-art {position:absolute;z-index:-1;inset:0 0 0 auto;width:64%;height:100%;object-fit:cover;object-position:center;opacity:.43;mask-image:linear-gradient(90deg,transparent,#0008 31%,#000 70%);-webkit-mask-image:linear-gradient(90deg,transparent,#0008 31%,#000 70%);transition:transform .65s cubic-bezier(.16,1,.3,1),opacity .4s;pointer-events:none;mix-blend-mode:screen}
+  #main.storefront .home-service-card::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c0c0e 0%,#0c0c0ee0 43%,#0c0c0e22 100%);z-index:-1;pointer-events:none}
+  #main.storefront .home-service-copy {display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;max-width:76%;gap:10px}
+  #main.storefront .home-service-copy>svg {width:38px;height:38px;padding:8px;border:1px solid #ffffff25;border-radius:10px;color:#ff515b;background:#ffffff08;flex-shrink:0}
+  #main.storefront .home-service-copy>strong {font:700 clamp(23px,2.3vw,31px)/1.15 var(--display);color:#fff}
+  #main.storefront .home-service-copy>span:not(.home-service-cta) {font-size:14px;line-height:1.5;color:#c3bfc2}
+  #main.storefront .home-service-copy .home-service-cta {display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #ffffff22;border-radius:8px;color:#f8f8f8;background:#ffffff0b;font-size:12px;font-weight:650;line-height:1.4;margin-top:3px}
+  #main.storefront .home-service-card:is(:hover,:focus-visible) {border-color:#e93b4d86!important;box-shadow:0 12px 40px #0005}
+  #main.storefront .home-service-card:is(:hover,:focus-visible) .home-service-art {transform:scale(1.07);opacity:.58}
+  #main.storefront .home-service-card:is(:hover,:focus-visible) .home-service-cta {background:#f22c4020;border-color:#f22c4070}
+  #main.storefront .store-section {margin-bottom:clamp(42px,6vw,78px)!important}
+  #main.storefront .vx-sale-track .vx-sale-card {border-radius:18px!important;min-height:clamp(200px,19vw,280px);max-height:none!important;padding:clamp(22px,3vw,42px)!important;position:relative;isolation:isolate}
+  #main.storefront .vx-sale-card .vx-sale-copy {position:relative;z-index:2;grid-column:1;grid-row:1;padding:0!important;max-width:100%;min-width:0}
+  #main.storefront .vx-sale-card .vx-sale-art {display:block;position:absolute;inset:0 0 0 auto!important;width:62%!important;height:100%!important;max-height:none!important;object-fit:cover;object-position:center;opacity:.55;z-index:-1;mask-image:linear-gradient(90deg,transparent,#0008 34%,#000 80%)!important;-webkit-mask-image:linear-gradient(90deg,transparent,#0008 34%,#000 80%)!important}
+  #main.storefront .vx-sale-copy h3 {font-size:clamp(28px,3.2vw,47px)!important;margin:10px 0 6px}
+  #main.storefront .vx-sale-copy p {max-width:42ch}
+  #main.storefront .vx-sale-link {margin-top:16px!important}
+  #main.storefront .vx-sale-controls {gap:7px!important}
+  #main.storefront .vx-sale-indicators {margin-top:6px!important}
+  #main.storefront .vx-sale-indicators button {min-height:44px!important}
+  #main.storefront .offer-list {grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  #main.storefront .offer {min-width:0!important}
   @media(max-width:800px) {
-    #main.storefront .intro-layout {text-align:center;gap:12px;padding:22px 0 22px!important}
-    #main.storefront #home-title {font-size:clamp(30px,10vw,56px)!important;margin:14px 0 0}
-    #main .intro-heading,#main .intro-body,#main .intro-body p {margin-inline:auto}
-    #main .intro .store-kicker,#main .intro-actions {justify-content:center;margin-inline:auto}
-    #main.storefront .intro-layout .reactor {width:min(74vw,30svh,340px)!important}
-    #main.storefront .vx-home-stats {margin:0 auto!important}
-    #main .home-services {margin-bottom:14px}
+    #main.storefront .store-wrap:not(.vx-home-stats) {width:calc(100% - 32px)!important}
+    #main.storefront .intro-layout {grid-template-columns:minmax(0,1fr)!important;position:relative;padding-block:clamp(30px,9vw,56px)!important;row-gap:12px!important;text-align:center}
+    #main.storefront .signal-copy {display:flex!important;flex-direction:column;align-items:center;position:relative;z-index:2;background:transparent}
+    #main.storefront .intro-heading,#main.storefront .intro-body,#main.storefront .intro-body p {margin-inline:auto}
+    #main.storefront #home-title {font-size:clamp(34px,9.9vw,56px)!important;margin:20px 0 13px!important}
+    #main.storefront .intro-body p {font-size:16px;max-width:43ch}
+    #main.storefront .intro .store-kicker,#main.storefront .intro-actions {justify-content:center;margin-inline:auto}
+    #main.storefront .intro-layout .reactor {position:absolute!important;width:min(85vw,420px)!important;max-width:none!important;right:0;top:8%;opacity:.15;pointer-events:none;z-index:-1;transform:translateX(20%)}
+    #main.storefront .home-orbit-marks,#main.storefront .reactor .vx-halo {display:none!important}
+    #main.storefront .vx-home-stats {margin:26px auto 0!important;justify-content:center}
+    #main.storefront .home-service-section {margin-top:36px!important}
+    #main.storefront .home-services {gap:12px!important}
+    #main.storefront .home-services .home-service-card {min-height:174px;padding:16px!important;border-radius:14px}
+    #main.storefront .home-service-copy {max-width:100%;gap:8px}
+    #main.storefront .home-service-copy>strong {font-size:22px}
+    #main.storefront .home-service-copy>span:not(.home-service-cta) {font-size:12px}
+    #main.storefront .home-service-copy .home-service-cta {font-size:11px;padding:5px 8px}
+    #main.storefront .home-service-card .home-service-art {width:85%;opacity:.39}
+    #main.storefront .vx-sale-track .vx-sale-card {min-height:205px;padding:20px!important;grid-template-columns:1fr!important}
+    #main.storefront .vx-sale-copy {max-width:82%!important}
+    #main.storefront .vx-sale-card .vx-sale-art {width:68%!important;opacity:.36}
+    #main.storefront .offer-list {grid-template-columns:1fr}
   }
-  @media(max-width:550px) {
-    #main .home-services a {padding:16px 10px;gap:4px 7px}
-    #main .home-services svg {width:22px;height:22px;grid-row:1}
-    #main .home-services strong {align-self:center;font-size:15px}
-    #main .home-services span {grid-column:1/-1;font-size:11px}
+  @media(max-width:430px) {
+    #main.storefront .home-services .home-service-card {min-height:168px;padding:12px!important}
+    #main.storefront .home-service-copy>svg {width:30px;height:30px;padding:6px}
+    #main.storefront .home-service-copy>strong {font-size:19px}
+    #main.storefront .home-service-copy .home-service-cta {font-size:10px}
+    #main.storefront .home-service-copy>span:not(.home-service-cta) {line-height:1.35}
+    #main.storefront .home-services-heading h2 {font-size:28px!important}
+    #main.storefront .intro-body .intro-actions {grid-template-columns:1fr 1fr!important}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    #main.storefront .home-service-ribbon>div,#main.storefront .home-orbit {animation:none!important}
+    #main.storefront .home-service-card,#main.storefront .home-service-art {transition:none!important}
   }
 }
+@keyframes vxHomeFloat {from{transform:translateY(-7px)}to{transform:translateY(8px)}}
+@keyframes vxHomeRibbon {to{transform:translateX(-50%)}}

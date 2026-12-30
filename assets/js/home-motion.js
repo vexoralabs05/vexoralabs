@@ -18,12 +18,11 @@
   const track = sale.querySelector('.vx-sale-track');
   const cards = [...sale.querySelectorAll('[data-sale-card]')];
   const dots = [...sale.querySelectorAll('[data-sale-dot]')];
-  const pause = sale.querySelector('[data-sale-pause]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const interval = 3000;
   let index = 0;
   let visible = !('IntersectionObserver' in window);
-  let paused = false;
+  let keyboardFocused = false;
   let hovered = false;
   let pointerIntent = false;
   let timer;
@@ -32,7 +31,7 @@
 
   function schedule() {
     clearTimeout(timer);
-    if (paused || hovered || reduced.matches || !visible || document.hidden || touch) return;
+    if (keyboardFocused || hovered || reduced.matches || !visible || document.hidden || touch) return;
     timer = setTimeout(() => move(index + 1, 1), interval);
   }
 
@@ -44,9 +43,6 @@
       card.setAttribute('aria-hidden', String(!current));
     });
     dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
-    pause.hidden = reduced.matches;
-    pause.setAttribute('aria-label', paused ? 'Resume automatic sliding' : 'Pause automatic sliding');
-    pause.querySelector('span').textContent = paused ? '▶' : 'Ⅱ';
     schedule();
   }
 
@@ -69,19 +65,17 @@
   sale.querySelector('[data-sale-prev]').addEventListener('click', () => move(index - 1, -1));
   sale.querySelector('[data-sale-next]').addEventListener('click', () => move(index + 1, 1));
   dots.forEach((dot, i) => dot.addEventListener('click', () => move(i, i >= index ? 1 : -1)));
-  pause.addEventListener('click', () => {
-    paused = !paused;
-    render();
-  });
   sale.addEventListener('pointerenter', event => {if(event.pointerType==='mouse'){hovered=true;schedule();}});
   sale.addEventListener('pointerleave', event => {if(event.pointerType==='mouse'){hovered=false;schedule();}});
   sale.addEventListener('pointerdown',()=>{pointerIntent=true;},true);
   window.addEventListener('pointerup',()=>{pointerIntent=false;});
   window.addEventListener('pointercancel',()=>{pointerIntent=false;});
   sale.addEventListener('focusin', () => {
-    // Keyboard focus stops auto rotation until explicit resume; pointer clicks do not.
-    if(!pointerIntent){paused=true;render();}
-    else schedule();
+    keyboardFocused = !pointerIntent;
+    schedule();
+  });
+  sale.addEventListener('focusout', event => {
+    if (!sale.contains(event.relatedTarget)) { keyboardFocused = false; schedule(); }
   });
   sale.addEventListener('keydown', event => {
     if (event.altKey || event.metaKey || event.ctrlKey) return;
