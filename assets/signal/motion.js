@@ -32,18 +32,18 @@
     el.addEventListener('animationend', finish);
     el.addEventListener('animationcancel', finish);
   }
-  // Once only, with a 15% threshold; exceptionally tall content reveals on entry.
+  // Once only, with an earlier 10% threshold and short stagger to avoid sudden appearances.
   const reveal = new IntersectionObserver(entries => {
     const entering = entries.filter(e => e.isIntersecting &&
-      (e.intersectionRatio >= .15 || e.boundingClientRect.height > innerHeight / .15))
+      (e.intersectionRatio >= .10 || e.boundingClientRect.height > innerHeight / .10))
       .sort((a,b) => a.boundingClientRect.top-b.boundingClientRect.top || a.boundingClientRect.left-b.boundingClientRect.left);
     entering.forEach(({target}, index) => {
       if (seen.has(target)) return;
       seen.add(target);
       reveal.unobserve(target);
-      run(target, Math.min(index * 90, 360), 'vx-saas-enter');
+      run(target, Math.min(index * 65, 195), 'vx-saas-enter');
     });
-  }, {threshold:[0,.15]});
+  }, {threshold:[0,.10],rootMargin:'0px 0px 32px 0px'});
   function register(el) {
     if (registered.has(el) || !el.isConnected || excluded(el) ||
       (hero && hero.contains(el)) || (el.closest(cards) && !el.matches(cards))) return;

@@ -1150,13 +1150,13 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
 /* Owner-requested hero, status and button refinements. */
 @layer signal {
   /* Keep the robot higher and fade the oversized lettering before the helmet silhouette. */
-  #main.storefront .home-cyber-hero .home-cyber-art img {object-position:center 44%!important}
+  #main.storefront .home-cyber-hero .home-cyber-art img {object-position:center 52%!important}
   #main.storefront .home-cyber-hero>.vx-scene-word {
     mask-image:linear-gradient(90deg,#000 0%,#000 49%,#0009 53%,transparent 58%)!important;
     -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 49%,#0009 53%,transparent 58%)!important;
   }
   @media(min-width:801px) and (max-width:1000px) {
-    #main.storefront .home-cyber-hero .home-cyber-art img {object-position:61% 42%!important}
+    #main.storefront .home-cyber-hero .home-cyber-art img {object-position:61% 50%!important}
     #main.storefront .home-cyber-hero>.vx-scene-word {mask-image:linear-gradient(90deg,#000 0%,#000 45%,transparent 60%)!important}
   }
   @media(max-width:800px){
@@ -1304,7 +1304,7 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
   @media(prefers-reduced-motion:no-preference) {
     html {scroll-behavior:smooth}
     body[data-view] main [data-vx-saas-reveal].vx-saas-enter:not(:focus-within),.vx-footer-grid.vx-saas-enter:not(:focus-within) {
-      animation:vxSaasArrival .72s var(--vx-saas-ease) var(--vx-saas-delay,0ms) both!important;
+      animation:vxSaasArrival .88s var(--vx-saas-ease) var(--vx-saas-delay,0ms) both!important;
     }
     body[data-view] main .vx-cinematic-stage.vx-onstage [data-vx-saas-hero],
     body[data-view] main [data-vx-saas-hero] {animation:none!important}
@@ -1341,7 +1341,7 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
     body[data-view] main :is([data-vx-saas-hero],[data-vx-saas-reveal]) {animation:none!important;transition:none!important;opacity:1!important}
   }
 }
-@keyframes vxSaasArrival {from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
+@keyframes vxSaasArrival {from{opacity:.22;translate:0 13px}to{opacity:1;translate:0 0}}
 @keyframes vxSaasHero {from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
 @keyframes vxSaasOrb {from{transform:translate3d(-8%,3%,0) scale(.92);opacity:.42}to{transform:translate3d(4%,-7%,0) scale(1.06);opacity:.75}}
 
@@ -1371,3 +1371,10 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
   }
 }
 @keyframes vxSaasBars {from{transform:scaleY(.12);opacity:.3}to{transform:scaleY(1);opacity:1}}
+
+/* Small upward framing adjustment for the robot, independent of hero entrance. */
+@layer signal {
+  @media(min-width:801px){#main.storefront .home-cyber-hero .home-cyber-art{transform:translateY(-16px);mask-image:linear-gradient(to bottom,#000 0%,#000 88%,transparent 100%)}}
+  @media(min-width:801px) and (max-width:1000px){#main.storefront .home-cyber-hero .home-cyber-art img{mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%)!important}}
+  @media(max-width:800px){#main.storefront .home-cyber-hero .home-cyber-art{bottom:12px}}
+}
