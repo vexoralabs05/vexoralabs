@@ -1147,8 +1147,8 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
 }
 @keyframes vxHomeTypeIn {from{opacity:.58;translate:0 12px}to{opacity:1;translate:0 0}}
 
-/* Scroll lighting: original crimson treatment inspired by the supplied motion reference.
-   Only opacity and transforms animate; layout, prices, and interactions remain unchanged. */
+/* Scroll lighting: move illumination across the artwork as the user scrolls.
+   Card text and controls stay at full opacity and never jump out of position. */
 @layer signal {
   [data-vx-scroll-position] {position:relative}
   .vx-scroll-light {
@@ -1157,30 +1157,24 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
     opacity:0;isolation:isolate;
   }
   .vx-scroll-light::before {
-    content:"";position:absolute;inset:0;
-    background:linear-gradient(110deg,transparent 22%,#ff253414 42%,#ff566137 50%,#ff253414 58%,transparent 78%);
-    transform:translateX(-120%);
+    content:"";position:absolute;inset:-10%;
+    background:linear-gradient(115deg,transparent 24%,#e119310a 37%,#ff37492b 50%,#d20b2210 64%,transparent 76%);
+    transform:translateX(var(--vx-light-position,-100%));
   }
   .vx-scroll-light::after {
-    content:"";position:absolute;left:0;right:0;top:0;height:1px;
-    background:linear-gradient(90deg,transparent,#ff384f 50%,transparent);
-    transform:scaleX(.1);opacity:0;
+    content:"";position:absolute;inset:0;border-radius:inherit;
+    box-shadow:inset 0 1px 0 #ff485b70,inset 0 0 22px #ec153215;
+    opacity:.72;
   }
   @media(prefers-reduced-motion:no-preference){
-    main [data-vx-scroll].vx-scroll-in:not(:focus-within), .vx-footer-grid[data-vx-scroll].vx-scroll-in:not(:focus-within) {
-      animation:vxScrollArrival .72s cubic-bezier(.18,.76,.23,1) both!important;
+    main [data-vx-scroll-card] > .vx-scroll-light {
+      opacity:var(--vx-light-intensity,0);
+      transition:opacity .16s linear;
+    }
+    main [data-vx-scroll-card] > .vx-scroll-light::before {transition:transform .12s linear}
+    main [data-vx-scroll]:not([data-vx-scroll-card]).vx-scroll-in:not(:focus-within), .vx-footer-grid[data-vx-scroll].vx-scroll-in:not(:focus-within) {
+      animation:vxScrollArrival .58s cubic-bezier(.18,.76,.23,1) both!important;
       animation-delay:var(--vx-reveal-delay,0ms)!important;
-    }
-    main [data-vx-scroll].vx-scroll-in:not(:focus-within) > .vx-scroll-light {
-      animation:vxScrollGlow .70s ease-out both!important;
-      animation-delay:var(--vx-reveal-delay,0ms)!important;
-    }
-    main [data-vx-scroll].vx-scroll-in:not(:focus-within) > .vx-scroll-light::before {
-      animation:vxScrollSweep .70s cubic-bezier(.2,.65,.3,1) both;
-      animation-delay:var(--vx-reveal-delay,0ms);
-    }
-    main [data-vx-scroll].vx-scroll-in:not(:focus-within) > .vx-scroll-light::after {
-      animation:vxScrollEdge .70s ease-out both;animation-delay:var(--vx-reveal-delay,0ms);
     }
   }
   @media(prefers-reduced-motion:reduce){
@@ -1190,10 +1184,7 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
     .vx-scroll-light{display:none!important}
   }
 }
-@keyframes vxScrollArrival {from{opacity:.48;translate:0 var(--vx-reveal-y,23px)}to{opacity:1;translate:0 0}}
-@keyframes vxScrollGlow {0%,100%{opacity:0}25%,65%{opacity:1}}
-@keyframes vxScrollSweep {from{transform:translateX(-120%)}to{transform:translateX(120%)}}
-@keyframes vxScrollEdge {0%{opacity:0;transform:scaleX(.1)}35%{opacity:.9;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+@keyframes vxScrollArrival {from{opacity:.75;translate:0 12px}to{opacity:1;translate:0 0}}
 
 /* Preserve the Home hero's original image and text entrance, refining its
    easing and related text/CTA timing without adding a blocking loader. */
@@ -1224,4 +1215,139 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
 
 @layer signal {
   main [data-vx-scroll].vx-scroll-settled:not(.vx-scroll-in),.vx-footer-grid[data-vx-scroll].vx-scroll-settled:not(.vx-scroll-in) {animation:none!important}
+}
+
+/* Owner-requested hero, status and button refinements. */
+@layer signal {
+  /* Keep the robot higher and fade the oversized lettering before the helmet silhouette. */
+  #main.storefront .home-cyber-hero .home-cyber-art img {object-position:center 44%!important}
+  #main.storefront .home-cyber-hero>.vx-scene-word {
+    mask-image:linear-gradient(90deg,#000 0%,#000 49%,#0009 53%,transparent 58%)!important;
+    -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 49%,#0009 53%,transparent 58%)!important;
+  }
+  @media(min-width:801px) and (max-width:1000px) {
+    #main.storefront .home-cyber-hero .home-cyber-art img {object-position:61% 42%!important}
+    #main.storefront .home-cyber-hero>.vx-scene-word {mask-image:linear-gradient(90deg,#000 0%,#000 45%,transparent 60%)!important}
+  }
+  @media(max-width:800px){
+    #main.storefront .home-cyber-hero .home-cyber-art img {object-position:center 27%!important}
+    #main.storefront .home-cyber-hero>.vx-scene-word {
+      mask-image:linear-gradient(180deg,#000 0%,#000 34%,transparent 92%)!important;
+      -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 34%,transparent 92%)!important;
+    }
+  }
+  /* Status is a compact non-clickable website indicator. Preserve real logo and green dot. */
+  body[data-view] footer.vx-cinematic-footer .vx-footer-status.is-website-active {
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    align-self:center!important;flex:0 0 auto!important;gap:8px!important;
+    min-height:38px!important;width:max-content!important;max-width:100%!important;
+    padding:5px 13px 5px 6px!important;border-radius:999px!important;
+    background:linear-gradient(140deg,#ffffff09,transparent 70%),#171215!important;
+    border:1px solid #f3edee21!important;color:#f3edee!important;
+    white-space:nowrap!important;font:650 12px/1.2 Inter,Arial,sans-serif!important;
+    text-decoration:none!important;cursor:default!important;box-shadow:none!important;
+  }
+  body[data-view] footer.vx-cinematic-footer .vx-footer-status.is-website-active .vx-footer-status-icon {
+    display:grid!important;place-items:center!important;width:26px!important;height:26px!important;
+    min-width:26px!important;flex:0 0 26px!important;border-radius:50%!important;
+    padding:2px!important;border:1px solid #ff4d6360!important;background:#35151d!important;
+  }
+  body[data-view] footer.vx-cinematic-footer .vx-footer-status.is-website-active .vx-footer-status-icon img{
+    width:20px!important;height:20px!important;flex:none!important;border-radius:50%!important;
+    object-fit:contain!important;display:block!important;background:#fff!important;
+  }
+  body[data-view] footer.vx-cinematic-footer .vx-footer-status.is-website-active .vx-footer-status-dot{
+    width:7px!important;height:7px!important;flex:0 0 7px!important;margin:0!important;
+    background:#42d58b!important;box-shadow:0 0 7px #42d58b45!important;
+  }
+  @media(max-width:767px){
+    body[data-view] footer.vx-cinematic-footer .vx-footer-status.is-website-active {margin-inline-start:0!important;margin-top:5px!important}
+  }
+
+  /* The Crimson navbar is the site-wide control design source: dark capsules,
+     a quiet red edge for emphasis, and a white label. Functional dimensions stay intact. */
+  body[data-view] {
+    --vx-action-surface:linear-gradient(140deg,#ffffff0b,transparent 74%),#171215;
+    --vx-action-primary:linear-gradient(140deg,#ff4d631a,#ffffff04 72%),#201417;
+    --vx-action-edge:#f3edee24;--vx-action-red:#ff4d636f;
+  }
+  body[data-view] main :is(button:not(.faq-toggle,.vx-sale-control,.cl-close),input[type=submit],a.store-button,a.iptv-btn,a.sg-primary,a.sg-secondary,a.cl-primary,a.cl-secondary,a.profile-cta,a.about-secondary,a.bundle-link,a.ft-tool-link,a.tool-link,a.va-secondary,a.btn-crimson,a.home-service-cta),
+  body[data-view] #main :is(.open-modal,.order-btn,.tool-btn,.primary-btn,.secondary-btn,.va-primary,.va-secondary,.cl-outline,.paste-code-btn,.refresh-btn),
+  body[data-view] #vpn-order-modal button,body[data-view] #modal-content button,body[data-view] main dialog button {
+    background:var(--vx-action-surface)!important;border:1px solid var(--vx-action-edge)!important;
+    color:#f3edee!important;border-radius:999px!important;box-shadow:none!important;
+    transition:background .22s ease,border-color .22s ease,box-shadow .22s ease!important;
+  }
+  body[data-view] main :is(.store-button.primary,.iptv-btn.primary,.sg-primary,.cl-primary,.profile-cta,.ft-tool-link,.tool-link,.open-modal,.order-btn,.primary-btn,.va-primary,.btn-crimson,button[type=submit],input[type=submit],.filter-tab.active,.carrier-tab.active,.server-tab.active,[aria-pressed=true],button[class*="bg-brand-"],button[class*="bg-emerald-600"]),
+  body[data-view] #main.storefront .home-cyber-hero .intro-actions .store-button.primary,
+  body[data-view=contact] #main.desk form#contact-form button[type=submit],
+  body[data-view=about] #main.profile .about-cta-actions .profile-cta,
+  body[data-view] #modal-content #modal-checkout-btn {
+    background:var(--vx-action-primary)!important;border:1px solid var(--vx-action-red)!important;
+    color:#f3edee!important;border-radius:999px!important;
+    box-shadow:inset 0 1px #ff4d6360!important;
+  }
+  body[data-view] #main.storefront .home-cyber-hero .intro-actions .store-button:not(.primary),
+  body[data-view=about] #main.profile .about-cta-actions .about-secondary {
+    background:var(--vx-action-surface)!important;border:1px solid var(--vx-action-edge)!important;color:#f3edee!important;
+    border-radius:999px!important;box-shadow:none!important;
+  }
+  body[data-view] main :is(button:not(.faq-toggle),a.store-button,a.iptv-btn,a.sg-primary,a.sg-secondary,a.cl-primary,a.cl-secondary,a.profile-cta,a.about-secondary,a.bundle-link,a.ft-tool-link,a.tool-link,a.va-secondary,a.btn-crimson):not(:disabled):is(:hover,:focus-visible),
+  body[data-view] #modal-content button:not(:disabled):is(:hover,:focus-visible) {
+    background:#302025!important;border-color:#ff4d639c!important;color:#fff!important;
+    box-shadow:inset 0 1px #ff4d634a!important;filter:none!important;
+  }
+  /* Preserve carousel indicators and icon control shape rather than treating them as text CTAs. */
+  body[data-view] main .vx-sale-indicators button {
+    border:0!important;border-radius:4px!important;box-shadow:none!important;
+    background:linear-gradient(var(--smoke),var(--smoke)) center/100% 3px no-repeat!important;
+  }
+  body[data-view] main .vx-sale-indicators button[aria-current=true]{
+    background:linear-gradient(var(--ember),var(--ember)) center/100% 3px no-repeat!important;
+  }
+  body[data-view] main :is(.vx-sale-control,.cl-close) {
+    border-radius:50%!important;background:var(--vx-action-surface)!important;
+    border:1px solid var(--vx-action-edge)!important;color:#f3edee!important;
+  }
+  body[data-view] main .faq-toggle{
+    background:var(--vx-action-surface)!important;border-color:var(--vx-action-edge)!important;color:#f3edee!important;
+  }
+  body[data-view] main :is(button:disabled,input[type=submit]:disabled){opacity:.5!important;cursor:not-allowed!important}
+  @media(prefers-reduced-motion:reduce){
+    body[data-view] main :is(button,a.store-button,a.iptv-btn,a.sg-primary,a.cl-primary){transition:none!important}
+  }
+}
+
+/* Match route-specific action variants to the same navbar tokens. */
+@layer signal {
+  body[data-view] #main :is(button:not(.faq-toggle,.vx-sale-control,.cl-close),input[type=submit],a.store-button,a.iptv-btn,a.sg-primary,a.sg-secondary,a.cl-primary,a.cl-secondary,a.profile-cta,a.about-secondary,a.bundle-link,a.ft-tool-link,a.tool-link,a.va-secondary,a.btn-crimson),
+  body[data-view=ru] main :is(button:not(.faq-toggle),a.sg-secondary,a.btn-crimson) {
+    background:var(--vx-action-surface)!important;border-color:var(--vx-action-edge)!important;
+    color:#f3edee!important;border-radius:999px!important;box-shadow:none!important;
+  }
+  body[data-view] #main :is(.store-button.primary,.iptv-btn.primary,.sg-primary,.cl-primary,.profile-cta,.ft-tool-link,.tool-link,.open-modal,.order-btn,.primary-btn,.va-primary,.btn-crimson,button[type=submit],input[type=submit],.filter-tab.active,.carrier-tab.active,.server-tab.active,[aria-pressed=true],button[class*="bg-brand-"],button[class*="bg-emerald-600"]),
+  body[data-view=vpn] #main.vpn-config-page #vpn-grid .config-card-bottom .open-modal,
+  body[data-view=vpn] #main.vpn-config-page :is(#server-filters,#carrier-filters) :is(.server-tab,.carrier-tab).active,
+  body[data-view=clothing] #main.clothing .cl-runway .cl-actions .cl-primary,
+  body[data-view=contact] #main.desk form#contact-form button[type=submit],
+  body[data-view=about] #main.profile .about-cta-actions .profile-cta {
+    background:var(--vx-action-primary)!important;border-color:var(--vx-action-red)!important;
+    color:#f3edee!important;border-radius:999px!important;box-shadow:inset 0 1px #ff4d6360!important;
+  }
+  body[data-view=clothing] #main.clothing .cl-runway .cl-actions .cl-secondary,
+  body[data-view=about] #main.profile .about-cta-actions .about-secondary,
+  body[data-view] #main.storefront .home-cyber-hero .intro-actions .store-button:not(.primary) {
+    background:var(--vx-action-surface)!important;border-color:var(--vx-action-edge)!important;
+    color:#f3edee!important;border-radius:999px!important;
+  }
+  body[data-view] #main :is(button:not(.faq-toggle,.vx-sale-control,.cl-close),a.store-button,a.iptv-btn,a.sg-primary,a.sg-secondary,a.cl-primary,a.cl-secondary,a.profile-cta,a.about-secondary,a.bundle-link,a.ft-tool-link,a.tool-link,a.va-secondary,a.btn-crimson):not(:disabled):is(:hover,:focus-visible){
+    border-color:#ff4d639c!important;color:#fff!important;filter:none!important;
+  }
+  body[data-view] #main .vx-sale-indicators button {
+    border:0!important;border-radius:4px!important;box-shadow:none!important;
+    background:linear-gradient(var(--smoke),var(--smoke)) center/100% 3px no-repeat!important;
+  }
+  body[data-view] #main .vx-sale-indicators button[aria-current=true]{
+    background:linear-gradient(var(--ember),var(--ember)) center/100% 3px no-repeat!important;
+  }
 }
