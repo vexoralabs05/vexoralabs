@@ -66,26 +66,4 @@ if(dock){
  if(center)center.classList.add('signal-hub')
 }
 });
-const wire=create('div','signal-wire',document.body);
-wire.setAttribute('aria-hidden','true');
-let busy=false;
-const draw=()=>{busy=false;const height=document.documentElement.scrollHeight-innerHeight;wire.style.setProperty('--progress',reduce.matches||height<=0?1:Math.min(1,Math.max(0,scrollY/height)))};
-addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(draw)}},{passive:true});
-addEventListener('resize',draw);addEventListener('load',draw);draw();
-if(!reduce.matches&&matchMedia('(hover:hover) and (pointer:fine)').matches){
- let prev;
- document.addEventListener('pointermove',e=>{
-  const el=e.target.closest('.service-links a,.plan,.config-card,.offer,.cl-product,.ft-tool-card,.catalog article,.iptv-plan,.rate-card,.sg-info-card,.store-button,.order-btn,.open-modal');
-  if(prev!==el){prev?.classList.remove('tracking-signal');prev=el}
-  if(!el)return;
-  const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-  el.classList.add('tracking-signal');
-  el.style.setProperty('--mx',x*100+'%');
-  el.style.setProperty('--my',y*100+'%');
-  el.style.setProperty('--turn',(x-.5)*9+'deg');
-  el.style.setProperty('--lean',(.5-y)*9+'deg');
-  el.style.setProperty('--pull',(x-.5)*6+'px')
- });
- document.addEventListener('pointerleave',()=>prev?.classList.remove('tracking-signal'));
-}
 })();
