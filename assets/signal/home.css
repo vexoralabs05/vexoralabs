@@ -97,3 +97,82 @@
 }
 @keyframes vxHomeFloat {from{transform:translateY(-7px)}to{transform:translateY(8px)}}
 @keyframes vxHomeRibbon {to{transform:translateX(-50%)}}
+
+/* Cybernetic hero: supplied Vexora artwork, edge-to-edge with an accessible text panel.
+   No external image, tracking, 3D library or script dependency. */
+@layer signal {
+  #main.storefront .home-cyber-hero {
+    position:relative!important; isolation:isolate; overflow:hidden!important; background:#0b0b0b!important;
+  }
+  #main.storefront .home-cyber-art {
+    pointer-events:none; position:absolute; inset:0; display:block; z-index:-2; overflow:hidden;
+  }
+  #main.storefront .home-cyber-art img {
+    width:100%;height:100%;display:block;object-fit:cover;object-position:center 22%;
+    animation:vxCyberReveal .85s ease-out both;
+  }
+  #main.storefront .home-cyber-hero::after {
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(90deg,#0b0b0bf0 0%,#0b0b0bc2 27%,#0b0b0b65 48%,transparent 71%),
+      linear-gradient(0deg,#0b0b0b 0%,#0b0b0b65 9%,transparent 24%);
+  }
+  #main.storefront .home-cyber-hero .intro-layout {
+    width:100%;position:relative;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    min-height:clamp(500px,70svh,740px)!important;padding-block:clamp(50px,6vw,90px)!important;
+    align-items:center!important;gap:clamp(18px,3vw,52px)!important;
+  }
+  #main.storefront .home-cyber-hero .signal-copy {grid-column:1;display:block!important;position:relative;z-index:2;min-width:0}
+  #main.storefront .home-cyber-hero .home-eyebrow {
+    color:#e5d9d9!important;font:700 11px/1.4 Inter,Arial,sans-serif!important;letter-spacing:.16em!important;
+    text-transform:uppercase!important;display:inline-flex!important;border:0!important;border-radius:0!important;background:none!important;padding:0!important;
+  }
+  #main.storefront .home-cyber-hero #home-title {
+    font-size:clamp(39px,4.35vw,72px)!important;font-weight:700!important;line-height:1.04!important;
+    letter-spacing:-.045em!important;text-transform:uppercase!important;text-wrap:balance;
+    margin:24px 0 20px!important;max-width:20ch;
+  }
+  #main.storefront .home-cyber-hero #home-title span {color:#ff4545!important}
+  #main.storefront .home-cyber-hero .intro-body p {color:#e0dbdc!important;max-width:42ch;line-height:1.7}
+  #main.storefront .home-cyber-hero .intro-actions .store-button {
+    border-radius:8px!important;min-height:50px!important;font-size:14px!important;letter-spacing:.01em;
+  }
+  #main.storefront .home-cyber-hero .intro-actions .store-button:not(.primary) {background:#101013bf!important;border-color:#ffffff45!important}
+  #main.storefront .home-cyber-hero .vx-home-stats {margin-top:34px!important}
+  #main.storefront .home-cyber-hero .vx-home-stat p {color:#d6d0d1!important}
+  #main.storefront .home-services .home-service-card,
+  #main.storefront .vx-sale-track .vx-sale-card {border-radius:12px!important}
+  #main.storefront .home-service-copy .home-service-cta {border-radius:5px}
+  #main.storefront .home-service-ribbon {border-color:#ffffff1e;background:#0e0d0e}
+  @media (max-width: 1000px) and (min-width:801px) {
+    #main.storefront .home-cyber-hero .intro-layout {grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)!important}
+    #main.storefront .home-cyber-art img {object-position:61% 22%}
+    #main.storefront .home-cyber-hero::after {background:linear-gradient(90deg,#0b0b0bf5 0%,#0b0b0bc0 42%,transparent 82%),linear-gradient(0deg,#0b0b0b,transparent 19%)}
+  }
+  @media (max-width:800px) {
+    #main.storefront .home-cyber-hero .intro-layout {
+      grid-template-columns:minmax(0,1fr)!important;min-height:0!important;display:block!important;
+      text-align:center!important;padding:36px 0 clamp(210px,51vw,330px)!important;
+    }
+    #main.storefront .home-cyber-hero .signal-copy {display:flex!important;align-items:center;flex-direction:column}
+    #main.storefront .home-cyber-art {top:auto;left:0;right:0;bottom:0;height:clamp(300px,68vw,450px)}
+    #main.storefront .home-cyber-art img {object-position:center 14%;mask-image:linear-gradient(0deg,transparent,#000 13%,#000 77%,transparent 100%)}
+    #main.storefront .home-cyber-hero::after {
+      background:linear-gradient(180deg,#0b0b0b 0%,#0b0b0b 44%,#0b0b0b8c 60%,transparent 76%,#0b0b0b 100%);
+    }
+    #main.storefront .home-cyber-hero #home-title {font-size:clamp(32px,8.15vw,47px)!important;margin:17px 0 15px!important;max-width:16ch}
+    #main.storefront .home-cyber-hero .intro-body p {font-size:15px!important;line-height:1.6}
+    #main.storefront .home-cyber-hero .intro-body .intro-actions {margin-top:22px!important;gap:8px!important;grid-template-columns:1fr 1fr!important}
+    #main.storefront .home-cyber-hero .intro-actions .store-button {padding:10px 11px!important;font-size:13px!important;min-height:46px!important}
+    #main.storefront .home-cyber-hero .vx-home-stats {margin:26px auto 0!important}
+    #main.storefront .home-cyber-hero .vx-home-stat strong {font-size:23px!important}
+  }
+  @media (max-width:360px) {
+    #main.storefront .home-cyber-hero .intro-actions .store-button {padding-inline:8px!important;font-size:12px!important}
+    #main.storefront .home-cyber-hero .vx-home-stats {gap:14px!important}
+    #main.storefront .home-cyber-hero .vx-home-stat + .vx-home-stat {padding-left:14px!important}
+  }
+  @media (prefers-reduced-motion:reduce) {
+    #main.storefront .home-cyber-art img {animation:none!important}
+  }
+}
+@keyframes vxCyberReveal { from {opacity:.55;transform:scale(1.015)} to {opacity:1;transform:none} }
