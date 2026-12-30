@@ -200,7 +200,7 @@ const brands = ['soft-canva','soft-capcut','soft-ms2024','soft-win11','soft-adob
 for(const id of brands) {
  const item=new JSDOM(read('software.html')).window.document.getElementById(id);
  const icon=item.querySelector('.offer-logo img').getAttribute('src');
- assert(icon.startsWith('/assets/signal/') && fs.existsSync(icon.slice(1)),id);
+ assert(icon.startsWith('/assets/images/') && fs.existsSync(icon.slice(1)),id);
 }
 for(const f of fs.readdirSync('.').filter(n=>n.endsWith('.html'))){
  const d=new JSDOM(read(f)).window.document;
