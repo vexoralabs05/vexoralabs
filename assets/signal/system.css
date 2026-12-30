@@ -503,3 +503,8 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
 #main.free-tools-page #toolGrid article[data-tool-art="url-encoder-decoder"]{--card-fade-art:url("/assets/images/free-tools-art/url-encoder-decoder.webp")}
 #main.free-tools-page #toolGrid article[data-tool-art="website-audit"]{--card-fade-art:url("/assets/images/free-tools-art/website-audit.webp")}
 }
+@layer signal{
+  #main.storefront .reactor{background:transparent!important;isolation:auto!important}
+  #main.storefront .reactor .nucleus{mix-blend-mode:screen!important;mask-image:radial-gradient(ellipse closest-side,#000 0%,#000 76%,#000b 89%,transparent 100%)!important;-webkit-mask-image:radial-gradient(ellipse closest-side,#000 0%,#000 76%,#000b 89%,transparent 100%)!important}
+  #main:not(.vpn-config-page) :is(.rate-head,.catalog-intro,.ft-hero,.workspace-head,.desk-intro)::after,#main.usage-main .hero::after{mask-image:radial-gradient(ellipse closest-side,#000 0%,#000 60%,#0008 82%,transparent 100%)!important;-webkit-mask-image:radial-gradient(ellipse closest-side,#000 0%,#000 60%,#0008 82%,transparent 100%)!important}
+}
