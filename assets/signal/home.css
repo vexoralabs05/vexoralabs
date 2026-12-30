@@ -178,3 +178,39 @@
   }
 }
 @keyframes vxCyberReveal { from {opacity:.55;transform:scale(1.015)} to {opacity:1;transform:none} }
+
+
+/* Seamless, two identical groups; each spans at least one viewport.
+   The pause control belongs only to this decorative ticker. */
+@layer signal {
+  #main.storefront .home-service-ribbon {position:relative;isolation:isolate}
+  #main.storefront .home-service-ribbon>div {
+    display:flex!important;gap:0!important;width:max-content!important;
+    animation:vxSaasTicker 42s linear infinite paused!important;
+  }
+  #main.storefront .home-service-ribbon.vx-onstage>div {animation-play-state:running!important}
+  #main.storefront .home-ribbon-set {
+    box-sizing:border-box!important;flex:0 0 auto!important;min-width:100vw;
+    justify-content:space-around!important;gap:24px!important;padding-inline:12px!important;
+  }
+  #main.storefront .home-service-ribbon::before,#main.storefront .home-service-ribbon::after {
+    content:"";position:absolute;top:0;bottom:0;width:clamp(28px,8vw,115px);z-index:2;pointer-events:none;
+  }
+  #main.storefront .home-service-ribbon::before {left:0;background:linear-gradient(90deg,#0e0d0e,transparent)}
+  #main.storefront .home-service-ribbon::after {right:0;background:linear-gradient(270deg,#0e0d0e,transparent)}
+  #main.storefront .home-service-ribbon:is(:hover,:focus-within,.vx-marquee-paused)>div,
+  html.vx-motion-background #main.storefront .home-service-ribbon>div {animation-play-state:paused!important}
+  #main.storefront .home-service-ribbon button.vx-marquee-toggle {
+    position:absolute!important;top:50%;right:7px;transform:translateY(-50%);z-index:3;
+    min-height:32px!important;width:32px;height:32px;padding:0!important;font-size:13px;
+    display:grid;place-items:center;border-radius:50%!important;line-height:1;
+    background:#121112!important;border:1px solid #ffffff33!important;
+  }
+  #main.storefront .home-service-ribbon button.vx-marquee-toggle[hidden] {display:none!important}
+  @media(prefers-reduced-motion:reduce){
+    #main.storefront .home-service-ribbon>div{animation:none!important;transform:none!important;width:100%!important}
+    #main.storefront .home-ribbon-set{min-width:0!important;width:100%;white-space:normal!important;flex-wrap:wrap;gap:10px 14px!important;justify-content:center!important}
+    #main.storefront .home-ribbon-set[aria-hidden=true],#main.storefront .home-service-ribbon .vx-marquee-toggle,#main.storefront .home-service-ribbon::before,#main.storefront .home-service-ribbon::after{display:none!important}
+  }
+}
+@keyframes vxSaasTicker {from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}

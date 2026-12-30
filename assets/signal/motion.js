@@ -1,196 +1,134 @@
 (() => {
-  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  if (!('IntersectionObserver' in window)) return;
-
-  // Never hide content while waiting for JS, navigation or a restored scroll position.
-  const hero = document.querySelector('.reactor');
-  if (hero) {
-    new IntersectionObserver(([entry]) => {
-      hero.classList.toggle('in-view', entry.isIntersecting);
-    }).observe(hero);
-  }
-  // Cinematic focus lights: reveal panels as they enter, illuminate the rim near the viewport center.
-  // Content is always visible by default, including with scripts disabled.
+  'use strict';
+  // Native, dependency-free motion; no scroll handlers or per-frame layout reads.
+  const main = document.querySelector('main');
+  if (!main || !('IntersectionObserver' in window)) return;
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
   const cards = [
     '.home-service-card','.vx-sale-track','.offer','.plan','.config-card','.rate-card',
     '#softwareGrid article','.ft-tool-card','.cl-product','.sg-app','.sg-info-card',
     '.about-division','.about-value-grid > li','.about-steps > li','.about-reasons li',
-    '.iptv-panel','.iptv-card','.status-card','.metric','.desk-channel',
-    '.web-studio article','.va-card','.tool-panel','.desk-form','.profile-list li'
+    '.iptv-panel','.iptv-card','.status-card','.metric','.desk-channel','.web-studio article',
+    '.va-card','.tool-panel','.desk-form','.profile-list li','.glass-card'
   ].join(',');
-  const headings = 'main h2, main .store-head, main .home-services-heading, main .about-heading, main .profile-heading';
-  const elements = new Set(document.querySelectorAll(cards));
-  for (const el of document.querySelectorAll(headings)) {
-    if (!el.closest(cards) && !el.parentElement.closest('main .store-head, main .home-services-heading, main .about-heading, main .profile-heading')) {
-      elements.add(el);
-    }
+  const headers = 'h2,.store-head,.home-services-heading,.about-heading,.profile-heading';
+  const hero = main.querySelector('.vx-cinematic-stage,section#home,.vx-error-card');
+  const seen = new WeakSet();
+  const registered = new WeakSet();
+  const active = new Set();
+  const excluded = el => el.closest('dialog,[role="dialog"],[hidden],.mobile-nav-panel,.vx-hot-sale .vx-sale-card') || el.matches('.vx-home-stats');
+  function run(el, delay, kind) {
+    if (preference.matches || el.matches(':focus-within,:target') || document.hidden) return;
+    el.style.setProperty('--vx-saas-delay', delay + 'ms');
+    el.classList.add(kind);
+    active.add(el);
+    const finish = e => {
+      if (e && (e.target !== el || !e.animationName.startsWith('vxSaas'))) return;
+      el.classList.remove(kind);
+      active.delete(el);
+      el.removeEventListener('animationend', finish);
+      el.removeEventListener('animationcancel', finish);
+    };
+    el.addEventListener('animationend', finish);
+    el.addEventListener('animationcancel', finish);
   }
-  for (const el of document.querySelectorAll('main section, .vx-footer-grid')) {
-    // Generic pages still get a section reveal, but never double-animate nested content.
-    if (!el.matches('.vx-cinematic-stage,.vx-hot-sale') && !el.querySelector(cards+', h2')) elements.add(el);
-  }
-  const states = new WeakMap();
-  const litCards = new Set();
-  let lightingFrame = 0;
-  const clamp = n => Math.max(0, Math.min(1,n));
-  const ambient = document.createElement('div');
-  ambient.className = 'vx-cinema-ambient';
-  ambient.setAttribute('aria-hidden','true');
-  document.body.append(ambient);
-  function paintLighting() {
-    lightingFrame = 0;
-    if (!motion.matches) return;
-    const vh = innerHeight;
-    for (const el of litCards) if (!el.isConnected) litCards.delete(el);
-    const updates = [...litCards].map(el => {
-      const r = el.getBoundingClientRect();
-      const p = clamp((vh-r.top)/(vh+r.height));
-      const focus = Math.pow(Math.sin(Math.PI*p),2.2);
-      return [el, p, focus, r.left + r.width*.5];
-    });
-    let peak=0, weightedX=0, total=0;
-    for (const [el,p,focus,x] of updates) {
-      el.style.setProperty('--vx-cinema-focus', focus.toFixed(3));
-      el.style.setProperty('--vx-cinema-rise', (100-24*focus).toFixed(1)+'%');
-      peak=Math.max(peak,focus);
-      weightedX+=x*focus;total+=focus;
-    }
-    ambient.style.setProperty('--vx-stage-alpha', (peak*.82).toFixed(3));
-    if(total)ambient.style.setProperty('--vx-stage-x',(weightedX/total/innerWidth*100).toFixed(1)+'%');
-  }
-  function queueLighting() {
-    if (motion.matches && !lightingFrame) lightingFrame=requestAnimationFrame(paintLighting);
-  }
-  window.addEventListener('scroll',queueLighting,{passive:true});
-  window.addEventListener('resize',queueLighting,{passive:true});
+  // Once only, with a 15% threshold; exceptionally tall content reveals on entry.
   const reveal = new IntersectionObserver(entries => {
-    const entering = entries.filter(entry => entry.isIntersecting)
+    const entering = entries.filter(e => e.isIntersecting &&
+      (e.intersectionRatio >= .15 || e.boundingClientRect.height > innerHeight / .15))
       .sort((a,b) => a.boundingClientRect.top-b.boundingClientRect.top || a.boundingClientRect.left-b.boundingClientRect.left);
-    for (const entry of entries) {
-      if (entry.isIntersecting) continue;
-      const el = entry.target;
-      states.set(el, true);
-      if (el.hasAttribute('data-vx-cinema-card')) {
-        litCards.delete(el);
-        el.style.setProperty('--vx-cinema-focus','0');
-        queueLighting();
-      }
-      if (el.classList.contains('vx-scroll-in')) el.classList.add('vx-scroll-settled');
-      el.classList.remove('vx-scroll-in');
-    }
-    entering.forEach(({target, boundingClientRect}, index) => {
-      if (target.hasAttribute('data-vx-cinema-card')) {
-        litCards.add(target);
-        queueLighting();
-        if(target.matches('.vx-sale-track'))return;
-      }
-      if (!states.get(target) || !motion.matches || target.matches(':focus-within, :target')) return;
-      target.style.setProperty('--vx-reveal-delay', Math.min(index % 4 * 95,285)+'ms');
-      target.style.setProperty('--vx-reveal-y', boundingClientRect.top < 0 ? '-15px' : '23px');
-      target.classList.remove('vx-scroll-settled');
-      target.classList.add('vx-scroll-in');
+    entering.forEach(({target}, index) => {
+      if (seen.has(target)) return;
+      seen.add(target);
+      reveal.unobserve(target);
+      run(target, Math.min(index * 90, 360), 'vx-saas-enter');
     });
-  }, {rootMargin:'0px 0px -7% 0px',threshold:0.08});
+  }, {threshold:[0,.15]});
   function register(el) {
-    if (el.hasAttribute('data-vx-scroll') || !el.isConnected) return;
-    if (el.closest('dialog,[role="dialog"],[hidden],.site-header,.mobile-nav-panel') || (el.closest('.vx-sale-track')&&!el.matches('.vx-sale-track')) || el.querySelector('dialog[open]')) return;
-    const rect = el.getBoundingClientRect();
-    if (rect.height > innerHeight * 1.6) return;
-    el.setAttribute('data-vx-scroll','');
-    el.addEventListener('animationend', event => {
-      if (event.target === el && ['vxScrollArrival','vxCinemaArrival'].includes(event.animationName)) {
-        el.classList.add('vx-scroll-settled');
-        el.classList.remove('vx-scroll-in');
-      }
-    });
-    // The first viewport is already readable; only animate content entering later.
-    states.set(el, !rect.height || rect.top >= innerHeight || rect.bottom <= 0);
-    // Illuminate decorative surfaces, never inputs or entire form panels.
-    if (el.matches(cards) && !el.matches('.tool-panel,.desk-form,.metric') && !el.querySelector('input,select,textarea')) {
-      el.setAttribute('data-vx-cinema-card','');
-      if (getComputedStyle(el).position === 'static') el.setAttribute('data-vx-scroll-position','');
-      const light = document.createElement('span');
-      light.className = 'vx-cinema-lamp';
-      light.setAttribute('aria-hidden','true');
-      el.append(light);
+    if (registered.has(el) || !el.isConnected || excluded(el) ||
+      (hero && hero.contains(el)) || (el.closest(cards) && !el.matches(cards))) return;
+    registered.add(el);
+    el.setAttribute('data-vx-saas-reveal','');
+    if (el.matches(cards) && !el.matches('.tool-panel,.desk-form,.metric,.vx-sale-track') && !el.querySelector('input,select,textarea')) {
+      el.setAttribute('data-vx-saas-card','');
+      if(getComputedStyle(el).position==='static')el.setAttribute('data-vx-saas-position','');
+      const rim=document.createElement('span');rim.className='vx-saas-rim';rim.setAttribute('aria-hidden','true');el.append(rim);
     }
-    elements.add(el);
+    if (preference.matches) { seen.add(el); return; }
     reveal.observe(el);
   }
-  for (const el of elements) register(el);
-  // Catalogue/search scripts can replace prerendered cards after this script starts.
-  // Register those actual new nodes; decorative lamp insertions never match the selectors.
-  const candidates = new Set();
-  let registrationFrame=0;
-  if('MutationObserver' in window) {
-    const changes=new MutationObserver(records=>{
-      for (const record of records) for (const node of record.addedNodes) {
-        if (!(node instanceof Element)) continue;
-        if(node.matches(cards))candidates.add(node);
-        for(const card of node.querySelectorAll(cards))candidates.add(card);
-      }
-      if(candidates.size&&!registrationFrame)registrationFrame=requestAnimationFrame(()=>{
-        registrationFrame=0;
-        for(const node of candidates)register(node);
-        candidates.clear();
-      });
-    });
-    const main=document.querySelector('main');
-    if(main)changes.observe(main,{childList:true,subtree:true});
+  function scan() {
+    for (const el of main.querySelectorAll(cards)) {
+      if (!el.parentElement.closest(cards)) register(el);
+    }
+    for (const el of main.querySelectorAll(headers)) {
+      if (!el.closest(cards) && !el.parentElement.closest(headers)) register(el);
+    }
+    for (const el of main.querySelectorAll('section,article')) {
+      if (!el.matches(cards) && !el.closest(cards) && !el.querySelector(cards+','+headers+',section,article')) register(el);
+    }
+    const footer = document.querySelector('.vx-footer-grid');
+    if (footer) register(footer);
   }
-  // Honor an OS preference change immediately, including if a reveal is underway.
-  motion.addEventListener?.('change', () => {
-    for (const el of elements) {
-      el.classList.remove('vx-scroll-in');
-      if (!motion.matches) el.style.setProperty('--vx-cinema-focus','0');
+  if (hero) {
+    const h1 = hero.querySelector('h1');
+    const selection = [];
+    const add = el => { if (el && !selection.some(x=>x===el||x.contains(el)||el.contains(x))) selection.push(el); };
+    // Explicit order: headline, subheading, action group, major artwork.
+    add(h1);
+    add(hero.querySelector('.intro-body > p,.profile-copy > p:not(.profile-location),.studio-copy > p:not(.text-red-400),.cl-runway-copy > p,.sg-hero-copy > p,.iptv-hero-grid > div > p,.desk-intro > p:not(.desk-label),p:not([aria-hidden]):not([class*="kicker"]):not([class*="eyebrow"]):not(.profile-location):not(.desk-label):not(.store-kicker):not(.text-red-400)'));
+    const actionGroup=hero.querySelector('.intro-actions,.cl-actions,.sg-actions,.sg-hero-actions,.profile-actions,.studio-actions,.iptv-actions,.desk-actions,.hero-actions');
+    if(actionGroup) add(actionGroup);
+    else for(const el of hero.querySelectorAll('a[href],button')) {
+      if(!el.closest('form') && selection.length<5) add(el);
     }
-    if(!motion.matches)ambient.style.setProperty('--vx-stage-alpha','0');
-    queueLighting();
+    const artwork=hero.querySelector('.home-cyber-art img,.profile-portrait,.studio-visual,.iptv-panel-visual,.cl-runway-art,.cl-runway-visual,.sg-progress,.sg-hero-art,.sg-hero-visual,.hero-visual,.about-stats');
+    add(artwork);
+    const eyebrow=hero.querySelector('.home-eyebrow,.profile-location,.cl-kicker,.sg-eyebrow,.iptv-eyebrow,.desk-label,.rate-kicker,.store-kicker');
+    if(eyebrow&&!selection.includes(eyebrow))selection.unshift(eyebrow);
+    selection.forEach((el,i)=>{el.setAttribute('data-vx-saas-hero','');run(el,i*85,'vx-saas-hero-enter');});
+    hero.classList.add('vx-saas-stage');
+    const orb=document.createElement('span');orb.className='vx-saas-orb';orb.setAttribute('aria-hidden','true');hero.append(orb);
+  }
+  scan();
+  let batch=0;
+  const mutations=new MutationObserver(records=>{
+    if(records.some(r=>[...r.addedNodes].some(n=>n instanceof Element && (n.matches(cards)||n.querySelector(cards))))&&!batch){
+      batch=requestAnimationFrame(()=>{batch=0;scan()});
+    }
   });
-})();
-/* Limit pointer feedback to the current card and one update per frame. */
-(()=>{
- const canTilt=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
- let active,frame;
- document.addEventListener('pointermove',event=>{
-  if(!canTilt.matches)return;
-  const card=event.target.closest('.offer,.plan,.ft-tool-card,.cl-product,.config-card,.rate-card,#softwareGrid article,.profile-list li');
-  if(active!==card){cancelAnimationFrame(frame);active=card}
-  if(!card)return;
-  cancelAnimationFrame(frame);
-  frame=requestAnimationFrame(()=>{
-   const r=card.getBoundingClientRect();
-   card.style.setProperty('--pitch',(0.5-(event.clientY-r.top)/r.height)*5+'deg');
-   card.style.setProperty('--yaw',((event.clientX-r.left)/r.width-.5)*6+'deg');
-  })
- },{passive:true});
-})();
-
-/* Pause purely decorative art motion as soon as it is off-screen. */
-(() => {
-  if (!('IntersectionObserver' in window)) return;
-  const stages = document.querySelectorAll('.vx-cinematic-stage, body[data-view=ru] main > section#home');
-  if (!stages.length) return;
-  const observer = new IntersectionObserver(entries => {
-    for (const { target, isIntersecting } of entries) {
-      target.classList.toggle('vx-onstage', isIntersecting);
+  mutations.observe(main,{childList:true,subtree:true});
+  // Focus is never hidden by a delayed entrance.
+  document.addEventListener('focusin',e=>{
+    const target=e.target.closest('.vx-saas-enter,.vx-saas-hero-enter');
+    if(target)target.classList.remove('vx-saas-enter','vx-saas-hero-enter');
+  });
+  preference.addEventListener?.('change',()=>{
+    if(preference.matches){
+      for(const el of active)el.classList.remove('vx-saas-enter','vx-saas-hero-enter');
+      active.clear();
     }
-  }, {rootMargin:'0px', threshold:0.08});
-  for (const stage of stages) observer.observe(stage);
-})();
-
-/* Desktop pointer aura, powered only by the visible pointer. No cursor replacement. */
-(() => {
-  const enabled=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
-  if(!enabled.matches)return;
-  const aura=document.createElement('div');aura.className='vx-cinema-pointer';aura.setAttribute('aria-hidden','true');
-  document.body.append(aura);
-  let frame=0,x=0,y=0;
-  window.addEventListener('pointermove',event=>{
-    if(event.pointerType!=='mouse'||!enabled.matches)return;
-    x=event.clientX;y=event.clientY;
-    if(!frame)frame=requestAnimationFrame(()=>{frame=0;aura.style.transform='translate3d('+x+'px,'+y+'px,0)';aura.classList.add('is-visible')});
-  },{passive:true});
-  document.addEventListener('pointerleave',()=>aura.classList.remove('is-visible'));
-  enabled.addEventListener?.('change',()=>{if(!enabled.matches)aura.classList.remove('is-visible')});
+  });
+  // Pause decorative motion off-screen, on hover/focus, and in background tabs.
+  const ribbon=main.querySelector('.home-service-ribbon');
+  const stages=[...main.querySelectorAll('.vx-cinematic-stage,section#home')];
+  if(ribbon)stages.push(ribbon);
+  const stageObserver=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries)target.classList.toggle('vx-onstage',isIntersecting);
+  },{threshold:0});
+  stages.forEach(el=>stageObserver.observe(el));
+  if(ribbon){
+    const button=ribbon.querySelector('.vx-marquee-toggle');
+    if(button){
+      button.hidden=false;
+      button.addEventListener('click',()=>{
+        const paused=ribbon.classList.toggle('vx-marquee-paused');
+        button.setAttribute('aria-pressed',String(paused));
+        button.setAttribute('aria-label',paused?'Resume service ticker':'Pause service ticker');
+        button.textContent=paused?'▶':'Ⅱ';
+      });
+    }
+  }
+  const visibility=()=>document.documentElement.classList.toggle('vx-motion-background',document.hidden);
+  document.addEventListener('visibilitychange',visibility);visibility();
 })();
