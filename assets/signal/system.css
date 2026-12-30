@@ -1015,3 +1015,134 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
   }
   @media(prefers-reduced-motion:reduce){#main.clothing .cl-runway .cl-runway-art .garment-art,#main .vx-cinematic-stage::after {animation:none!important}}
 }
+
+/* One Vexora visual language: the Home hero's graphite canvas, red light,
+   clean display typography, restrained corners and image-first motion.
+   Keep catalogue filters, form layouts and existing content intact. */
+@layer signal {
+  body[data-view]:not([data-view=index]) main {
+    --vx-page-glow: radial-gradient(ellipse at 78% 40%,#a415251e,transparent 62%);
+    --vx-page-surface:linear-gradient(135deg,#ffffff07,#ffffff02 75%),#101011;
+    --vx-page-edge:#ffffff1b;
+    --vx-page-radius:12px;
+  }
+  body[data-view]:not([data-view=index]) main .vx-cinematic-stage:not(.cl-runway),
+  body[data-view=ru] main>section#home,
+  body[data-view=404] .vx-error-card {
+    background:var(--vx-page-glow)!important;
+    border-color:transparent!important;
+    box-shadow:none!important;
+    border-radius:0!important;
+  }
+  body[data-view]:not([data-view=index]) main .vx-cinematic-stage:not(.cl-runway) h1,
+  body[data-view=ru] main>section#home h1 {
+    font-family:var(--display)!important;
+    font-size:clamp(38px,4.35vw,72px)!important;
+    letter-spacing:-.045em!important;line-height:1.06!important;
+    font-weight:700!important;
+    text-wrap:balance;overflow-wrap:anywhere;
+  }
+  body[data-view]:not([data-view=index]) main .vx-cinematic-stage:not(.cl-runway) h1 :is(span,em) {
+    color:#ff4545!important;
+  }
+  body[data-view]:not([data-view=index]) main .vx-cinematic-stage:not(.cl-runway) .vx-scene-word {
+    color:#e9d2d010!important;letter-spacing:-.065em!important;
+    top:clamp(10px,3.5vw,50px)!important;
+  }
+  /* A single accent cue, like the Home eyebrow. Not a new labelled box. */
+  body[data-view]:not([data-view=index]) main .vx-cinematic-stage :is(.rate-kicker,.store-kicker,.desk-label,.sg-eyebrow,.iptv-eyebrow,.profile-location) {
+    border:0!important;background:none!important;padding:0!important;
+    color:#e5d9d9!important;font:700 11px/1.4 Inter,Arial,sans-serif!important;
+    letter-spacing:.14em!important;text-transform:uppercase!important;
+  }
+  /* Use existing section artwork, softened like Home rather than erased at 800 px. */
+  body[data-view]:not([data-view=index]) #main :is(.catalog-intro,.rate-head,.ft-hero,.workspace-head,.va-hero).vx-cinematic-stage::after,
+  body[data-view]:not([data-view=index]) #main.usage-main .hero.vx-cinematic-stage::after {
+    opacity:.82!important;mix-blend-mode:screen!important;
+    mask-image:radial-gradient(ellipse,#000 15%,#000d 54%,#0005 79%,transparent 100%)!important;
+    -webkit-mask-image:radial-gradient(ellipse,#000 15%,#000d 54%,#0005 79%,transparent 100%)!important;
+  }
+  body[data-view=vpn] #main.vpn-config-page .rate-head.vx-cinematic-stage {
+    background:radial-gradient(ellipse at 50% 5%,#bb152322,transparent 68%)!important;
+  }
+  body[data-view]:not([data-view=index]) main :is(.config-card,.rate-card,.ft-tool-card,.cl-product,.sg-app,.desk-form,.va-card,.iptv-panel,.metric,.tool-panel,.status-card,.glass-card,.vx-card,.offer,.plan),
+  body[data-view]:not([data-view=index]) #main.catalog #softwareGrid article,
+  body[data-view]:not([data-view=index]) #main.web-studio article {
+    border-radius:var(--vx-page-radius)!important;
+    border-color:var(--vx-page-edge)!important;
+    box-shadow:0 12px 32px #0003!important;
+  }
+  body[data-view]:not([data-view=index]) main :is(.rate-card,.ft-tool-card,.sg-app,.va-card,.metric,.tool-panel,.status-card),
+  body[data-view]:not([data-view=index]) #main.catalog #softwareGrid article,
+  body[data-view]:not([data-view=index]) #main.web-studio article {
+    background:var(--vx-page-surface)!important;
+  }
+  body[data-view]:not([data-view=index]) main :is(.config-card,.rate-card,.ft-tool-card,.cl-product,.sg-app,.offer,.plan),
+  body[data-view]:not([data-view=index]) #main.catalog #softwareGrid article {
+    transition:border-color .26s ease,box-shadow .30s ease,background-color .26s ease!important;
+  }
+  body[data-view]:not([data-view=index]) main :is(.config-card,.rate-card,.ft-tool-card,.cl-product,.sg-app,.offer,.plan):is(:hover,:focus-within),
+  body[data-view]:not([data-view=index]) #main.catalog #softwareGrid article:is(:hover,:focus-within) {
+    border-color:#e93b4d86!important;box-shadow:0 12px 38px #0005!important;
+  }
+  /* Semantic action buttons match Home's compact rectangular CTAs.
+     Filter chips, checkbox/radio inputs, dialog controls, and language tabs keep their shape. */
+  body[data-view]:not([data-view=index]) main :is(.store-button,.bundle-link,.open-modal,.cl-primary,.cl-secondary,.sg-primary,.sg-secondary,.sg-app-primary,.ft-tool-link,.iptv-btn,.profile-cta,.desk-chat,.desk-guide,.btn-primary,.tool-link,.vx-btn-primary,.primary-btn,button[type=submit]) {
+    border-radius:8px!important;min-height:44px!important;
+    transition:background-color .2s ease,border-color .2s ease,box-shadow .22s ease,transform .22s ease!important;
+    box-shadow:none!important;
+  }
+  body[data-view]:not([data-view=index]) main :is(.store-button,.bundle-link,.open-modal,.cl-primary,.cl-secondary,.sg-primary,.sg-secondary,.sg-app-primary,.ft-tool-link,.iptv-btn,.profile-cta,.desk-chat,.desk-guide,.btn-primary,.tool-link,.vx-btn-primary,.primary-btn,button[type=submit]):not(:disabled):is(:hover,:focus-visible) {
+    border-color:#ff797d!important;box-shadow:0 6px 20px #b71b2833!important;
+  }
+  body[data-view]:not([data-view=index]) main :is(input:not([type=range],[type=color],[type=checkbox],[type=radio]),textarea,select) {
+    border-radius:9px!important;
+  }
+  /* Keep the user-selected fashion hero composition, but use the Home card radius and color language. */
+  body[data-view=clothing] #main.clothing .cl-runway {border-radius:12px!important}
+  body[data-view=clothing] #main.clothing .cl-product .cl-image {border-radius:12px 12px 0 0!important}
+  @media(max-width:800px){
+    body[data-view]:not([data-view=index]) main .vx-cinematic-stage:not(.cl-runway) h1,
+    body[data-view=ru] main>section#home h1 {
+      font-size:clamp(31px,8.15vw,47px)!important;line-height:1.10!important;
+    }
+    body[data-view]:not([data-view=index]) #main :is(.catalog-intro,.ft-hero,.workspace-head,.va-hero).vx-cinematic-stage::after {
+      display:block!important;inset:0 0 0 42%!important;width:auto!important;height:auto!important;
+      opacity:.18!important;z-index:-1!important;pointer-events:none!important;
+    }
+    body[data-view=vpn] #main.vpn-config-page .rate-head.vx-cinematic-stage::after {display:none!important}
+    body[data-view]:not([data-view=index]) main .vx-cinematic-stage:not(.cl-runway) .vx-scene-word {
+      color:#e9d2d014!important;opacity:.65!important;
+    }
+    body[data-view=ru] main>section#home>div.text-center {
+      mix-blend-mode:normal!important;
+    }
+    body[data-view=ru] main>section#home>div.text-center::after {
+      opacity:.20!important;inset:12% 0 auto auto!important;width:75%!important;
+    }
+    body[data-view=ru] main>section#home h1,body[data-view=ru] main>section#home p {width:100%!important}
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    body[data-view]:not([data-view=index]) main .vx-cinematic-stage.vx-onstage h1,
+    body[data-view=ru] main>section#home.vx-onstage h1 {
+      animation:vxHomeTypeIn .65s cubic-bezier(.2,.7,.2,1) both!important;
+    }
+    body[data-view]:not([data-view=index]) main .vx-cinematic-stage.vx-onstage :is(.profile-portrait img,.studio-visual img,.iptv-screen) {
+      animation:vxArtworkFloat 6s ease-in-out alternate infinite!important;
+    }
+    body[data-view]:not([data-view=index]) main .vx-cinematic-stage:not(.vx-onstage) :is(.profile-portrait img,.studio-visual img,.iptv-screen) {animation-play-state:paused!important}
+    body[data-view]:not([data-view=index]) #main.catalog #softwareGrid .product-info::before,
+    body[data-view]:not([data-view=index]) #main.free-tools-page #toolGrid article[data-tool-art]::after,
+    body[data-view]:not([data-view=index]) #main.vpn-config-page #vpn-grid .config-card::before{
+      transition:scale .65s cubic-bezier(.16,1,.3,1),opacity .35s ease!important;
+    }
+    body[data-view]:not([data-view=index]) #main.catalog #softwareGrid article:is(:hover,:focus-within) .product-info::before,
+    body[data-view]:not([data-view=index]) #main.free-tools-page #toolGrid article[data-tool-art]:is(:hover,:focus-within)::after,
+    body[data-view]:not([data-view=index]) #main.vpn-config-page #vpn-grid .config-card:is(:hover,:focus-within)::before {scale:1.035}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    body[data-view]:not([data-view=index]) main .vx-cinematic-stage :is(h1,.profile-portrait img,.studio-visual img,.iptv-screen),
+    body[data-view=ru] main>section#home h1 {animation:none!important;transition:none!important}
+  }
+}
+@keyframes vxHomeTypeIn {from{opacity:.58;translate:0 12px}to{opacity:1;translate:0 0}}
