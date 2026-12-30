@@ -1,0 +1,205 @@
+/* Inner pages share the storefront's measure. This sheet precedes the older
+   component layers, so adjustments stay scoped to the page body. */
+@layer storefrontLayout {
+  main {
+    --page-width:min(90%,1440px);
+    --section-gap:clamp(40px,5vw,80px);
+    --grid-gap:clamp(16px,1.5vw,24px);
+    --stage-height:clamp(390px,56svh,610px);
+    --stage-pad:clamp(38px,4vw,74px);
+    --heading:clamp(38px,4.35vw,72px);
+    --lead:clamp(16px,1.24vw,21px);
+    --panel-pad:clamp(20px,2.3vw,36px);
+    --accent:#ff4545;
+  }
+  /* Set the width once at each page's outermost content wrapper. */
+  main:is(.desk,.profile,.tool-workspace,.va-shell,.usage-main),
+  main:is(.rate-sheet,.vx-guide)>.max-w-7xl,
+  .free-tools-page>.ft-container,.web-studio>section,
+  .catalog>.catalog-intro,.catalog>section>.max-w-7xl,
+  .clothing .cl-wrap,.status-page .max-w-5xl,#iptv-page .iptv-wrap,
+  body[data-view=free-vpn] main,body[data-view=ru] main>section>.max-w-7xl,
+  body[data-view=ru] .ru-section-navigation,
+  .vpn-config-page>div.max-w-7xl,.vpn-config-page>section:not(.rate-head)>.max-w-7xl {
+    box-sizing:border-box!important;width:var(--page-width)!important;max-width:none!important;
+    margin-inline:auto!important;padding-inline:0!important;min-width:0!important;
+  }
+  main:is(.desk,.profile,.tool-workspace,.va-shell,.usage-main,.vx-guide,.rate-sheet,.clothing,.web-studio,.catalog,.free-tools-page),
+  main:is(.rate-sheet,.vx-guide)>.max-w-7xl,.free-tools-page>.ft-container,.clothing>.cl-wrap:first-child {
+    padding-top:0!important;margin-top:0!important;
+  }
+  main:is(.desk,.profile,.tool-workspace,.va-shell,.usage-main) {padding-bottom:var(--section-gap)!important}
+  main :is(.forge-hero,.studio-hero,.sg-hero,.cl-runway,.iptv-hero,.profile-intro) {
+    min-height:var(--stage-height)!important;height:auto!important;max-height:none!important;
+    padding-block:var(--stage-pad)!important;margin-block:0!important;
+    border:0!important;border-radius:0!important;box-shadow:none!important;
+    background:transparent!important;isolation:isolate;position:relative;
+  }
+  .forge-hero,.sg-hero,.cl-runway,.profile-intro {width:100%!important;max-width:none!important}
+  main .forge-hero,main.catalog>.catalog-intro.forge-hero {padding-inline:0 46%!important;gap:20px!important;justify-content:center!important}
+  main .forge-hero>.vx-object {
+    width:min(43%,calc(var(--stage-height) - 16px))!important;right:1%!important;max-height:none!important;
+    background:radial-gradient(ellipse,#ff42422b,transparent 68%)!important;
+  }
+  .forge-hero .vx-forge {inset:12%}
+  main :is(.studio-hero,.sg-hero,.cl-runway,.iptv-hero-grid) {
+    display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
+    align-items:center!important;gap:clamp(26px,5vw,94px)!important;
+  }
+  main :is(.sg-hero,.cl-runway,.iptv-hero-grid) {padding-inline:0!important}
+  .iptv-hero {display:grid!important;align-items:center!important;grid-template-columns:100%}
+  .iptv-hero-grid {padding-block:0!important}
+  main :is(.studio-copy,.sg-hero-copy,.cl-runway-copy,.iptv-hero-grid>div:first-child,.profile-copy) {
+    text-align:left!important;min-width:0!important;width:100%!important;max-width:100%!important;padding-inline:0!important;
+  }
+  main.profile .profile-intro .profile-copy {width:54%!important;max-width:54%!important}
+  main .profile-intro .about-brandline {justify-content:flex-start!important}
+  main .profile>.about-stats,.profile .about-stats {max-width:none!important;width:100%!important;gap:var(--grid-gap)!important;margin:0 auto var(--section-gap)!important}
+  .profile .about-stats>div {padding:var(--panel-pad)!important}
+  .profile :is(.about-section,.about-belief,.about-cta) {max-width:none!important;width:100%!important;padding-block:var(--section-gap)!important}
+  main:not(.vpn-config-page) .vx-cinematic-stage h1 {
+    font:700 var(--heading)/1.045 Signal,Inter,sans-serif!important;
+    letter-spacing:-.045em!important;text-transform:uppercase!important;
+    margin:0!important;color:#fafafa!important;max-width:100%!important;
+    text-wrap:balance;overflow-wrap:anywhere;
+  }
+  main :is(.forge-hero,.sg-hero,.studio-hero,.cl-runway,.iptv-hero,.profile-intro) h1 :is(span,em) {color:var(--accent)!important}
+  main :is(.forge-hero,.sg-hero,.studio-hero,.cl-runway,.iptv-hero,.profile-intro,.status-hero) h1+p {
+    font:400 var(--lead)/1.65 Inter,Arial,sans-serif!important;color:#d9d6d6!important;
+    width:100%!important;max-width:46ch!important;margin:18px 0 0!important;
+  }
+  .forge-hero>h1+p,.profile-intro .profile-copy h1+p {margin-top:0!important}
+  main :is(.forge-hero,.studio-hero,.sg-hero,.profile-intro,.iptv-hero,.status-hero,.cl-runway) :is(.rate-kicker,.desk-label,.sg-eyebrow,.profile-location,.iptv-eyebrow,.status-kicker,.store-kicker,.cl-kicker,.va-eyebrow,.vx-badge,.studio-copy>p:first-child) {
+    display:flex!important;align-items:center!important;gap:12px!important;
+    margin:0 0 20px!important;padding:0!important;border:0!important;background:none!important;
+    color:#e5d9d9!important;letter-spacing:.15em!important;text-transform:uppercase!important;
+    font:700 11px/1.45 Inter,Arial,sans-serif!important;
+  }
+  main :is(.forge-hero,.profile-intro) :is(.desk-label,.vx-badge,.profile-location) {margin-bottom:0!important}
+  main :is(.studio-copy>p:first-child,.forge-hero .store-kicker,.forge-hero .vx-badge,.cl-kicker)::before {
+    content:"";display:inline-block;flex:0 0 7px;width:7px;height:7px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 5px #ff454516,0 0 15px #ff454588;
+  }
+  main :is(.forge-hero,.studio-hero,.sg-hero,.iptv-hero,.cl-runway,.status-hero)>.vx-scene-word,
+  .cl-runway .cl-runway-word {
+    display:block!important;position:absolute!important;inset:10% auto auto 0!important;
+    width:100%!important;max-width:100%!important;pointer-events:none!important;white-space:nowrap;overflow:hidden;
+    color:#ecd9d90c!important;font:700 clamp(74px,12vw,212px)/.9 Signal,Inter,sans-serif!important;
+    text-align:left!important;letter-spacing:-.065em!important;z-index:-1!important;
+    mask-image:linear-gradient(90deg,black 0%,black 40%,transparent 69%)!important;
+  }
+  .forge-hero .vx-scene-word {max-height:65%}
+  main :is(.studio-copy .flex,.sg-hero-actions,.iptv-actions,.cl-actions) {
+    display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+    gap:14px!important;flex-wrap:wrap!important;margin-top:28px!important;
+  }
+  main :is(.studio-copy .flex a,.sg-hero-actions a,.iptv-actions a,.cl-actions a,.forge-hero .bundle-link,.catalog-intro .store-button) {
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;
+    border-radius:999px!important;border:1px solid #ffffff26!important;background:linear-gradient(120deg,#242224,#171519)!important;
+    color:#fafafa!important;padding:12px 24px!important;min-height:50px!important;line-height:1.35!important;text-align:center!important;
+    font-size:14px!important;font-weight:700!important;
+  }
+  main :is(.studio-copy .flex a:first-child,.sg-hero-actions a:first-child,.iptv-actions a:first-child,.cl-actions a:first-child,.forge-hero .bundle-link,.catalog-intro .store-button) {
+    background:linear-gradient(120deg,#311c20,#21171a)!important;border-color:#bc525c9c!important;
+  }
+  /* Keep tools close to their headings and leave working room for the controls. */
+  main.tool-workspace .workspace-head,.va-shell .va-hero {
+    --stage-height:clamp(254px,35svh,370px);
+    padding-block:28px!important;padding-right:35%!important;gap:16px!important;margin-bottom:28px!important;
+  }
+  .tool-workspace>.back-link,.va-shell .va-breadcrumb {margin:18px 0 0!important}
+  .tool-workspace :is(#image-tool,.tool-panel),.va-shell .va-layout {width:100%!important;max-width:none!important;margin-inline:0!important}
+  .tool-workspace .tool-panel {padding:var(--panel-pad)!important}
+  main.tool-workspace .workspace-head.vx-cinematic-stage h1,main.va-shell .va-hero.vx-cinematic-stage h1 {font-size:clamp(34px,3.9vw,64px)!important}
+  main .ft-search-wrapper {width:100%!important;max-width:580px!important;margin:4px 0 0!important}
+  .usage-main .hero .search-card {width:100%!important;max-width:680px!important;margin:8px 0 0!important}
+  .usage-main .hero {padding-right:43%!important}
+  .catalog-controls {padding-block:12px!important;background:#0d0c0df5!important;border-block:1px solid #ffffff12!important}
+  .rate-sheet .rate-section:first-of-type {margin-top:24px!important}
+  .web-studio .vx-studio-capabilities {padding-bottom:var(--section-gap)!important}
+  main :is(.tool-grid,.cl-grid,#softwareGrid,.about-division-grid,.sg-info-grid,.iptv-grid,.vx-studio-capabilities,.desk-channels,.va-layout,#vpn-plan-grid) {gap:var(--grid-gap)!important}
+  main :is(.desk-channel,.desk-form,.desk-more,.va-panel,.sg-info-card,.ft-tool-card,.about-division,.vx-studio-capabilities>article) {min-width:0;box-sizing:border-box}
+  .desk .desk-form,.desk .desk-more {padding:var(--panel-pad)!important;margin:0!important}
+  .desk .desk-channels {margin:0!important}
+  .desk .desk-more {border-radius:22px;background:linear-gradient(120deg,#1b181a,#121113);border:1px solid #ffffff1f}
+  .desk .desk-more p {max-width:52ch;line-height:1.65}
+  .desk .desk-form {width:100%!important;max-width:none!important}
+  .status-page .status-hero>div.relative {padding-block:var(--stage-pad)!important}
+  .status-page .status-hero .forge-mini {top:4%!important;right:4%!important;width:min(25%,230px)!important}
+  .status-page .status-hero .status-overall {margin-top:clamp(34px,4vw,64px)!important}
+  .status-page .status-hero>div.relative>p {max-width:min(65%,48ch)!important}
+  body[data-view=ru] #home {min-height:0!important}
+  body[data-view=ru] #home>div.text-center {padding-block:var(--stage-pad)!important}
+  body[data-view=ru] #home .vx-object {width:33%!important}
+  body[data-view=free-vpn] main {padding-block:var(--stage-pad)!important}
+  .vx-error-main {padding:var(--stage-pad) 0!important;min-height:0!important}
+  .vx-error-main .vx-error-card {width:var(--page-width)!important;max-width:920px!important;padding:var(--panel-pad)!important}
+  .vx-error-main .vx-error-code {font-size:clamp(80px,10vw,144px)!important}
+  .vx-error-main .vx-error-card h1 {font-size:clamp(28px,4vw,58px)!important}
+  @media(min-width:801px) {
+    main.desk {display:grid!important;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:var(--grid-gap)!important;align-items:start}
+    .desk .desk-intro {grid-column:1/-1}
+    .desk .desk-form {grid-column:1;grid-row:2/4}
+    .desk .desk-channels {grid-column:2;grid-row:2;grid-template-columns:1fr!important}
+    .desk .desk-more {grid-column:2;grid-row:3}
+    .desk .desk-channel {padding:20px!important}
+    main .forge-hero>h1,main .forge-hero>h1+p,.forge-hero .desk-label,.forge-hero .profile-location {text-align:left!important;align-self:flex-start!important}
+    main .forge-hero:not(.workspace-head)>.vx-object {right:1%!important}
+    .web-studio .studio-visual .vx-object {width:min(100%,480px)!important}
+    .profile .profile-intro .profile-copy {gap:20px!important}
+    .status-page .status-hero>div.relative {text-align:left!important}
+    .status-page .status-hero>div.relative>p {margin-inline:0!important}
+  }
+  @media(min-width:801px) and (max-width:1080px) {
+    main {--heading:clamp(34px,4vw,43px);--stage-height:clamp(355px,48svh,440px)}
+    main .forge-hero,main.catalog>.catalog-intro.forge-hero,main.tool-workspace .workspace-head,.va-shell .va-hero {padding-right:40%!important}
+    main .forge-hero>.vx-object {width:34%!important}
+    .usage-main .hero {padding-right:38%!important}
+    .desk .desk-fields {grid-template-columns:1fr!important}
+    main :is(.studio-hero,.sg-hero,.cl-runway,.iptv-hero-grid) {gap:24px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    .sg-progress {padding:20px!important;min-width:0}
+  }
+  @media(max-width:800px) {
+    main {--page-width:calc(100% - 32px);--grid-gap:16px;--section-gap:40px;--stage-pad:32px;--stage-height:0px;--heading:clamp(28px,7.7vw,44px);--lead:clamp(15px,3.7vw,18px)}
+    main :is(.forge-hero,.studio-hero,.sg-hero,.cl-runway,.iptv-hero,.profile-intro) {min-height:0!important;gap:16px!important;padding-inline:0!important}
+    main :is(.forge-hero,.studio-hero,.sg-hero,.cl-runway,.iptv-hero-grid) {display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;justify-content:center!important}
+    main :is(.studio-copy,.sg-hero-copy,.cl-runway-copy,.iptv-hero-grid>div:first-child,.profile-copy) {text-align:center!important}
+    main :is(.studio-copy,.sg-hero-copy,.cl-runway-copy,.iptv-hero-grid>div:first-child,.profile-copy) h1 {text-align:center!important}
+    main .profile-intro {align-items:center!important;text-align:center!important;padding-bottom:clamp(232px,58vw,352px)!important}
+    main.profile .profile-intro .profile-copy,main.profile .profile-intro .about-brandline {max-width:100%!important;width:100%!important;justify-content:center!important;text-align:center!important}
+    main :is(.forge-hero,.studio-hero,.sg-hero,.profile-intro,.iptv-hero,.status-hero,.cl-runway) :is(.rate-kicker,.desk-label,.sg-eyebrow,.profile-location,.iptv-eyebrow,.status-kicker,.store-kicker,.cl-kicker,.va-eyebrow,.vx-badge,.studio-copy>p:first-child) {justify-content:center!important;align-self:center!important;letter-spacing:.12em!important}
+    main :is(.forge-hero,.studio-hero,.sg-hero,.profile-intro,.iptv-hero,.status-hero,.cl-runway) h1+p {margin-inline:auto!important;text-align:center!important}
+    main :is(.forge-hero,.studio-hero,.sg-hero,.profile-intro,.iptv-hero,.status-hero,.cl-runway)>.vx-scene-word,.cl-runway .cl-runway-word {text-align:center!important;font-size:clamp(54px,16vw,95px)!important;mask-image:none!important;top:7%!important}
+    main.catalog>.catalog-intro.forge-hero,main.usage-main .hero.forge-hero {padding-inline:0!important}
+    main .forge-hero>h1,main .forge-hero>h1+p,main .forge-hero>.badge {align-self:center!important;text-align:center!important}
+    main .forge-hero>h1+p {margin-inline:auto!important}
+    main .forge-hero>.vx-object {position:relative!important;inset:auto!important;order:0;width:clamp(142px,41vw,210px)!important;margin:0 auto!important}
+    .forge-hero :is(.tool-search,.search-card) {margin-inline:auto!important}
+    main.tool-workspace .workspace-head,.va-shell .va-hero {padding:14px 0 0!important;margin-bottom:24px!important;gap:12px!important}
+    main.tool-workspace .workspace-head.vx-cinematic-stage h1,main.va-shell .va-hero.vx-cinematic-stage h1 {font-size:var(--heading)!important}
+    main.tool-workspace .workspace-head>.vx-object,.va-shell .va-hero>.vx-object {width:clamp(106px,30vw,154px)!important}
+    .tool-workspace>.back-link,.va-shell .va-breadcrumb {margin-top:10px!important}
+    .status-page .status-hero .forge-mini {width:138px!important;margin:0 auto 14px!important}
+    .status-page .status-hero>div.relative>p {max-width:100%!important}
+    main :is(.studio-copy .flex,.sg-hero-actions,.iptv-actions,.cl-actions) {gap:10px!important;justify-content:center!important;margin-top:22px!important}
+    main :is(.studio-copy .flex a,.sg-hero-actions a,.iptv-actions a,.cl-actions a,.forge-hero .bundle-link,.catalog-intro .store-button) {min-height:46px!important;padding:10px 16px!important;font-size:13px!important;flex:0 1 auto!important;width:auto!important}
+    main :is(.sg-progress,.iptv-panel,.studio-visual,.cl-runway-art) {min-width:0;width:100%!important;margin-inline:auto!important}
+    main.desk {display:flex!important;flex-direction:column!important;gap:var(--grid-gap)!important}
+    .desk .desk-channels,.desk .desk-more {width:100%!important}
+    .profile .about-stats>div {padding:14px!important}
+    .rate-sheet .rate-section:first-of-type {margin-top:14px!important}
+    .clothing .cl-runway-art {max-width:410px!important}
+    body[data-view=ru] #home .vx-object {width:128px!important}
+    .vx-error-main .vx-error-card {margin-inline:auto!important}
+  }
+  @media(min-width:801px) {
+    main .forge-hero>.vx-object {max-width:40%!important}
+    main.tool-workspace .workspace-head>.vx-object,main.va-shell .va-hero>.vx-object {max-width:31%!important;right:1%!important}
+    main.profile .profile-intro .profile-copy h1 {font-size:clamp(34px,3.85vw,65px)!important}
+    .forge-hero>.vx-object+span+div {min-width:0!important}
+    main .forge-hero>div:not(.vx-object) {max-width:100%!important}
+  }
+  @media(max-width:380px) {
+    .desk .desk-channels {grid-template-columns:1fr!important}
+    main :is(.studio-copy .flex a,.sg-hero-actions a,.iptv-actions a,.cl-actions a) {width:100%!important}
+  }
+}
