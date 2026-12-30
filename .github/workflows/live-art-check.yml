@@ -33,9 +33,11 @@ jobs:
                  let missing=[];
                  p.removeAllListeners('response');
                  p.on('response',r=>{if(r.status()>=400&&['image','stylesheet'].includes(r.request().resourceType()))missing.push(r.url())});
-                 let res=await p.goto('https://vexoralabs.com.lk/'+path+'?check=orbit1',{waitUntil:'domcontentloaded'});
+                 let res=await p.goto('https://vexoralabs.com.lk/'+path+'?check=orbit2',{waitUntil:'domcontentloaded'});
+                 if(n===28)await p.waitForURL(u=>u.pathname.includes('free-vpn')&&!u.pathname.includes('testing'));
                  await p.evaluate(async()=>{
                   await Promise.all([...document.images].map(a=>{a.loading='eager';return a.decode().catch(()=>{})}));
+                  if(document.querySelector('main [lang=si]')) await document.fonts.load('14px "Noto Sans Sinhala"','සිංහල');
                   await document.fonts.ready;
                   for(let y=0;y<document.body.scrollHeight&&y<25000;y+=700){scrollTo({top:y,behavior:'instant'});await new Promise(r=>requestAnimationFrame(r))}
                   scrollTo({top:0,behavior:'instant'});
@@ -46,9 +48,9 @@ jobs:
                    let ok=logos.every(a=>{let r=a.getBoundingClientRect();return a.naturalWidth&&r.width>5&&r.height>5&&r.left>=0&&r.right<=innerWidth&&a.checkVisibility({opacityProperty:true,visibilityProperty:true})});
                    let broken=[...document.images].filter(a=>a.src&&!a.naturalWidth).map(a=>a.src);
                    let art=[...new Set([...document.querySelectorAll('main img[src*="/signal/"]')].map(a=>getComputedStyle(a).mixBlendMode))];
-                   return [document.documentElement.scrollWidth-innerWidth,ok,logos.map(a=>a.src.split('/').pop()),broken,art,!!document.querySelector('.home-services')];
+                   return [document.documentElement.scrollWidth-innerWidth,ok,logos.map(a=>a.src.split('/').pop()),broken,art,document.querySelectorAll('.home-services svg').length===4];
                  });
-                 let err=st[0]||!st[1]||n<25&&st[2].length!==2||st[3].length||!path&&!st[5]||missing.length||res.status()>=400&&n!==0;
+                 let err=st[0]>0||!st[1]||(n<25||n===28)&&st[2].length!==2||st[3].length||!path&&!st[5]||missing.length||res.status()>=400&&n!==0;
                  if(err)fail++;
                  console.log('RESULT',width,n,path,res.status(),JSON.stringify(st),JSON.stringify(missing),err?'FAIL':'OK');
                  let file='captures/'+width+'-'+n+'-'+(path||'home').replace('/','-')+'.jpg';
@@ -57,11 +59,20 @@ jobs:
                  let top=await sharp(shot).resize(W,H,{position:'top'}).toBuffer();
                  tiles.push({input:top,left:n%5*W,top:Math.floor(n/5)*(H+36)});
                  if(st[2].length===2){
+                    await p.locator('.vx-payment-brand img').first().evaluate(a=>a.scrollIntoView({block:'center',behavior:'instant'}));
+                    await p.waitForTimeout(180);
                   let pay=await p.locator('.vx-payment-brand img').first().evaluate(a=>{let r=a.getBoundingClientRect(),s=document.querySelectorAll('.vx-payment-brand img')[1].getBoundingClientRect();return {left:Math.floor(Math.min(r.x,s.x)),top:Math.floor(Math.min(r.y,s.y)),width:Math.ceil(Math.max(r.right,s.right)-Math.min(r.x,s.x)),height:Math.ceil(Math.max(r.bottom,s.bottom)-Math.min(r.y,s.y))}});
-                  let tile=await sharp(shot).extract(pay).resize(W,32,{fit:'contain',background:'#222'}).toBuffer();
+                  let tile=await sharp(await p.screenshot({animations:"disabled"})).extract(pay).resize(W,32,{fit:'contain',background:'#222'}).toBuffer();
                   tiles.push({input:tile,left:n%5*W,top:Math.floor(n/5)*(H+36)+H});
                  }
-                 if(!path)await show(width,await sharp(shot).extract({left:0,top:0,width,height:width===375?950:900}).resize(Math.min(width,820)).jpeg({quality:77}).toBuffer());
+                 if(!path||n===7)await show(n+"x"+width,await sharp(shot).extract({left:0,top:0,width,height:width===375?950:900}).resize(Math.min(width,820)).jpeg({quality:77}).toBuffer());
+               for(const w of (width===375?[414,768]:[1280,1920])){
+                    await p.setViewportSize({width:w,height:900});
+                    await p.waitForTimeout(100);
+                    const dx=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
+                    if(dx>0){console.log('OVERFLOW',w,n,dx);fail++}
+                  }
+                  await p.setViewportSize({width,height:width===375?812:900});
                }catch(e){fail++;console.log('ERROR',width,n,String(e).slice(0,300))}
               }
              }
