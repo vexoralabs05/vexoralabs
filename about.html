@@ -1,6 +1,36 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+    <style>
+      @layer aboutBrand {
+        .about-watermark {
+          position:absolute;
+          inset:0 0 0 auto;
+          width:46%;
+          display:grid;
+          place-items:center;
+          pointer-events:none;
+          background:radial-gradient(ellipse closest-side, #c21e2938, transparent);
+        }
+        .about-watermark::after {
+          content:"";
+          width:min(90%, 460px);
+          aspect-ratio:120/111;
+          background:linear-gradient(160deg,#fff9 6%,#ffd9db63 55%,#ff535308);
+          mask:linear-gradient(black,black),url('/assets/signal/mark.svg?v=brand-20261230') center/contain no-repeat;
+          mask-mode:alpha,luminance;
+          mask-composite:exclude;
+        }
+        @media (min-width:801px) {
+          main.profile .profile-intro {gap:24px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important}
+          main.profile .profile-intro :is(.profile-copy,.about-brandline) {margin-inline:0!important}
+        }
+        @media (max-width:800px) {
+          .about-watermark {inset:auto 0 0;width:100%;height:clamp(232px,58vw,352px)}
+          .about-watermark::after {width:clamp(215px,55vw,336px)}
+        }
+      }
+    </style>
     <link rel="stylesheet" href="/assets/signal/layout.css?v=frame-1231">
     <link rel="preload" href="/assets/signal/mark.svg?v=brand-20261230" as="image" fetchpriority="high">
     <meta charset="UTF-8">
@@ -144,10 +174,7 @@
 
     <main id="main" class="profile">
       <section class="profile-intro vx-cinematic-stage" aria-labelledby="about-title">
-        <picture class="brand-machine" aria-hidden="true">
-          <source media="(max-width:800px)" srcset="/assets/signal/cyber-hero-mobile.webp">
-          <img src="/assets/signal/cyber-hero.webp" width="2048" height="1152" alt="" decoding="async">
-        </picture>
+        <div class="about-watermark" aria-hidden="true"></div>
         <div class="profile-copy">
           <p class="profile-location"><img class="brand-stamp" src="/assets/signal/mark.svg?v=brand-20261230" width="44" height="44" alt="">About Vexora Labs</p>
           <h1 id="about-title">Creation where imagination<br class="about-desktop-break"> meets <span>innovation.</span></h1>
