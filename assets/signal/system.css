@@ -1297,14 +1297,14 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
   [data-vx-saas-hero] {animation:none!important}
   body[data-view] main [data-vx-saas-reveal] {animation:none!important}
   body[data-view] main [data-vx-saas-card] {
-    transition:transform .36s var(--vx-saas-ease),translate .36s var(--vx-saas-ease)!important;
+    transition:transform .36s var(--vx-saas-ease),opacity .36s var(--vx-saas-ease)!important;
   }
-  .vx-saas-stage .vx-saas-orb {animation:vxSaasOrb 11s ease-in-out infinite alternate paused}
+  .vx-saas-stage .vx-saas-orb {animation:vxSaasOrb 11s var(--vx-saas-ease) infinite alternate paused}
   html.vx-motion-background .vx-saas-orb {animation-play-state:paused!important}
   @media(prefers-reduced-motion:no-preference) {
     html {scroll-behavior:smooth}
     body[data-view] main [data-vx-saas-reveal].vx-saas-enter:not(:focus-within),.vx-footer-grid.vx-saas-enter:not(:focus-within) {
-      animation:vxSaasArrival .88s var(--vx-saas-ease) var(--vx-saas-delay,0ms) both!important;
+      animation:vxSaasArrival .76s var(--vx-saas-ease) var(--vx-saas-delay,0ms) both!important;
     }
     body[data-view] main .vx-cinematic-stage.vx-onstage [data-vx-saas-hero],
     body[data-view] main [data-vx-saas-hero] {animation:none!important}
@@ -1321,8 +1321,6 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
     @media(hover:hover) and (pointer:fine) {
       body[data-view] main [data-vx-saas-card]:hover {
         transform:translateY(-4px)!important;
-        border-color:#ff454572!important;
-        box-shadow:0 14px 32px #0005,0 0 22px #c8101d14,inset 0 0 0 1px #ff45451c!important;
       }
       body[data-view] main :is(a.store-button,a.iptv-btn,a.sg-primary,a.sg-secondary,a.cl-primary,a.cl-secondary,a.profile-cta,a.about-secondary,a.bundle-link,a.ft-tool-link,a.tool-link,a.va-secondary,a.btn-crimson,.open-modal,.order-btn,.primary-btn,.va-primary,button[type=submit]):not(:disabled) {
         transition:transform .28s var(--vx-saas-ease),opacity .28s var(--vx-saas-ease)!important;
@@ -1341,8 +1339,8 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
     body[data-view] main :is([data-vx-saas-hero],[data-vx-saas-reveal]) {animation:none!important;transition:none!important;opacity:1!important}
   }
 }
-@keyframes vxSaasArrival {from{opacity:.22;translate:0 13px}to{opacity:1;translate:0 0}}
-@keyframes vxSaasHero {from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+@keyframes vxSaasArrival {from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes vxSaasHero {from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
 @keyframes vxSaasOrb {from{transform:translate3d(-8%,3%,0) scale(.92);opacity:.42}to{transform:translate3d(4%,-7%,0) scale(1.06);opacity:.75}}
 
 @layer signal {
@@ -1355,7 +1353,7 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
     .vx-saas-rim{transition:opacity .42s var(--vx-saas-ease)!important}
     @media(hover:hover) and (pointer:fine){
       [data-vx-saas-card]:is(:hover,:focus-within)>.vx-saas-rim {opacity:1}
-      body[data-view] main :is(.home-service-card,.offer,.plan) {backdrop-filter:blur(8px)}
+      body[data-view] main :is(.home-service-card,.offer,.plan,.store-button) {backdrop-filter:blur(12px)}
     }
   }
   @media(prefers-reduced-motion:reduce){.vx-saas-rim{display:none!important}}
@@ -1374,7 +1372,37 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
 
 /* Small upward framing adjustment for the robot, independent of hero entrance. */
 @layer signal {
-  @media(min-width:801px){#main.storefront .home-cyber-hero .home-cyber-art{transform:translateY(-16px);mask-image:linear-gradient(to bottom,#000 0%,#000 88%,transparent 100%)}}
+  @media(min-width:801px){#main.storefront .home-cyber-hero .home-cyber-art{transform:translateY(-28px);mask-image:linear-gradient(to bottom,#000 0%,#000 88%,transparent 100%)}}
   @media(min-width:801px) and (max-width:1000px){#main.storefront .home-cyber-hero .home-cyber-art img{mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%)!important}}
-  @media(max-width:800px){#main.storefront .home-cyber-hero .home-cyber-art{bottom:12px}}
+  @media(max-width:800px){#main.storefront .home-cyber-hero .home-cyber-art{bottom:20px;mask-image:linear-gradient(to top,transparent,#000 16%)}}
+}
+
+@layer signal {
+  @media (prefers-reduced-motion:no-preference) {
+    [data-vx-pending]:not(:focus-within):not(:target) {opacity:0;transition:none!important}
+    #main.storefront .home-service-card .home-service-copy::before {
+      content:"";position:absolute;right:7%;top:6%;width:42%;height:88%;z-index:-1;pointer-events:none;
+      background:radial-gradient(ellipse,#dc143c20,transparent 72%);
+      animation:vxSaasOrb 10s var(--vx-saas-ease) infinite alternate paused;
+    }
+    html:not(.vx-motion-background) #main.storefront .home-service-card.vx-onstage .home-service-copy::before {animation-play-state:running}
+    body[data-view] #main.storefront .home-service-art {
+      transition:transform .6s var(--vx-saas-ease),opacity .38s var(--vx-saas-ease)!important;
+    }
+    body[data-view] main .intro-actions .store-button {position:relative}
+    body[data-view] main .intro-actions .store-button::before {
+      content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+      box-shadow:inset 0 0 0 1px #ff536899,0 0 20px #dc143c33;
+      opacity:0;transition:opacity .32s var(--vx-saas-ease);
+    }
+    body[data-view] main .intro-actions .store-button:is(:hover,:focus-visible)::before {opacity:1}
+    body[data-view] main .home-service-card .home-service-cta {
+      transition:transform .38s var(--vx-saas-ease)!important;
+    }
+    body[data-view] main .home-service-card:is(:hover,:focus-visible) .home-service-cta {transform:translate(2px,-2px)}
+    body[data-view] main [data-vx-saas-reveal]:not(:focus-within).vx-saas-enter {transition:none!important}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    html.scroll-smooth,html:root {scroll-behavior:auto!important}
+  }
 }
