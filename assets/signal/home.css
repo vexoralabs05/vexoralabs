@@ -25,7 +25,7 @@
   /* Use a single slim service ribbon, not an extra row of cards. */
   #main.storefront .home-service-ribbon {width:100%;overflow:hidden;border-block:1px solid #ff33332c;background:#ff373708;padding-block:13px;color:#e2dede}
   #main.storefront .home-service-ribbon>div {display:flex;width:max-content;animation:vxHomeRibbon 32s linear infinite}
-  #main.storefront .home-service-ribbon:hover>div {animation-play-state:paused}
+
   #main.storefront .home-ribbon-set {display:flex;align-items:center;gap:30px;padding-inline:15px;white-space:nowrap;font:650 12px/1.2 Inter,Arial,sans-serif;text-transform:uppercase;letter-spacing:.09em}
   #main.storefront .home-ribbon-set b {font-size:10px;color:#ff4a55}
   #main.storefront .home-service-section {margin-top:clamp(42px,7vw,96px)!important;scroll-margin-top:115px}
@@ -109,7 +109,7 @@
   }
   #main.storefront .home-cyber-art img {
     width:100%;height:100%;display:block;object-fit:cover;object-position:center 22%;
-    animation:vxCyberReveal .85s ease-out both;
+    animation:none;
   }
   #main.storefront .home-cyber-hero::after {
     content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -177,7 +177,6 @@
     #main.storefront .home-cyber-art img {animation:none!important}
   }
 }
-@keyframes vxCyberReveal { from {opacity:.55;transform:scale(1.015)} to {opacity:1;transform:none} }
 
 
 /* Seamless, two identical groups; each spans at least one viewport.
@@ -198,7 +197,8 @@
   }
   #main.storefront .home-service-ribbon::before {left:0;background:linear-gradient(90deg,#0e0d0e,transparent)}
   #main.storefront .home-service-ribbon::after {right:0;background:linear-gradient(270deg,#0e0d0e,transparent)}
-  #main.storefront .home-service-ribbon:is(:hover,:focus-within,.vx-marquee-paused)>div,
+  #main.storefront .home-service-ribbon:not(.vx-ramp):hover>div,
+  #main.storefront .home-service-ribbon:is(:has(:focus-visible),.vx-marquee-paused)>div,
   html.vx-motion-background #main.storefront .home-service-ribbon>div {animation-play-state:paused!important}
   #main.storefront .home-service-ribbon button.vx-marquee-toggle {
     position:absolute!important;top:50%;right:7px;transform:translateY(-50%);z-index:3;
