@@ -358,3 +358,153 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
     .vx-sale-controls{gap:4px!important}
   }
 }
+
+/* Full-screen desktop rails, reference-style brand name and decorative fades.
+   The owner-supplied monkey mark stays intact; visual layers never intercept controls. */
+@layer signal{
+  .site-header a.site-brand .site-brand-copy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;min-width:0!important;justify-content:center!important}
+  .site-header a.site-brand .site-brand-copy>.vx-wordmark{
+    font-family:Signal,Inter,sans-serif!important;font-weight:700!important;
+    font-style:normal!important;font-size:clamp(20px,1.55vw,30px)!important;
+    text-transform:none!important;letter-spacing:-.045em!important;line-height:1.02!important;
+    color:#f5f5f5!important;white-space:nowrap!important;
+  }
+  .site-header a.site-brand .site-brand-copy>.vx-brand-slogan{
+    display:block!important;font-family:Inter,Arial,sans-serif!important;font-weight:400!important;
+    font-size:clamp(8px,.64vw,11px)!important;line-height:1.22!important;
+    text-transform:none!important;letter-spacing:0!important;color:#bababa!important;
+    white-space:nowrap!important;max-width:100%!important;
+  }
+  .site-header a.site-brand img{width:46px!important;height:46px!important;min-width:46px!important;flex:0 0 46px!important;object-fit:contain!important;border-radius:10px!important;background:white!important}
+  .vx-footer .vx-footer-brand .vx-wordmark,.vx-footer .vx-brand-lockup .vx-wordmark{
+    font-family:Signal,Inter,sans-serif!important;font-size:clamp(22px,1.6vw,30px)!important;
+    font-weight:700!important;text-transform:none!important;letter-spacing:-.035em!important;
+  }
+  .vx-footer .vx-footer-brand img[src*="mark.svg"]{height:46px!important;width:46px!important;flex:none!important;object-fit:contain!important;background:white!important;border-radius:10px!important}
+  .vx-footer .vx-footer-status-icon img{border-radius:50%!important}
+  /* The original mark is a compact brand signature in About, not a watermark over text. */
+  #main.profile .profile-portrait{position:relative!important;isolation:isolate}
+  #main.profile .profile-portrait::after{
+    content:""!important;display:block!important;position:absolute!important;
+    right:8%;bottom:8%;width:clamp(52px,5vw,84px);aspect-ratio:1;
+    background:#fff url("/assets/signal/mark.svg?v=brand-20261230") center/86% auto no-repeat!important;
+    border-radius:16px!important;box-shadow:0 10px 28px #0008!important;
+    opacity:1!important;pointer-events:none!important;z-index:2!important
+  }
+  @media(min-width:1101px){
+    :root{--vx-desktop-width:min(92vw,1720px);--vx-desktop-gutter:clamp(18px,2vw,40px)}
+    .site-header .site-header-inner{
+      width:min(90%,1720px)!important;max-width:none!important;
+      min-height:86px!important;height:clamp(86px,5.3vw,102px)!important;gap:clamp(12px,1.3vw,28px)!important;
+    }
+    .site-header .desktop-nav{gap:clamp(0px,.42vw,9px)!important}
+    .site-header .site-nav-link{padding-inline:clamp(9px,.9vw,18px)!important;font-size:clamp(13px,.88vw,16px)!important}
+    .site-header a.site-brand img{width:clamp(43px,3.15vw,55px)!important;height:clamp(43px,3.15vw,55px)!important;min-width:clamp(43px,3.15vw,55px)!important;flex-basis:clamp(43px,3.15vw,55px)!important}
+    .site-header .site-brand-copy .vx-brand-slogan{max-width:230px!important}
+    .site-header .site-header-actions{gap:clamp(8px,1vw,18px)!important}
+    #main.storefront .store-wrap:not(.vx-home-stats){width:min(90%,1720px)!important;max-width:none!important;margin-inline:auto!important}
+    #main.storefront .intro-layout{grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr)!important;min-height:min(760px,78vh)!important;gap:24px}
+    #main.storefront .intro-layout .reactor{width:100%;max-width:720px;margin-inline:auto}
+    #main.storefront #home-title{font-size:clamp(56px,4.5vw,90px)!important;text-wrap:balance;white-space:normal!important}
+    #main.storefront .intro-body p{font-size:clamp(17px,1.24vw,22px)}
+    #main.storefront .service-links a{padding:13px 22px 13px 12px;gap:8px 12px}
+    #main.storefront .service-links img{width:48px}
+    #main.storefront .service-links strong{font-size:18px}
+    #main.storefront .service-links span{font-size:13px}
+    #main.storefront .intro-actions .store-button{padding:16px 28px!important;min-height:54px!important}
+    #main:not(.vpn-config-page) > :is(.max-w-7xl,.max-w-6xl,.max-w-5xl),
+    #main:not(.vpn-config-page) > section > :is(.max-w-7xl,.max-w-6xl,.max-w-5xl),
+    #main:not(.vpn-config-page) > div > :is(.max-w-7xl,.max-w-6xl,.max-w-5xl),
+    #main.status-page .status-hero>.max-w-5xl{
+      width:var(--vx-desktop-width)!important;max-width:var(--vx-desktop-width)!important;margin-inline:auto!important;
+    }
+    #main.profile,#main.desk,#main.usage-main,#main.free-tools-page .ft-container,
+    #main.clothing .cl-wrap,#iptv-page .iptv-wrap,#main.tool-workspace,
+    #main.tools-page .utility,#main .va-wrap{
+      width:var(--vx-desktop-width)!important;max-width:var(--vx-desktop-width)!important;margin-inline:auto!important;box-sizing:border-box;
+    }
+    [data-view=free-vpn] #main{width:var(--vx-desktop-width)!important;max-width:var(--vx-desktop-width)!important}
+    .vx-footer .vx-footer-grid,.vx-footer .vx-footer-payment,.vx-footer .vx-footer-bottom{
+      width:var(--vx-desktop-width)!important;max-width:var(--vx-desktop-width)!important;margin-inline:auto!important;
+    }
+  }
+  @media(min-width:1101px) and (max-width:1280px){
+    .site-header .site-header-inner{width:96%!important;gap:8px!important}
+    .site-header .site-nav-link{padding-inline:8px!important}
+    .site-header a.site-brand .site-brand-copy>.vx-wordmark{font-size:21px!important}
+    .site-header a.site-brand .site-brand-copy>.vx-brand-slogan{font-size:8px!important}
+  }
+  @media(max-width:800px){
+    .site-header a.site-brand .site-brand-copy>.vx-wordmark{font-size:clamp(17px,4.8vw,22px)!important}
+    .site-header a.site-brand .site-brand-copy>.vx-brand-slogan{font-size:8px!important;white-space:normal!important;max-width:160px!important;line-height:1.14!important}
+    .site-header a.site-brand img{width:36px!important;height:36px!important;min-width:36px!important;flex-basis:36px!important}
+    .site-header a.site-brand .site-brand-copy{gap:3px!important;flex:1 1 auto!important}
+  }
+  @media(max-width:360px){
+    .site-header a.site-brand img{width:31px!important;height:31px!important;min-width:31px!important;flex-basis:31px!important}
+    .site-header a.site-brand .site-brand-copy>.vx-wordmark{font-size:15px!important}
+    .site-header a.site-brand .site-brand-copy>.vx-brand-slogan{font-size:7px!important;max-width:125px!important}
+  }
+  /* Images softly fade into their surrounding background; only decorative art
+     is affected, not the logos, captions, product details, or controls. */
+  #main.storefront .reactor .nucleus{
+    -webkit-mask-image:radial-gradient(ellipse,#000 0%,#000 57%,#000e 69%,#0005 85%,transparent 100%)!important;
+    mask-image:radial-gradient(ellipse,#000 0%,#000 57%,#000e 69%,#0005 85%,transparent 100%)!important;
+  }
+  #main :is(.studio-visual,.profile-portrait,.cl-hero-art) img:not([src*="mark.svg"]){
+    -webkit-mask-image:radial-gradient(ellipse,#000 0%,#000 53%,#000b 76%,transparent 100%)!important;
+    mask-image:radial-gradient(ellipse,#000 0%,#000 53%,#000b 76%,transparent 100%)!important;
+  }
+  #main:not(.vpn-config-page) :is(.rate-head,.catalog-intro,.ft-hero,.workspace-head,.desk-intro)::after,
+  #main.usage-main .hero::after{
+    opacity:.68!important;
+    -webkit-mask-image:radial-gradient(ellipse,#000 10%,#000c 52%,#0005 77%,transparent 100%)!important;
+    mask-image:radial-gradient(ellipse,#000 10%,#000c 52%,#0005 77%,transparent 100%)!important;
+  }
+  #main.storefront .vx-sale-art{mask-image:radial-gradient(ellipse,#000 0%,#000 50%,#0008 78%,transparent 100%)!important}
+  #main.catalog #softwareGrid article,#main.catalog #softwareGrid .product-info,
+  #main.free-tools-page #toolGrid article[data-tool-art],#main.storefront #home-offers .offer{
+    position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  }
+  #main.catalog #softwareGrid .product-info::before,#main.free-tools-page #toolGrid article[data-tool-art]::after,#main.storefront #home-offers .offer::before{
+    display:block!important;content:""!important;position:absolute!important;
+    inset:0 0 auto!important;z-index:-1!important;pointer-events:none!important;
+    height:clamp(160px,15vw,250px)!important;background:var(--card-fade-art,none) center right/cover no-repeat!important;
+    opacity:.32!important;mask-image:linear-gradient(#000 0%,#000b 38%,#0004 73%,transparent 100%)!important;
+    -webkit-mask-image:linear-gradient(#000 0%,#000b 38%,#0004 73%,transparent 100%)!important;
+  }
+  #main.catalog #softwareGrid .product-info::before{height:clamp(180px,18vw,270px)!important}
+  #main.free-tools-page #toolGrid article[data-tool-art]::after{height:100%!important;opacity:.26!important}
+  #main.storefront #home-offers .offer::before{height:100%!important;opacity:.27!important}
+  #main.catalog #softwareGrid article .offer-logo,#main.storefront #home-offers .offer-logo{position:relative;z-index:1}
+  @media(max-width:600px){
+    #main.catalog #softwareGrid .product-info::before,#main.free-tools-page #toolGrid article[data-tool-art]::after,#main.storefront #home-offers .offer::before{opacity:.23!important}
+  }
+}
+
+@layer signal {
+#main.catalog #softwareGrid #soft-canva,#main.storefront #home-offers .offer:has(a[href*="product=soft-canva"]){--card-fade-art:url("/assets/images/software-art/soft-canva.webp")}
+#main.catalog #softwareGrid #soft-capcut,#main.storefront #home-offers .offer:has(a[href*="product=soft-capcut"]){--card-fade-art:url("/assets/images/software-art/soft-capcut.webp")}
+#main.catalog #softwareGrid #soft-gemini,#main.storefront #home-offers .offer:has(a[href*="product=soft-gemini"]){--card-fade-art:url("/assets/images/software-art/soft-gemini.webp")}
+#main.catalog #softwareGrid #soft-adobe,#main.storefront #home-offers .offer:has(a[href*="product=soft-adobe"]){--card-fade-art:url("/assets/images/software-art/soft-adobe.webp")}
+#main.catalog #softwareGrid #soft-ms2024,#main.storefront #home-offers .offer:has(a[href*="product=soft-ms2024"]){--card-fade-art:url("/assets/images/software-art/soft-ms2024.webp")}
+#main.catalog #softwareGrid #soft-ms2021,#main.storefront #home-offers .offer:has(a[href*="product=soft-ms2021"]){--card-fade-art:url("/assets/images/software-art/soft-ms2021.webp")}
+#main.catalog #softwareGrid #soft-ms2019,#main.storefront #home-offers .offer:has(a[href*="product=soft-ms2019"]){--card-fade-art:url("/assets/images/software-art/soft-ms2019.webp")}
+#main.catalog #softwareGrid #soft-win11,#main.storefront #home-offers .offer:has(a[href*="product=soft-win11"]){--card-fade-art:url("/assets/images/software-art/soft-win11.webp")}
+#main.catalog #softwareGrid #soft-win10,#main.storefront #home-offers .offer:has(a[href*="product=soft-win10"]){--card-fade-art:url("/assets/images/software-art/soft-win10.webp")}
+#main.free-tools-page #toolGrid article[data-tool-art="images-to-pdf"]{--card-fade-art:url("/assets/images/free-tools-art/images-to-pdf.webp")}
+#main.free-tools-page #toolGrid article[data-tool-art="image-compressor"]{--card-fade-art:url("/assets/images/free-tools-art/image-compressor.webp")}
+#main.free-tools-page #toolGrid article[data-tool-art="background-remover"]{--card-fade-art:url("/assets/images/free-tools-art/background-remover.webp")}
+#main.free-tools-page #toolGrid article[data-tool-art="vpn-plan-finder"]{--card-fade-art:url("/assets/images/free-tools-art/vpn-plan-finder.webp")}
+#main.free-tools-page #toolGrid article[data-tool-art="english-to-sinhala"]{--card-fade-art:url("/assets/images/free-tools-art/english-to-sinhala.webp")}
+#main.free-tools-page #toolGrid article[data-tool-art="password-generator"]{--card-fade-art:url("/assets/images/free-tools-art/password-generator.webp")}
+#main.free-tools-page #toolGrid article[data-tool-art="word-counter"]{--card-fade-art:url("/assets/images/free-tools-art/word-counter.webp")}
+#main.free-tools-page #toolGrid article[data-tool-art="text-case-converter"]{--card-fade-art:url("/assets/images/free-tools-art/text-case-converter.webp")}
+#main.free-tools-page #toolGrid article[data-tool-art="url-encoder-decoder"]{--card-fade-art:url("/assets/images/free-tools-art/url-encoder-decoder.webp")}
+#main.free-tools-page #toolGrid article[data-tool-art="website-audit"]{--card-fade-art:url("/assets/images/free-tools-art/website-audit.webp")}
+}
+@layer signal{
+  #main.storefront .reactor{background:transparent!important;isolation:auto!important}
+  #main.storefront .reactor .nucleus{mix-blend-mode:screen!important;mask-image:radial-gradient(ellipse closest-side,#000 0%,#000 76%,#000b 89%,transparent 100%)!important;-webkit-mask-image:radial-gradient(ellipse closest-side,#000 0%,#000 76%,#000b 89%,transparent 100%)!important}
+  #main:not(.vpn-config-page) :is(.rate-head,.catalog-intro,.ft-hero,.workspace-head,.desk-intro)::after,#main.usage-main .hero::after{mask-image:radial-gradient(ellipse closest-side,#000 0%,#000 60%,#0008 82%,transparent 100%)!important;-webkit-mask-image:radial-gradient(ellipse closest-side,#000 0%,#000 60%,#0008 82%,transparent 100%)!important}
+}
