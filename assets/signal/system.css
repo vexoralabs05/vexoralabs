@@ -734,3 +734,44 @@ main .finder-options label:has(:checked){background:#65090d4d!important;border-c
 @media (prefers-reduced-motion:reduce) {
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) {animation:none!important}
 }
+
+/* Blend artwork independently, so headings, prices and controls keep their contrast. */
+@layer signal {
+  :root { --art-edge:radial-gradient(ellipse closest-side,#000 60%,#000e 71%,#0006 89%,transparent 100%) }
+  #main :is(.studio-visual,.profile-portrait,.cl-hero-art,.cl-image,.rate-head,.catalog-intro,.workspace-head,.ft-hero,.desk-intro,.va-hero),
+  #main.usage-main .hero, #main .status-hero>div.relative {
+    mix-blend-mode:normal!important;
+    background-color:transparent!important;
+  }
+  #main :is(.profile-portrait,.studio-visual,.cl-hero-art,.cl-image) {isolation:auto!important}
+  #main :is(.studio-visual,.profile-portrait,.cl-hero-art,.cl-image) img[src*="/signal/"][src$=".webp"],
+  #main :is(.rate-head,.catalog-intro,.workspace-head,.ft-hero,.desk-intro,.va-hero)::after,
+  #main.usage-main .hero::after, #main .status-hero>div.relative::before,
+  [data-view=ru] main>section:first-of-type>div.text-center::after {
+    mix-blend-mode:screen!important;
+    mask-image:var(--art-edge)!important;
+    -webkit-mask-image:var(--art-edge)!important;
+  }
+  #main .cl-product .cl-image {background:radial-gradient(closest-side,#dd26341a,transparent)!important}
+  #main.catalog #softwareGrid .product-info::before,
+  #main.free-tools-page #toolGrid article[data-tool-art]::after,
+  #main.storefront #home-offers .offer::before,
+  #main.vpn-config-page #vpn-grid .config-card::before {mix-blend-mode:screen!important}
+  @media (min-width:1000px) {
+    #iptv-page .iptv-panel-visual, [data-view=free-vpn] main section[aria-labelledby=offer-ended-title] {
+      background-color:var(--graph)!important;
+      background-blend-mode:normal,screen!important;
+    }
+    #iptv-page .iptv-panel-visual {background-image:linear-gradient(90deg,#141414 18%,#14141455 73%,#14141499),url(tv.webp)!important}
+  }
+  footer.vx-footer .vx-footer-methods {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+  footer.vx-footer .vx-payment-brand {
+    box-sizing:border-box!important;padding:7px 10px!important;min-width:0!important;
+    height:46px!important;background:#fafafa!important;border-radius:10px!important;
+  }
+  footer.vx-footer .vx-payment-brand img {
+    width:112px!important;height:30px!important;max-width:112px!important;
+    object-fit:contain!important;mix-blend-mode:normal!important;filter:none!important;
+  }
+  footer.vx-footer .vx-payment-brand img[alt="PayPal"] {width:48px!important}
+}
