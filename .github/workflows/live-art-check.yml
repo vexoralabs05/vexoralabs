@@ -25,15 +25,15 @@ jobs:
              let routes=["404.html","about","background-remover","clothing","contact","free-tools","free-vpn","image-compressor","image-to-pdf","","iptv","password-generator","pricing","ru","setup-guide","software","status","text-case-converter","url-encoder-decoder","usage","usage/","vpn","web-development","website-audit","word-counter","Christmas/","working_on_it.html","backend-public/","free-vpntesting.html"],tiles=[],i=0;
              const ctx=await b.newContext({viewport:{width,height:width===375?812:900}, reducedMotion:'reduce'});
              async function worker(){
-              const p=await ctx.newPage();
-              p.setDefaultTimeout(16000);
+              let p;
+              
               while(i<routes.length){
-               let n=i++,path=routes[n];
+               let n=i++,path=routes[n];if(p)await p.close();p=await ctx.newPage();p.setDefaultTimeout(16000);
                try{
                  let missing=[];
                  p.removeAllListeners('response');
                  p.on('response',r=>{if(r.status()>=400&&['image','stylesheet'].includes(r.request().resourceType()))missing.push(r.url())});
-                 let res=await p.goto('https://vexoralabs.com.lk/'+path+'?check=orbit2',{waitUntil:'domcontentloaded'});
+                 let res=await p.goto('https://vexoralabs.com.lk/'+path+'?check=orbit3',{waitUntil:'domcontentloaded'});
                  if(n===28)await p.waitForURL(u=>u.pathname.includes('free-vpn')&&!u.pathname.includes('testing'));
                  await p.evaluate(async()=>{
                   await Promise.all([...document.images].map(a=>{a.loading='eager';return a.decode().catch(()=>{})}));
@@ -42,7 +42,10 @@ jobs:
                   for(let y=0;y<document.body.scrollHeight&&y<25000;y+=700){scrollTo({top:y,behavior:'instant'});await new Promise(r=>requestAnimationFrame(r))}
                   scrollTo({top:0,behavior:'instant'});
                  });
-                 await p.waitForTimeout(350);
+                 await p.waitForTimeout(430);
+                 await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+                 await p.waitForTimeout(240);
+                 if(!path)console.log('COUNTERS',width,await p.locator('.vx-home-stats').boundingBox());
                  let st=await p.evaluate(()=>{
                    let logos=[...document.querySelectorAll('.vx-payment-brand img')];
                    let ok=logos.every(a=>{let r=a.getBoundingClientRect();return a.naturalWidth&&r.width>5&&r.height>5&&r.left>=0&&r.right<=innerWidth&&a.checkVisibility({opacityProperty:true,visibilityProperty:true})});
