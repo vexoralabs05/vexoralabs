@@ -135,10 +135,10 @@
 </style>
 
 
-<link rel="stylesheet" href="/assets/signal/system.css?v=cyber-matrix-20261230"><script src="/assets/signal/motion.js?v=orbit-42c6b5" defer></script>
+<link rel="stylesheet" href="/assets/signal/system.css?v=matrix-layout-20261230"><script src="/assets/signal/motion.js?v=orbit-42c6b5" defer></script>
 </head>
 
-<body data-view="setup-guide" data-scene="network" class="vx-has-floating-wa antialiased min-h-screen flex flex-col bg-grid">
+<body data-vx-layout="editorial" data-view="setup-guide" data-scene="network" class="vx-has-floating-wa antialiased min-h-screen flex flex-col bg-grid">
 <div class="vx-scene" aria-hidden="true"></div>
 
     <a href="#main" class="skip-link">Skip to content</a>
@@ -223,11 +223,15 @@
 
     <!-- MAIN CONTENT -->
 
-    <main id="main" class="vx-guide flex-grow">
+    <nav class="vx-route-rail" aria-label="Breadcrumb">
+      <div class="vx-route-crumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Setup guide</span></div>
+      <span class="vx-route-domain"><span aria-hidden="true" class="vx-route-indicator"></span>NETWORK <span aria-hidden="true">//</span> VEXORA LABS</span>
+    </nav>
+<main id="main" class="vx-guide flex-grow">
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-            <section class="sg-hero" aria-labelledby="guide-title">
+            <section class="sg-hero vx-editorial-masthead" aria-labelledby="guide-title">
                 <div class="sg-hero-copy"><span class="sg-eyebrow"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> VEXORA VPN · SETUP GUIDE</span>
                 <h1 id="guide-title">Get connected.<br><span>In four easy steps.</span></h1>
                 <p>New to V2Ray? Find the right app, understand your configuration, and connect with confidence. Existing customers can jump directly to their device guide.</p>

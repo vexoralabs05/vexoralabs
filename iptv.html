@@ -136,9 +136,9 @@
 }
 @media(prefers-reduced-motion:reduce){#iptv-page .iptv-panel,#iptv-page .iptv-panel::before{animation:none!important;transition:none!important;transform:none!important}}
 </style>
-<link rel="stylesheet" href="/assets/signal/system.css?v=cyber-matrix-20261230"><script src="/assets/signal/motion.js?v=orbit-42c6b5" defer></script>
+<link rel="stylesheet" href="/assets/signal/system.css?v=matrix-layout-20261230"><script src="/assets/signal/motion.js?v=orbit-42c6b5" defer></script>
 </head>
-<body data-view="iptv" data-scene="media" class="vx-has-floating-wa bg-[#09090b] text-gray-200 font-sans antialiased min-h-screen flex flex-col bg-grid">
+<body data-vx-layout="editorial" data-view="iptv" data-scene="media" class="vx-has-floating-wa bg-[#09090b] text-gray-200 font-sans antialiased min-h-screen flex flex-col bg-grid">
 <div class="vx-scene" aria-hidden="true"></div>
     <a href="#main" class="skip-link">Skip to content</a>
 
@@ -220,9 +220,13 @@
 
 
     
+<nav class="vx-route-rail" aria-label="Breadcrumb">
+      <div class="vx-route-crumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">IPTV</span></div>
+      <span class="vx-route-domain"><span aria-hidden="true" class="vx-route-indicator"></span>DIGITAL <span aria-hidden="true">//</span> VEXORA LABS</span>
+    </nav>
 <main id="main" class="flex-grow">
 <div id="iptv-page">
-  <section class="iptv-hero">
+  <section class="iptv-hero vx-editorial-masthead">
     <div class="iptv-wrap iptv-hero-grid">
       <div>
         <span class="iptv-eyebrow"><i class="fa-solid fa-tv" aria-hidden="true"></i> Vexora IPTV · Android</span>
