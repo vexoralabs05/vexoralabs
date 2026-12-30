@@ -1,33 +1,3 @@
-(() => {
-  const section=document.querySelector('.vx-home-stats');
-  if(!section||!('IntersectionObserver' in window))return;
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),nodes=[...section.querySelectorAll('[data-count-to]')],fmt=new Intl.NumberFormat('en-US');
-  let frame=0,inside=false;
-  function value(n,t){n.textContent=fmt.format(Math.round(Number(n.dataset.countTo)*t))+(n.dataset.countSuffix||'');}
-  function cancel(){if(frame)cancelAnimationFrame(frame);frame=0;}
-  function start(){
-    cancel();
-    if(reduced.matches){nodes.forEach(n=>value(n,1));return;}
-    const begin=performance.now();
-    function tick(now){
-      const ms=now-begin;
-      nodes.forEach(n=>{
-        const total=Number(n.dataset.countTo);
-        // Reserve the final twelve units for a legible, decelerating finish.
-        const count=ms<3200
-          ? Math.floor((total-12)*(1-(1-ms/3200)**2.6))
-          : total-12+Math.floor(12*(Math.sqrt(1+3*Math.min(1,(ms-3200)/2100))-1));
-        const label=fmt.format(count)+(n.dataset.countSuffix||'');
-        if(n.textContent!==label)n.textContent=label;
-      });
-      frame=ms<5300?requestAnimationFrame(tick):0;
-    }
-    tick(begin);
-  }
-  new IntersectionObserver(entries=>{const e=entries[0];if(e.isIntersecting&&e.intersectionRatio>=.22&&!inside){inside=true;start();}else if(!e.isIntersecting){inside=false;cancel();nodes.forEach(n=>value(n,1));}},{threshold:[0,.22]}).observe(section);
-  reduced.addEventListener?.('change',()=>{cancel();nodes.forEach(n=>value(n,1));});
-})();
-
 /* Use native scroll snapping until carousel controls are available. */
 (function () {
   'use strict';
@@ -37,6 +7,13 @@
   const cards = [...sale.querySelectorAll('[data-sale-card]')];
   const dots = [...sale.querySelectorAll('[data-sale-dot]')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const data=window.VEXORA_DATA;
+  const canva=data?.softwares?.find(item=>item.id==='soft-canva');
+  const plan=data?.vpnPlans?.find(item=>item.id==='vpn-100');
+  for(const [key,item] of [['canva',canva],['vpn',plan]]){
+    const amount=sale.querySelector('[data-offer="'+key+'"] .deal-price b');
+    if(amount && Number.isFinite(item?.price)) amount.textContent='LKR '+item.price.toLocaleString('en-US');
+  }
   const interval = 2000;
   const pause = sale.querySelector('[data-sale-pause]');
   let paused = false;
@@ -68,7 +45,12 @@
     cards.forEach((card, i) => {
       const current = i === index;
       const delta = (i - index + cards.length) % cards.length;
-      card.dataset.slot = ['center','right','far-right','far-left','left'][delta];
+      const previousSlot = card.dataset.slot;
+      card.dataset.slot = ['center','right','left'][delta];
+      // Route the rear card behind the main offer when it changes sides.
+      if (previousSlot && previousSlot !== 'center' && !current && previousSlot !== card.dataset.slot && !reduced.matches) {
+        card.animate?.([{opacity:.64},{opacity:0,offset:.28},{opacity:0,offset:.62},{opacity:.64}],{duration:650});
+      }
       card.classList.toggle('is-current', current);
       card.inert = !current;
       card.setAttribute('aria-hidden', String(!current));

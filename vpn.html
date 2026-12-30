@@ -52,6 +52,8 @@
 
 <link rel="stylesheet" href="/assets/css/vpn-visual.css?v=fade-layout-20261226">
 
+<link rel="stylesheet" href="/assets/signal/finish.css?v=forge1">
+<script src="/assets/signal/objects.js?v=forge1" defer></script>
 <link rel="stylesheet" href="/assets/signal/studio.css?v=studio-1231">
 <link rel="stylesheet" href="/assets/signal/system.css?v=fluid-20261231b"><script src="/assets/signal/motion.js?v=fluid-20261231b" defer></script>
 <link rel="stylesheet" href="/assets/css/vpn-reference.css?v=20261230">
@@ -141,9 +143,9 @@
     <main id="main" class="vpn-config-page">
 
 
-        <section class="rate-head max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 vx-cinematic-stage"><span class="vx-scene-word" aria-hidden="true">NETWORK</span>
+        <section class="rate-head max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 vx-cinematic-stage forge-hero"><div class="vx-object" aria-hidden="true"></div><span class="vx-scene-word" aria-hidden="true">NETWORK</span>
             <div>
-                <span class="rate-kicker">Vexora VPN · 30 days</span>
+                <span class="rate-kicker"><img class="brand-stamp" src="/assets/signal/mark.svg?v=brand-20261230" width="36" height="36" alt="">Vexora VPN · 30 days</span>
                 <h1>VPN <span>configurations</span></h1>
                 <p>Choose your network, server region and IP type. Singapore supports Direct and Sri Lankan IP (+ LKR 150); Indian servers use India Direct at the base plan price.</p>
             </div>
@@ -178,10 +180,10 @@
                     <option value="">Starting prices</option>
                 </select>
             </label>
-                <label class="config-search">
-                    <i class="fas fa-search" aria-hidden="true"></i>
+                <div class="search-stack"><label for="vpn-search">Search</label><div class="config-search">
+                    <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
                     <input type="search" id="vpn-search" aria-label="Search VPN configs" placeholder="Search by package or network">
-                </label>
+                </div></div>
                 </div>
             </div>
         </section>

@@ -46,6 +46,8 @@
 
 
 
+<link rel="stylesheet" href="/assets/signal/finish.css?v=forge1">
+<script src="/assets/signal/counts.js?v=forge1" defer></script>
 <link rel="stylesheet" href="/assets/signal/wheel.css?v=1231">
 <link rel="stylesheet" href="/assets/signal/studio.css?v=studio-1231">
 <link rel="stylesheet" href="/assets/signal/system.css?v=fluid-20261231b">
@@ -172,8 +174,8 @@
           </nav></section>
       <section class="store-section store-wrap vx-hot-sale" aria-labelledby="hot-sale-title">
         <div class="store-head vx-sale-heading">
-          <div><h2 id="hot-sale-title">Hot <span class="vx-sale-accent">Sale.</span></h2></div>
-          <div class="vx-sale-controls" hidden role="group" aria-label="Hot Sale carousel controls">
+          <div><h2 id="hot-sale-title">Hot <span class="vx-sale-accent">Deals.</span></h2></div>
+          <div class="vx-sale-controls" hidden role="group" aria-label="Hot Deals carousel controls">
             <button type="button" class="vx-sale-control" data-sale-prev aria-label="Previous offer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
             <button type="button" class="vx-sale-control" data-sale-pause aria-label="Pause offers" aria-pressed="false">Ⅱ</button>
             <button type="button" class="vx-sale-control" data-sale-next aria-label="Next offer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
@@ -182,31 +184,21 @@
         <div class="vx-sale-track" tabindex="0" role="region" aria-label="Popular offers" aria-roledescription="carousel">
           <a class="vx-sale-card" data-offer="canva" href="/software?product=soft-canva#soft-canva" data-sale-card>
             <img class="vx-sale-art" src="/assets/images/software-art/soft-canva.webp" alt="" width="680" height="380" loading="lazy" decoding="async">
-            <div class="vx-sale-copy"><span class="vx-sale-kicker">Digital Store</span><img class="vx-sale-logo" src="/assets/images/canva.png" alt="" width="44" height="44" loading="lazy" decoding="async"><h3>Canva Pro</h3><p>Explore creative tools and available plans.</p><span class="vx-sale-link">View product →</span></div>
-          </a>
-          <a class="vx-sale-card" data-offer="capcut" href="/software?product=soft-capcut#soft-capcut" data-sale-card>
-            <img class="vx-sale-art" src="/assets/images/software-art/soft-capcut.webp" alt="" width="680" height="380" loading="lazy" decoding="async">
-            <div class="vx-sale-copy"><span class="vx-sale-kicker">Digital Store</span><img class="vx-sale-logo" src="/assets/images/capcut.png" alt="" width="44" height="44" loading="lazy" decoding="async"><h3>CapCut Pro</h3><p>AI effects, filters and transitions.</p><span class="vx-sale-link">View product →</span></div>
+            <div class="vx-sale-copy"><span class="vx-sale-kicker">Digital Store</span><img class="vx-sale-logo" src="/assets/images/canva.png" alt="Canva" width="44" height="44" loading="lazy" decoding="async"><h3>Canva Pro</h3><p><span class="deal-price"><b>LKR 300</b></span></p><span class="vx-sale-link">View product →</span></div>
           </a>
           <a class="vx-sale-card" data-offer="vpn" href="/vpn" data-sale-card>
             <img class="vx-sale-art" src="/assets/signal/shield.webp" alt="" width="680" height="380" loading="lazy" decoding="async">
-            <div class="vx-sale-copy"><span class="vx-sale-kicker">Vexora VPN</span><span class="vx-sale-badge">VPN</span><h3>Vexora VPN</h3><p>Compare data plans for your network.</p><span class="vx-sale-link">Explore VPN →</span></div>
+            <div class="vx-sale-copy"><span class="vx-sale-kicker">Vexora VPN</span><img class="brand-stamp" src="/assets/signal/mark.svg?v=brand-20261230" width="36" height="36" alt=""><h3>Vexora VPN</h3><p><span class="deal-price">From <b>LKR 160</b></span> · 100 GB</p><span class="vx-sale-link">Explore VPN →</span></div>
           </a>
           <a class="vx-sale-card" data-offer="iptv" href="/iptv" data-sale-card>
             <img class="vx-sale-art" src="/assets/signal/tv.webp" alt="" width="680" height="380" loading="lazy" decoding="async">
-            <div class="vx-sale-copy"><span class="vx-sale-kicker">Entertainment</span><span class="vx-sale-badge">IPTV</span><h3>Android IPTV</h3><p>139 channels · Up to 3-day catch-up.</p><span class="vx-sale-link">View IPTV plans →</span></div>
-          </a>
-          <a class="vx-sale-card" data-offer="win11" href="/software?product=soft-win11#soft-win11" data-sale-card>
-            <img class="vx-sale-art" src="/assets/images/software-art/soft-win11.webp" alt="" width="680" height="380" loading="lazy" decoding="async">
-            <div class="vx-sale-copy"><span class="vx-sale-kicker">Digital Store</span><img class="vx-sale-logo" src="/assets/images/windows11.png" alt="" width="44" height="44" loading="lazy" decoding="async"><h3>Windows 11 Pro</h3><p>Official retail license key.</p><span class="vx-sale-link">View product →</span></div>
+            <div class="vx-sale-copy"><span class="vx-sale-kicker">Entertainment</span><span class="vx-sale-badge">IPTV</span><h3>Android IPTV</h3><p><span class="deal-price">From <b>LKR 350</b></span> · 139 channels</p><span class="vx-sale-link">View IPTV plans →</span></div>
           </a>
         </div>
         <div class="vx-sale-indicators" hidden aria-label="Choose an offer">
           <button type="button" data-sale-dot="0" aria-label="Show Canva offer" aria-current="true"></button>
-          <button type="button" data-sale-dot="1" aria-label="Show CapCut offer"></button>
-          <button type="button" data-sale-dot="2" aria-label="Show VPN offer"></button>
-          <button type="button" data-sale-dot="3" aria-label="Show IPTV offer"></button>
-          <button type="button" data-sale-dot="4" aria-label="Show Windows 11 offer"></button>
+          <button type="button" data-sale-dot="1" aria-label="Show VPN offer"></button>
+          <button type="button" data-sale-dot="2" aria-label="Show IPTV offer"></button>
         </div>
       </section>
 
@@ -353,6 +345,6 @@
 
 <script src="/assets/js/mobile-nav.js?v=restore-20261229" defer></script>
 
-<script src="/assets/js/home-motion.js?v=wheel-1231" defer></script>
+<script src="/assets/js/home-motion.js?v=forge1" defer></script>
 </body>
 </html>
