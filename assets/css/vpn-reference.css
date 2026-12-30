@@ -1,0 +1,161 @@
+/* VPN-only reference-inspired layout. Shared logo, navigation, footer, prices,
+   filter IDs, handlers and configuration data stay unchanged. */
+@layer signal {
+  #main.vpn-config-page{
+    --vpn-width:min(92vw,1720px);
+    position:relative;isolation:isolate;min-width:0;
+    background:transparent!important;
+  }
+  #main.vpn-config-page::before{
+    content:"";position:absolute;inset:0 0 auto;height:min(820px,100%);
+    z-index:-1;pointer-events:none;
+    background:radial-gradient(ellipse at 86% 20%,#c8101d0e,transparent 45%),
+      linear-gradient(#ffffff07 1px,transparent 1px),
+      linear-gradient(90deg,#ffffff07 1px,transparent 1px);
+    background-size:auto,100% 215px,28vw 100%;
+    mask-image:linear-gradient(#000 50%,transparent 100%);
+  }
+  #main.vpn-config-page .rate-head{
+    width:min(92%,1000px)!important;max-width:1000px!important;
+    display:block!important;min-height:0!important;
+    padding:clamp(32px,3.8vw,64px) 0 14px!important;
+    margin-inline:auto!important;text-align:center!important;
+    background:none!important;mix-blend-mode:normal!important;
+  }
+  #main.vpn-config-page .rate-head::after,#main.vpn-config-page .rate-head::before{display:none!important;content:none!important}
+  #main.vpn-config-page .rate-head>div{
+    width:100%!important;max-width:100%!important;margin-inline:auto!important;
+    text-align:center!important;display:flex;flex-direction:column;align-items:center;
+  }
+  #main.vpn-config-page .rate-kicker{
+    display:inline-flex!important;align-items:center;justify-content:center;
+    gap:9px;padding:9px 15px!important;border:1px solid #ffffff24!important;
+    border-radius:10px!important;background:#111111bd!important;
+    color:#d3d3d3!important;letter-spacing:.13em!important;font-size:12px!important;
+  }
+  #main.vpn-config-page .rate-kicker::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:#ff4545;box-shadow:0 0 9px #ff454566}
+  #main.vpn-config-page .rate-head h1{
+    color:#fff!important;max-width:100%!important;margin:24px 0 16px!important;
+    font-size:clamp(38px,4.25vw,76px)!important;line-height:1.08!important;
+    letter-spacing:-.05em!important;overflow-wrap:normal!important;text-wrap:balance;
+  }
+  #main.vpn-config-page .rate-head h1 span{color:#ff4545!important}
+  #main.vpn-config-page .rate-head p{
+    color:#bcbcbc!important;text-align:center!important;font-size:clamp(15px,1.23vw,19px)!important;
+    max-width:760px!important;line-height:1.6!important;margin:0 auto!important;
+  }
+  #main.vpn-config-page .vpn-help-links{
+    display:flex!important;align-items:center;justify-content:center;flex-wrap:wrap;
+    max-width:var(--vpn-width)!important;width:var(--vpn-width)!important;
+    margin:7px auto clamp(24px,3vw,48px)!important;padding:0!important;
+  }
+  #main.vpn-config-page .vpn-help-links a{
+    border-radius:999px!important;min-height:46px!important;
+    padding:10px 21px!important;background:#0e0e0e!important;border:1px solid #ff454533!important;
+    color:#f5f5f5!important;gap:10px;white-space:normal;text-align:center;
+  }
+  #main.vpn-config-page .vpn-help-links a:hover{border-color:#ff4545!important;background:#201313!important}
+  /* The screenshot's floating selector groups, without a giant boxed panel. */
+  #main.vpn-config-page section[aria-label="Find a VPN configuration"]{width:var(--vpn-width)!important;max-width:var(--vpn-width)!important;padding:0!important;margin-inline:auto!important}
+  #main.vpn-config-page .config-filters{
+    display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    gap:13px!important;border:none!important;border-radius:0!important;background:none!important;
+    box-shadow:none!important;padding:0 0 9px!important;margin:0 auto!important;width:100%!important;max-width:none!important;
+  }
+  #main.vpn-config-page .config-filters :is(#carrier-filters,#server-filters){
+    width:fit-content!important;max-width:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;
+    flex-wrap:wrap!important;gap:4px!important;padding:5px!important;
+    background:#080808a8!important;border:1px solid #ffffff1a!important;border-radius:999px!important;
+    box-shadow:none!important;
+  }
+  #main.vpn-config-page .config-filters :is(.carrier-tab,.server-tab){
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+    min-height:45px!important;min-width:0!important;white-space:nowrap!important;
+    padding:10px clamp(12px,1.1vw,21px)!important;border:1px solid transparent!important;border-radius:999px!important;
+    font-size:clamp(13px,.9vw,16px)!important;font-weight:600!important;
+    color:#adadad!important;background:transparent!important;box-shadow:none!important;
+    transition:background .18s,border-color .18s,color .18s!important;
+  }
+  #main.vpn-config-page .config-filters :is(.carrier-tab,.server-tab)[aria-pressed=true]{
+    color:#fff!important;background:#222!important;border:1px solid #ffffff30!important;
+    box-shadow:inset 0 1px #ffffff12!important;
+  }
+  #main.vpn-config-page .config-filters :is(.carrier-tab,.server-tab):hover{
+    color:#fff!important;background:#191919!important;border-color:#ff45454f!important;
+  }
+  #main.vpn-config-page .config-filters :is(.carrier-tab,.server-tab)[aria-pressed=true]:hover{background:#272727!important}
+  #main.vpn-config-page .config-filters .carrier-tab:before{display:none!important;content:none!important}
+  #main.vpn-config-page .config-filters .carrier-tab img{
+    width:26px!important;height:26px!important;object-fit:contain!important;flex:0 0 26px!important;
+    border-radius:5px!important;background:none!important;
+  }
+  #main.vpn-config-page #server-filters [hidden]{display:none!important}
+  #main.vpn-config-page .vpn-search-controls{
+    display:flex!important;align-items:end!important;justify-content:center!important;
+    width:min(100%,630px)!important;gap:12px!important;margin:2px auto 0!important;
+  }
+  #main.vpn-config-page .vpn-search-controls .quota-field{flex:1 1 190px!important;min-width:0}
+  #main.vpn-config-page .vpn-search-controls .config-search{flex:1.45 1 240px!important;min-width:0!important;border-radius:11px!important;background:#101010!important}
+  #main.vpn-config-page #vpn-quota{min-height:44px!important;width:100%!important;min-width:0!important;border-radius:11px!important;background:#101010!important}
+  #main.vpn-config-page #vpn-search{border:none!important;border-radius:0!important;background:transparent!important;padding:0!important;min-height:28px!important}
+  #main.vpn-config-page #vpn-search:focus{outline:none!important}
+  #main.vpn-config-page .config-search:focus-within{outline:2px solid #ff4545;outline-offset:2px}
+  #main.vpn-config-page >div:has(>#vpn-count){width:var(--vpn-width)!important;max-width:var(--vpn-width)!important;padding:0 0 10px!important;margin-inline:auto!important}
+  #main.vpn-config-page #vpn-clear-filters{min-height:40px!important;margin-top:0!important;border:0!important;color:#ff6464!important;background:transparent!important;font-size:13px!important}
+  #main.vpn-config-page #vpn-count{margin-top:0!important;color:#bcbcbc!important;font-size:13px!important}
+  #main.vpn-config-page #vpn-config-section>div{width:var(--vpn-width)!important;max-width:var(--vpn-width)!important;padding:0!important;margin-inline:auto!important}
+  #main.vpn-config-page #vpn-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(16px,2.1vw,38px)!important;align-items:stretch!important}
+  #main.vpn-config-page #vpn-grid .config-card{
+    --config-pad:clamp(17px,1.45vw,25px);--config-banner-height:clamp(145px,9.8vw,195px);
+    border-radius:20px!important;border:1px solid #ffffff24!important;background:#101010!important;
+    box-shadow:none!important;transform:none!important;
+  }
+  #main.vpn-config-page #vpn-grid .config-card::before{
+    background:url("/assets/images/slt-banner.webp") center 52% / cover no-repeat!important;
+    mask-image:linear-gradient(#000 0%,#000 28%,#000c 50%,#0005 79%,transparent 100%)!important;
+    -webkit-mask-image:linear-gradient(#000 0%,#000 28%,#000c 50%,#0005 79%,transparent 100%)!important;
+  }
+  #main.vpn-config-page #vpn-grid .config-network{
+    margin-top:-56px!important;min-height:68px!important;gap:12px!important;
+  }
+  #main.vpn-config-page #vpn-grid .config-network img{
+    width:68px!important;height:68px!important;padding:6px!important;
+    border:3px solid #343434!important;border-radius:16px!important;
+    background:#fff!important;box-shadow:0 6px 18px #0006!important;
+  }
+  #main.vpn-config-page #vpn-grid .config-network strong{
+    align-self:end!important;padding-bottom:6px!important;
+    color:#ddd!important;font-size:13px!important;letter-spacing:.02em!important;
+  }
+  #main.vpn-config-page #vpn-grid .config-card .config-status{
+    top:calc(var(--config-banner-height) - 48px)!important;
+    padding:6px 10px!important;background:#0b0b0be6!important;color:#e5e5e5!important;
+    border:1px solid #ffffff28!important;font-size:11px!important;
+    letter-spacing:.06em!important;
+  }
+  #main.vpn-config-page #vpn-grid .config-card .config-status::before{background:#ff4545!important}
+  #main.vpn-config-page #vpn-grid .config-card h3{line-height:1.3!important;margin:18px 0 10px!important;font-size:clamp(16px,1.15vw,21px)!important}
+  #main.vpn-config-page #vpn-grid .config-details{font-size:14px!important}
+  #main.vpn-config-page #vpn-grid .config-card-bottom .open-modal{border-radius:999px!important;min-height:44px!important}
+  @media(max-width:1100px){
+    #main.vpn-config-page #vpn-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  }
+  @media(max-width:680px){
+    #main.vpn-config-page{--vpn-width:calc(100% - 28px)}
+    #main.vpn-config-page .rate-head{padding:28px 0 10px!important;width:var(--vpn-width)!important}
+    #main.vpn-config-page .rate-head h1{font-size:clamp(34px,8.6vw,48px)!important;margin:18px 0 12px!important}
+    #main.vpn-config-page .rate-head p{font-size:14px!important}
+    #main.vpn-config-page .vpn-help-links{margin:8px auto 22px!important}
+    #main.vpn-config-page .vpn-help-links a{font-size:13px!important;padding:9px 14px!important}
+    #main.vpn-config-page .config-filters :is(#carrier-filters,#server-filters){width:100%!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;border-radius:18px!important;gap:4px!important}
+    #main.vpn-config-page .config-filters #server-filters{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    #main.vpn-config-page .config-filters :is(.carrier-tab,.server-tab){padding:8px 5px!important;gap:5px!important;font-size:12px!important;white-space:normal!important;border-radius:13px!important;min-height:44px!important}
+    #main.vpn-config-page .config-filters .carrier-tab img{width:22px!important;height:22px!important;flex-basis:22px!important}
+    #main.vpn-config-page .vpn-search-controls{gap:8px!important;flex-wrap:wrap!important}
+    #main.vpn-config-page .vpn-search-controls :is(.quota-field,.config-search){flex:1 1 100%!important}
+    #main.vpn-config-page #vpn-grid{grid-template-columns:minmax(0,1fr)!important;gap:17px!important}
+    #main.vpn-config-page #vpn-grid .config-card{--config-banner-height:clamp(142px,42vw,186px)}
+    #main.vpn-config-page #vpn-grid .config-network img{width:60px!important;height:60px!important}
+    #main.vpn-config-page #vpn-grid .config-network{min-height:60px!important;margin-top:-48px!important}
+  }
+}
