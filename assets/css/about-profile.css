@@ -86,3 +86,124 @@
   .profile-heading p { max-width: none; }
   .profile-social strong { flex-basis: 100%; margin-bottom: .25rem; }
 }
+
+/* Vexora story: reference-inspired hierarchy, original brand and factual content. */
+@layer signal {
+  body[data-view=about] {background:#0b0b0b!important;background-image:none!important}
+  body[data-view=about]::before{background:radial-gradient(ellipse at 76% 12%,#a5101c20,transparent 58%)!important}
+  body[data-view=about] #main.profile {
+    display:block!important;width:min(92%,1440px)!important;max-width:none!important;
+    margin:0 auto!important;color:#f5f5f5;
+  }
+  body[data-view=about] #main.profile .profile-intro {
+    display:flex!important;flex-direction:column!important;align-items:center!important;
+    text-align:center!important;gap:0!important;padding:clamp(46px,7vw,102px) 0 55px!important;
+    background:radial-gradient(ellipse at 50% 10%,#a415251b,transparent 65%)!important;
+  }
+  body[data-view=about] #main.profile .profile-copy {width:100%;max-width:980px}
+  body[data-view=about] #main.profile .profile-location,
+  body[data-view=about] #main.profile .about-eyebrow{
+    display:block!important;font:700 12px/1.5 Inter,Arial,sans-serif!important;
+    letter-spacing:.12em;text-transform:uppercase;color:#ff5056!important;margin:0 0 12px!important;
+  }
+  body[data-view=about] #main.profile .profile-location::before{display:none!important}
+  body[data-view=about] #main.profile .profile-intro h1{
+    font-size:clamp(42px,5.2vw,77px)!important;line-height:1.06!important;letter-spacing:-.05em!important;
+    text-align:center!important;max-width:100%!important;margin:0 auto 18px!important;
+  }
+  body[data-view=about] #main.profile .profile-intro .profile-story{margin:0 auto!important;max-width:65ch!important;text-align:center!important}
+  body[data-view=about] #main.profile .about-stats{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,1000px);
+    margin:clamp(30px,6vw,66px) auto 24px;padding:26px 0;border-block:1px solid #ffffff1c;gap:0;
+  }
+  body[data-view=about] #main.profile .about-stats>div{display:flex;flex-direction:column-reverse;gap:8px;align-items:center;padding:6px 12px;min-width:0}
+  body[data-view=about] #main.profile .about-stats>div+div{border-left:1px solid #ffffff1c}
+  body[data-view=about] #main.profile .about-stats dd{font:700 clamp(28px,3.5vw,48px)/1 var(--display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+  body[data-view=about] #main.profile .about-stats dt{font-size:13px;color:#bbb7ba}
+  body[data-view=about] #main.profile .about-brandline{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;font-size:13px!important;color:#a9a5a8!important}
+  body[data-view=about] #main.profile .about-brandline strong{color:white;font-size:15px}
+  body[data-view=about] #main.profile .about-brandline img{width:35px;height:35px;border-radius:8px}
+  body[data-view=about] #main.profile .about-brandline span{border-left:1px solid #ffffff25;padding-left:12px}
+  body[data-view=about] #main.profile .about-belief{
+    text-align:center;padding:clamp(35px,6vw,72px) clamp(16px,6vw,80px);margin:0 auto;
+    background:linear-gradient(120deg,#151012,#100d0e 65%,#1e1114);border-block:1px solid #ffffff14;
+  }
+  body[data-view=about] #main.profile .about-belief h2{max-width:25ch;margin:0 auto 16px}
+  body[data-view=about] #main.profile .about-belief p:not(.about-eyebrow){margin:0 auto;max-width:66ch}
+  body[data-view=about] #main.profile :is(.about-section,.about-cta){padding:clamp(40px,6vw,75px) 0;border-bottom:1px solid #ffffff16}
+  body[data-view=about] #main.profile :is(.about-section,.about-belief,.about-cta) h2{
+    font:700 clamp(29px,3.5vw,52px)/1.13 var(--display)!important;letter-spacing:-.045em!important;
+  }
+  body[data-view=about] #main.profile :is(.about-section,.about-belief,.about-cta) h2 span{color:#ff4545!important}
+  body[data-view=about] #main.profile :is(.about-section,.about-belief,.about-cta) p:not(.about-eyebrow){color:#bbb7ba;font-size:15px;line-height:1.65}
+  body[data-view=about] #main.profile .about-heading{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:end;gap:28px;margin-bottom:30px}
+  body[data-view=about] #main.profile .about-heading>p{max-width:43ch;margin-bottom:4px}
+  body[data-view=about] #main.profile :is(.about-value-grid,.about-steps,.about-division-grid){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;margin:0;gap:0}
+  body[data-view=about] #main.profile .about-value-grid{border:1px solid #ffffff1b;border-radius:12px;background:#101010;overflow:hidden}
+  body[data-view=about] #main.profile .about-value-grid>li{padding:clamp(18px,2.5vw,30px);min-width:0}
+  body[data-view=about] #main.profile .about-value-grid>li+li{border-left:1px solid #ffffff17}
+  body[data-view=about] #main.profile .about-value-grid i{color:#ff575e;font-size:22px;margin-bottom:18px}
+  body[data-view=about] #main.profile :is(.about-value-grid,.about-steps,.about-division-grid) h3{font-size:20px!important;margin:0 0 9px!important;line-height:1.25!important}
+  body[data-view=about] #main.profile .about-steps{margin-top:32px;border-top:1px solid #ffffff22}
+  body[data-view=about] #main.profile .about-steps li{position:relative;padding:24px 20px 8px 0}
+  body[data-view=about] #main.profile .about-steps li::before{content:"";width:34px;height:2px;background:#ff4545;position:absolute;top:-1px;left:0}
+  body[data-view=about] #main.profile .about-step-number{display:block;font:700 36px/1 var(--display);color:#ff555d;margin-bottom:18px;letter-spacing:-.045em}
+  body[data-view=about] #main.profile .about-division-grid{gap:14px}
+  body[data-view=about] #main.profile .about-division{display:flex;flex-direction:column;min-width:0;border:1px solid #ffffff1b;border-radius:12px;overflow:hidden;background:#101011;transition:border-color .25s}
+  body[data-view=about] #main.profile .about-division img{width:100%;height:clamp(125px,15vw,205px);object-fit:contain;background:#101011;mix-blend-mode:screen;mask-image:linear-gradient(#000 70%,transparent 100%);transition:scale .5s cubic-bezier(.16,1,.3,1)}
+  body[data-view=about] #main.profile .about-division>div{display:flex;flex-direction:column;flex:1;padding:16px}
+  body[data-view=about] #main.profile .about-division>div>span{color:#ff676d;font-weight:650;font-size:13px;margin-top:auto;padding-top:15px}
+  body[data-view=about] #main.profile .about-division:is(:hover,:focus-visible){border-color:#ff454584}
+  body[data-view=about] #main.profile .about-division:is(:hover,:focus-visible) img{scale:1.035}
+  body[data-view=about] #main.profile .about-location{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);align-items:center;gap:30px}
+  body[data-view=about] #main.profile .about-location>div>p:not(.about-eyebrow){max-width:45ch;margin-top:15px}
+  body[data-view=about] #main.profile .about-location-art{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse,#a8152426,transparent 70%);border-radius:12px;text-align:center}
+  body[data-view=about] #main.profile .about-location-art img{width:min(100%,330px);display:block;margin:auto;mix-blend-mode:screen;mask-image:radial-gradient(ellipse,#000 60%,transparent 100%)}
+  body[data-view=about] #main.profile .about-location-art span{display:inline-flex;gap:8px;align-items:center;position:absolute;bottom:10px;right:10px;background:#141414;border:1px solid #ffffff24;padding:8px 12px;border-radius:8px;font-size:13px}
+  body[data-view=about] #main.profile .about-location-art span i{color:#ff4545}
+  body[data-view=about] #main.profile .about-reasons{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px}
+  body[data-view=about] #main.profile .about-reasons ul{list-style:none;margin:0;padding:0}
+  body[data-view=about] #main.profile .about-reasons li{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid #ffffff17}
+  body[data-view=about] #main.profile .about-reasons li:first-child{padding-top:0}
+  body[data-view=about] #main.profile .about-reasons li i{color:#ff4545;padding-top:5px}
+  body[data-view=about] #main.profile .about-reasons strong{font-size:16px;color:#fff}
+  body[data-view=about] #main.profile .about-cta{text-align:center;background:radial-gradient(ellipse at 50% 100%,#8f10202b,transparent 72%)}
+  body[data-view=about] #main.profile .about-cta p:not(.about-eyebrow){margin:14px auto}
+  body[data-view=about] #main.profile .about-cta-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+  body[data-view=about] #main.profile :is(.profile-cta,.about-secondary){display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:13px 20px;min-height:46px;margin:0!important;border-radius:8px!important;font-weight:700;font-size:14px}
+  body[data-view=about] #main.profile .about-secondary{border:1px solid #ffffff36;background:#111112;color:#f5f5f5}
+  body[data-view=about] #main.profile .about-secondary:hover{border-color:#ff4545}
+  @media(max-width:900px){
+    body[data-view=about] #main.profile :is(.about-value-grid,.about-steps,.about-division-grid){grid-template-columns:repeat(2,minmax(0,1fr))}
+    body[data-view=about] #main.profile .about-value-grid li:nth-child(3){border-left:none}
+    body[data-view=about] #main.profile .about-value-grid li:nth-child(n+3){border-top:1px solid #ffffff17}
+    body[data-view=about] #main.profile .about-steps li:nth-child(n+3){border-top:1px solid #ffffff22}
+  }
+  @media(max-width:640px){
+    body[data-view=about] #main.profile {width:calc(100% - 32px)!important}
+    body[data-view=about] #main.profile .profile-intro{padding:34px 0 30px!important}
+    body[data-view=about] #main.profile .profile-intro h1{font-size:clamp(32px,8.8vw,49px)!important;margin-bottom:14px!important}
+    body[data-view=about] #main.profile .about-desktop-break{display:none}
+    body[data-view=about] #main.profile .about-stats{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 0;margin:30px auto 20px}
+    body[data-view=about] #main.profile .about-stats>div:nth-child(3){border-left:none}
+    body[data-view=about] #main.profile .about-stats>div:nth-child(n+3){border-top:1px solid #ffffff17}
+    body[data-view=about] #main.profile .about-stats>div{padding:16px 8px}
+    body[data-view=about] #main.profile .about-brandline span{flex-basis:100%;border:0;padding:0}
+    body[data-view=about] #main.profile :is(.about-heading,.about-location,.about-reasons){grid-template-columns:1fr;gap:16px}
+    body[data-view=about] #main.profile .about-value-grid>li{padding:16px 12px}
+    body[data-view=about] #main.profile :is(.about-value-grid,.about-steps,.about-division-grid) h3{font-size:17px!important}
+    body[data-view=about] #main.profile :is(.about-value-grid,.about-steps,.about-division-grid) p{font-size:13px!important}
+    body[data-view=about] #main.profile .about-division>div{padding:12px}
+    body[data-view=about] #main.profile .about-division-grid{gap:10px}
+    body[data-view=about] #main.profile .about-division img{height:120px}
+    body[data-view=about] #main.profile .about-location-art img{width:min(80%,260px)}
+  }
+  @media(prefers-reduced-motion:reduce){body[data-view=about] #main.profile .about-division img{transition:none!important;scale:none!important}}
+}
+
+@layer signal {
+  body[data-view=about] .site-bg-animation {display:none!important}
+  body[data-view=about] #main.profile .about-belief h2,
+  body[data-view=about] #main.profile .about-belief p {text-align:center!important;margin-inline:auto!important}
+  body[data-view=about] #main.profile .about-process .about-steps {margin-top:32px!important}
+}
