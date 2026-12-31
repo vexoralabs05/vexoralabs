@@ -9,7 +9,7 @@
   #main.vpn-config-page::before{
     content:"";position:absolute;inset:0 0 auto;height:min(820px,100%);
     z-index:-1;pointer-events:none;
-    background:linear-gradient(90deg,#0b0b0be8 0%,#0b0b0bbd 38%,#0b0b0b91 63%,#0b0b0b21 100%),url("/assets/signal/vpn-robot-hero.webp") right top/cover no-repeat;
+    background:linear-gradient(90deg,#0b0b0be8 0%,#0b0b0bbd 38%,#0b0b0b91 63%,#0b0b0b55 100%),url("/assets/signal/contact-robot-hero.webp") center top/cover no-repeat;
     mask-image:linear-gradient(#000 0%,#000 42%,#000c 64%,transparent 100%);
   }
   #main.vpn-config-page .rate-head{
@@ -164,7 +164,7 @@
   #main.vpn-config-page::before {
    height:min(600px,100%);background:
      linear-gradient(180deg,#0b0b0b77,#0b0b0baf 45%,#0b0b0b 92%),
-     url("/assets/signal/vpn-robot-hero.webp") 73% 0/auto 440px no-repeat;
+     url("/assets/signal/contact-robot-hero.webp") center 0/auto 440px no-repeat;
    background-color:#0b0b0b;
    mask-image:linear-gradient(#000 45%,transparent 100%);
   }
