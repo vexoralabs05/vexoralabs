@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+<link rel="stylesheet" href="/assets/css/site-information.css?v=seo-20261231">
 <link rel="stylesheet" href="/assets/css/shared-robot-backdrop.css?v=20261231">
 <link rel="stylesheet" href="/assets/css/whatsapp-fab.css?v=mascot-20261231">
     <link rel="stylesheet" href="/assets/signal/layout.css?v=frame-1231">
@@ -60,6 +61,8 @@
 <link rel="stylesheet" href="/assets/signal/system.css?v=fluid-20261231b"><script src="/assets/signal/motion.js?v=fluid-20261231b" defer></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala&amp;display=swap">
     <style>#main [lang="si"]{font-family:"Noto Sans Sinhala","Iskoola Pota",sans-serif!important}</style>
+
+<meta property="og:site_name" content="Vexora Labs">
 </head>
 <body data-view="image-to-pdf" data-scene="tools" class="vx-has-floating-wa antialiased min-h-screen flex flex-col">
 <div class="vx-scene" aria-hidden="true"></div>
@@ -140,7 +143,12 @@
       </header>
       <section id="image-tool" data-tool="pdf" aria-label="Create a PDF"></section>
       <noscript>Enable JavaScript to use this tool in your browser.</noscript>
-    <div class="vx-page-robot-backdrop" aria-hidden="true"></div>
+    
+<section class="vx-help-content" aria-labelledby="help-image-to-pdf"><p class="vx-help-kicker">VEXORA LABS · PRACTICAL GUIDE</p><h2 id="help-image-to-pdf">Turn multiple photos into one PDF</h2><section class="vx-help-subsection"><h3>Prepare the images</h3><p>Choose the images you want to combine, such as notes, receipts, diagrams or product images you are authorized to use. The browser supports common image formats; support for HEIC or HEIF depends on your device. The converter accepts up to 30 pages in a batch. Each selected image becomes a page in the generated PDF.</p></section>
+<section class="vx-help-subsection"><h3>Arrange and download</h3><p>After choosing the files, use the order controls to move an image up or down and remove anything you do not need. Review the sequence before selecting Create PDF. When the file is ready, choose Download PDF and open it with a PDF viewer to check the order, orientation and readability. Keep the image originals in case you want to make a new copy.</p></section>
+<section class="vx-help-subsection"><h3>What this converter does not do</h3><p>It produces a raster-image PDF, not a searchable text document. If you photograph a printed page, the result contains the photo rather than automatically recognized text. High-resolution images can make large PDFs, and a phone with limited memory may struggle with very large batches. Resize or compress images before combining them if file size is important.</p></section>
+<section class="vx-help-subsection"><h3>Local processing</h3><p>The selected images are decoded and processed on your device rather than uploaded to Vexora for conversion. Only open and process files you have permission to use. For smaller images, try the <a href="/image-compressor">image compressor</a> first.</p></section><nav class="vx-help-links" aria-label="Related resources"><a href="/image-compressor">Image compressor <span aria-hidden="true">↗</span></a><a href="/background-remover">Plain background remover <span aria-hidden="true">↗</span></a></nav></section>
+<div class="vx-page-robot-backdrop" aria-hidden="true"></div>
 </main>
     <footer class="vx-cinematic-footer vx-footer bg-[#07070a] border-t border-[#1a1a26] pt-16 pb-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -221,10 +229,12 @@
             </div>
             <div class="vx-footer-bottom border-t border-[#141420] pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
                 <p>&copy; <span data-year>2026</span> Vexora Labs. All rights reserved.</p>
-                <div class="flex gap-4">
+                <div class="flex gap-4 vx-footer-legal-links">
                     <a href="/about" class="hover:text-gray-300">About</a>
                     <a href="/contact" class="hover:text-gray-300">Support</a>
                     <a href="/pricing" class="hover:text-gray-300">Pricing</a>
+                    <a href="/privacy-policy" class="hover:text-gray-300">Privacy Policy</a>
+                    <a href="/terms-of-use" class="hover:text-gray-300">Terms of Use</a>
                 </div>
 
                 <span class="vx-footer-status is-website-active" title="Website interface active; VPN service availability is not measured by this indicator.">

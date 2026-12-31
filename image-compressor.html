@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+<link rel="stylesheet" href="/assets/css/site-information.css?v=seo-20261231">
 <link rel="stylesheet" href="/assets/css/shared-robot-backdrop.css?v=20261231">
 <link rel="stylesheet" href="/assets/css/whatsapp-fab.css?v=mascot-20261231">
     <link rel="stylesheet" href="/assets/signal/layout.css?v=frame-1231">
@@ -60,6 +61,8 @@
 <link rel="stylesheet" href="/assets/signal/system.css?v=fluid-20261231b"><script src="/assets/signal/motion.js?v=fluid-20261231b" defer></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala&amp;display=swap">
     <style>#main [lang="si"]{font-family:"Noto Sans Sinhala","Iskoola Pota",sans-serif!important}</style>
+
+<meta property="og:site_name" content="Vexora Labs">
 </head>
 <body data-view="image-compressor" data-scene="tools" class="vx-has-floating-wa antialiased min-h-screen flex flex-col">
 <div class="vx-scene" aria-hidden="true"></div>
@@ -140,7 +143,12 @@
       </header>
       <section id="image-tool" data-tool="compress" aria-label="Compress a photo"></section>
       <noscript>Enable JavaScript to use this tool in your browser.</noscript>
-    <div class="vx-page-robot-backdrop" aria-hidden="true"></div>
+    
+<section class="vx-help-content" aria-labelledby="help-image-compressor"><p class="vx-help-kicker">VEXORA LABS · PRACTICAL GUIDE</p><h2 id="help-image-compressor">Reduce a photo to fit a file size limit</h2><section class="vx-help-subsection"><h3>Choose a suitable target</h3><p>Some online forms restrict image uploads to a maximum size. Select a preset such as 100, 200 or 500 KB, or enter your own limit. Pick an image and choose Compress image. The tool attempts to meet the limit by reducing JPEG quality first and adjusting dimensions when necessary. A very small target may require a noticeable reduction in detail.</p></section>
+<section class="vx-help-subsection"><h3>Check the result before replacing the original</h3><p>Download the output JPG, then compare its file size, resolution and readability with the original. For photographs, a smaller file may be acceptable. For screenshots, text, logos and line drawings, compression can introduce blurred edges or artifacts. If important details are not readable, increase the target size or try a different file format instead.</p></section>
+<section class="vx-help-subsection"><h3>Understand format changes</h3><p>The compressor outputs JPEG, which does not support transparency. Transparent areas of supported input images may be rendered against a solid background. If you need transparent PNG output for a logo or product image, use the <a href="/background-remover">plain background remover</a> rather than this JPEG compressor. Browser support for HEIC and HEIF varies.</p></section>
+<section class="vx-help-subsection"><h3>On-device processing</h3><p>The tool decodes and compresses the selected image in your browser, without sending the file to a Vexora conversion server. Keep original files and avoid processing photographs on a shared device when they contain sensitive information. The download is a separate file, so you can try a higher quality target at any time.</p></section><nav class="vx-help-links" aria-label="Related resources"><a href="/image-to-pdf">Images to PDF <span aria-hidden="true">↗</span></a><a href="/background-remover">Background remover <span aria-hidden="true">↗</span></a></nav></section>
+<div class="vx-page-robot-backdrop" aria-hidden="true"></div>
 </main>
     <footer class="vx-cinematic-footer vx-footer bg-[#07070a] border-t border-[#1a1a26] pt-16 pb-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -221,10 +229,12 @@
             </div>
             <div class="vx-footer-bottom border-t border-[#141420] pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
                 <p>&copy; <span data-year>2026</span> Vexora Labs. All rights reserved.</p>
-                <div class="flex gap-4">
+                <div class="flex gap-4 vx-footer-legal-links">
                     <a href="/about" class="hover:text-gray-300">About</a>
                     <a href="/contact" class="hover:text-gray-300">Support</a>
                     <a href="/pricing" class="hover:text-gray-300">Pricing</a>
+                    <a href="/privacy-policy" class="hover:text-gray-300">Privacy Policy</a>
+                    <a href="/terms-of-use" class="hover:text-gray-300">Terms of Use</a>
                 </div>
 
                 <span class="vx-footer-status is-website-active" title="Website interface active; VPN service availability is not measured by this indicator.">

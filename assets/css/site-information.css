@@ -1,0 +1,39 @@
+/* Readable, crawlable help and policy content; scoped to appended sections. */
+@layer vxSiteInformation {
+  .vx-footer .vx-footer-bottom {flex-wrap:wrap!important;min-width:0!important}
+  .vx-footer .vx-footer-bottom .vx-footer-legal-links {
+    display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;
+    gap:6px 14px!important;max-width:100%!important;min-width:0!important;
+  }
+  .vx-footer .vx-footer-bottom .vx-footer-legal-links a {
+    display:inline-flex!important;align-items:center!important;min-height:32px!important;
+    font-size:12px!important;white-space:nowrap!important;text-decoration:none!important;color:inherit!important;
+  }
+  .vx-footer .vx-footer-bottom .vx-footer-legal-links a:hover {color:white!important;text-decoration:underline!important}
+  .vx-help-content {
+    box-sizing:border-box!important;width:min(100%,920px)!important;max-width:920px!important;margin:clamp(30px,5vw,66px) auto!important;
+    padding:clamp(20px,3.4vw,42px)!important;min-width:0!important;overflow-wrap:anywhere!important;position:relative!important;
+    border-top:1px solid #ffffff25!important;background:#100e0f!important;
+    color:#f5f1f0!important;text-align:left!important;font-family:Inter,Arial,sans-serif!important;line-height:1.75!important;
+    border-radius:15px!important;box-shadow:none!important;
+  }
+  .vx-help-content .vx-help-kicker {
+    margin:0 0 10px!important;color:#ff8c88!important;font-size:11px!important;font-weight:750!important;
+    letter-spacing:.12em!important;line-height:1.5!important;text-transform:uppercase!important;
+  }
+  .vx-help-content>h1,.vx-help-content>h2 {
+    color:#fff!important;font:700 clamp(26px,4vw,42px)/1.16 Signal,Inter,Arial,sans-serif!important;
+    margin:0 0 22px!important;letter-spacing:-.035em!important;text-transform:none!important;text-align:left!important;
+  }
+  .vx-help-content .vx-help-subsection {margin:0!important;padding:18px 0!important;border-bottom:1px solid #ffffff16!important;text-align:left!important}
+  .vx-help-content .vx-help-subsection :is(h2,h3) {font:700 clamp(18px,2vw,23px)/1.3 Inter,Arial,sans-serif!important;color:#f8f2f2!important;margin:0 0 9px!important;letter-spacing:-.02em!important;text-transform:none!important;text-align:left!important}
+  .vx-help-content .vx-help-subsection p,.vx-help-content .vx-policy-intro {font:400 clamp(14px,1.15vw,16px)/1.75 Inter,Arial,sans-serif!important;color:#c9c3c3!important;margin:0!important;text-align:left!important;max-width:none!important}
+  .vx-help-content a {color:#ff9693!important;text-decoration:underline!important;text-underline-offset:3px!important;overflow-wrap:anywhere!important}
+  .vx-help-content code {background:#1f1b1c!important;padding:1px 5px!important;border-radius:4px!important;color:#fff!important;font-size:.93em!important;white-space:pre-wrap!important}
+  .vx-help-content .vx-help-links {display:flex!important;align-items:center!important;gap:10px 20px!important;flex-wrap:wrap!important;margin-top:18px!important;padding-top:4px!important}
+  .vx-help-content .vx-help-links a {font-size:14px!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;gap:4px!important;font-weight:700!important}
+  .vx-policy-page {min-width:0!important;display:block!important;padding:clamp(12px,3vw,44px) 16px!important}
+  .vx-policy-page .vx-policy-article {margin:0 auto clamp(25px,5vw,65px)!important;width:min(100%,920px)!important}
+  .vx-policy-page .vx-policy-date {color:#8e8586!important;font-size:12px!important;margin:0 0 18px!important;text-align:left!important}
+  @media(max-width:767px){.vx-help-content{padding:18px!important;margin:28px auto!important;border-radius:12px!important}.vx-policy-page{padding:18px 16px!important}.vx-footer .vx-footer-bottom .vx-footer-legal-links{gap:3px 12px!important;width:min(100%,calc(100vw - 134px))!important;max-width:270px!important;margin-inline:auto!important}}
+}

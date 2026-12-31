@@ -1,27 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://vexoralabs.com.lk/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://vexoralabs.com.lk/</loc></url>
   <url><loc>https://vexoralabs.com.lk/about</loc></url>
-  <url><loc>https://vexoralabs.com.lk/vpn</loc></url>
+  <url><loc>https://vexoralabs.com.lk/vpn</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vexoralabs.com.lk/pricing</loc></url>
   <url><loc>https://vexoralabs.com.lk/setup-guide</loc></url>
-  <url><loc>https://vexoralabs.com.lk/software</loc></url>
-  <url><loc>https://vexoralabs.com.lk/web-development</loc></url>
-  <url><loc>https://vexoralabs.com.lk/iptv</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://vexoralabs.com.lk/free-tools</loc></url>
+  <url><loc>https://vexoralabs.com.lk/software</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vexoralabs.com.lk/web-development</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vexoralabs.com.lk/iptv</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vexoralabs.com.lk/free-tools</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vexoralabs.com.lk/contact</loc></url>
-  <url><loc>https://vexoralabs.com.lk/password-generator</loc></url>
-  <url><loc>https://vexoralabs.com.lk/word-counter</loc></url>
-  <url><loc>https://vexoralabs.com.lk/text-case-converter</loc></url>
-  <url><loc>https://vexoralabs.com.lk/url-encoder-decoder</loc></url>
-  <url><loc>https://vexoralabs.com.lk/free-vpn</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://vexoralabs.com.lk/usage</loc></url>
-  <url><loc>https://vexoralabs.com.lk/status</loc></url>
+  <url><loc>https://vexoralabs.com.lk/password-generator</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vexoralabs.com.lk/word-counter</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vexoralabs.com.lk/text-case-converter</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vexoralabs.com.lk/url-encoder-decoder</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vexoralabs.com.lk/status</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://vexoralabs.com.lk/ru</loc></url>
   <url><loc>https://vexoralabs.com.lk/clothing</loc></url>
-  <url><loc>https://vexoralabs.com.lk/website-audit</loc></url>
-  <url><loc>https://vexoralabs.com.lk/image-to-pdf</loc></url>
-  <url><loc>https://vexoralabs.com.lk/image-compressor</loc></url>
-  <url><loc>https://vexoralabs.com.lk/background-remover</loc></url>
-
+  <url><loc>https://vexoralabs.com.lk/website-audit</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vexoralabs.com.lk/image-to-pdf</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vexoralabs.com.lk/image-compressor</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vexoralabs.com.lk/background-remover</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vexoralabs.com.lk/privacy-policy</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://vexoralabs.com.lk/terms-of-use</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>

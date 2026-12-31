@@ -1,8 +1,19 @@
-# VEXORA LABS public website crawler policy
+# Vexora Labs – public website crawler policy.
+# Keep public pages, render assets and noindex directives crawlable.
 User-agent: *
 Allow: /
 
-# Explicit access for AI search and assistant crawlers
+# Google AdSense review and advertising crawlers (no ad code is enabled yet).
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: AdsBot-Google-Mobile
+Allow: /
+
+# Existing AI search and assistant crawler permissions.
 User-agent: OAI-SearchBot
 Allow: /
 
@@ -21,6 +32,5 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-# Canonical public URLs are listed in the XML sitemap.
-# Non-indexable maintenance and testing pages are excluded from the sitemap.
+# Only canonical, indexable public pages are included.
 Sitemap: https://vexoralabs.com.lk/sitemap.xml
