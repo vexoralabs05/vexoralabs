@@ -207,3 +207,34 @@
   body[data-view=about] #main.profile .about-belief p {text-align:center!important;margin-inline:auto!important}
   body[data-view=about] #main.profile .about-process .about-steps {margin-top:32px!important}
 }
+
+/* Separate mission and step cards; preserve responsive grids and all content.
+   aboutBrand is declared before shared layers in the About page head. */
+@layer aboutBrand {
+ body[data-view=about] #main.profile :is(.about-value-grid,.about-steps) {
+   gap:clamp(14px,1.5vw,24px)!important;
+   background:transparent!important;border:0!important;border-radius:0!important;overflow:visible!important;
+   align-items:stretch!important;
+ }
+ body[data-view=about] #main.profile :is(.about-value-grid,.about-steps)>li {
+   box-sizing:border-box!important;min-width:0!important;min-height:0!important;
+   margin:0!important;padding:clamp(18px,2vw,28px)!important;
+   background:linear-gradient(140deg,#1b181b,#131214)!important;
+   border:1px solid #ffffff22!important;border-radius:18px!important;
+   box-shadow:inset 0 1px #ffffff08,0 12px 28px #0002!important;
+   overflow:hidden!important;
+ }
+ body[data-view=about] #main.profile .about-steps>li::before {
+   top:0!important;left:clamp(18px,2vw,28px)!important;width:34px!important;
+ }
+ body[data-view=about] #main.profile :is(.about-value-grid,.about-steps)>li p {overflow-wrap:break-word}
+ body[data-view=about] #main.profile .about-division-grid {gap:clamp(14px,1.5vw,24px)!important}
+ @media(max-width:640px){
+   body[data-view=about] #main.profile :is(.about-value-grid,.about-steps,.about-division-grid){gap:12px!important}
+   body[data-view=about] #main.profile :is(.about-value-grid,.about-steps)>li {padding:16px 13px!important;border-radius:15px!important}
+   body[data-view=about] #main.profile .about-steps>li::before{left:13px!important}
+ }
+ @media(max-width:345px){
+   body[data-view=about] #main.profile :is(.about-value-grid,.about-steps,.about-division-grid){grid-template-columns:minmax(0,1fr)!important}
+ }
+}

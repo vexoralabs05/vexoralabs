@@ -2,7 +2,7 @@
 <html lang="en" class="scroll-smooth">
 <head>
 <link rel="stylesheet" href="/assets/css/whatsapp-fab.css?v=mascot-20261231">
-    <link rel="stylesheet" href="/assets/css/contact-desk.css?v=mascot-20261231">
+    <link rel="stylesheet" href="/assets/css/contact-desk.css?v=wave-20261231">
 <link rel="stylesheet" href="/assets/signal/layout.css?v=frame-1231">
     <link rel="preload" href="/assets/signal/mark.svg?v=brand-20261230" as="image" fetchpriority="high">
     <meta charset="UTF-8">
@@ -147,7 +147,7 @@
 
     <main class="desk vx-contact-page" id="main">
       <section class="desk-intro vx-cinematic-stage vx-contact-hero" aria-labelledby="contact-title">
-        <span class="vx-contact-emblem" aria-hidden="true"><img src="/assets/signal/support-mascot.webp" width="100" height="100" alt="" decoding="async"></span>
+        <div class="vx-contact-emblem vx-contact-wave" aria-hidden="true"><video id="contact-greeting" muted playsinline preload="none" poster="/assets/signal/contact-wave-poster.webp" data-src="/assets/signal/contact-wave.webm" width="560" height="442" aria-hidden="true"></video></div>
         <p class="desk-label">Contact Vexora Labs</p>
         <h1 id="contact-title">Get in touch<span>.</span></h1>
         <p>Have a question or need technical support? Reach out directly or write an inquiry below.</p>
@@ -404,5 +404,24 @@
 
 
 <a class="vx-floating-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" aria-label="Chat with Vexora Labs on WhatsApp" title="WhatsApp support"><img src="/assets/signal/support-mascot.webp" width="64" height="64" alt="" decoding="async"></a>
+<script>
+(function(){
+  'use strict';
+  var video=document.getElementById('contact-greeting');
+  if(!video)return;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)'),visible=false;
+  function sync(){
+    if(reduced.matches){video.pause();if(video.hasAttribute('src')){video.removeAttribute('src');video.load()}return}
+    if(!visible||document.hidden||video.ended){video.pause();return}
+    if(!video.hasAttribute('src')){video.src=video.dataset.src;video.muted=true}
+    var attempt=video.play();if(attempt&&attempt.catch)attempt.catch(function(){});
+  }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;sync()},{threshold:0.15}).observe(video);
+  }else{visible=true;sync()}
+  reduced.addEventListener?.('change',sync);
+  document.addEventListener('visibilitychange',sync);
+})();
+</script>
 </body>
 </html>
