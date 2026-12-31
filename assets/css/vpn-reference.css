@@ -170,3 +170,15 @@
   }
  }
 }
+
+@layer vxVpnBackdrop {
+  body[data-view=vpn] #main.vpn-config-page .rate-head.vx-cinematic-stage {
+    background:transparent!important;background-color:transparent!important;
+    box-shadow:none!important;border:0!important;
+  }
+  @media(max-width:767px) {
+    body[data-view=vpn] #main.vpn-config-page > div:has(>#vpn-count) {
+      padding-inline-end:65px!important;
+    }
+  }
+}
