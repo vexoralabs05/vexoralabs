@@ -1,4 +1,5 @@
 <!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+<link rel="stylesheet" href="/assets/css/site-information.css?v=seo-20261231">
 <link rel="stylesheet" href="/assets/css/shared-robot-backdrop.css?v=20261231">
 <link rel="stylesheet" href="/assets/css/whatsapp-fab.css?v=mascot-20261231">
     <link rel="stylesheet" href="/assets/signal/layout.css?v=frame-1231">
@@ -35,6 +36,12 @@
 <script src="/assets/signal/objects.js?v=forge1" defer></script>
 <link rel="stylesheet" href="/assets/signal/studio.css?v=studio-1231">
 <link rel="stylesheet" href="/assets/signal/system.css?v=fluid-20261231b"><script src="/assets/signal/motion.js?v=fluid-20261231b" defer></script>
+
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+<meta property="og:site_name" content="Vexora Labs">
+<meta name="twitter:title" content="Text Case Converter | Vexora Labs">
+<meta name="twitter:description" content="Convert text to uppercase, lowercase, title case or sentence case and copy the result.">
 </head><body data-view="text-case-converter" data-scene="tools" class="vx-has-floating-wa antialiased min-h-screen flex flex-col">
 <div class="vx-scene" aria-hidden="true"></div>
     <a href="#main" class="skip-link">Skip to content</a>
@@ -106,7 +113,12 @@
       </div>
     </header>
 
-    <main id="main" class="flex-grow tool-workspace" data-robot-backdrop><a class="back-link" href="free-tools">← All free tools</a><header class="workspace-head text-center vx-cinematic-stage forge-hero"><div class="vx-object" aria-hidden="true"></div><span class="vx-scene-word" aria-hidden="true">TEXT</span><span class="vx-badge inline-flex items-center px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-semibold">TEXT TOOL</span><h1 class="vx-hero-title text-gradient-hero">Text Case <span>Converter</span></h1><p>Convert your text into a format that fits the job.</p></header><section class="vx-card tool-panel"><label for="caseInput">Input text</label><textarea id="caseInput" placeholder="Type or paste text to convert..."></textarea><div class="tool-actions"><button class="tool-btn" data-case="upper">UPPERCASE</button><button class="tool-btn secondary" data-case="lower">lowercase</button><button class="tool-btn secondary" data-case="title">Title Case</button><button class="tool-btn secondary" data-case="sentence">Sentence case</button></div><label for="caseOutput">Converted text</label><textarea id="caseOutput" placeholder="Your converted text will appear here..." readonly></textarea><div class="tool-actions"><button class="tool-btn secondary" data-copy-target="caseOutput" data-label="Copy">Copy result</button></div></section><div class="vx-page-robot-backdrop" aria-hidden="true"></div>
+    <main id="main" class="flex-grow tool-workspace" data-robot-backdrop><a class="back-link" href="free-tools">← All free tools</a><header class="workspace-head text-center vx-cinematic-stage forge-hero"><div class="vx-object" aria-hidden="true"></div><span class="vx-scene-word" aria-hidden="true">TEXT</span><span class="vx-badge inline-flex items-center px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-semibold">TEXT TOOL</span><h1 class="vx-hero-title text-gradient-hero">Text Case <span>Converter</span></h1><p>Convert your text into a format that fits the job.</p></header><section class="vx-card tool-panel"><label for="caseInput">Input text</label><textarea id="caseInput" placeholder="Type or paste text to convert..."></textarea><div class="tool-actions"><button class="tool-btn" data-case="upper">UPPERCASE</button><button class="tool-btn secondary" data-case="lower">lowercase</button><button class="tool-btn secondary" data-case="title">Title Case</button><button class="tool-btn secondary" data-case="sentence">Sentence case</button></div><label for="caseOutput">Converted text</label><textarea id="caseOutput" placeholder="Your converted text will appear here..." readonly></textarea><div class="tool-actions"><button class="tool-btn secondary" data-copy-target="caseOutput" data-label="Copy">Copy result</button></div></section>
+<section class="vx-help-content" aria-labelledby="help-text-case-converter"><p class="vx-help-kicker">VEXORA LABS · PRACTICAL GUIDE</p><h2 id="help-text-case-converter">Choose the right capitalization for your text</h2><section class="vx-help-subsection"><h3>Four formats for different jobs</h3><p>Use uppercase for a short label that needs to stand out, lowercase for consistent tags or simple identifiers, title case for English headings, and sentence case for ordinary sentences. Paste your text, press the format button and inspect the converted output before copying. The original input remains available, so you can try a different format without retyping.</p></section>
+<section class="vx-help-subsection"><h3>A simple example</h3><p>For <code>welcome to Vexora Labs</code>, uppercase produces <code>WELCOME TO VEXORA LABS</code> and lowercase produces <code>welcome to vexora labs</code>. Title case changes it to <code>Welcome To Vexora Labs</code>. Sentence case begins with a capitalized letter but does not know that Vexora Labs is a proper name.</p></section>
+<section class="vx-help-subsection"><h3>When to review manually</h3><p>This is a format converter, not a grammar checker. Title case capitalizes the beginning of English words and does not follow every editorial style guide; sentence case uses basic punctuation rules. Abbreviations, brand names, mixed-language paragraphs and acronyms can need manual corrections. Don't use capitalization changes on passwords, API keys, or other case-sensitive values.</p></section>
+<section class="vx-help-subsection"><h3>Keep the text local</h3><p>The conversion is performed in your browser, and the copy button copies the result to your device clipboard. Nothing is submitted to a Vexora API by this tool. If you have a character limit, check the finished draft with the <a href="/word-counter">word counter</a>.</p></section><nav class="vx-help-links" aria-label="Related resources"><a href="/word-counter">Word &amp; character counter <span aria-hidden="true">↗</span></a><a href="/url-encoder-decoder">URL encoder and decoder <span aria-hidden="true">↗</span></a></nav></section>
+<div class="vx-page-robot-backdrop" aria-hidden="true"></div>
 </main>
     <footer class="vx-cinematic-footer vx-footer bg-[#07070a] border-t border-[#1a1a26] pt-16 pb-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -187,10 +199,12 @@
             </div>
             <div class="vx-footer-bottom border-t border-[#141420] pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
                 <p>&copy; <span data-year>2026</span> Vexora Labs. All rights reserved.</p>
-                <div class="flex gap-4">
+                <div class="flex gap-4 vx-footer-legal-links">
                     <a href="/about" class="hover:text-gray-300">About</a>
                     <a href="/contact" class="hover:text-gray-300">Support</a>
                     <a href="/pricing" class="hover:text-gray-300">Pricing</a>
+                    <a href="/privacy-policy" class="hover:text-gray-300">Privacy Policy</a>
+                    <a href="/terms-of-use" class="hover:text-gray-300">Terms of Use</a>
                 </div>
 
                 <span class="vx-footer-status is-website-active" title="Website interface active; VPN service availability is not measured by this indicator.">

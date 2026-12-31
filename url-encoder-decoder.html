@@ -1,4 +1,5 @@
 <!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+<link rel="stylesheet" href="/assets/css/site-information.css?v=seo-20261231">
 <link rel="stylesheet" href="/assets/css/shared-robot-backdrop.css?v=20261231">
 <link rel="stylesheet" href="/assets/css/whatsapp-fab.css?v=mascot-20261231">
     <link rel="stylesheet" href="/assets/signal/layout.css?v=frame-1231">
@@ -35,6 +36,12 @@
 <script src="/assets/signal/objects.js?v=forge1" defer></script>
 <link rel="stylesheet" href="/assets/signal/studio.css?v=studio-1231">
 <link rel="stylesheet" href="/assets/signal/system.css?v=fluid-20261231b"><script src="/assets/signal/motion.js?v=fluid-20261231b" defer></script>
+
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+<meta property="og:site_name" content="Vexora Labs">
+<meta name="twitter:title" content="URL Encoder / Decoder | Vexora Labs">
+<meta name="twitter:description" content="Encode or decode a URL component and copy the result in your browser.">
 </head><body data-view="url-encoder-decoder" data-scene="tools" class="vx-has-floating-wa antialiased min-h-screen flex flex-col">
 <div class="vx-scene" aria-hidden="true"></div>
     <a href="#main" class="skip-link">Skip to content</a>
@@ -106,7 +113,12 @@
       </div>
     </header>
 
-    <main id="main" class="flex-grow tool-workspace" data-robot-backdrop><a class="back-link" href="free-tools">← All free tools</a><header class="workspace-head text-center vx-cinematic-stage forge-hero"><div class="vx-object" aria-hidden="true"></div><span class="vx-scene-word" aria-hidden="true">TOOLS</span><span class="vx-badge inline-flex items-center px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-semibold">DEVELOPER TOOL</span><h1 class="vx-hero-title text-gradient-hero">URL Encoder / <span>Decoder</span></h1><p>Encode or decode a URL component for development and troubleshooting.</p></header><section class="vx-card tool-panel"><label for="urlInput">Input</label><textarea id="urlInput" placeholder="Enter text or an encoded URL component..."></textarea><div class="tool-actions"><button class="tool-btn" id="encodeUrl">Encode</button><button class="tool-btn secondary" id="decodeUrl">Decode</button><button class="tool-btn secondary" id="clearUrl">Clear</button></div><label for="urlOutput">Result</label><textarea id="urlOutput" readonly placeholder="Result appears here..."></textarea><div class="tool-actions"><button class="tool-btn secondary" data-copy-target="urlOutput" data-label="Copy">Copy result</button></div><p class="notice" id="urlMessage" aria-live="polite"></p></section><div class="vx-page-robot-backdrop" aria-hidden="true"></div>
+    <main id="main" class="flex-grow tool-workspace" data-robot-backdrop><a class="back-link" href="free-tools">← All free tools</a><header class="workspace-head text-center vx-cinematic-stage forge-hero"><div class="vx-object" aria-hidden="true"></div><span class="vx-scene-word" aria-hidden="true">TOOLS</span><span class="vx-badge inline-flex items-center px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-semibold">DEVELOPER TOOL</span><h1 class="vx-hero-title text-gradient-hero">URL Encoder / <span>Decoder</span></h1><p>Encode or decode a URL component for development and troubleshooting.</p></header><section class="vx-card tool-panel"><label for="urlInput">Input</label><textarea id="urlInput" placeholder="Enter text or an encoded URL component..."></textarea><div class="tool-actions"><button class="tool-btn" id="encodeUrl">Encode</button><button class="tool-btn secondary" id="decodeUrl">Decode</button><button class="tool-btn secondary" id="clearUrl">Clear</button></div><label for="urlOutput">Result</label><textarea id="urlOutput" readonly placeholder="Result appears here..."></textarea><div class="tool-actions"><button class="tool-btn secondary" data-copy-target="urlOutput" data-label="Copy">Copy result</button></div><p class="notice" id="urlMessage" aria-live="polite"></p></section>
+<section class="vx-help-content" aria-labelledby="help-url-encoder-decoder"><p class="vx-help-kicker">VEXORA LABS · PRACTICAL GUIDE</p><h2 id="help-url-encoder-decoder">When to encode or decode a URL component</h2><section class="vx-help-subsection"><h3>What URL encoding does</h3><p>A URL uses some characters to separate parts of an address. Spaces, ampersands and many non-ASCII characters can be represented as percent-encoded bytes when they are part of a query value. This tool uses the browser's component-encoding functions so you can inspect or prepare one component without confusing it with the URL's structural separators.</p></section>
+<section class="vx-help-subsection"><h3>Try a component, not the whole address</h3><p>Enter <code>red &amp; white</code> and choose Encode. The result is <code>red%20%26%20white</code>. When building a link with a query parameter, use that result only for the value; keep the question mark, equals sign and other intentional separators outside it. Choose Decode to convert a valid encoded value back into readable text.</p></section>
+<section class="vx-help-subsection"><h3>Avoid double encoding</h3><p>An already-encoded value such as <code>red%20white</code> should usually not be encoded again: the percent sign can itself become <code>%25</code>. If decoding reports an invalid component, check for incomplete percent sequences. Some form-encoded URLs use a plus sign for a space, which is a different convention from the component decoder used here.</p></section>
+<section class="vx-help-subsection"><h3>Privacy and safe use</h3><p>Encoding is not encryption and does not conceal secrets. Never paste access tokens, credentials, or private links you do not need to process. This tool runs locally and is intended for legitimate development and troubleshooting. Use your browser's address bar only after you understand the destination.</p></section><nav class="vx-help-links" aria-label="Related resources"><a href="/text-case-converter">Text case converter <span aria-hidden="true">↗</span></a><a href="/website-audit">Website audit <span aria-hidden="true">↗</span></a></nav></section>
+<div class="vx-page-robot-backdrop" aria-hidden="true"></div>
 </main>
     <footer class="vx-cinematic-footer vx-footer bg-[#07070a] border-t border-[#1a1a26] pt-16 pb-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -187,10 +199,12 @@
             </div>
             <div class="vx-footer-bottom border-t border-[#141420] pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
                 <p>&copy; <span data-year>2026</span> Vexora Labs. All rights reserved.</p>
-                <div class="flex gap-4">
+                <div class="flex gap-4 vx-footer-legal-links">
                     <a href="/about" class="hover:text-gray-300">About</a>
                     <a href="/contact" class="hover:text-gray-300">Support</a>
                     <a href="/pricing" class="hover:text-gray-300">Pricing</a>
+                    <a href="/privacy-policy" class="hover:text-gray-300">Privacy Policy</a>
+                    <a href="/terms-of-use" class="hover:text-gray-300">Terms of Use</a>
                 </div>
 
                 <span class="vx-footer-status is-website-active" title="Website interface active; VPN service availability is not measured by this indicator.">

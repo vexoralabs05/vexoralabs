@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+<link rel="stylesheet" href="/assets/css/site-information.css?v=seo-20261231">
 <link rel="stylesheet" href="/assets/css/shared-robot-backdrop.css?v=20261231">
 <link rel="stylesheet" href="/assets/css/whatsapp-fab.css?v=mascot-20261231">
     <link rel="stylesheet" href="/assets/signal/layout.css?v=frame-1231">
@@ -60,6 +61,8 @@
 <link rel="stylesheet" href="/assets/signal/system.css?v=fluid-20261231b"><script src="/assets/signal/motion.js?v=fluid-20261231b" defer></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala&amp;display=swap">
     <style>#main [lang="si"]{font-family:"Noto Sans Sinhala","Iskoola Pota",sans-serif!important}</style>
+
+<meta property="og:site_name" content="Vexora Labs">
 </head>
 <body data-view="background-remover" data-scene="tools" class="vx-has-floating-wa antialiased min-h-screen flex flex-col">
 <div class="vx-scene" aria-hidden="true"></div>
@@ -140,7 +143,12 @@
       </header>
       <section id="cutout" aria-label="Remove a plain background"></section>
       <noscript>Enable JavaScript to use this tool in your browser.</noscript>
-    <div class="vx-page-robot-backdrop" aria-hidden="true"></div>
+    
+<section class="vx-help-content" aria-labelledby="help-background-remover"><p class="vx-help-kicker">VEXORA LABS · PRACTICAL GUIDE</p><h2 id="help-background-remover">How to remove a plain photo background</h2><section class="vx-help-subsection"><h3>Start with a suitable photo</h3><p>Use a JPG, PNG or WebP image up to 12 MB. This remover works best when the subject is photographed against a consistent colour, such as a white product backdrop. It is not a general AI subject-segmentation tool. Detailed scenery, loose hair, shadows and multiple background colours may need a different editing method.</p></section>
+<section class="vx-help-subsection"><h3>Sample a colour and adjust tolerance</h3><p>Select an image, then tap or click the background in the preview to sample its colour. You can also choose the colour manually. Increase the tolerance gradually if some unwanted pixels remain connected to the image edges; lower it if part of the subject disappears. The algorithm removes similar colours connected to the outer edges, so enclosed areas may remain unchanged.</p></section>
+<section class="vx-help-subsection"><h3>Review transparency</h3><p>The checkerboard pattern represents transparent areas. Zoom in or inspect the subject's boundaries on your screen to make sure important details remain. When you are satisfied, download the PNG. PNG supports transparency and is useful for product graphics or placing a subject into another design. Keep the source image because the exported result is not a replacement for the editable original.</p></section>
+<section class="vx-help-subsection"><h3>Your image stays on the device</h3><p>The tool reads and changes the file in the browser. It does not upload the selected image for server-side processing. Make sure you own or have permission to edit the image. For photographs without transparency that need a smaller file, use the <a href="/image-compressor">image compressor</a>.</p></section><nav class="vx-help-links" aria-label="Related resources"><a href="/image-compressor">Image compressor <span aria-hidden="true">↗</span></a><a href="/image-to-pdf">Images to PDF <span aria-hidden="true">↗</span></a></nav></section>
+<div class="vx-page-robot-backdrop" aria-hidden="true"></div>
 </main>
     <footer class="vx-cinematic-footer vx-footer bg-[#07070a] border-t border-[#1a1a26] pt-16 pb-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -221,10 +229,12 @@
             </div>
             <div class="vx-footer-bottom border-t border-[#141420] pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
                 <p>&copy; <span data-year>2026</span> Vexora Labs. All rights reserved.</p>
-                <div class="flex gap-4">
+                <div class="flex gap-4 vx-footer-legal-links">
                     <a href="/about" class="hover:text-gray-300">About</a>
                     <a href="/contact" class="hover:text-gray-300">Support</a>
                     <a href="/pricing" class="hover:text-gray-300">Pricing</a>
+                    <a href="/privacy-policy" class="hover:text-gray-300">Privacy Policy</a>
+                    <a href="/terms-of-use" class="hover:text-gray-300">Terms of Use</a>
                 </div>
 
                 <span class="vx-footer-status is-website-active" title="Website interface active; VPN service availability is not measured by this indicator.">

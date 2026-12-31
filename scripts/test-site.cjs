@@ -5,9 +5,25 @@ const read=p=>fs.readFileSync(p,'utf8');
 const base='https://vexoralabs.com.lk';
 const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 assert.equal(urls.length,23);assert.equal(new Set(urls).size,23);
-for(const route of ['/image-to-pdf','/image-compressor','/background-remover','/usage','/status','/ru','/free-vpn','/website-audit']) assert(urls.includes(base+route));
+for(const route of ['/image-to-pdf','/image-compressor','/background-remover','/privacy-policy','/status','/ru','/terms-of-use','/website-audit']) assert(urls.includes(base+route));
 assert(!urls.some(u=>u.includes('testing')));
 assert(!urls.includes(base+'/connection-check'));
+assert(!urls.includes(base+'/usage')&&!urls.includes(base+'/free-vpn'));
+assert.equal(read('usage.html'),read('usage/index.html'),'Usage aliases must not drift');
+assert(read('robots.txt').includes('Sitemap: '+base+'/sitemap.xml'));
+for(const url of urls){
+ const route=new URL(url).pathname;
+ const file=route==='/'?'index.html':route.slice(1)+'.html';
+ const doc=new JSDOM(read(file)).window.document;
+ assert.equal(doc.querySelectorAll('link[rel=canonical]').length,1,file);
+ assert.equal(doc.querySelector('link[rel=canonical]').href,url,file);
+ assert(!doc.querySelector('meta[name=robots]').content.includes('noindex'),file);
+ assert(doc.title.trim()&&doc.querySelector('meta[name=description]')?.content.trim(),file);
+ assert(doc.querySelector('footer a[href="/privacy-policy"]')&&doc.querySelector('footer a[href="/terms-of-use"]'),file);
+}
+for(const f of ['usage.html','usage/index.html','free-vpn.html','404.html','Christmas/index.html','backend-public/index.html']){
+ assert(new JSDOM(read(f)).window.document.querySelector('meta[name=robots]').content.includes('noindex'),f);
+}
 assert(!fs.existsSync('connection-check.html'));
 for(const path of ['vpn.html','free-tools.html','setup-guide.html','assets/js/main.js','assets/js/mobile-nav.js']) assert(!read(path).includes('/connection-check'),path);
 for(const file of fs.readdirSync('.').filter(n=>n.endsWith('.html'))){

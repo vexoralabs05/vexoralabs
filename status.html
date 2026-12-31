@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+<link rel="stylesheet" href="/assets/css/site-information.css?v=seo-20261231">
 <link rel="stylesheet" href="/assets/css/shared-robot-backdrop.css?v=20261231">
 <link rel="stylesheet" href="/assets/css/whatsapp-fab.css?v=mascot-20261231">
     <link rel="stylesheet" href="/assets/signal/layout.css?v=frame-1231">
@@ -15,7 +16,7 @@
 <link rel="stylesheet" href="assets/css/navigation.css?v=pnx-20261226"><link rel="stylesheet" href="assets/css/status.css">
   <script>document.documentElement.classList.add('js')</script>
 <link rel="canonical" href="https://vexoralabs.com.lk/status">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:url" content="https://vexoralabs.com.lk/status">
 <meta property="og:image" content="https://vexoralabs.com.lk/assets/images/social/status.jpg">
 <meta name="twitter:image" content="https://vexoralabs.com.lk/assets/images/social/status.jpg">
@@ -35,6 +36,14 @@
 <script src="/assets/signal/objects.js?v=forge1" defer></script>
 <link rel="stylesheet" href="/assets/signal/studio.css?v=studio-1231">
 <link rel="stylesheet" href="/assets/signal/system.css?v=fluid-20261231b"><script src="/assets/signal/motion.js?v=fluid-20261231b" defer></script>
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vexora Labs">
+<meta property="og:title" content="Vexora Labs Status">
+<meta property="og:description" content="Live service availability, server performance and incident updates from Vexora Labs.">
+<meta name="twitter:title" content="Vexora Labs Status">
+<meta name="twitter:description" content="Live service availability, server performance and incident updates from Vexora Labs.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Vexora Labs Status","description":"Live service availability, server performance and incident updates from Vexora Labs.","url":"https://vexoralabs.com.lk/status","isPartOf":{"@type":"WebSite","name":"Vexora Labs","url":"https://vexoralabs.com.lk/"},"inLanguage":"en"}</script>
 </head>
 <body data-view="status" data-scene="network" class="vx-has-floating-wa antialiased min-h-screen flex flex-col">
 <div class="vx-scene" aria-hidden="true"></div>
@@ -116,6 +125,9 @@
   <div id="maintenance-section" class="mt-10 hidden"><div class="text-xs font-bold tracking-[.2em] text-brand-400 uppercase">Scheduled work</div><h2 class="text-2xl font-extrabold text-white mt-1 mb-5">Maintenance</h2><div id="maintenance-list"></div></div>
   <div class="status-footnote mt-10"><i class="fa-solid fa-circle-info"></i><p>Metrics are displayed from the latest available monitoring data. Historical charts use recorded checks; unavailable metrics are shown as unavailable rather than estimated.</p></div>
  </section>
+
+<section class="vx-help-content" aria-labelledby="help-status"><p class="vx-help-kicker">VEXORA LABS · PRACTICAL GUIDE</p><h2 id="help-status">How to interpret the status monitor</h2><section class="vx-help-subsection"><h3>Understand the latest recorded check</h3><p>The dashboard reports the latest monitoring information available to the site. An online result is an observation from a monitoring system, not a guarantee that every device or network can connect. A missing reading is shown as unavailable, so check the last synchronization time before relying on the display.</p></section>
+<section class="vx-help-subsection"><h3>Troubleshoot a local connection</h3><p>If only your device is affected, review the <a href="/setup-guide">setup guide</a>, confirm that your configuration is current, and check the selected network and server. Do not post private access codes or configuration links publicly. If the issue continues, contact support and explain the symptom, device and network.</p></section><nav class="vx-help-links" aria-label="Related resources"><a href="/setup-guide">VPN setup guide <span aria-hidden="true">↗</span></a><a href="/contact">Customer support <span aria-hidden="true">↗</span></a></nav></section>
 <div class="vx-page-robot-backdrop" aria-hidden="true"></div>
 </main>
 <footer class="vx-cinematic-footer vx-footer bg-[#07070a] border-t border-[#1a1a26] pt-16 pb-12">
@@ -197,10 +209,12 @@
             </div>
             <div class="vx-footer-bottom border-t border-[#141420] pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
                 <p>&copy; <span data-year>2026</span> Vexora Labs. All rights reserved.</p>
-                <div class="flex gap-4">
+                <div class="flex gap-4 vx-footer-legal-links">
                     <a href="/about" class="hover:text-gray-300">About</a>
                     <a href="/contact" class="hover:text-gray-300">Support</a>
                     <a href="/pricing" class="hover:text-gray-300">Pricing</a>
+                    <a href="/privacy-policy" class="hover:text-gray-300">Privacy Policy</a>
+                    <a href="/terms-of-use" class="hover:text-gray-300">Terms of Use</a>
                 </div>
 
                 <span class="vx-footer-status is-website-active" title="Website interface active; VPN service availability is not measured by this indicator.">
