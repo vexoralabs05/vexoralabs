@@ -9,7 +9,7 @@
   #main.clothing .cl-editorial {
     position:relative!important;isolation:isolate!important;overflow:hidden!important;box-sizing:border-box!important;
     border-radius:clamp(18px,2vw,34px)!important;border:1px solid #ffaf7b39!important;
-    padding:clamp(20px,3.5vw,58px)!important;color:#fff8f3!important;
+    padding:clamp(20px,2.7vw,42px)!important;color:#fff8f3!important;
     background:radial-gradient(ellipse at 51% 46%,#23100c 0%,#4e2119 32%,#863519 69%,#aa5125 100%)!important;
     box-shadow:0 25px 80px #0006!important;
   }
@@ -24,8 +24,8 @@
   #main.clothing .cl-editorial-top nav a,#main.clothing .cl-editorial-bottom a {color:#fff5eb!important;text-decoration:none!important}
   #main.clothing .cl-editorial-grid {
     display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,.72fr)!important;
-    align-items:center!important;gap:clamp(18px,3vw,45px)!important;padding:clamp(30px,4vw,68px) 0!important;
-    min-height:clamp(440px,35vw,640px)!important;
+    align-items:center!important;gap:clamp(18px,3vw,45px)!important;padding:clamp(25px,2.8vw,42px) 0!important;
+    min-height:clamp(390px,33vw,530px)!important;
   }
   #main.clothing .cl-editorial-copy,#main.clothing .cl-ed-detail,#main.clothing .cl-ed-showpiece {min-width:0!important;position:relative!important}
   #main.clothing .cl-ed-controls {display:flex!important;align-items:center!important;gap:8px!important;margin:0 0 23px!important}
@@ -57,8 +57,9 @@
   }
   #main.clothing .cl-ed-word {position:absolute!important;top:8%!important;left:50%!important;transform:translateX(-50%)!important;font:900 clamp(42px,8.5vw,130px)/1 Signal,Inter,sans-serif!important;letter-spacing:-.075em!important;color:#ffc09a14!important;white-space:nowrap!important;z-index:-1!important;pointer-events:none!important}
   #main.clothing .cl-ed-showpiece img {
-    display:block!important;width:min(100%,510px)!important;height:auto!important;aspect-ratio:1!important;object-fit:contain!important;
-    mask-image:radial-gradient(ellipse closest-side,#000 73%,#000d 89%,transparent 118%)!important;
+    display:block!important;width:min(100%,460px)!important;height:auto!important;aspect-ratio:1!important;object-fit:contain!important;
+    mask-image:radial-gradient(ellipse farthest-side,#000 68%,#000e 82%,transparent 100%) ,linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent),linear-gradient(0deg,transparent,#000 7%,#000 93%,transparent)!important;
+    mask-composite:intersect!important;
     mix-blend-mode:normal!important;transform:none!important;filter:drop-shadow(0 20px 25px #090403a0)!important;
   }
   #main.clothing .cl-ed-shadow {position:absolute;z-index:-1;bottom:22%;width:72%;height:15px;background:#080301a0;filter:blur(13px);border-radius:50%}
@@ -105,7 +106,7 @@
     height:auto!important;aspect-ratio:1.06!important;border:1px solid #ffffff16!important;border-radius:18px!important;background:radial-gradient(ellipse,#40261e,#170f0d 72%)!important;
   }
   #main.clothing .cl-image::before,#main.clothing .cl-image::after {content:none!important;display:none!important}
-  #main.clothing .cl-image img.garment-art {width:87%!important;height:87%!important;object-fit:contain!important;mask-image:radial-gradient(ellipse closest-side,#000 77%,#000c 92%,transparent 119%)!important;mix-blend-mode:normal!important;transform:none!important;transition:scale .38s cubic-bezier(.22,1,.36,1)!important}
+  #main.clothing .cl-image img.garment-art {width:87%!important;height:87%!important;object-fit:contain!important;mask-image:radial-gradient(ellipse farthest-side,#000 70%,#000e 87%,transparent 100%),linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(0deg,transparent,#000 6%,#000 94%,transparent)!important;mask-composite:intersect!important;mix-blend-mode:normal!important;transform:none!important;transition:scale .38s cubic-bezier(.22,1,.36,1)!important}
   #main.clothing .cl-product:hover .cl-image img.garment-art{scale:1.045}
   #main.clothing .cl-image .cl-badge{position:absolute!important;z-index:2!important;top:10px!important;left:10px!important;font-size:9px!important;font-weight:800!important;color:#ffe0c6!important;background:#1b0e0bdc!important;border:1px solid #ffb88855!important;border-radius:999px!important;padding:6px 9px!important;letter-spacing:.05em!important;text-transform:uppercase!important}
   #main.clothing .cl-image small{position:absolute!important;bottom:10px!important;right:10px!important;color:#d1b8a8!important;font-size:9px!important}
@@ -164,10 +165,10 @@
     #main.clothing .cl-editorial-grid{grid-template-columns:minmax(0,1fr)!important;gap:18px!important;padding:24px 0!important;min-height:0!important}
     #main.clothing .cl-editorial-copy{text-align:center!important}
     #main.clothing .cl-ed-controls{justify-content:center!important;margin:0 0 18px!important}
-    #main.clothing #cl-runway-heading{font-size:clamp(43px,11vw,60px)!important;margin-bottom:12px!important}
+    #main.clothing #cl-runway-heading{font-size:clamp(38px,10vw,54px)!important;margin-bottom:12px!important}
     #main.clothing .cl-ed-description{margin-bottom:18px!important}
     #main.clothing .cl-ed-showpiece{min-height:0!important}
-    #main.clothing .cl-ed-showpiece img{width:min(98%,320px)!important}
+    #main.clothing .cl-ed-showpiece img{width:min(94%,280px)!important}
     #main.clothing .cl-ed-word{font-size:clamp(52px,17vw,90px)!important;top:15%!important}
     #main.clothing .cl-ed-detail{display:flex!important;grid-column:auto!important;align-items:flex-start!important;gap:10px!important;border-top:1px solid #ffffff26!important;padding-top:17px!important}
     #main.clothing .cl-ed-detail h2{font-size:27px!important}
