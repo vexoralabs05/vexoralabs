@@ -35,5 +35,5 @@
   .vx-policy-page {min-width:0!important;display:block!important;padding:clamp(12px,3vw,44px) 16px!important}
   .vx-policy-page .vx-policy-article {margin:0 auto clamp(25px,5vw,65px)!important;width:min(100%,920px)!important}
   .vx-policy-page .vx-policy-date {color:#8e8586!important;font-size:12px!important;margin:0 0 18px!important;text-align:left!important}
-  @media(max-width:767px){.vx-help-content{padding:18px!important;margin:28px auto!important;border-radius:12px!important}.vx-policy-page{padding:18px 16px!important}.vx-footer .vx-footer-bottom .vx-footer-legal-links{gap:3px 12px!important}}
+  @media(max-width:767px){.vx-help-content{padding:18px!important;margin:28px auto!important;border-radius:12px!important}.vx-policy-page{padding:18px 16px!important}.vx-footer .vx-footer-bottom .vx-footer-legal-links{gap:3px 12px!important;width:min(100%,calc(100vw - 134px))!important;max-width:270px!important;margin-inline:auto!important}}
 }
