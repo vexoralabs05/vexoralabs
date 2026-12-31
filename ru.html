@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru" class="dark scroll-smooth">
 <head>
+<link rel="stylesheet" href="/assets/css/shared-robot-backdrop.css?v=20261231">
 <link rel="stylesheet" href="/assets/css/whatsapp-fab.css?v=mascot-20261231">
     <link rel="stylesheet" href="/assets/signal/layout.css?v=frame-1231">
     <meta charset="UTF-8">
@@ -175,7 +176,7 @@
  <nav id="mobile-menu" class="mobile-nav-panel ru-mobile-panel" data-i18n-aria-label="nav_label" aria-label="Навигация" hidden><a class="mobile-nav-link mobile-link" href="/" data-i18n="nav_home">Главная</a><details class="mobile-nav-group"><summary class="mobile-nav-group-toggle" style="list-style:none"><span data-i18n="global_vpn">VPN</span><i aria-hidden="true"></i></summary><div class="mobile-nav-submenu"><a class="mobile-link" href="/vpn" data-i18n="global_config">VPN-конфигурации</a><a class="mobile-link" href="/pricing" data-i18n="global_pricing">Тарифы</a><a class="mobile-link" href="/setup-guide" data-i18n="global_setup">Инструкция</a><a class="mobile-link" href="/usage" data-i18n="global_usage">Трафик</a><a class="mobile-link" href="/free-vpn" data-i18n="global_freevpn">Бесплатный VPN</a><a class="mobile-link" href="/ru" data-i18n="global_russia">VPN для России</a></div></details><details class="mobile-nav-group"><summary class="mobile-nav-group-toggle" style="list-style:none"><span data-i18n="global_services">Услуги</span><i aria-hidden="true"></i></summary><div class="mobile-nav-submenu"><a class="mobile-link" href="/software" data-i18n="global_store">Магазин ПО</a><a class="mobile-link" href="/web-development" data-i18n="global_web">Веб-разработка</a><a class="mobile-link" href="/iptv" data-i18n="global_iptv">IPTV</a></div></details><a class="mobile-nav-link mobile-link" href="/clothing" data-i18n="nav_clothing">Одежда</a><a class="mobile-nav-link mobile-link" href="/free-tools" data-i18n="global_tools">Инструменты</a><a class="mobile-nav-link mobile-link" href="/about" data-i18n="nav_about">О нас</a><a class="mobile-nav-link mobile-link" href="/contact" data-i18n="nav_contact">Контакты</a><label class="ru-language-control ru-drawer-language"><i class="fa-solid fa-language" aria-hidden="true"></i><span data-i18n="language_label">Язык</span><select id="ru-mobile-language-select" class="ru-language-select" data-i18n-aria-label="language_label" aria-label="Язык"><option value="ru" lang="ru">Русский</option><option value="si" lang="si">සිංහල</option><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option></select></label><a class="mobile-whatsapp mobile-link" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span data-i18n="nav_cta">Заказать в WhatsApp</span></a></nav>
 </header>
 
-    <main class="flex-grow"><nav class="ru-section-navigation" data-i18n-aria-label="section_nav_label" aria-label="Разделы VPN для России"><span class="ru-section-caption" data-i18n="section_nav_label">VPN для России</span><a class="ru-section-link" href="#home" data-i18n="nav_home">Главная</a><a class="ru-section-link" href="#packages" data-i18n="nav_packages">Тарифы VPN</a><a class="ru-section-link" href="#features" data-i18n="nav_features">Преимущества</a><a class="ru-section-link" href="#setup" data-i18n="nav_setup">Установка</a><a class="ru-section-link" href="#about" data-i18n="nav_about">О нас</a><a class="ru-section-link" href="#contact" data-i18n="nav_contact">Контакты</a></nav>
+    <main class="flex-grow" data-robot-backdrop><nav class="ru-section-navigation" data-i18n-aria-label="section_nav_label" aria-label="Разделы VPN для России"><span class="ru-section-caption" data-i18n="section_nav_label">VPN для России</span><a class="ru-section-link" href="#home" data-i18n="nav_home">Главная</a><a class="ru-section-link" href="#packages" data-i18n="nav_packages">Тарифы VPN</a><a class="ru-section-link" href="#features" data-i18n="nav_features">Преимущества</a><a class="ru-section-link" href="#setup" data-i18n="nav_setup">Установка</a><a class="ru-section-link" href="#about" data-i18n="nav_about">О нас</a><a class="ru-section-link" href="#contact" data-i18n="nav_contact">Контакты</a></nav>
 
         <!-- ═══════════════ ГЛАВНЫЙ ЭКРАН (HERO) ═══════════════ -->
         <section id="home" class="relative min-h-[82vh] sm:min-h-[88vh] flex items-center justify-center overflow-hidden">
@@ -739,7 +740,8 @@
             </div>
         </section>
 
-    </main>
+    <div class="vx-page-robot-backdrop" aria-hidden="true"></div>
+</main>
 
     <!-- ═══════════════ ПОДВАЛ (FOOTER) ═══════════════ -->
     <footer class="vx-cinematic-footer vx-footer bg-[#07070a] border-t border-[#1a1a26] pt-16 pb-12">
