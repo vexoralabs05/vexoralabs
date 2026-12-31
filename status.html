@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+<link rel="stylesheet" href="/assets/css/shared-robot-backdrop.css?v=20261231">
 <link rel="stylesheet" href="/assets/css/whatsapp-fab.css?v=mascot-20261231">
     <link rel="stylesheet" href="/assets/signal/layout.css?v=frame-1231">
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -102,7 +103,7 @@
         <a class="mobile-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
       </div>
     </header>
-<main id="main" class="flex-grow status-page">
+<main id="main" class="flex-grow status-page" data-robot-backdrop>
  <section class="status-hero vx-cinematic-stage"><span class="vx-scene-word" aria-hidden="true">NETWORK</span><div class="status-orb status-orb-one"></div><div class="status-orb status-orb-two"></div><div class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-16 relative z-10">
   <div class="vx-object forge-mini" aria-hidden="true"></div><div class="status-kicker"><span class="status-live-dot"></span> VEXORA NETWORK MONITOR</div><h1 class="mt-6 text-4xl sm:text-6xl font-black tracking-tight text-white">System <span class="status-gradient">Status</span></h1><p class="mt-4 max-w-2xl text-gray-400 leading-relaxed">Live service availability and infrastructure performance for Vexora Labs customers.</p>
   <div class="status-overall mt-9" id="overall-card" data-state="unknown"><div class="flex items-center gap-4"><span class="overall-icon"><i class="fa-solid fa-circle-question"></i></span><div><div class="text-xs uppercase tracking-[.18em] text-gray-400 font-bold">Current system status</div><div class="text-xl sm:text-2xl font-extrabold text-white" id="overall-label">Loading status…</div><div class="text-xs text-gray-500 mt-1" id="updated-label">Waiting for the latest check.</div></div></div><span class="overall-pill" id="overall-pill">Checking</span></div>
@@ -115,6 +116,7 @@
   <div id="maintenance-section" class="mt-10 hidden"><div class="text-xs font-bold tracking-[.2em] text-brand-400 uppercase">Scheduled work</div><h2 class="text-2xl font-extrabold text-white mt-1 mb-5">Maintenance</h2><div id="maintenance-list"></div></div>
   <div class="status-footnote mt-10"><i class="fa-solid fa-circle-info"></i><p>Metrics are displayed from the latest available monitoring data. Historical charts use recorded checks; unavailable metrics are shown as unavailable rather than estimated.</p></div>
  </section>
+<div class="vx-page-robot-backdrop" aria-hidden="true"></div>
 </main>
 <footer class="vx-cinematic-footer vx-footer bg-[#07070a] border-t border-[#1a1a26] pt-16 pb-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

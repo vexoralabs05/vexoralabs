@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+<link rel="stylesheet" href="/assets/css/shared-robot-backdrop.css?v=20261231">
 <link rel="stylesheet" href="/assets/css/whatsapp-fab.css?v=mascot-20261231">
-    <link rel="stylesheet" href="/assets/css/contact-desk.css?v=wave-20261231">
+    <link rel="stylesheet" href="/assets/css/contact-desk.css?v=backdrop-20261231">
 <link rel="stylesheet" href="/assets/signal/layout.css?v=frame-1231">
     <link rel="preload" href="/assets/signal/mark.svg?v=brand-20261230" as="image" fetchpriority="high">
     <meta charset="UTF-8">
@@ -145,9 +146,8 @@
     </header>
 
 
-    <main class="desk vx-contact-page" id="main">
+    <main class="desk vx-contact-page" id="main" data-robot-backdrop>
       <section class="desk-intro vx-cinematic-stage vx-contact-hero" aria-labelledby="contact-title">
-        <div class="vx-contact-emblem vx-contact-wave" aria-hidden="true"><video id="contact-greeting" muted playsinline preload="none" poster="/assets/signal/contact-wave-poster.webp" data-src="/assets/signal/contact-wave.webm" width="560" height="442" aria-hidden="true"></video></div>
         <p class="desk-label">Contact Vexora Labs</p>
         <h1 id="contact-title">Get in touch<span>.</span></h1>
         <p>Have a question or need technical support? Reach out directly or write an inquiry below.</p>
@@ -258,7 +258,8 @@
           <details><summary>What happens when I submit my inquiry?<span aria-hidden="true"></span></summary><p>The form opens a prefilled WhatsApp message for you to review. You decide whether to send it. Please omit passwords, verification codes and card details.</p></details>
         </div>
       </section>
-    </main>
+    <div class="vx-page-robot-backdrop" aria-hidden="true"></div>
+</main>
 <footer class="vx-cinematic-footer vx-footer bg-[#07070a] border-t border-[#1a1a26] pt-16 pb-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="vx-footer-grid vx-footer-shared-grid grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
@@ -404,24 +405,6 @@
 
 
 <a class="vx-floating-whatsapp" href="https://wa.me/94727397294" target="_blank" rel="noopener noreferrer" aria-label="Chat with Vexora Labs on WhatsApp" title="WhatsApp support"><img src="/assets/signal/support-mascot.webp" width="64" height="64" alt="" decoding="async"></a>
-<script>
-(function(){
-  'use strict';
-  var video=document.getElementById('contact-greeting');
-  if(!video)return;
-  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)'),visible=false;
-  function sync(){
-    if(reduced.matches){video.pause();if(video.hasAttribute('src')){video.removeAttribute('src');video.load()}return}
-    if(!visible||document.hidden||video.ended){video.pause();return}
-    if(!video.hasAttribute('src')){video.src=video.dataset.src;video.muted=true}
-    var attempt=video.play();if(attempt&&attempt.catch)attempt.catch(function(){});
-  }
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;sync()},{threshold:0.15}).observe(video);
-  }else{visible=true;sync()}
-  reduced.addEventListener?.('change',sync);
-  document.addEventListener('visibilitychange',sync);
-})();
-</script>
+
 </body>
 </html>
