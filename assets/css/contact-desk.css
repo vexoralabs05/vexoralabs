@@ -193,3 +193,16 @@
     #main.vx-contact-page * {animation:none!important;transition:none!important}
   }
 }
+
+/* The same supplied mascot appears as the Contact support emblem. */
+@layer vxcontact {
+ #main.vx-contact-page .vx-contact-emblem {
+   width:100px;height:100px;margin-bottom:12px;overflow:hidden;border-radius:50%;
+   border:1px solid #ff596b55;background:radial-gradient(ellipse,#3d2027,#121012 75%);
+   filter:drop-shadow(0 0 18px #c8101d38);
+ }
+ #main.vx-contact-page .vx-contact-emblem img {
+   width:100%;height:100%;object-fit:contain;display:block;transform:scale(1.22) translateY(-3%);
+ }
+ @media(max-width:700px){#main.vx-contact-page .vx-contact-emblem{width:80px;height:80px;margin-bottom:12px}}
+}
