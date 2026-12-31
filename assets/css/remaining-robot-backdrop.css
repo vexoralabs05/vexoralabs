@@ -1,0 +1,40 @@
+/* Page-level fade behind the existing brand, garment and television artwork. */
+@layer vxRemainingBackdrop {
+  main[data-supplied-backdrop] {
+    position: relative !important;
+    isolation: isolate !important;
+    background-color: transparent !important;
+  }
+  main[data-supplied-backdrop] > .vx-supplied-backdrop {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 0 auto !important;
+    width: 100% !important;
+    height: min(820px,100%) !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+    border: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: linear-gradient(90deg,#0b0b0be8,#0b0b0ba8 40%,#0b0b0b6b 72%,#0b0b0b99),
+      url("/assets/signal/contact-robot-hero.webp") center top/cover no-repeat !important;
+    opacity: .67 !important;
+    mask-image: linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),
+      linear-gradient(#000, #000 42%, #0008 69%, transparent) !important;
+    mask-composite: intersect !important;
+  }
+  body[data-view=about] main[data-supplied-backdrop] .profile-intro,
+  body[data-view=clothing] main[data-supplied-backdrop] .cl-runway,
+  body[data-view=iptv] main[data-supplied-backdrop] .iptv-hero {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+  @media(max-width:767px) {
+    main[data-supplied-backdrop] > .vx-supplied-backdrop {
+      height: min(580px,100%) !important;
+      background: linear-gradient(180deg,#0b0b0b90,#0b0b0bb8 38%,#0b0b0b 84%),
+        url("/assets/signal/contact-robot-hero.webp") center top/auto 410px no-repeat !important;
+      opacity: .65 !important;
+    }
+  }
+}
