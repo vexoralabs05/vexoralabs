@@ -23,6 +23,10 @@
       linear-gradient(#000 0%,#000 42%,#000a 64%,transparent 100%) !important;
     mask-composite: intersect !important;
   }
+  body[data-view=contact] main[data-robot-backdrop] > .vx-page-robot-backdrop {
+    background: linear-gradient(90deg,#0b0b0bf0 0%,#0b0b0bbc 44%,#0b0b0b72 72%,#0b0b0b35 100%),
+      url("/assets/signal/contact-robot-hero.webp") center top/cover no-repeat !important;
+  }
   /* Contact uses the backdrop instead of the previous animated greeting. */
   body[data-view=contact] #main.vx-contact-page .vx-contact-hero {
     background: transparent !important;
@@ -50,7 +54,14 @@
       background: linear-gradient(180deg,#0b0b0b77,#0b0b0ba8 35%,#0b0b0b 84%),
         url("/assets/signal/vpn-robot-hero.webp") 73% 0/auto 410px no-repeat !important;
       background-color: #0b0b0b !important;
-      mask-image: linear-gradient(#000 42%,transparent 100%) !important;
+      mask-image: linear-gradient(90deg,transparent,#000 7%,#000 91%,transparent),
+        linear-gradient(#000 42%,transparent 100%) !important;
+      mask-composite: intersect !important;
+      opacity: .82 !important;
+    }
+    body[data-view=contact] main[data-robot-backdrop] > .vx-page-robot-backdrop {
+      background: linear-gradient(180deg,#0b0b0b88,#0b0b0bc4 42%,#0b0b0b 84%),
+        url("/assets/signal/contact-robot-hero.webp") center top/auto 410px no-repeat !important;
     }
   }
 }
