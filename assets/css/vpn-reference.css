@@ -9,11 +9,8 @@
   #main.vpn-config-page::before{
     content:"";position:absolute;inset:0 0 auto;height:min(820px,100%);
     z-index:-1;pointer-events:none;
-    background:radial-gradient(ellipse at 86% 20%,#c8101d0e,transparent 45%),
-      linear-gradient(#ffffff07 1px,transparent 1px),
-      linear-gradient(90deg,#ffffff07 1px,transparent 1px);
-    background-size:auto,100% 215px,28vw 100%;
-    mask-image:linear-gradient(#000 50%,transparent 100%);
+    background:linear-gradient(90deg,#0b0b0be8 0%,#0b0b0bbd 38%,#0b0b0b91 63%,#0b0b0b21 100%),url("/assets/signal/vpn-robot-hero.webp") right top/cover no-repeat;
+    mask-image:linear-gradient(#000 0%,#000 42%,#000c 64%,transparent 100%);
   }
   #main.vpn-config-page .rate-head{
     width:min(92%,1000px)!important;max-width:1000px!important;
@@ -158,4 +155,18 @@
     #main.vpn-config-page #vpn-grid .config-network img{width:60px!important;height:60px!important}
     #main.vpn-config-page #vpn-grid .config-network{min-height:60px!important;margin-top:-48px!important}
   }
+}
+
+/* Supplied robot background; preserve centered controls and router product art. */
+@layer signal {
+ #main.vpn-config-page .rate-head .vx-scene-word{display:none!important}
+ @media(max-width:680px){
+  #main.vpn-config-page::before {
+   height:min(600px,100%);background:
+     linear-gradient(180deg,#0b0b0b77,#0b0b0baf 45%,#0b0b0b 92%),
+     url("/assets/signal/vpn-robot-hero.webp") 73% 0/auto 440px no-repeat;
+   background-color:#0b0b0b;
+   mask-image:linear-gradient(#000 45%,transparent 100%);
+  }
+ }
 }
