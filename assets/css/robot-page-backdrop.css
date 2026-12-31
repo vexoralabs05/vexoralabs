@@ -28,6 +28,8 @@
   }
   body[data-view=usage] #main.usage-main .hero.vx-cinematic-stage {
     align-items:center!important;text-align:center!important;justify-content:center!important;
+    width:100%!important;max-width:none!important;box-sizing:border-box!important;
+    padding-inline:0!important;margin-inline:auto!important;
   }
   body[data-view=usage] #main.usage-main .hero > :is(.badge,h1,p) {
     max-width:min(100%,900px)!important;margin-inline:auto!important;text-align:center!important;
